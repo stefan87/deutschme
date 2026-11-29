@@ -151,6 +151,7 @@ export default function App() {
     () => repository.load().profile?.start || "A1.1",
   );
   const [sidebar, setSidebar] = useState(false);
+  const [basicsUnitId, setBasicsUnitId] = useState<string | null>(null);
   const [active, setActive] = useState(false);
   const [intro, setIntro] = useState(false);
   const [result, setResult] = useState<{
@@ -905,26 +906,73 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
         </span>
         <span className="dm-map-status">{t("U toku", "Aktiv")}</span>
       </summary>
-      <div className="dm-map-unit-body">
-        <BeginnerBasics
-          state={s}
-          onComplete={(unitId, score) =>
-            change(old => {
-              const previous = old.basics?.[unitId];
-              return {
-                ...old,
-                basics: {
-                  ...old.basics,
-                  [unitId]: {
-                    score: Math.max(previous?.score ?? 0, score),
-                    date: previous?.date || new Date().toISOString(),
-                  },
+     <div className="dm-map-unit-body dm-basics-list-body">
+  {basicsUnitId === null ? (
+    <div className="dm-basics-lesson-list">
+      {([
+        { id: "pronouns", title: "Lične zamenice" },
+        { id: "numbers", title: "Brojevi 0–20" },
+        { id: "colors", title: "Boje" },
+        { id: "objects", title: "Osnovni pojmovi" },
+      ] as const).map(unit => {
+        const score = s.basics?.[unit.id]?.score;
+        const completed = score !== undefined;
+        return (
+          <button
+            type="button"
+            className="lesson-row dm-basics-lesson-row"
+            key={unit.id}
+            onClick={() => setBasicsUnitId(unit.id)}
+          >
+            <span className={`lesson-icon ${completed ? "done" : ""}`}>
+              {completed ? <Check size={17} /> : <Play size={16} />}
+            </span>
+            <span>
+              {unit.title}
+              <small>
+                {completed
+                  ? `${score}% · ${t("Uradi ponovo", "Erneut machen")}`
+                  : t("Započni vežbu", "Übung starten")}
+              </small>
+            </span>
+            <ChevronRight size={18} />
+          </button>
+        );
+      })}
+    </div>
+  ) : (
+    <div className="dm-basics-open-unit">
+      <button
+        type="button"
+        className="secondary dm-basics-back"
+        onClick={() => setBasicsUnitId(null)}
+      >
+        ← {t("Nazad na listu", "Zurück zur Liste")}
+      </button>
+      <BeginnerBasics
+        key={basicsUnitId}
+        initialUnitId={basicsUnitId}
+        embedded
+        state={s}
+        onComplete={(unitId, score) =>
+          change(old => {
+            const previous = old.basics?.[unitId];
+            return {
+              ...old,
+              basics: {
+                ...old.basics,
+                [unitId]: {
+                  score: Math.max(previous?.score ?? 0, score),
+                  date: previous?.date || new Date().toISOString(),
                 },
-              };
-            })
-          }
-        />
-      </div>
+              },
+            };
+          })
+        }
+      />
+    </div>
+  )}
+</div>
     </details>
     <button
       type="button"
