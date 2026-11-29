@@ -228,25 +228,32 @@ const tokens = typeMode && isAssistedTranslation
                 </select>
               </label>
               {disabled && (
-                <div className={`dm-reading-answer ${isCorrect ? "ok" : "miss"}`} role="status">
-                  <span
-                    lang="de"
-                    className="dm-reading-answer-box"
-                    style={{ color: isCorrect ? "#167a43" : "#c62828" }}
-                  >
-                    {chosen}
-                  </span>
-                  <span>{isCorrect ? t("Tačno!", "Richtig!") : t("Nije tačno.", "Nicht richtig.")}</span>
-                  {!isCorrect && (
-                    <span>
-                      {t("Tačan odgovor:", "Richtige Antwort:")} <strong lang="de">{sub.answer}</strong>
+                {disabled && (
+                neonLearning ? (
+                  <div className={`dm-reading-premium-result ${isCorrect ? "ok" : "miss"}`} role="status">
+                    <span className="dm-reading-premium-icon" aria-hidden="true">
+                      {isCorrect ? "✓" : "×"}
                     </span>
-                  )}
-                </div>
+                    <div className="dm-reading-premium-copy">
+                      <strong>{isCorrect ? t("Tačno!", "Richtig!") : t("Nije tačno", "Nicht richtig")}</strong>
+                      <span lang="de">
+                        {!isCorrect && <>{t("Tačan odgovor: ", "Richtige Antwort: ")}</>}
+                        <u>{sub.answer}</u>
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className={`dm-reading-answer ${isCorrect ? "ok" : "miss"}`} role="status">
+                    <span lang="de" className="dm-reading-answer-box"
+                      style={{ color: isCorrect ? "#167a43" : "#c62828" }}>
+                      {chosen}
+                    </span>
+                    <span>{isCorrect ? t("Tačno!", "Richtig!") : t("Nije tačno.", "Nicht richtig.")}</span>
+                    {!isCorrect && <span>{t("Tačan odgovor:", "Richtige Antwort:")} <strong lang="de">{sub.answer}</strong></span>}
+                  </div>
+                )
               )}
-            </div>
-          );
-        })}
+
 
         {q.pairs?.map((w, i) => (
           <label className="selectrow match" key={w.id}>
