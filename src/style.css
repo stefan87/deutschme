@@ -2077,3 +2077,34 @@ h1, h2, h3, .brand {
     transition: none !important;
   }
 }
+/* Neon audio samo unutar Listening zadataka */
+.exercise.dm-neon-listening .dm-neon-sound { text-align: center; margin: 22px 0; }
+.exercise.dm-neon-listening .dm-neon-audio-player {
+  display: flex; align-items: center; justify-content: center; gap: clamp(12px, 4vw, 24px);
+}
+.exercise.dm-neon-listening .dm-neon-play {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 86px; width: 86px; height: 86px; padding: 0;
+  border: 2px solid #4ee4ff; border-radius: 50%; color: white;
+  background: radial-gradient(circle at 35% 25%, #36d7ff, #008cff 60%, #0754aa);
+  box-shadow: 0 0 18px #008cff99, 0 0 38px #008cff55, inset 0 2px 10px #ffffff44;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.exercise.dm-neon-listening .dm-neon-play:hover { transform: scale(1.05); box-shadow: 0 0 36px #00c8ffbb; }
+.exercise.dm-neon-listening .dm-neon-wave { display: flex; align-items: center; justify-content: center; gap: 5px; height: 54px; }
+.exercise.dm-neon-listening .dm-neon-wave span {
+  width: 5px; height: 22px; border-radius: 5px;
+  background: linear-gradient(#8ff6ff, #00aaff); box-shadow: 0 0 9px #00c8ff88;
+  transform: scaleY(.45);
+}
+.exercise.dm-neon-listening .is-playing .dm-neon-wave span { animation: dmSoundWave .7s ease-in-out infinite alternate; }
+.exercise.dm-neon-listening .is-playing .dm-neon-wave span:nth-child(2) { animation-delay: .2s; }
+.exercise.dm-neon-listening .is-playing .dm-neon-wave span:nth-child(3) { animation-delay: .4s; }
+.exercise.dm-neon-listening .is-playing .dm-neon-wave span:nth-child(4) { animation-delay: .1s; }
+.exercise.dm-neon-listening .is-playing .dm-neon-wave span:nth-child(5) { animation-delay: .3s; }
+.exercise.dm-neon-listening .dm-neon-sound-label { display: block; margin-top: 12px; color: #a6eaff; font-weight: 600; }
+@keyframes dmSoundWave { from { transform: scaleY(.4); } to { transform: scaleY(1.9); } }
+@media (prefers-reduced-motion: reduce) {
+  .exercise.dm-neon-listening .dm-neon-wave span { animation: none !important; }
+  .exercise.dm-neon-listening .dm-neon-play { transition: none !important; }
+}
