@@ -2621,4 +2621,109 @@ h1, h2, h3, .brand {
 @media (prefers-reduced-motion: reduce) {
   .exercise.dm-neon-learning:not(.dm-neon-listening) { animation: none !important; }
 }
+/* Learning: vertikalni raspored i neon izbor odgovora */
+.exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+.exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices .choice {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 11px 16px;
+  border: 1px solid #345577;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #172944, #0b1a33);
+  color: #f3f7ff;
+  box-shadow: inset 0 1px 9px #ffffff0c, 0 4px 14px #0004;
+  text-align: left;
+  line-height: 1.35;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices .choice::before {
+  content: "";
+  box-sizing: border-box;
+  display: block;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #49668e;
+  border-radius: 50%;
+}
+.exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices .choice.selected {
+  border-color: #00c8ff;
+  box-shadow: 0 0 17px #00c8ff55;
+}
+.exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices .choice.selected::before {
+  border-color: #00c8ff;
+  background: radial-gradient(circle, #00c8ff 0 43%, transparent 48%);
+}
+.exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices .choice.dm-answer-correct {
+  color: #062d32;
+  background: linear-gradient(105deg, #9bffb0, #51eab6 45%, #37cfff);
+  border-color: #a0ffc4;
+  box-shadow: 0 0 20px #00e68caa, 0 0 38px #00c8ff55;
+  animation: dmNeonCorrect .5s ease both;
+}
+.exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices .choice.dm-answer-correct::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  background: #00bf68;
+  border-color: #00bf68;
+  color: white;
+  font-size: 19px;
+  font-weight: 900;
+}
+.exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices .choice.dm-answer-wrong {
+  color: #ffb5c2;
+  background: linear-gradient(105deg, #41182c, #651c33 75%, #8d2435);
+  border-color: #ff4b65;
+  box-shadow: 0 0 20px #ff375b66;
+}
+.exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices .choice.dm-answer-wrong::before {
+  content: "";
+  display: block;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background-color: #ff334f;
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 1.5px), #fff calc(50% - 1.5px), #fff calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    linear-gradient(-45deg, transparent calc(50% - 1.5px), #fff calc(50% - 1.5px), #fff calc(50% + 1.5px), transparent calc(50% + 1.5px));
+  background-size: 14px 14px;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+}
+.exercise.dm-neon-learning:not(.dm-neon-listening) .dm-answer-sound {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+@media (max-width: 600px) {
+  .exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices {
+    gap: 8px;
+  }
+  .exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices .choice {
+    min-height: 52px;
+    padding: 9px 12px;
+    font-size: 15px;
+    border-radius: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exercise.dm-neon-learning:not(.dm-neon-listening) .choices.dm-answer-choices .choice {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 
