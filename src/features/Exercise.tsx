@@ -173,28 +173,43 @@ const tokens = typeMode && isAssistedTranslation
       {de && q.kind === "translate" && (
         <p>Formuliere diesen Satz auf Deutsch. Die Vorlage ist auf Serbisch.</p>
       )}
-{prompt && !(q.kind === "listen" && prompt.trim() === "Was hörst du?") && (        <div
-          className={`prompt ${["conversation", "dialog"].includes(q.kind) ? "bubble" : ""}`}
-          lang={["translate", "order"].includes(q.kind) ? "sr" : "de"}
-        >
-          {["conversation", "dialog"].includes(q.kind) && (
-            <MessageCircle size={19} />
-          )}{" "}
-          { /_{3,}/.test(prompt)
-            ? prompt.split(/(_{3,})/g).map((part, i) =>
-                /^_{3,}$/.test(part) ? (
-                  <span key={i}>
-                    {disabled && feedbackValue
-                      ? feedbackBox(feedbackValue)
-                      : part}
-                  </span>
-                ) : (
-                  <span key={i}>{part}</span>
-                )
-              )
-            : prompt}
-        </div>
-      )}
+{prompt && !(q.kind === "listen" && prompt.trim() === "Was hörst du?") && (
+  neonLearning && (q.kind === "translate" || /_{3,}/.test(prompt)) ? (
+    <div className="dm-rabbit-question">
+      <img
+        className="dm-rabbit-question-image"
+        src={`${import.meta.env.BASE_URL}deutschly-rabbit.png`}
+        alt=""
+        aria-hidden="true"
+      />
+      <div
+        className="dm-rabbit-question-bubble"
+        lang={q.kind === "translate" ? "sr" : "de"}
+      >
+        {prompt}
+      </div>
+    </div>
+  ) : (
+    <div
+      className={`prompt ${["conversation", "dialog"].includes(q.kind) ? "bubble" : ""}`}
+      lang={["translate", "order"].includes(q.kind) ? "sr" : "de"}
+    >
+      {["conversation", "dialog"].includes(q.kind) && (
+        <MessageCircle size={19} />
+      )}{" "}
+      { /_{3,}/.test(prompt)
+        ? prompt.split(/(_{3,})/g).map((part, i) =>
+            /^_{3,}$/.test(part) ? (
+              <span key={i}>
+                {disabled && feedbackValue ? feedbackBox(feedbackValue) : part}
+              </span>
+            ) : <span key={i}>{part}</span>
+          )
+        : prompt}
+    </div>
+  )
+)}
+
 
 {disabled && !q.options && !q.questions && !/_{3,}/.test(prompt) && feedbackValue && !(neonLearning && tokens.length > 0) && (
         <div className="prompt" role="status">
