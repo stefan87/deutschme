@@ -2956,4 +2956,25 @@ h1, h2, h3, .brand {
   .exercise.dm-neon-learning .dm-neon-wave span { animation: none !important; }
   .exercise.dm-neon-learning .dm-neon-play { transition: none !important; }
 }
+/* Learning: tekst za citanje u istom premium boxu kao das Auto */
+.exercise.dm-neon-learning blockquote[lang="de"] {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 12px 0 16px;
+  padding: 16px 20px;
+  border: 1px solid #2de6b3;
+  border-radius: 20px;
+  background: linear-gradient(110deg, #063e45, #087e76 55%, #0c5568);
+  color: #eafff6;
+  box-shadow: 0 0 18px rgba(0,214,143,.34), inset 0 1px 0 rgba(255,255,255,.12);
+  font-weight: 700;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .exercise.dm-neon-learning blockquote[lang="de"] {
+    padding: 12px 14px;
+    border-radius: 16px;
+  }
+}
 
