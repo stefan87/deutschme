@@ -264,11 +264,20 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
 {mode === "quiz" && (quizWord ? <div className="dm-vocab-quiz dm-unified-exercise-surface">
       <div className="line"><strong>{t("Pitanje", "Frage")} {quizPos + 1}/{quizWords.length}</strong><button type="button" className="quiet" onClick={() => setMode("home")}>{t("Završi", "Beenden")}</button></div>
       <progress className="bar" value={quizPos + 1} max={quizWords.length}/>
-      <h2>{t("Šta znači reč", "Was bedeutet das Wort")} <span lang="de">„{quizWord.de}“</span>?</h2>
-      <PronounceText text={quizWord.de}/>
-<div className="dm-vocab-neon-prompt" lang="de">
-  {quizWord.de}
-</div>      
+      
+<div className="dm-rabbit-question dm-vocab-rabbit-question">
+  <img
+    className="dm-rabbit-question-image"
+    src={`${import.meta.env.BASE_URL}deutschly-rabbit.png`}
+    alt=""
+    aria-hidden="true"
+  />
+  <div className="dm-rabbit-question-bubble">
+    {t("Šta znači reč", "Was bedeutet das Wort")}{" "}
+    <span lang="de">„{quizWord.de}“</span>?
+  </div>
+</div>
+      
 <div className="dm-vocab-quiz-choices">
   {quizOptions.map((option, idx) => {
     const isCorrect = option.id === quizWord.id;
@@ -276,18 +285,24 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
     const stateClass = checked
       ? isCorrect ? "dm-vocab-answer-correct" : isSelected ? "dm-vocab-answer-wrong" : ""
       : isSelected ? "chosen" : "";
-   
-    return (
+    return checked ? (
+      <div key={option.id} className={`dm-vocab-quiz-option ${stateClass}`}>
+        <span className="dm-vocab-option-label">{option.sr}</span>
+        {isCorrect && (
+          <span className="dm-vocab-answer-sound">
+            <PronounceText text={quizWord.de} />
+          </span>
+        )}
+      </div>
+    ) : (
       <button
         type="button"
         key={option.id}
         className={`dm-vocab-quiz-option ${stateClass}`}
-        disabled={checked}
         aria-pressed={isSelected}
         onClick={() => setSelected(idx)}
       >
-        <span aria-hidden="true">{option.visual || "📘"}</span>
-        <span>{option.sr}</span>
+        <span className="dm-vocab-option-label">{option.sr}</span>
       </button>
     );
   })}
