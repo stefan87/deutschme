@@ -100,7 +100,10 @@ const tokens = typeMode && isAssistedTranslation
     </span>
   );
 
-  const prompt = de && ["translate", "order"].includes(q.kind) ? "" : q.prompt;
+   const rawPrompt = de && ["translate", "order"].includes(q.kind) ? "" : q.prompt;
+  const prompt = neonLearning
+    ? rawPrompt.replace(/^Welcher bestimmte Artikel passt im Nominativ\?\s*/i, "")
+    : rawPrompt;
   const pronunciationText = (() => {
     const answer = cursor.graded?.answer?.trim();
     if (!answer) return "";
@@ -364,13 +367,13 @@ const tokens = typeMode && isAssistedTranslation
           })}
         </div>
       )}
-{q.kind === "listen" ? (
+{q.kind === "listen" || neonLearning ? (
   <CarrotConfetti active={!!cursor.graded?.ok} />
 ) : (
   <MiniConfetti active={!!cursor.graded?.ok} />
 )}
       {disabled && (
-        q.kind === "listen" ? (
+  (q.kind === "listen" || neonLearning) ? (
           <div className={`dm-neon-result ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">
             <span className="dm-neon-result-trophy" aria-hidden="true">{cursor.graded?.ok ? "🏆" : "💡"}</span>
             <div className="dm-neon-result-copy">
@@ -425,9 +428,9 @@ const tokens = typeMode && isAssistedTranslation
       )}
 
 
-<button type="submit" className={`primary exercise-action ${q.kind === "listen" ? "dm-neon-next" : ""}`} disabled={!disabled && !valid}>        
-  {disabled
-          ? q.kind === "listen" ? t("Sledeći zadatak", "Nächste Aufgabe") : t("Nastavi", "Weiter")
+<button type="submit" className={`primary exercise-action ${q.kind === "listen" || neonLearning ? "dm-neon-next" : ""}`} disabled={!disabled && !valid}>  {disabled
+          ? (q.kind === "listen" || neonLearning) ? t("Sledeći zadatak", "Nächste Aufgabe") : t("Nastavi", "Weiter")
+
 
           : checkMode
             ? t("Potvrdi odgovor", "Antwort bestätigen")
