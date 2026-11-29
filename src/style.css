@@ -2997,3 +2997,26 @@ h1, h2, h3, .brand {
     transition: none !important;
   }
 }
+/* Deutschly: tacan odgovor bez scale animacije i promene dimenzija */
+.exercise.dm-neon-learning .choices.dm-answer-choices > .choice.dm-answer-correct,
+.exercise.dm-neon-listening .choices.dm-answer-choices > .choice.dm-answer-correct {
+  animation: none !important;
+  transform: none !important;
+  scale: 1 !important;
+  box-sizing: border-box;
+  min-height: 52px;
+  height: auto;
+  max-height: none;
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+
+/* Ujednaci prostor za sve odgovore, ukljucujuci audio ikonicu */
+.exercise.dm-neon-learning .choices.dm-answer-choices > .choice,
+.exercise.dm-neon-listening .choices.dm-answer-choices > .choice {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  height: auto;
+  max-height: none;
+  transform: none;
+}
