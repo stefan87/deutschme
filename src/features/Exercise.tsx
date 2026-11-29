@@ -1,5 +1,6 @@
 import { grade } from "../core/engine";
 import MiniConfetti from "./MiniConfetti";
+import CarrotConfetti from "./CarrotConfetti";
 import { useState } from "react";
 import { ArrowRight, AudioLines, Check, X, MessageCircle } from "./icons";
 import { shuffle } from "../data/content";
@@ -353,7 +354,11 @@ const tokens = typeMode && isAssistedTranslation
           })}
         </div>
       )}
-      <MiniConfetti active={!!cursor.graded?.ok} />
+{q.kind === "listen" ? (
+  <CarrotConfetti active={!!cursor.graded?.ok} />
+) : (
+  <MiniConfetti active={!!cursor.graded?.ok} />
+)}
       {disabled && (
         q.kind === "listen" ? (
           <div className={`dm-neon-result ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">
