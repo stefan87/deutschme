@@ -166,8 +166,7 @@ const tokens = typeMode && isAssistedTranslation
       {de && q.kind === "translate" && (
         <p>Formuliere diesen Satz auf Deutsch. Die Vorlage ist auf Serbisch.</p>
       )}
-       {prompt && (
-        <div
+{prompt && !(q.kind === "listen" && prompt.trim() === "Was hörst du?") && (        <div
           className={`prompt ${["conversation", "dialog"].includes(q.kind) ? "bubble" : ""}`}
           lang={["translate", "order"].includes(q.kind) ? "sr" : "de"}
         >
