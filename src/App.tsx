@@ -641,8 +641,8 @@ const levelCards = (
 )}
 
           {active && current && s.cursor ? (
-            <div className="session">
-              {sessionHeader}
+          <div className="session">
+    {!current.id.endsWith("-listen") && sessionHeader}
               {intro && current.intro ? (
                 <article className="card exercise">
                   <span className="eyebrow">
