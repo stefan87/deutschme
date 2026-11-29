@@ -3323,7 +3323,7 @@ form.exercise.dm-neon-learning[data-kind="image"] .picture .visual {
   border: 0;
   background: transparent;
   box-shadow: none;
-  font-size: clamp(64px, 16vw, 105px);
+  font-size: clamp(48px, 12vw, 72px);
   line-height: 1.1;
 }
 
@@ -3331,8 +3331,8 @@ form.exercise.dm-neon-learning[data-kind="image"] .picture .visual {
 form.exercise.dm-neon-learning[data-kind="image"] .picture img {
   display: block;
   width: auto;
-  max-width: min(42vw, 140px);
-  max-height: 135px;
+  max-width: min(32vw, 105px);
+   max-height: 100px;
   height: auto;
   object-fit: contain;
   background: transparent;
@@ -3345,6 +3345,6 @@ form.exercise.dm-neon-learning[data-kind="image"] .picture img {
     margin: -12px auto 6px !important;
   }
   form.exercise.dm-neon-learning[data-kind="image"] .picture .visual {
-    font-size: clamp(60px, 17vw, 84px);
+    font-size: clamp(46px, 13vw, 64px);
   }
 }
