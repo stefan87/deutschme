@@ -881,31 +881,29 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                 ))}
               </div>
 
-              {level === "A1.1" && (
+            
+
+
+              <div className="dm-map-path">
+                {level === "A1.1" && (
   <div className="dm-map-stop dm-map-basics-stop">
     <div className="dm-map-node active" aria-hidden="true">▶</div>
-    <details className="dm-map-unit dm-map-unit-active dm-map-basics-unit">
+    <details id="dm-basics-details" className="dm-map-unit dm-map-unit-active dm-map-basics-unit">
       <summary>
         <span className="dm-map-book" aria-hidden="true">📖</span>
         <span className="dm-map-unit-info">
           <small>A1.1 · {t("Početni modul", "Einstiegsmodul")}</small>
           <strong>{t("Prvi koraci", "Erste Schritte")}</strong>
           <span className="dm-map-progress">
-            <span style={{ width: `${Math.round(
-              100 * ["pronouns", "numbers", "colors", "objects"].filter(
-                id => (s.basics?.[id]?.score ?? 0) >= 80
-              ).length / 4
-            )}%` }} />
-          </span>
-          <small>{Math.round(
-            100 * ["pronouns", "numbers", "colors", "objects"].filter(
+            <span style={{ width: `${Math.round(100 * ["pronouns", "numbers", "colors", "objects"].filter(
               id => (s.basics?.[id]?.score ?? 0) >= 80
-            ).length / 4
-          )}% {t("završeno", "abgeschlossen")}</small>
+            ).length / 4)}%` }} />
+          </span>
+          <small>{Math.round(100 * ["pronouns", "numbers", "colors", "objects"].filter(
+            id => (s.basics?.[id]?.score ?? 0) >= 80
+          ).length / 4)}% {t("završeno", "abgeschlossen")}</small>
         </span>
-        <span className="dm-map-status">
-          {t("U toku", "Aktiv")}
-        </span>
+        <span className="dm-map-status">{t("U toku", "Aktiv")}</span>
       </summary>
       <div className="dm-map-unit-body">
         <BeginnerBasics
@@ -928,11 +926,19 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
         />
       </div>
     </details>
+    <button
+      type="button"
+      className="dm-map-continue"
+      onClick={() => {
+        const details = document.getElementById("dm-basics-details") as HTMLDetailsElement | null;
+        if (details) details.open = !details.open;
+      }}
+    >
+      {t("Nastavi učenje", "Weiterlernen")} <ArrowRight size={18} />
+    </button>
   </div>
 )}
 
-
-              <div className="dm-map-path">
                 {level === "A1.1" && curriculum.map((u, i) => {
                   const completed = u.lessons.filter(x => !!s.results[x.id]).length;
                   const firstAvailable = u.lessons.find(x => unlocked(s, x.id) && !s.results[x.id]);
