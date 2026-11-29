@@ -146,9 +146,6 @@ const tokens = typeMode && isAssistedTranslation
   }
 
   return (
-   <small style={{ display: "block", color: "#ffcc66" }}>
-  DEBUG neonLearning: {String(neonLearning)} | kind: {q.kind}
-</small>
 
 
     <form
