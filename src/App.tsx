@@ -659,7 +659,7 @@ const levelCards = (
               ) : (
                 <Exercise
                   key={`${current.id}:${s.cursor.index}`}
-                  neonLearning={page === "learn" && current.type === "lesson"}
+neonLearning={current.type === "lesson"}
                   q={current.items[s.cursor.index]}
                   lang={lang}
                   cursor={s.cursor}
