@@ -2108,3 +2108,26 @@ h1, h2, h3, .brand {
   .exercise.dm-neon-listening .dm-neon-wave span { animation: none !important; }
   .exercise.dm-neon-listening .dm-neon-play { transition: none !important; }
 }
+/* Listening: centralni audio plejer, bez dodatnog natpisa */
+.exercise.dm-neon-listening .dm-neon-sound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 22px auto 30px;
+}
+.exercise.dm-neon-listening .dm-neon-audio-player {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 24px);
+  width: 100%;
+  margin: 0 auto;
+}
+.exercise.dm-neon-listening .dm-neon-wave {
+  flex: 0 1 auto;
+}
+.exercise.dm-neon-listening .dm-neon-sound-label {
+  display: none;
+}
