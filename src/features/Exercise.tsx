@@ -145,7 +145,7 @@ const tokens = typeMode && isAssistedTranslation
 
   return (
     <form
-      className="exercise card"
+  className={`exercise card ${q.kind === "listen" ? "dm-neon-listening" : ""}`}
       data-kind={q.kind}
         onSubmit={(e) => {
         e.preventDefault();
@@ -398,8 +398,7 @@ const tokens = typeMode && isAssistedTranslation
         </div>
       )}
 
-      <button type="submit" className="primary exercise-action" disabled={!disabled && !valid}>
-        {disabled
+<button type="submit" className={`primary exercise-action ${q.kind === "listen" ? "dm-neon-next" : ""}`} disabled={!disabled && !valid}>        {disabled
           ? t("Nastavi", "Weiter")
           : checkMode
             ? t("Potvrdi odgovor", "Antwort bestätigen")
