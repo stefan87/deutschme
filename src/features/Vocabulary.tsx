@@ -7,6 +7,7 @@ import type { CardStatus, Lang, Study, Word } from "../core/types";
 import { Visual } from "./Exercise";
 import Sound from "./Sound";
 import PronounceText from "./PronounceText";
+import CarrotConfetti from "./CarrotConfetti";  
 
 type CategorizedWord = Word & { category?: string };
 function normalizeSearch(value: string): string {
@@ -260,12 +261,14 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
         <button type="button" className="secondary" disabled={pos === eligible.length - 1} onClick={() => { setIndex(pos + 1); flip(false); }}><ArrowRight size={19}/></button></div>
     </article> : <p className="card">{t("Nema reči za ovaj filter.", "Keine Wörter für diesen Filter.")}</p>)}
 
-    {mode === "quiz" && (quizWord ? <div className="dm-vocab-quiz">
+{mode === "quiz" && (quizWord ? <div className="dm-vocab-quiz dm-unified-exercise-surface">
       <div className="line"><strong>{t("Pitanje", "Frage")} {quizPos + 1}/{quizWords.length}</strong><button type="button" className="quiet" onClick={() => setMode("home")}>{t("Završi", "Beenden")}</button></div>
       <progress className="bar" value={quizPos + 1} max={quizWords.length}/>
       <h2>{t("Šta znači reč", "Was bedeutet das Wort")} <span lang="de">„{quizWord.de}“</span>?</h2>
       <PronounceText text={quizWord.de}/>
-      
+<div className="dm-vocab-neon-prompt" lang="de">
+  {quizWord.de}
+</div>      
 <div className="dm-vocab-quiz-choices">
   {quizOptions.map((option, idx) => {
     const isCorrect = option.id === quizWord.id;
@@ -273,19 +276,12 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
     const stateClass = checked
       ? isCorrect ? "dm-vocab-answer-correct" : isSelected ? "dm-vocab-answer-wrong" : ""
       : isSelected ? "chosen" : "";
-    const resultStyle = checked ? {
-      opacity: 1,
-      background: isCorrect || isSelected ? "#ffffff" : "#062c3a",
-      color: isCorrect ? "#167a43" : isSelected ? "#c62828" : "#f1fcff",
-      border: isCorrect ? "2px solid #48b779" : isSelected ? "2px solid #e36a6a" : "1px solid #16808d",
-      fontWeight: 800,
-    } : undefined;
+   
     return (
       <button
         type="button"
         key={option.id}
         className={`dm-vocab-quiz-option ${stateClass}`}
-        style={resultStyle}
         disabled={checked}
         aria-pressed={isSelected}
         onClick={() => setSelected(idx)}
@@ -298,23 +294,29 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
 </div>
 
 
-     
+     <CarrotConfetti active={checked && selected !== null && quizOptions[selected]?.id === quizWord.id} />
+
       {checked && (
-  <div
-    className={`feedback ${selected !== null && quizOptions[selected]?.id === quizWord.id ? "ok" : "miss"}`}
-    role="status"
-  >
-    {selected !== null && quizOptions[selected]?.id === quizWord.id ? (
-      <strong>{t("Tačno!", "Richtig!")}</strong>
-    ) : (
-      <strong>
-        {t("Nije tačno. Tačan odgovor je ", "Nicht richtig. Die richtige Antwort ist ")}
-<span style={{ textDecoration: "underline", textDecorationThickness: "2px", textUnderlineOffset: "3px" }}>{quizWord.sr}</span>
-        {/[.!?]$/.test(quizWord.sr.trim()) ? "" : "."}
-      </strong>
-    )}
-  </div>
-)}
+        <div
+          className={`dm-vocab-neon-result ${selected !== null && quizOptions[selected]?.id === quizWord.id ? "ok" : "miss"}`}
+          role="status"
+        >
+          <span className="dm-vocab-neon-result-icon" aria-hidden="true">
+            {selected !== null && quizOptions[selected]?.id === quizWord.id ? "🏆" : "💡"}
+          </span>
+          <div className="dm-vocab-neon-result-copy">
+            <strong>
+              {selected !== null && quizOptions[selected]?.id === quizWord.id
+                ? t("Tačno!", "Richtig!")
+                : t("Nije tačno", "Nicht richtig")}
+            </strong>
+            <span>
+              {t("Tačan odgovor: ", "Richtige Antwort: ")}
+              <u>{quizWord.sr}</u>
+            </span>
+          </div>
+        </div>
+      )}
 
       <button type="button" className="primary dm-vocab-next" disabled={selected === null} onClick={() => {
         if (!checked) { setChecked(true); return; }
