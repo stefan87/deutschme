@@ -2323,3 +2323,42 @@ h1, h2, h3, .brand {
 @media (prefers-reduced-motion: reduce) {
   .exercise.dm-neon-listening .dm-carrot-confetti { display: none; }
 }
+/* Deutschly Listening - smooth ulazak svakog novog zadatka */
+.exercise.dm-neon-listening {
+  animation:
+    dmListeningEnter 420ms cubic-bezier(.2,.8,.2,1) both,
+    dmNeonGradient 9s ease-in-out 420ms infinite,
+    dmNeonCardGlow 4s ease-in-out 420ms infinite;
+}
+
+@keyframes dmListeningEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Kratak ulazak dugmeta i odgovora nakon kartice */
+.exercise.dm-neon-listening .choices.dm-answer-choices {
+  animation: dmListeningInnerEnter 450ms ease-out both;
+}
+.exercise.dm-neon-listening .dm-neon-audio-player {
+  animation: dmListeningInnerEnter 450ms ease-out both;
+}
+@keyframes dmListeningInnerEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exercise.dm-neon-listening,
+  .exercise.dm-neon-listening .choices.dm-answer-choices,
+  .exercise.dm-neon-listening .dm-neon-audio-player {
+    animation: none !important;
+  }
+}
+
