@@ -328,8 +328,15 @@ const tokens = typeMode && isAssistedTranslation
         ) : null}
       </fieldset>
       {q.options && !isWrite && !tokens.length && !q.questions && !q.pairs && (
-        <div className="choices dm-answer-choices">
-          {q.options.map(v => {
+<div
+  className="choices dm-answer-choices"
+  style={neonLearning ? {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 1fr)",
+    gap: 10,
+    width: "100%",
+  } : undefined}
+>          {q.options.map(v => {
             const correctOption = grade(q, [v]).ok;
             const chosenOption = single === v;
             const resultClass = disabled
