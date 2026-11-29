@@ -2403,4 +2403,87 @@ h1, h2, h3, .brand {
   background-repeat: no-repeat;
   box-shadow: 0 0 10px rgba(255, 51, 79, .35);
 }
+/* Listening: stabilan raspored na mobilnim uredjajima */
+.exercise.dm-neon-listening {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+.exercise.dm-neon-listening .choices.dm-answer-choices .choice {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 64px;
+}
+.exercise.dm-neon-listening .dm-neon-choice-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.exercise.dm-neon-listening .dm-neon-result-copy {
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .session:has(> .exercise.dm-neon-listening) {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    padding-inline: 10px;
+  }
+  .exercise.dm-neon-listening {
+    width: 100%;
+    padding: 20px 16px;
+    border-radius: 24px;
+  }
+  .exercise.dm-neon-listening .choices.dm-answer-choices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+  .exercise.dm-neon-listening .choices.dm-answer-choices .choice {
+    min-height: 64px;
+    padding: 12px 14px;
+    gap: 13px;
+    font-size: 16px;
+  }
+  .exercise.dm-neon-listening .dm-neon-audio-player {
+    gap: 10px;
+  }
+  .exercise.dm-neon-listening .dm-neon-play {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+  }
+  .exercise.dm-neon-listening .dm-neon-wave {
+    gap: 3px;
+    min-width: 0;
+  }
+  .exercise.dm-neon-listening .dm-neon-wave span {
+    width: 4px;
+  }
+  .exercise.dm-neon-listening .dm-neon-result {
+    gap: 10px;
+    padding: 13px;
+  }
+  .exercise.dm-neon-listening .dm-neon-result-trophy {
+    font-size: 34px;
+  }
+  .exercise.dm-neon-listening .dm-neon-result-points {
+    margin-left: 0;
+    font-size: 12px;
+  }
+  .exercise.dm-neon-listening .dm-neon-next {
+    min-height: 58px;
+    font-size: 17px;
+  }
+}
+@media (max-width: 360px) {
+  .exercise.dm-neon-listening { padding-inline: 12px; }
+  .exercise.dm-neon-listening .dm-neon-play {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+  .exercise.dm-neon-listening .dm-neon-wave span:nth-child(5) {
+    display: none;
+  }
+}
 
