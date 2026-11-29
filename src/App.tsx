@@ -332,7 +332,7 @@ export default function App() {
   function storeProfile(p: Profile) {
     change((old) => ({ ...old, profile: p }));
     setLevel(p.start);
-    if (!s.profile) go("home");
+  if (!s.profile) go("learn");
   }
   const head = (title: string, sub: string) => (
     <div className="page-head">
@@ -541,14 +541,14 @@ const levelCards = (
   return (
     <div className="shell">
       <aside className={`sidebar ${sidebar ? "expanded" : ""}`}>
-        <button className="brand-button" onClick={() => go("home")}>
+        <button className="brand-button" onClick={() => go("learn")}>
           {brand}
         </button>
         <span className="nav-label">
           {t("RADNI PROSTOR", "ARBEITSBEREICH")}
         </span>
         <nav aria-label={t("Glavna navigacija", "Hauptnavigation")}>
-          {nav.map(([id, sr, de, I]) => (
+     {nav.filter(([id]) => id !== "home").map(([id, sr, de, I]) => (
             <button
               key={id}
               aria-current={page === id && !active ? "page" : undefined}
@@ -1383,7 +1383,7 @@ neonLearning={current.type === "lesson"}
       </div>
       {!active && (
         <nav className="mobile-bottom-nav" aria-label={t("Mobilna navigacija", "Mobile Navigation")}>
-          {nav.filter(([id]) => ["home", "learn", "vocab", "progress", "profile"].includes(id))
+ {nav.filter(([id]) => ["learn", "vocab", "progress", "profile"].includes(id))
             .map(([id, sr, deLabel, Icon]) => (
               <button
                 key={id}
