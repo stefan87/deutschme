@@ -2293,3 +2293,33 @@ h1, h2, h3, .brand {
     animation: none !important;
   }
 }
+/* Sitne sargarepice samo za Listening */
+.exercise.dm-neon-listening .dm-carrot-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+  border-radius: inherit;
+}
+.exercise.dm-neon-listening .dm-carrot-piece {
+  position: absolute;
+  top: -25px;
+  display: block;
+  line-height: 1;
+  opacity: 0;
+  user-select: none;
+  filter: drop-shadow(0 0 5px rgba(255, 156, 29, .5));
+  animation-name: dmCarrotFall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
+}
+@keyframes dmCarrotFall {
+  0% { opacity: 0; transform: translate3d(0,-10px,0) rotate(-20deg) scale(.6); }
+  12% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 560px, 0) rotate(360deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exercise.dm-neon-listening .dm-carrot-confetti { display: none; }
+}
