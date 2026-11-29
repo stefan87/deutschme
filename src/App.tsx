@@ -882,28 +882,55 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
               </div>
 
               {level === "A1.1" && (
-                <details className="dm-map-basics">
-                  <summary>📘 {t("Prvi koraci", "Erste Schritte")} <span>⌄</span></summary>
-                  <BeginnerBasics
-                    state={s}
-                    onComplete={(unitId, score) =>
-                      change(old => {
-                        const previous = old.basics?.[unitId];
-                        return {
-                          ...old,
-                          basics: {
-                            ...old.basics,
-                            [unitId]: {
-                              score: Math.max(previous?.score ?? 0, score),
-                              date: previous?.date || new Date().toISOString(),
-                            },
-                          },
-                        };
-                      })
-                    }
-                  />
-                </details>
-              )}
+  <div className="dm-map-stop dm-map-basics-stop">
+    <div className="dm-map-node active" aria-hidden="true">▶</div>
+    <details className="dm-map-unit dm-map-unit-active dm-map-basics-unit">
+      <summary>
+        <span className="dm-map-book" aria-hidden="true">📖</span>
+        <span className="dm-map-unit-info">
+          <small>A1.1 · {t("Početni modul", "Einstiegsmodul")}</small>
+          <strong>{t("Prvi koraci", "Erste Schritte")}</strong>
+          <span className="dm-map-progress">
+            <span style={{ width: `${Math.round(
+              100 * ["pronouns", "numbers", "colors", "objects"].filter(
+                id => (s.basics?.[id]?.score ?? 0) >= 80
+              ).length / 4
+            )}%` }} />
+          </span>
+          <small>{Math.round(
+            100 * ["pronouns", "numbers", "colors", "objects"].filter(
+              id => (s.basics?.[id]?.score ?? 0) >= 80
+            ).length / 4
+          )}% {t("završeno", "abgeschlossen")}</small>
+        </span>
+        <span className="dm-map-status">
+          {t("U toku", "Aktiv")}
+        </span>
+      </summary>
+      <div className="dm-map-unit-body">
+        <BeginnerBasics
+          state={s}
+          onComplete={(unitId, score) =>
+            change(old => {
+              const previous = old.basics?.[unitId];
+              return {
+                ...old,
+                basics: {
+                  ...old.basics,
+                  [unitId]: {
+                    score: Math.max(previous?.score ?? 0, score),
+                    date: previous?.date || new Date().toISOString(),
+                  },
+                },
+              };
+            })
+          }
+        />
+      </div>
+    </details>
+  </div>
+)}
+
 
               <div className="dm-map-path">
                 {level === "A1.1" && curriculum.map((u, i) => {
