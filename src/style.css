@@ -1052,7 +1052,7 @@ h1, h2, h3, .brand {
 .dm-home-welcome-copy{position:relative;z-index:1;width:56%;padding:20px}
 .dm-home-welcome h1{font-size:clamp(1.65rem,4vw,2.7rem);margin-bottom:10px}
 .dm-home-welcome p{color:#d5eaf0;font-size:clamp(.9rem,2.5vw,1.15rem);line-height:1.4}
-.dm-home-welcome img{position:absolute;right:0;top:0;width:63%;height:100%;object-fit:;object-position:75% center;mask-image:linear-gradient(90deg,transparent 0%,black 32%)}
+.dm-home-welcome img{position:absolute;right:0;top:0;width:63%;height:100%;object-fit: cover;object-position:75% center;mask-image:linear-gradient(90deg,transparent 0%,black 32%)}
 .dm-home-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #188b98;border-radius:18px;background:linear-gradient(135deg,#073947,#041e2b);padding:12px 6px;margin-bottom:17px}
 .dm-home-stats>div{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 9px;padding:3px 13px;border-left:1px solid #27717d;min-width:0}
 .dm-home-stats>div:first-child{border-left:0}
@@ -1793,13 +1793,13 @@ h1, h2, h3, .brand {
 :root[data-theme="light"] .dm-basics-feedback.miss { background: #ffedf1; color: #9c2949; }
 
 /* Deutschly 86: unified exercise answer choices */
-.exercise .dm-answer-choices {
+.exercise:not(.dm-neon-learning):not(.dm-neon-listening) .dm-answer-choices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   align-items: stretch;
 }
-.exercise .dm-answer-choices > .choice {
+.exercise:not(.dm-neon-learning):not(.dm-neon-listening) .dm-answer-choices > .choice {
   position: relative;
   box-sizing: border-box;
   display: flex;
@@ -1817,11 +1817,11 @@ h1, h2, h3, .brand {
   text-align: left;
   overflow: hidden;
 }
-.exercise .dm-answer-choices > .choice > span:first-child {
+.exercise:not(.dm-neon-learning):not(.dm-neon-listening) .dm-answer-choices > .choice > span:first-child {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.exercise .dm-answer-choices .choice.dm-answer-correct {
+.exercise:not(.dm-neon-learning):not(.dm-neon-listening) .dm-answer-choices .choice.dm-answer-correct {
   background: #fff !important;
   color: #167a43 !important;
   border: 2px solid #48b779 !important;
@@ -1830,7 +1830,7 @@ h1, h2, h3, .brand {
   text-decoration: none !important;
   box-shadow: none;
 }
-.exercise .dm-answer-choices .choice.dm-answer-wrong {
+.exercise:not(.dm-neon-learning):not(.dm-neon-listening) .dm-answer-choices .choice.dm-answer-wrong {
   background: #fff !important;
   color: #c62828 !important;
   border: 2px solid #e36a6a !important;
@@ -1838,7 +1838,7 @@ h1, h2, h3, .brand {
   font-weight: 850;
   box-shadow: none;
 }
-.exercise .dm-answer-choices .dm-answer-sound {
+.exercise:not(.dm-neon-learning):not(.dm-neon-listening) .dm-answer-choices .dm-answer-sound {
   position: absolute;
   top: 50%;
   right: 10px;
@@ -1854,7 +1854,7 @@ h1, h2, h3, .brand {
   flex: none;
   text-decoration: none;
 }
-.exercise .dm-answer-choices .dm-answer-sound button {
+.exercise:not(.dm-neon-learning):not(.dm-neon-listening) .dm-answer-choices .dm-answer-sound button {
   box-sizing: border-box;
   width: 44px;
   height: 44px;
@@ -1871,7 +1871,7 @@ h1, h2, h3, .brand {
   text-underline-offset: 3px;
 }
 @media (max-width: 740px) {
-  .exercise .dm-answer-choices { grid-template-columns: 1fr; gap: 10px; }
+  .exercise:not(.dm-neon-learning):not(.dm-neon-listening) .dm-answer-choices { grid-template-columns: 1fr; gap: 10px; }
 }
 
 /* Deutschly 86: Vocabulary quiz */
@@ -2359,28 +2359,6 @@ h1, h2, h3, .brand {
   .exercise.dm-neon-listening .choices.dm-answer-choices,
   .exercise.dm-neon-listening .dm-neon-audio-player {
     animation: none !important;
-    /* Listening: precizno centriran X u krugu pogresnog odgovora */
-.exercise.dm-neon-listening .choices.dm-answer-choices .choice.dm-answer-wrong::before {
-  content: "\00d7";
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  flex: 0 0 28px;
-  width: 28px;
-  height: 28px;
-  padding: 0 0 3px;
-  border: 0;
-  border-radius: 50%;
-  background: #ff334f;
-  color: #fff;
-  font-family: Arial, sans-serif;
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1;
-  text-align: center;
-}
-
   }
 }
 /* Listening: geometrijski centriran X, bez font-glyph pomeranja */
@@ -2978,3 +2956,44 @@ h1, h2, h3, .brand {
   }
 }
 
+/* Deutschly unified neon: final scoped rules. Keep other pages unchanged. */
+.exercise.dm-neon-learning .choices.dm-answer-choices,
+.exercise.dm-neon-listening .choices.dm-answer-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+.exercise.dm-neon-learning .choices.dm-answer-choices > .choice,
+.exercise.dm-neon-listening .choices.dm-answer-choices > .choice {
+  box-sizing: border-box;
+  height: auto;
+  max-height: none;
+  min-height: 52px;
+  padding-right: 68px;
+}
+.exercise.dm-neon-learning .choices.dm-answer-choices > .choice.dm-answer-correct,
+.exercise.dm-neon-listening .choices.dm-answer-choices > .choice.dm-answer-correct {
+  background: linear-gradient(105deg, #9bffb0, #51eab6 45%, #37cfff);
+  border: 1px solid #a0ffc4;
+  color: #062d32;
+  box-shadow: 0 0 20px #00e68caa, 0 0 38px #00c8ff55;
+}
+.exercise.dm-neon-learning .choices.dm-answer-choices > .choice.dm-answer-wrong,
+.exercise.dm-neon-listening .choices.dm-answer-choices > .choice.dm-answer-wrong {
+  background: linear-gradient(105deg, #41182c, #651c33 75%, #8d2435);
+  border: 1px solid #ff4b65;
+  color: #ffb5c2;
+  box-shadow: 0 0 20px #ff375b66;
+}
+.exercise.dm-neon-learning .dm-neon-choice-label,
+.exercise.dm-neon-listening .dm-neon-choice-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .exercise.dm-neon-learning .choices.dm-answer-choices > .choice,
+  .exercise.dm-neon-listening .choices.dm-answer-choices > .choice {
+    animation: none !important;
+    transition: none !important;
+  }
+}
