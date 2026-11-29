@@ -174,7 +174,7 @@ const tokens = typeMode && isAssistedTranslation
         <p>Formuliere diesen Satz auf Deutsch. Die Vorlage ist auf Serbisch.</p>
       )}
 {prompt && !(q.kind === "listen" && prompt.trim() === "Was hörst du?") && (
-  neonLearning && (["translate", "order", "image"].includes(q.kind) || /_{3,}/.test(prompt)) ? (
+neonLearning && (["translate", "order", "image", "correct", "conversation", "dialog"].includes(q.kind) || /_{3,}/.test(prompt)) ? (
     <div className="dm-rabbit-question">
       <img
         className="dm-rabbit-question-image"
