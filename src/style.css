@@ -2726,4 +2726,125 @@ h1, h2, h3, .brand {
     transition: none !important;
   }
 }
+/* Learning: rezultat identican Listening kartici */
+.exercise.dm-neon-learning .dm-neon-result {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 88px;
+  margin: 12px 0;
+  padding: 14px 18px;
+  border: 1px solid #1675a0;
+  border-radius: 23px;
+  background: linear-gradient(115deg,#006f73,#092c54 52%,#06203b 75%,#8b4a14);
+  box-shadow: 0 0 22px #00d5ba44,0 0 16px #ff941733;
+  color: #fff;
+  animation: dmResultAppear .4s ease both;
+}
+.exercise.dm-neon-learning .dm-neon-result.miss {
+  background: linear-gradient(115deg,#4b1930,#112b4a);
+  border-color: #ff536d;
+  box-shadow: 0 0 16px #ff536d44;
+}
+.exercise.dm-neon-learning .dm-neon-result-trophy { font-size: 42px; line-height: 1; }
+.exercise.dm-neon-learning .dm-neon-result-copy {
+  display: grid; gap: 5px; min-width: 0; flex: 1 1 auto;
+}
+.exercise.dm-neon-learning .dm-neon-result-copy strong { color: #46f4aa; font-size: 22px; }
+.exercise.dm-neon-learning .dm-neon-result.miss .dm-neon-result-copy strong { color: #ffb4c4; }
+.exercise.dm-neon-learning .dm-neon-result-copy span {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.exercise.dm-neon-learning .dm-neon-result-points {
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border-radius: 30px;
+  border: 1px solid #f8a52c77;
+  background: #1b2940;
+  color: #ffc350;
+  font-weight: 800;
+  font-size: 13px;
+  animation: dmResultAppear .6s ease both;
+}
+.exercise.dm-neon-learning .dm-neon-result-points:empty { display: none; }
+
+/* Learning: veliko dugme pri dnu, kao u Listening-u */
+.exercise.dm-neon-learning .dm-neon-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 14px;
+  padding: 12px 18px;
+  border: 1px solid #ffcc57;
+  border-radius: 50px;
+  background: linear-gradient(110deg,#ffb900,#ff7b18);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 0 22px #ff941766;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.exercise.dm-neon-learning .dm-neon-next:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 0 34px #ff9417aa;
+}
+.exercise.dm-neon-learning .dm-neon-next:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Learning: iste sitne sargarepice */
+.exercise.dm-neon-learning .dm-carrot-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+  border-radius: inherit;
+}
+.exercise.dm-neon-learning .dm-carrot-piece {
+  position: absolute;
+  top: -25px;
+  display: block;
+  line-height: 1;
+  opacity: 0;
+  user-select: none;
+  filter: drop-shadow(0 0 5px rgba(255,156,29,.5));
+  animation-name: dmCarrotFall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
+}
+@media (max-width: 600px) {
+  .exercise.dm-neon-learning .dm-neon-result {
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 60px;
+    padding: 9px 12px;
+    border-radius: 16px;
+  }
+  .exercise.dm-neon-learning .dm-neon-result-trophy { font-size: 27px; }
+  .exercise.dm-neon-learning .dm-neon-result-copy strong { font-size: 17px; }
+  .exercise.dm-neon-learning .dm-neon-result-copy span { font-size: 14px; }
+  .exercise.dm-neon-learning .dm-neon-result-points {
+    margin-left: 0;
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+  .exercise.dm-neon-learning .dm-neon-next {
+    min-height: 50px;
+    padding: 10px 14px;
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exercise.dm-neon-learning .dm-neon-result,
+  .exercise.dm-neon-learning .dm-neon-result-points,
+  .exercise.dm-neon-learning .dm-carrot-piece {
+    animation: none !important;
+  }
+  .exercise.dm-neon-learning .dm-carrot-confetti { display: none; }
+  .exercise.dm-neon-learning .dm-neon-next { transition: none !important; }
+}
 
