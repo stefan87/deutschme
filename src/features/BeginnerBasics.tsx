@@ -98,8 +98,10 @@ export default function BeginnerBasics({state,onComplete}:{state:Study;onComplet
    if(index+1===quiz.length){const score=Math.round(count*100/quiz.length);onComplete(unit.id,score);setCorrect(count);setStage("done")}
    else{setCorrect(count);setIndex(index+1);setSelected(null);setSubmitted(false)}
  }
- return <section className="card" style={{maxWidth:780,margin:"0 auto"}}>
-  <span className="eyebrow">A1.1 · PRVI KORACI</span><h2>Deutsch von Anfang an</h2>
+return <section
+  className={`card dm-basics-root ${stage === "quiz" ? "dm-basics-neon-quiz" : ""}`}
+  style={{ maxWidth: 780, margin: "0 auto" }}
+>  <span className="eyebrow">A1.1 · PRVI KORACI</span><h2>Deutsch von Anfang an</h2>
   <p>Uči osnovne reči, zatim proveri znanje. Završene celine možeš ponavljati bez gubitka rezultata.</p>
   <div className="tiles" style={{margin:"16px 0"}}>{units.map((u,i)=><button key={u.id} type="button" className={`tile ${unitIndex===i?"selected":""}`} onClick={()=>chooseUnit(i)}>{u.title} {completed[u.id]?`✓ ${completed[u.id].score}%`:""}</button>)}</div>
   <h2>{unit.title}</h2><p className="muted">{unit.description}</p>
