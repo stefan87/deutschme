@@ -3206,3 +3206,88 @@ h1, h2, h3, .brand {
     transform: translateY(-8px);
   }
 }
+/* DEUTSCHLY UNIFIED EXERCISE BACKGROUND - Arctic/Cyan/Sunset */
+:root {
+  --dm-exercise-navy: #061a37;
+  --dm-exercise-cyan: #08bfff;
+  --dm-exercise-orange: #ff9417;
+}
+
+/* Sve sesije koje koristi zajednicki Exercise.tsx */
+form.exercise.card {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid #168dff;
+  border-radius: 25px;
+  color: #f6fbff;
+  background-color: var(--dm-exercise-navy) !important;
+  background-image:
+    radial-gradient(ellipse 52% 34% at 99% 0%, rgba(255,148,23,.42), transparent 85%),
+    radial-gradient(ellipse 58% 38% at 2% 0%, rgba(0,169,255,.38), transparent 78%),
+    radial-gradient(ellipse 50% 25% at 105% 99%, rgba(255,126,20,.36), transparent 80%),
+    radial-gradient(ellipse 72% 34% at 18% 115%, rgba(0,112,255,.28), transparent 82%),
+    linear-gradient(152deg, #0b3563 0%, #071e3e 27%, #06172f 60%, #112343 100%) !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+  box-shadow:
+    0 0 22px rgba(0,140,255,.24),
+    inset 0 1px 0 rgba(93,210,255,.18),
+    inset -1px 0 0 rgba(255,148,23,.14);
+}
+
+/* Zakrivljeni slojevi kao na referenci, iza sadrzaja */
+form.exercise.card::before {
+  content: "";
+  display: block !important;
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  width: 115%;
+  height: 58%;
+  top: -20%;
+  left: 24%;
+  border-radius: 0 0 0 85%;
+  transform: rotate(-13deg);
+  background: linear-gradient(155deg, rgba(20,84,152,.35), rgba(7,24,51,.05) 65%);
+  box-shadow: inset 0 -1px 0 rgba(0,185,255,.12);
+}
+
+form.exercise.card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  width: 86%;
+  height: 42%;
+  right: -31%;
+  bottom: 1%;
+  border-radius: 90% 0 0 0;
+  transform: rotate(-14deg);
+  background: linear-gradient(135deg, rgba(11,40,79,.08), rgba(34,59,99,.42));
+}
+
+/* Sadrzaj iznad dekorativnih slojeva */
+form.exercise.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ista pozadina i za Listening i Learning bez lokalnih varijacija */
+form.exercise.card.dm-neon-listening,
+form.exercise.card.dm-neon-learning {
+  background-color: var(--dm-exercise-navy) !important;
+  background-image:
+    radial-gradient(ellipse 52% 34% at 99% 0%, rgba(255,148,23,.42), transparent 85%),
+    radial-gradient(ellipse 58% 38% at 2% 0%, rgba(0,169,255,.38), transparent 78%),
+    radial-gradient(ellipse 50% 25% at 105% 99%, rgba(255,126,20,.36), transparent 80%),
+    radial-gradient(ellipse 72% 34% at 18% 115%, rgba(0,112,255,.28), transparent 82%),
+    linear-gradient(152deg, #0b3563 0%, #071e3e 27%, #06172f 60%, #112343 100%) !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  form.exercise.card { animation: none !important; }
+}
