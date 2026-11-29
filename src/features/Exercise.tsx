@@ -16,7 +16,7 @@ export function Visual({ value }: { value: string }) {
 }
 
 export default function Exercise({
-  q, lang, cursor, onAnswer, onNext, checkMode,
+  q, lang, cursor, onAnswer, onNext, checkMode, neonLearning = false,
 }: {
   q: Question;
   lang: Lang;
@@ -24,6 +24,7 @@ export default function Exercise({
   onAnswer: (items: string[]) => void;
   onNext: () => void;
   checkMode: boolean;
+  neonLearning?: boolean;
 }) {
   const de = lang === "de";
   const t = (sr: string, german: string) => choose(lang, sr, german);
@@ -146,7 +147,7 @@ const tokens = typeMode && isAssistedTranslation
 
   return (
     <form
-  className={`exercise card ${q.kind === "listen" ? "dm-neon-listening" : ""}`}
+  className={`exercise card ${q.kind === "listen" ? "dm-neon-listening" : ""} ${neonLearning ? "dm-neon-learning" : ""}`}
       data-kind={q.kind}
         onSubmit={(e) => {
         e.preventDefault();
