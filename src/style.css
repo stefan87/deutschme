@@ -3291,3 +3291,60 @@ form.exercise.card.dm-neon-learning {
 @media (prefers-reduced-motion: reduce) {
   form.exercise.card { animation: none !important; }
 }
+/* Learning image questions: transparent image, no card */
+form.exercise.dm-neon-learning[data-kind="image"] .picture {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0 !important;
+  height: auto !important;
+  margin: -10px auto 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Same visual element, reduced size and slightly higher */
+form.exercise.dm-neon-learning[data-kind="image"] .picture .visual {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: clamp(64px, 16vw, 105px);
+  line-height: 1.1;
+}
+
+/* If the visual is an actual image, not an emoji */
+form.exercise.dm-neon-learning[data-kind="image"] .picture img {
+  display: block;
+  width: auto;
+  max-width: min(42vw, 140px);
+  max-height: 135px;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  form.exercise.dm-neon-learning[data-kind="image"] .picture {
+    margin: -12px auto 6px !important;
+  }
+  form.exercise.dm-neon-learning[data-kind="image"] .picture .visual {
+    font-size: clamp(60px, 17vw, 84px);
+  }
+}
