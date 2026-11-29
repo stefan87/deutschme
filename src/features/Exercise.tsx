@@ -335,7 +335,7 @@ const tokens = typeMode && isAssistedTranslation
               : chosenOption ? "selected" : "";
             return disabled ? (
               <div key={v} className={`choice ${resultClass}`}>
-                <span>{v}</span>
+                <span className="dm-neon-choice-label">{v}</span>
                 {correctOption && pronunciationText && (
                   <span className="dm-answer-sound">
                     <PronounceText text={pronunciationText} />
@@ -349,56 +349,71 @@ const tokens = typeMode && isAssistedTranslation
                 className={`choice ${resultClass}`}
                 aria-pressed={chosenOption}
                 onClick={() => setSingle(v)}
-              >{v}</button>
-            );
+><span className="dm-neon-choice-label">{v}</span></button>            );
           })}
         </div>
       )}
       <MiniConfetti active={!!cursor.graded?.ok} />
       {disabled && (
-        <div className={`feedback ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">
-          {q.options && !isWrite && !tokens.length && !q.questions && !q.pairs ? (
-           <strong className="dm-choice-feedback-text">
-              {cursor.graded?.ok ? (
-                t("Tačno!", "Richtig!")
-              ) : (
-                <>
-                  {t("Nije tačno. Tačan odgovor je ", "Nicht richtig. Die richtige Antwort ist ")}
-                  <span className="dm-choice-feedback-answer">
-                    {(cursor.graded?.answer || "").trim()}
-                  </span>
-                  {/[.!?]$/.test((cursor.graded?.answer || "").trim()) ? "" : "."}
-                </>
-              )}
-            </strong>
-          ) : (
-            <>
-              <strong>
-                {cursor.graded?.ok ? <Check size={20} /> : <X size={19} />}{" "}
-                {cursor.graded?.ok ? "Sehr gut!" : "Keine Sorge, weiter üben!"}
+        q.kind === "listen" ? (
+          <div className={`dm-neon-result ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">
+            <span className="dm-neon-result-trophy" aria-hidden="true">{cursor.graded?.ok ? "🏆" : "💡"}</span>
+            <div className="dm-neon-result-copy">
+              <strong>{cursor.graded?.ok ? t("Tačno!", "Richtig!") : t("Nije tačno", "Nicht richtig")}</strong>
+              <span lang="de">{cursor.graded?.answer}</span>
+            </div>
+            <span className="dm-neon-result-points">
+              {cursor.graded?.points
+                ? `🥕 +${cursor.graded.points}`
+                : cursor.graded?.ok
+                  ? t("🥕 Već osvojeno", "🥕 Bereits erhalten")
+                  : ""}
+            </span>
+          </div>
+        ) : (
+          <div className={`feedback ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">
+            {q.options && !isWrite && !tokens.length && !q.questions && !q.pairs ? (
+              <strong className="dm-choice-feedback-text">
+                {cursor.graded?.ok ? t("Tačno!", "Richtig!") : (
+                  <>
+                    {t("Nije tačno. Tačan odgovor je ", "Nicht richtig. Die richtige Antwort ist ")}
+                    <span className="dm-choice-feedback-answer">{(cursor.graded?.answer || "").trim()}</span>
+                    {/[.!?]$/.test((cursor.graded?.answer || "").trim()) ? "" : "."}
+                  </>
+                )}
               </strong>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-                <p style={{ margin: 0, flex: "0 1 auto" }}>
-                  {!cursor.graded?.ok && !q.questions && (
-                    <strong>{t("Tačan odgovor: ", "Richtige Antwort: ")}</strong>
-                  )}
-                  {!q.questions && cursor.graded?.answer}
-                </p>
-                {pronunciationText && !q.options && <PronounceText text={pronunciationText} />}
-              </div>
-              <small>{q.explain[de ? 1 : 0]}</small>
-            </>
-          )}
-          {cursor.graded?.points ? (
-            <small>{`+${cursor.graded.points} 🥕`}</small>
-          ) : cursor.graded?.ok ? (
-            <small>{t("Šargarepice već osvojene", "Karotten bereits erhalten")}</small>
-          ) : null}
-        </div>
+            ) : (
+              <>
+                <strong>
+                  {cursor.graded?.ok ? <Check size={20} /> : <X size={19} />}{" "}
+                  {cursor.graded?.ok ? "Sehr gut!" : "Keine Sorge, weiter üben!"}
+                </strong>
+                <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+                  <p style={{ margin: 0, flex: "0 1 auto" }}>
+                    {!cursor.graded?.ok && !q.questions && (
+                      <strong>{t("Tačan odgovor: ", "Richtige Antwort: ")}</strong>
+                    )}
+                    {!q.questions && cursor.graded?.answer}
+                  </p>
+                  {pronunciationText && !q.options && <PronounceText text={pronunciationText} />}
+                </div>
+                <small>{q.explain[de ? 1 : 0]}</small>
+              </>
+            )}
+            {cursor.graded?.points ? (
+              <small>{`+${cursor.graded.points} 🥕`}</small>
+            ) : cursor.graded?.ok ? (
+              <small>{t("Šargarepice već osvojene", "Karotten bereits erhalten")}</small>
+            ) : null}
+          </div>
+        )
       )}
 
-<button type="submit" className={`primary exercise-action ${q.kind === "listen" ? "dm-neon-next" : ""}`} disabled={!disabled && !valid}>        {disabled
-          ? t("Nastavi", "Weiter")
+
+<button type="submit" className={`primary exercise-action ${q.kind === "listen" ? "dm-neon-next" : ""}`} disabled={!disabled && !valid}>        
+  {disabled
+          ? q.kind === "listen" ? t("Sledeći zadatak", "Nächste Aufgabe") : t("Nastavi", "Weiter")
+
           : checkMode
             ? t("Potvrdi odgovor", "Antwort bestätigen")
             : t("Proveri odgovor", "Antwort prüfen")}
