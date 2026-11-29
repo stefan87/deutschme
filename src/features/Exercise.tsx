@@ -196,7 +196,7 @@ const tokens = typeMode && isAssistedTranslation
         </div>
       )}
 
-      {disabled && !q.options && !q.questions && !/_{3,}/.test(prompt) && feedbackValue && (
+{disabled && !q.options && !q.questions && !/_{3,}/.test(prompt) && feedbackValue && !(neonLearning && tokens.length > 0) && (
         <div className="prompt" role="status">
           {feedbackBox(feedbackValue)}
         </div>
