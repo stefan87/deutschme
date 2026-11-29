@@ -2847,4 +2847,113 @@ h1, h2, h3, .brand {
   .exercise.dm-neon-learning .dm-carrot-confetti { display: none; }
   .exercise.dm-neon-learning .dm-neon-next { transition: none !important; }
 }
+/* Learning: centralni neon audio kao u Listening-u */
+.exercise.dm-neon-learning .dm-neon-sound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 12px auto 20px;
+  text-align: center;
+}
+.exercise.dm-neon-learning .dm-neon-audio-player {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px,3vw,24px);
+  width: 100%;
+  margin: 0 auto;
+}
+.exercise.dm-neon-learning .dm-neon-play {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 5px solid #16bfff;
+  border-radius: 50%;
+  color: white;
+  background: radial-gradient(circle at center,#091b38 45%,#063c85 100%);
+  box-shadow: 0 0 16px #008cff,0 0 30px #008cff88,inset 0 0 16px #006dff66;
+  transition: transform .25s ease,box-shadow .25s ease;
+}
+.exercise.dm-neon-learning .dm-neon-play svg { display: none; }
+.exercise.dm-neon-learning .dm-neon-play::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  border-left: 21px solid white;
+  margin-left: 6px;
+  filter: drop-shadow(0 0 4px #fff8);
+}
+.exercise.dm-neon-learning .dm-neon-play:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 36px #00c8ffbb;
+}
+.exercise.dm-neon-learning .dm-neon-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 54px;
+}
+.exercise.dm-neon-learning .dm-neon-wave span {
+  display: block;
+  width: 5px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(#8ff6ff,#00aaff);
+  box-shadow: 0 0 9px #00c8ff88;
+  transform: scaleY(.45);
+}
+.exercise.dm-neon-learning .dm-neon-wave:last-child span {
+  background: linear-gradient(#ffcf65,#ff8c15);
+  box-shadow: 0 0 9px #ff941799;
+}
+.exercise.dm-neon-learning .is-playing .dm-neon-wave span {
+  animation: dmSoundWave .7s ease-in-out infinite alternate;
+}
+.exercise.dm-neon-learning .is-playing .dm-neon-wave span:nth-child(2) { animation-delay: .2s; }
+.exercise.dm-neon-learning .is-playing .dm-neon-wave span:nth-child(3) { animation-delay: .4s; }
+.exercise.dm-neon-learning .is-playing .dm-neon-wave span:nth-child(4) { animation-delay: .1s; }
+.exercise.dm-neon-learning .is-playing .dm-neon-wave span:nth-child(5) { animation-delay: .3s; }
+.exercise.dm-neon-learning .dm-neon-sound-label { display: none; }
+
+/* Learning: premium zeleno-tirkizni okvir za 'das Auto' i druge flash reci */
+.exercise.dm-neon-learning[data-kind="flash"] .prompt {
+  border: 1px solid #2de6b3;
+  border-radius: 20px;
+  padding: 16px 20px;
+  background: linear-gradient(110deg,#063e45,#087e76 55%,#0c5568);
+  color: #eafff6;
+  box-shadow: 0 0 18px rgba(0,214,143,.34),inset 0 1px 0 rgba(255,255,255,.12);
+  font-weight: 800;
+}
+
+@media (max-width: 600px) {
+  .exercise.dm-neon-learning .dm-neon-sound { margin: 8px auto 12px; }
+  .exercise.dm-neon-learning .dm-neon-play {
+    flex-basis: 62px;
+    width: 62px;
+    height: 62px;
+    border-width: 4px;
+  }
+  .exercise.dm-neon-learning .dm-neon-play::after {
+    border-top-width: 11px;
+    border-bottom-width: 11px;
+    border-left-width: 17px;
+  }
+  .exercise.dm-neon-learning .dm-neon-wave { gap: 3px; height: 42px; }
+  .exercise.dm-neon-learning .dm-neon-wave span { width: 4px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exercise.dm-neon-learning .dm-neon-wave span { animation: none !important; }
+  .exercise.dm-neon-learning .dm-neon-play { transition: none !important; }
+}
 
