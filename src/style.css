@@ -4001,3 +4001,22 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     padding: 8px;
   }
 }
+/* Prvi koraci: ista sirina, pozicija i dugme kao A1.1 celine */
+.dm-map-path > .dm-map-basics-stop {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+.dm-map-path > .dm-map-basics-stop > .dm-map-basics-unit {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+.dm-map-path > .dm-map-basics-stop > .dm-map-continue {
+  width: 100%;
+}
+.dm-map-path > .dm-map-basics-stop .dm-basics-root {
+  box-sizing: border-box;
+  max-width: 100% !important;
+}
