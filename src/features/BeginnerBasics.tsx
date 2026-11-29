@@ -77,10 +77,21 @@ function Pronounce({ text }: { text: string }) {
 }
 
 export type BasicsRecord=Record<string,{score:number;date:string}>;
-export default function BeginnerBasics({state,onComplete}:{state:Study;onComplete:(unitId:string,score:number)=>void}){
- const completed:BasicsRecord=state.basics||{};
- const [unitIndex,setUnitIndex]=useState(0);
- const [stage,setStage]=useState<"study"|"match"|"quiz"|"done">("study");
+export default function BeginnerBasics({
+  state,
+  onComplete,
+  initialUnitId,
+  embedded = false,
+}: {
+  state: Study;
+  onComplete: (unitId: string, score: number) => void;
+  initialUnitId?: string;
+  embedded?: boolean;
+}) { const completed:BasicsRecord=state.basics||{};
+const [unitIndex, setUnitIndex] = useState(() => {
+  const found = units.findIndex(u => u.id === initialUnitId);
+  return found >= 0 ? found : 0;
+}); const [stage,setStage]=useState<"study"|"match"|"quiz"|"done">("study");
  const [card,setCard]=useState(0);
  const [index,setIndex]=useState(0);
  const [selected,setSelected]=useState<number|null>(null);
