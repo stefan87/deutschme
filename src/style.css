@@ -3972,3 +3972,32 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
 @media (prefers-reduced-motion:reduce) {
   .dm-basics-neon-quiz .dm-basics-answer { animation: none !important; transition: none !important; }
 }
+/* Prvi koraci: ista mapa kao Abeceda i izgovor */
+.dm-map-basics-stop .dm-map-basics-unit {
+  border: 1px solid #17dce9;
+  border-radius: 23px;
+  background: linear-gradient(115deg, #062c3c, #042435);
+  box-shadow: 0 0 18px rgba(0,230,230,.28);
+  overflow: hidden;
+}
+.dm-map-basics-stop .dm-map-basics-unit > summary {
+  cursor: pointer;
+}
+.dm-map-basics-stop .dm-map-basics-unit > summary:focus-visible {
+  outline: 2px solid #6afff6;
+  outline-offset: -3px;
+}
+.dm-map-basics-stop .dm-map-basics-unit > summary .dm-map-progress > span {
+  background: linear-gradient(90deg,#00c8d7,#67fff0);
+}
+.dm-map-basics-stop .dm-map-basics-unit > .dm-map-unit-body {
+  padding: 12px;
+}
+.dm-map-basics-stop .dm-map-basics-unit > .dm-map-unit-body > .dm-basics-root {
+  max-width: 100%;
+}
+@media (max-width:600px) {
+  .dm-map-basics-stop .dm-map-basics-unit > .dm-map-unit-body {
+    padding: 8px;
+  }
+}
