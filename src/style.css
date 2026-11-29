@@ -3843,3 +3843,132 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     transition: none !important;
   }
 }
+/* Beginner Basics quiz: unified Arctic Blue / Cyan / Sunset Orange */
+.dm-basics-root.dm-basics-neon-quiz {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(100%, 520px);
+  max-width: 520px !important;
+  overflow: hidden;
+  padding: clamp(16px, 4vw, 26px);
+  border: 1px solid #168dff;
+  border-radius: 25px;
+  color: #f6fbff;
+  background-color: #061a37;
+  background-image:
+    radial-gradient(ellipse 52% 34% at 99% 0%, rgba(255,148,23,.42), transparent 85%),
+    radial-gradient(ellipse 58% 38% at 2% 0%, rgba(0,169,255,.38), transparent 78%),
+    radial-gradient(ellipse 50% 25% at 105% 99%, rgba(255,126,20,.36), transparent 80%),
+    radial-gradient(ellipse 72% 34% at 18% 115%, rgba(0,112,255,.28), transparent 82%),
+    linear-gradient(152deg,#0b3563 0%,#071e3e 27%,#06172f 60%,#112343 100%);
+  box-shadow: 0 0 22px rgba(0,140,255,.24), inset 0 1px 0 rgba(93,210,255,.18);
+}
+.dm-basics-neon-quiz .dm-basics-quiz {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 8px;
+  width: 100%;
+}
+.dm-basics-neon-quiz .dm-basics-answer {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: 5px 12px;
+  border: 1px solid #345577;
+  border-radius: 16px;
+  background: linear-gradient(110deg,#172944,#0b1a33);
+  color: #f3f7ff;
+  box-shadow: inset 0 1px 9px #ffffff0c;
+  transform: none !important;
+  animation: none !important;
+}
+.dm-basics-neon-quiz .dm-basics-answer::before {
+  content: "";
+  box-sizing: border-box;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #49668e;
+  border-radius: 50%;
+}
+.dm-basics-neon-quiz .dm-basics-answer-button {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  min-height: 40px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  text-align: left;
+  box-shadow: none;
+}
+.dm-basics-neon-quiz .dm-basics-answer.dm-basics-selected {
+  border-color: #00c8ff;
+  box-shadow: 0 0 16px #00c8ff55;
+}
+.dm-basics-neon-quiz .dm-basics-answer.dm-basics-selected::before {
+  border-color: #00c8ff;
+  background: radial-gradient(circle,#00c8ff 0 42%,transparent 48%);
+}
+.dm-basics-neon-quiz .dm-basics-answer.dm-basics-correct {
+  border-color: #a0ffc4;
+  background: linear-gradient(105deg,#9bffb0,#51eab6 45%,#37cfff);
+  color: #062d32;
+  box-shadow: 0 0 20px #00e68caa;
+}
+.dm-basics-neon-quiz .dm-basics-answer.dm-basics-correct::before {
+  content: "\2713";
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: #00bf68;
+  color: white;
+  font-size: 19px;
+  font-weight: 800;
+}
+.dm-basics-neon-quiz .dm-basics-answer.dm-basics-wrong {
+  border-color: #ff4b65;
+  background: linear-gradient(105deg,#41182c,#651c33 75%,#8d2435);
+  color: #ffb5c2;
+  box-shadow: 0 0 20px #ff375b66;
+}
+.dm-basics-neon-quiz .dm-basics-answer.dm-basics-wrong::before {
+  content: "";
+  border: 0;
+  background-color: #ff334f;
+  background-image:
+    linear-gradient(45deg,transparent calc(50% - 1.5px),#fff calc(50% - 1.5px),#fff calc(50% + 1.5px),transparent calc(50% + 1.5px)),
+    linear-gradient(-45deg,transparent calc(50% - 1.5px),#fff calc(50% - 1.5px),#fff calc(50% + 1.5px),transparent calc(50% + 1.5px));
+  background-size: 14px 14px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.dm-basics-neon-quiz .dm-basics-answer-sound {
+  flex: 0 0 36px;
+  margin-left: auto;
+}
+.dm-basics-neon-quiz .dm-basics-answer-sound button {
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+}
+@media (max-width:600px) {
+  .dm-basics-root.dm-basics-neon-quiz { padding: 14px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .dm-basics-neon-quiz .dm-basics-answer { animation: none !important; transition: none !important; }
+}
