@@ -3585,3 +3585,143 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
   .dm-vocab-quiz .dm-carrot-confetti { display: none; }
   .dm-vocab-quiz .dm-vocab-quiz-option { transition: none !important; }
 }
+/* Vocabulary quiz: isti zec i oblacic kao Learning */
+.dm-vocab-quiz .dm-vocab-rabbit-question {
+  display: grid;
+  grid-template-columns: 88px minmax(0,1fr);
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  margin: 8px 0 16px;
+}
+.dm-vocab-quiz .dm-vocab-rabbit-question .dm-rabbit-question-image {
+  display: block;
+  width: 88px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(0,200,255,.35));
+}
+.dm-vocab-quiz .dm-vocab-rabbit-question .dm-rabbit-question-bubble {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25em;
+  min-width: 0;
+  min-height: 56px;
+  padding: 9px 12px;
+  border: 2px solid #39dcff;
+  border-radius: 16px;
+  background: linear-gradient(110deg,#063442,#07536c 65%,#082a4d);
+  color: #f6ffff;
+  box-shadow: 0 0 17px rgba(0,200,255,.45),inset 0 0 14px rgba(0,200,255,.12);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  transform: translateY(-10px);
+  overflow-wrap: anywhere;
+}
+.dm-vocab-quiz .dm-vocab-rabbit-question .dm-rabbit-question-bubble::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  bottom: 14px;
+  width: 15px;
+  height: 15px;
+  background: #063b4b;
+  border-left: 2px solid #39dcff;
+  border-bottom: 2px solid #39dcff;
+  transform: rotate(45deg);
+}
+
+/* Cetiri kompaktna odgovora bez ikonica, sa prostorom za audio */
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
+  max-height: 52px;
+  padding: 5px 12px;
+  border-radius: 16px;
+  transform: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+}
+.dm-vocab-quiz .dm-vocab-option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.dm-vocab-quiz .dm-vocab-answer-sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+}
+.dm-vocab-quiz .dm-vocab-answer-sound button {
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option.dm-vocab-answer-correct {
+  background: linear-gradient(105deg,#9bffb0,#51eab6 45%,#37cfff) !important;
+  color: #062d32 !important;
+  border: 1px solid #a0ffc4 !important;
+  box-shadow: 0 0 20px #00e68caa !important;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option.dm-vocab-answer-wrong {
+  background: linear-gradient(105deg,#41182c,#651c33 75%,#8d2435) !important;
+  color: #ffb5c2 !important;
+  border: 1px solid #ff4b65 !important;
+  box-shadow: 0 0 20px #ff375b66 !important;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option:not(.dm-vocab-answer-correct):not(.dm-vocab-answer-wrong) {
+  background: linear-gradient(110deg,#172944,#0b1a33);
+  color: #f3f7ff;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option.dm-vocab-answer-correct::before,
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option.dm-vocab-answer-wrong::before {
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: white;
+  font-size: 18px;
+  font-weight: 900;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option.dm-vocab-answer-correct::before {
+  content: "\2713";
+  background: #00bf68;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option.dm-vocab-answer-wrong::before {
+  content: "\00d7";
+  background: #ff334f;
+}
+@media (max-width:360px) {
+  .dm-vocab-quiz .dm-vocab-rabbit-question { grid-template-columns: 72px minmax(0,1fr); }
+  .dm-vocab-quiz .dm-vocab-rabbit-question .dm-rabbit-question-image { width: 72px; }
+  .dm-vocab-quiz .dm-vocab-rabbit-question .dm-rabbit-question-bubble {
+    padding: 8px 10px;
+    font-size: 15px;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .dm-vocab-quiz .dm-vocab-quiz-option { animation: none !important; transition: none !important; }
+}
