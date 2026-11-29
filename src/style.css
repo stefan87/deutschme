@@ -3732,3 +3732,114 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
 @media (prefers-reduced-motion:reduce) {
   .dm-vocab-quiz .dm-vocab-quiz-option { animation: none !important; transition: none !important; }
 }
+/* Vocabulary quiz: compact answer typography and selection circles */
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-choices {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 8px;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
+  max-height: 52px;
+  padding: 6px 12px;
+  font-size: 16px !important;
+  font-weight: 650 !important;
+  line-height: 1.25;
+  text-align: left;
+  transform: none !important;
+  animation: none !important;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option::before {
+  content: "";
+  box-sizing: border-box;
+  display: block;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #49668e;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option.chosen::before {
+  border-color: #00c8ff;
+  background: radial-gradient(circle, #00c8ff 0 42%, transparent 48%);
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option.dm-vocab-answer-correct::before {
+  content: "\2713";
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: #00bf68;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+}
+/* Geometrijski centriran X, bez problema sa fontom */
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option.dm-vocab-answer-wrong::before {
+  content: "";
+  display: block;
+  border: 0;
+  background-color: #ff334f;
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 1.5px), #fff calc(50% - 1.5px), #fff calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+    linear-gradient(-45deg, transparent calc(50% - 1.5px), #fff calc(50% - 1.5px), #fff calc(50% + 1.5px), transparent calc(50% + 1.5px));
+  background-size: 14px 14px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option > .dm-vocab-option-label {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit;
+  text-align: left;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-answer-sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+}
+.dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-answer-sound button {
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+}
+@media (max-width: 600px) {
+  .dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option {
+    font-size: 15px !important;
+    height: 52px;
+    min-height: 52px;
+    max-height: 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-vocab-quiz.dm-unified-exercise-surface .dm-vocab-quiz-option {
+    animation: none !important;
+    transition: none !important;
+  }
+}
