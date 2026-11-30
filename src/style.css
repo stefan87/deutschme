@@ -4702,3 +4702,7 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     margin-top: 18px !important;
   }
 }
+/* Beginner Basics: sakrij malu ikonicu u kvizu */
+.dm-basics-neon-quiz .dm-basics-quiz-visual {
+  display: none !important;
+}
