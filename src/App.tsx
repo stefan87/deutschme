@@ -1087,8 +1087,6 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 
           ) : page === "vocab" ? (
             <>
-              
-              )}
               <Vocabulary
                 lang={lang}
                 state={s}
