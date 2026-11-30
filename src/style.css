@@ -5495,3 +5495,174 @@ body > .dm-vocab .dm-vocab-quiz > .dm-vocab-next {
     padding: 12px 14px;
   }
 }
+/* Premium kartice: osnovni dizajn */
+.dm-grammar .dm-grammar-topic,
+.dm-speak .dm-speak-topic {
+  --dm-card-accent: #32dfff;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 138px;
+  padding: 18px 16px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--dm-card-accent) 72%, #17487a) !important;
+  border-radius: 23px;
+  background: linear-gradient(135deg,#153963 0%,#0a2145 52%,#061833 100%) !important;
+  color: #f6fbff !important;
+  box-shadow: inset 0 1px 0 #ffffff19, 0 0 13px color-mix(in srgb, var(--dm-card-accent) 22%, transparent) !important;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.dm-grammar .dm-grammar-topic::before,
+.dm-speak .dm-speak-topic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb,var(--dm-card-accent) 30%,transparent),transparent 55%),
+    linear-gradient(145deg,transparent 55%,#2a569522 56%,transparent 76%);
+}
+.dm-grammar .dm-grammar-topic:hover,
+.dm-speak .dm-speak-topic:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--dm-card-accent) !important;
+  box-shadow: 0 0 22px color-mix(in srgb,var(--dm-card-accent) 38%,transparent) !important;
+}
+.dm-grammar .dm-grammar-topic:focus-within,
+.dm-speak .dm-speak-topic:focus-visible {
+  outline: 2px solid #a0f8ff;
+  outline-offset: 3px;
+}
+
+/* Razliciti akcenti, ista plava osnovna tema */
+.dm-grammar .dm-grammar-topic:nth-child(4n+1),
+.dm-speak .dm-speak-topic:nth-child(4n+1) { --dm-card-accent:#37dfff; }
+.dm-grammar .dm-grammar-topic:nth-child(4n+2),
+.dm-speak .dm-speak-topic:nth-child(4n+2) { --dm-card-accent:#ffac49; }
+.dm-grammar .dm-grammar-topic:nth-child(4n+3),
+.dm-speak .dm-speak-topic:nth-child(4n+3) { --dm-card-accent:#9c8aff; }
+.dm-grammar .dm-grammar-topic:nth-child(4n),
+.dm-speak .dm-speak-topic:nth-child(4n) { --dm-card-accent:#3bc6ff; }
+
+/* Speaking: horizontalni raspored, velika ikonica levo */
+.dm-speak .dm-speak-topic {
+  display: grid;
+  grid-template-columns: 58px minmax(0,1fr) 28px;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 3px;
+  text-align: left;
+}
+.dm-speak .dm-speak-topic > span:first-child {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  font-size: 43px;
+  line-height: 1;
+  text-align: center;
+}
+.dm-speak .dm-speak-topic > strong {
+  grid-column: 2;
+  grid-row: 1;
+  color: #fff !important;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.dm-speak .dm-speak-topic > small {
+  grid-column: 2;
+  grid-row: 2;
+  color: #c7e7ff !important;
+  font-size: 13px;
+}
+.dm-speak .dm-speak-topic::after {
+  content: "\2192";
+  grid-column: 3;
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #45bdff;
+  border-radius: 50%;
+  background: #0b4074;
+  color: #c9faff;
+  font-size: 19px;
+  box-shadow: 0 0 10px #079dff55;
+}
+
+/* Grammar details: ne menjaj otvaranje ni sadrzaj pravila */
+.dm-grammar .dm-grammar-topic > summary {
+  min-height: 96px;
+  display: grid;
+  grid-template-columns: 58px minmax(0,1fr) 28px;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 3px;
+  list-style: none;
+  cursor: pointer;
+}
+.dm-grammar .dm-grammar-topic > summary::-webkit-details-marker { display:none; }
+.dm-grammar .dm-grammar-topic .dm-grammar-topic-icon {
+  grid-column:1;
+  grid-row:1 / 3;
+  font-size:42px;
+  text-align:center;
+}
+.dm-grammar .dm-grammar-topic > summary strong {
+  grid-column:2;
+  grid-row:1;
+  color:#fff;
+  font-size:16px;
+  text-align:left;
+}
+.dm-grammar .dm-grammar-topic > summary small {
+  grid-column:2;
+  grid-row:2;
+  color:#c7e7ff;
+  text-align:left;
+}
+.dm-grammar .dm-grammar-topic .dm-grammar-chevron {
+  grid-column:3;
+  grid-row:1 / 3;
+  display:grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  border:1px solid #45bdff;
+  border-radius:50%;
+  background:#0b4074;
+  color:#c9faff;
+  font-size:22px;
+  line-height:1;
+}
+.dm-grammar .dm-grammar-topic[open] .dm-grammar-chevron { transform:rotate(180deg); }
+
+@media (max-width:740px) {
+  .dm-grammar .dm-grammar-topics,
+  .dm-speak .dm-speak-topics {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  .dm-grammar .dm-grammar-topic,
+  .dm-speak .dm-speak-topic { padding:12px 10px; min-height:120px; }
+  .dm-speak .dm-speak-topic { grid-template-columns:40px minmax(0,1fr) 25px; gap:7px; }
+  .dm-grammar .dm-grammar-topic > summary { grid-template-columns:40px minmax(0,1fr) 25px; gap:7px; }
+  .dm-speak .dm-speak-topic > span:first-child,
+  .dm-grammar .dm-grammar-topic .dm-grammar-topic-icon { font-size:31px; }
+  .dm-speak .dm-speak-topic > strong,
+  .dm-grammar .dm-grammar-topic > summary strong { font-size:14px; }
+}
+@media (max-width:390px) {
+  .dm-grammar .dm-grammar-topics,
+  .dm-speak .dm-speak-topics { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .dm-grammar .dm-grammar-topic,
+  .dm-speak .dm-speak-topic { transition:none; }
+}
