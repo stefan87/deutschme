@@ -116,7 +116,7 @@ const [unitIndex, setUnitIndex] = useState(() => {
    else{setCorrect(count);setIndex(index+1);setSelected(null);setSubmitted(false)}
  }
 return <section
-className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics-embedded" : ""} ${stage === "quiz" ? "dm-basics-neon-quiz" : ""}`}  style={{ maxWidth: 780, margin: "0 auto" }}
+className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics-embedded" : ""} $  {stage === "quiz" ? "dm-basics-neon-quiz" : ""}`}  style={{ maxWidth: 780, margin: "0 auto" }}>
          {stage === "quiz" && (
   <div className="dm-basics-quiz-topbar">
     <button
@@ -134,7 +134,7 @@ className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics
     <strong>Proveri znanje</strong>
   </div>
 )}
->  
+
 {!embedded && (
   <>
     <span className="eyebrow">A1.1 · PRVI KORACI</span>
