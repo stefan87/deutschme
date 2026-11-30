@@ -5845,3 +5845,33 @@ body > .dm-vocab .dm-vocab-quiz > .dm-vocab-next {
   }
   .dm-grammar .dm-grammar-topic > summary strong { font-size: 15px !important; }
 }
+/* Deutschly - vece 3D ikonice u Gramatici */
+
+/* Desktop */
+@media (min-width: 741px) {
+  .dm-grammar .dm-grammar-topic .dm-grammar-topic-icon {
+    width: 90px !important;
+    height: 90px !important;
+  }
+
+  .dm-grammar .dm-grammar-topic .dm-grammar-topic-icon img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+}
+
+/* Telefon */
+@media (max-width: 740px) {
+  .dm-grammar .dm-grammar-topic .dm-grammar-topic-icon {
+    width: 80px !important;
+    height: 80px !important;
+    flex: 0 0 80px !important;
+  }
+
+  .dm-grammar .dm-grammar-topic .dm-grammar-topic-icon img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+}
