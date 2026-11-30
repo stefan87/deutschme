@@ -5049,3 +5049,24 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     margin-bottom: 12px !important;
   }
 }
+/* Korak 36C: A1.1/A1.2 zaglavlje ne prekriva zadatak */
+.shell.dm-session-fullscreen .session-head {
+  position: static !important;
+  top: auto !important;
+  z-index: auto !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  margin: 0 0 18px !important;
+  padding: 0 0 8px !important;
+}
+.shell.dm-session-fullscreen .session > form.exercise {
+  position: relative;
+  margin-top: 0 !important;
+  transform: none !important;
+}
+@media (max-width:740px) {
+  .shell.dm-session-fullscreen .session-head {
+    margin-bottom: 20px !important;
+  }
+}
