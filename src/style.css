@@ -4919,3 +4919,51 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     padding: 14px 14px 28px !important;
   }
 }
+/* A1.1/A1.2 i druge Exercise sesije: samostalan ekran bez menija */
+.shell.dm-session-fullscreen {
+  display: block !important;
+  min-height: 100dvh;
+  background: linear-gradient(150deg,#0b3563,#071e3e 35%,#06172f 75%,#112343);
+}
+.shell.dm-session-fullscreen > .sidebar,
+.shell.dm-session-fullscreen > .main-shell > .top,
+.shell.dm-session-fullscreen > .mobile-bottom-nav {
+  display: none !important;
+}
+.shell.dm-session-fullscreen > .main-shell {
+  box-sizing: border-box;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.shell.dm-session-fullscreen > .main-shell > .main {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100dvh;
+  margin: 0 !important;
+  padding: 20px 14px 32px !important;
+  background: transparent;
+}
+.shell.dm-session-fullscreen .session {
+  box-sizing: border-box;
+  width: min(100%, 620px);
+  max-width: 620px;
+  margin: 0 auto;
+}
+.shell.dm-session-fullscreen .session-head {
+  margin: 0 0 16px;
+}
+.shell.dm-session-fullscreen .session > form.exercise {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+@media (min-width: 601px) {
+  .shell.dm-session-fullscreen > .main-shell > .main {
+    padding-top: 28px !important;
+  }
+}
