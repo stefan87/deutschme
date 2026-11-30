@@ -4212,3 +4212,80 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
 .dm-basics-root.dm-basics-embedded.dm-basics-stage-study .dm-basics-study-start:hover {
   box-shadow: 0 0 30px rgba(255,148,23,.7);
 }
+/* Beginner Basics: cyan speech-bubble style for navigation buttons */
+.dm-map-basics-stop .dm-basics-cyan-action,
+.dm-basics-root.dm-basics-stage-study .dm-basics-cyan-action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 2px solid #39dcff;
+  border-radius: 22px;
+  background: linear-gradient(110deg, #063442, #07536c 65%, #082a4d);
+  color: #f6ffff;
+  box-shadow: 0 0 15px rgba(0,200,255,.38), inset 0 0 12px rgba(0,200,255,.12);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.dm-map-basics-stop .dm-basics-cyan-action:hover:not(:disabled),
+.dm-basics-root.dm-basics-stage-study .dm-basics-cyan-action:hover:not(:disabled) {
+  border-color: #83f5ff;
+  box-shadow: 0 0 23px rgba(0,200,255,.6);
+}
+.dm-map-basics-stop .dm-basics-cyan-action:disabled,
+.dm-basics-root.dm-basics-stage-study .dm-basics-cyan-action:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.dm-map-basics-stop .dm-basics-cyan-action:focus-visible,
+.dm-basics-root.dm-basics-stage-study .dm-basics-cyan-action:focus-visible {
+  outline: 2px solid #ffb13b;
+  outline-offset: 3px;
+}
+
+/* Beginner Basics study: no panel behind the illustration */
+.dm-basics-root.dm-basics-stage-study .picture {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 6px auto 10px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.dm-basics-root.dm-basics-stage-study .picture > span {
+  display: inline-block;
+  line-height: 1.1;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+@media (max-width: 600px) {
+  .dm-map-basics-stop .dm-basics-cyan-action,
+  .dm-basics-root.dm-basics-stage-study .dm-basics-cyan-action {
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: 17px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-map-basics-stop .dm-basics-cyan-action,
+  .dm-basics-root.dm-basics-stage-study .dm-basics-cyan-action {
+    transition: none !important;
+  }
+}
