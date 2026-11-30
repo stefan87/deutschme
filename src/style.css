@@ -4657,25 +4657,36 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
   margin: 0 0 22px !important;
 }
 
-/* Korak 31Q - Proveri znanje: centrirano i narandzasto */
+/* Korak 31R - Proveri znanje: kompaktno, centrirano i narandzasto */
 .dm-map-basics-stop .dm-basics-root.dm-basics-stage-study .dm-basics-study-start {
   box-sizing: border-box;
   display: flex !important;
   align-items: center;
   justify-content: center;
-  width: min(100%, 440px) !important;
-  max-width: 100%;
-  min-height: 58px !important;
-  margin: 24px auto 8px !important;
-  padding: 13px 22px !important;
+
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  min-height: 46px !important;
+
+  margin: 20px auto 8px !important;
+  padding: 10px 18px !important;
+
   border: 1px solid #ffcc57 !important;
   border-radius: 999px !important;
-  background: linear-gradient(110deg, #ffb900, #ff7b18) !important;
+
+  background: linear-gradient(
+    110deg,
+    #ffb900,
+    #ff7b18
+  ) !important;
+
   color: #ffffff !important;
-  font-size: 18px !important;
+  font-size: 15px !important;
   font-weight: 800 !important;
   text-align: center;
-  box-shadow: 0 0 22px rgba(255,148,23,.55) !important;
+
+  box-shadow: 0 0 22px rgba(255, 148, 23, 0.55) !important;
 }
 .dm-map-basics-stop .dm-basics-root.dm-basics-stage-study .dm-basics-study-start:hover:not(:disabled) {
   box-shadow: 0 0 30px rgba(255,148,23,.72) !important;
@@ -4685,12 +4696,9 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
   outline-offset: 3px;
 }
 @media (max-width: 600px) {
-  .dm-map-basics-stop .dm-basics-open-unit > .dm-basics-back {
-    margin-bottom: 18px !important;
-  }
   .dm-map-basics-stop .dm-basics-root.dm-basics-stage-study .dm-basics-study-start {
-    min-height: 54px !important;
-    font-size: 16px !important;
+    min-height: 42px !important;
+    font-size: 14px !important;
     margin-top: 18px !important;
   }
 }
