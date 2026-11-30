@@ -4568,7 +4568,7 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
   position: relative;
   box-sizing: border-box;
   width: 100%;
-  max-width: 1100px;
+  max-width: 860px;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
