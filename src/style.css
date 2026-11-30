@@ -4590,3 +4590,16 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
   .dm-map-hero .dm-map-hero-copy h1 { font-size: clamp(23px, 6vw, 32px); }
   .dm-map-hero .dm-map-hero-copy p { font-size: 12px; }
 }
+/* Desktop: cela mapa, bez crop/zoom; mobilni ostaje isti */
+@media (min-width: 601px) {
+  .dm-map-hero {
+    box-sizing: border-box;
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 3 / 2;
+    background-color: #06243d !important;
+    background-size: 100% 100%, contain !important;
+    background-position: center center, center center !important;
+    background-repeat: no-repeat, no-repeat !important;
+  }
+}
