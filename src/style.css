@@ -6204,4 +6204,91 @@ body > .dm-vocab .dm-vocab-quiz > .dm-vocab-next {
     display: none !important;
   }
 }
+/* Vocabulary category cards: compact grid and visible labels */
+.dm-vocab .dm-vocab-categories {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+.dm-vocab .dm-vocab-category {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 172px !important;
+  min-height: 172px !important;
+  max-height: 172px !important;
+  padding: 14px 10px !important;
+  overflow: hidden !important;
+  text-align: center !important;
+}
+.dm-vocab .dm-vocab-category > .dm-vocab-category-icon {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 76px !important;
+  width: 76px !important;
+  height: 76px !important;
+  min-width: 76px !important;
+  min-height: 76px !important;
+  max-width: 76px !important;
+  max-height: 76px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 0 !important;
+  overflow: hidden !important;
+}
+.dm-vocab .dm-vocab-category > .dm-vocab-category-icon > img {
+  display: block !important;
+  flex: none !important;
+  width: 76px !important;
+  height: 76px !important;
+  min-width: 0 !important;
+  max-width: 76px !important;
+  max-height: 76px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+.dm-vocab .dm-vocab-category > strong {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #f6fbff !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+@media (max-width: 740px) {
+  .dm-vocab .dm-vocab-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .dm-vocab .dm-vocab-category {
+    height: 174px !important;
+    min-height: 174px !important;
+    max-height: 174px !important;
+  }
+  .dm-vocab .dm-vocab-category > strong { font-size: 13px !important; }
+}
 
