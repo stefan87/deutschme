@@ -179,9 +179,6 @@ className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics
       : `Kako se na nemačkom kaže: ${question.pair.sr}?`}
   </div>
 </div>
-    <div className="dm-basics-quiz-visual" aria-hidden="true">
-  <span>{question.pair.visual || "📘"}</span>
-</div>
       <div className="choices dm-basics-quiz">
   {choices.map((c, i) => {
     const isCorrect = c.de === question.pair.de;
