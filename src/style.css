@@ -6291,4 +6291,197 @@ body > .dm-vocab .dm-vocab-quiz > .dm-vocab-next {
   }
   .dm-vocab .dm-vocab-category > strong { font-size: 13px !important; }
 }
+/* Deutschly shared premium category card standard */
+.dm-grammar .dm-grammar-topics,
+.dm-vocab .dm-vocab-categories,
+.dm-speak .dm-speak-topics {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  align-items: start !important;
+}
+
+.dm-grammar .dm-grammar-topic,
+.dm-vocab .dm-vocab-category,
+.dm-speak .dm-speak-topic {
+  --dm-card-accent: #39dcff;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 174px !important;
+  min-height: 174px !important;
+  max-height: 174px !important;
+  margin: 0 !important;
+  padding: 12px !important;
+  overflow: hidden !important;
+  border: 1.5px solid var(--dm-card-accent) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg, #12365f, #0b2447 55%, #071832) !important;
+  color: #f6fbff !important;
+  box-shadow: inset 0 1px 0 #ffffff24,
+    0 0 14px color-mix(in srgb, var(--dm-card-accent) 38%, transparent),
+    0 0 24px color-mix(in srgb, var(--dm-card-accent) 18%, transparent) !important;
+  transform: none !important;
+}
+
+.dm-grammar .dm-grammar-topic:nth-child(4n+1),
+.dm-vocab .dm-vocab-category:nth-child(4n+1),
+.dm-speak .dm-speak-topic:nth-child(4n+1) { --dm-card-accent: #39dcff; }
+.dm-grammar .dm-grammar-topic:nth-child(4n+2),
+.dm-vocab .dm-vocab-category:nth-child(4n+2),
+.dm-speak .dm-speak-topic:nth-child(4n+2) { --dm-card-accent: #ffad55; }
+.dm-grammar .dm-grammar-topic:nth-child(4n+3),
+.dm-vocab .dm-vocab-category:nth-child(4n+3),
+.dm-speak .dm-speak-topic:nth-child(4n+3) { --dm-card-accent: #a58aff; }
+.dm-grammar .dm-grammar-topic:nth-child(4n),
+.dm-vocab .dm-vocab-category:nth-child(4n),
+.dm-speak .dm-speak-topic:nth-child(4n) { --dm-card-accent: #3eaeff; }
+
+.dm-grammar .dm-grammar-topic::before,
+.dm-grammar .dm-grammar-topic::after,
+.dm-vocab .dm-vocab-category::before,
+.dm-vocab .dm-vocab-category::after,
+.dm-speak .dm-speak-topic::before,
+.dm-speak .dm-speak-topic::after {
+  content: none !important;
+  display: none !important;
+}
+
+.dm-grammar .dm-grammar-topic > summary,
+.dm-vocab .dm-vocab-category,
+.dm-speak .dm-speak-topic {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  text-align: center !important;
+}
+.dm-grammar .dm-grammar-topic > summary {
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  list-style: none;
+}
+.dm-grammar .dm-grammar-topic > summary::-webkit-details-marker { display: none; }
+
+.dm-grammar .dm-grammar-topic .dm-grammar-topic-icon,
+.dm-vocab .dm-vocab-category .dm-vocab-category-icon,
+.dm-speak .dm-speak-topic .dm-speak-topic-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box;
+  flex: 0 0 76px !important;
+  width: 76px !important;
+  height: 76px !important;
+  min-width: 76px !important;
+  min-height: 76px !important;
+  max-width: 76px !important;
+  max-height: 76px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  font-size: 0 !important;
+}
+.dm-grammar .dm-grammar-topic .dm-grammar-topic-icon img,
+.dm-vocab .dm-vocab-category .dm-vocab-category-icon img,
+.dm-speak .dm-speak-topic .dm-speak-topic-icon img {
+  display: block !important;
+  flex: none !important;
+  width: 76px !important;
+  height: 76px !important;
+  max-width: 76px !important;
+  max-height: 76px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+}
+.dm-grammar .dm-grammar-topic > summary strong,
+.dm-vocab .dm-vocab-category > strong,
+.dm-speak .dm-speak-topic > strong {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+/* Bez '5 lekcija' u Grammar; u Govoru broj recenica ostaje */
+.dm-grammar .dm-grammar-topic > summary small { display: none !important; }
+.dm-speak .dm-speak-topic > small {
+  color: #c7e7ff !important;
+  font-size: 12px !important;
+  text-align: center !important;
+}
+.dm-grammar .dm-grammar-topic .dm-grammar-chevron { display: none !important; }
+
+.dm-grammar .dm-grammar-topic:hover,
+.dm-vocab .dm-vocab-category:hover:not(:disabled),
+.dm-speak .dm-speak-topic:hover:not(:disabled) {
+  border-color: var(--dm-card-accent) !important;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--dm-card-accent) 65%, transparent),
+    0 0 32px color-mix(in srgb, var(--dm-card-accent) 30%, transparent) !important;
+}
+.dm-grammar .dm-grammar-topic:focus-within,
+.dm-vocab .dm-vocab-category:focus-visible,
+.dm-speak .dm-speak-topic:focus-visible {
+  outline: 2px solid #a2f7ff;
+  outline-offset: 3px;
+}
+
+/* Otvorena Grammar kartica mora pokazati pravila i vezbe */
+.dm-grammar .dm-grammar-topic[open] {
+  grid-column: 1 / -1 !important;
+  height: auto !important;
+  min-height: 174px !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+.dm-grammar .dm-grammar-topic[open] > summary {
+  height: auto !important;
+  min-height: 140px !important;
+}
+
+@media (max-width: 740px) {
+  .dm-grammar .dm-grammar-topics,
+  .dm-vocab .dm-vocab-categories,
+  .dm-speak .dm-speak-topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .dm-grammar .dm-grammar-topic,
+  .dm-vocab .dm-vocab-category,
+  .dm-speak .dm-speak-topic {
+    height: 174px !important;
+    min-height: 174px !important;
+    max-height: 174px !important;
+    padding: 10px !important;
+  }
+  .dm-grammar .dm-grammar-topic[open] {
+    height: auto !important;
+    max-height: none !important;
+  }
+  .dm-grammar .dm-grammar-topic > summary strong,
+  .dm-vocab .dm-vocab-category > strong,
+  .dm-speak .dm-speak-topic > strong { font-size: 13px !important; }
+}
 
