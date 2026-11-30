@@ -4651,4 +4651,46 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
 @media (prefers-reduced-motion: reduce) {
   .dm-map-levels > button { transition: none !important; }
 }
+/* Korak 31Q - vise vazduha izmedju povratka i kartice */
+.dm-map-basics-stop .dm-basics-open-unit > .dm-basics-back {
+  display: inline-flex;
+  margin: 0 0 22px !important;
+}
 
+/* Korak 31Q - Proveri znanje: centrirano i narandzasto */
+.dm-map-basics-stop .dm-basics-root.dm-basics-stage-study .dm-basics-study-start {
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 440px) !important;
+  max-width: 100%;
+  min-height: 58px !important;
+  margin: 24px auto 8px !important;
+  padding: 13px 22px !important;
+  border: 1px solid #ffcc57 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(110deg, #ffb900, #ff7b18) !important;
+  color: #ffffff !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  text-align: center;
+  box-shadow: 0 0 22px rgba(255,148,23,.55) !important;
+}
+.dm-map-basics-stop .dm-basics-root.dm-basics-stage-study .dm-basics-study-start:hover:not(:disabled) {
+  box-shadow: 0 0 30px rgba(255,148,23,.72) !important;
+}
+.dm-map-basics-stop .dm-basics-root.dm-basics-stage-study .dm-basics-study-start:focus-visible {
+  outline: 2px solid #fff0a6;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .dm-map-basics-stop .dm-basics-open-unit > .dm-basics-back {
+    margin-bottom: 18px !important;
+  }
+  .dm-map-basics-stop .dm-basics-root.dm-basics-stage-study .dm-basics-study-start {
+    min-height: 54px !important;
+    font-size: 16px !important;
+    margin-top: 18px !important;
+  }
+}
