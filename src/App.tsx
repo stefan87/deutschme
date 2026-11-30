@@ -944,7 +944,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
     <div className="dm-basics-open-unit">
       <button
         type="button"
-        className="secondary dm-basics-back"
+  className="secondary dm-basics-back dm-basics-cyan-action"
         onClick={() => setBasicsUnitId(null)}
       >
         ← {t("Nazad na listu", "Zurück zur Liste")}
