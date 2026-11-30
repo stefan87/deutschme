@@ -112,19 +112,35 @@ const [unitIndex, setUnitIndex] = useState(() => {
    else{setCorrect(count);setIndex(index+1);setSelected(null);setSubmitted(false)}
  }
 return <section
-  className={`card dm-basics-root ${stage === "quiz" ? "dm-basics-neon-quiz" : ""}`}
-  style={{ maxWidth: 780, margin: "0 auto" }}
->  <span className="eyebrow">A1.1 · PRVI KORACI</span><h2>Deutsch von Anfang an</h2>
-  <p>Uči osnovne reči, zatim proveri znanje. Završene celine možeš ponavljati bez gubitka rezultata.</p>
-  <div className="tiles" style={{margin:"16px 0"}}>{units.map((u,i)=><button key={u.id} type="button" className={`tile ${unitIndex===i?"selected":""}`} onClick={()=>chooseUnit(i)}>{u.title} {completed[u.id]?`✓ ${completed[u.id].score}%`:""}</button>)}</div>
-  <h2>{unit.title}</h2><p className="muted">{unit.description}</p>
+className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics-embedded" : ""} ${stage === "quiz" ? "dm-basics-neon-quiz" : ""}`}  style={{ maxWidth: 780, margin: "0 auto" }}
+>  
+{!embedded && (
+  <>
+    <span className="eyebrow">A1.1 · PRVI KORACI</span>
+    <h2>Deutsch von Anfang an</h2>
+    <p>Uči osnovne reči, zatim proveri znanje. Završene celine možeš ponavljati bez gubitka rezultata.</p>
+    <div className="tiles" style={{margin:"16px 0"}}>
+      {units.map((u,i) => (
+        <button key={u.id} type="button" className={`tile ${unitIndex===i ? "selected" : ""}`} onClick={()=>chooseUnit(i)}>
+          {u.title} {completed[u.id] ? `✓ ${completed[u.id].score}%` : ""}
+        </button>
+      ))}
+    </div>
+  </>
+)}
+{!embedded && (
+  <>
+    <h2>{unit.title}</h2>
+    <p className="muted">{unit.description}</p>
+  </>
+)}
   {stage==="study"&&<>
     <div className="picture" style={{minHeight:125}}><span style={{fontSize:60}} aria-hidden="true">{unit.pairs[card].visual||"📘"}</span></div>
     <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:12,flexWrap:"wrap",marginTop:16}}><h2 lang="de" style={{margin:0}}>{unit.pairs[card].de}</h2><Pronounce text={unit.pairs[card].de}/></div>
     <p style={{textAlign:"center",fontSize:20}}>{unit.pairs[card].sr}</p>
     {unit.pairs[card].note&&<div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8}}><p lang="de">{unit.pairs[card].note}</p><Pronounce text={unit.pairs[card].note}/></div>}
     <div className="line" style={{marginTop:18}}><button type="button" className="secondary" disabled={card===0} onClick={()=>setCard(card-1)}>← Prethodna</button><span>{card+1}/{unit.pairs.length}</span><button type="button" className="secondary" disabled={card===unit.pairs.length-1} onClick={()=>setCard(card+1)}>Sledeća →</button></div>
-    <button type="button" className="primary" style={{marginTop:16}} onClick={()=>{setStage(unit.id==="objects"||unit.id==="colors"?"match":"quiz");setIndex(0);setCorrect(0);setSelected(null);setSubmitted(false);setMatched({});setMatchingIndex(null)}}>Proveri znanje</button>
+    <button type="button" className="primary dm-basics-study-start" style={{marginTop:16}} onClick={()=>{setStage(unit.id==="objects"||unit.id==="colors"?"match":"quiz");setIndex(0);setCorrect(0);setSelected(null);setSubmitted(false);setMatched({});setMatchingIndex(null)}}>Proveri znanje</button>
   </>}
   {stage==="match"&&<>
     <p>Poveži 4 slike sa nemačkim rečima. Izaberi sliku, zatim odgovarajuću reč.</p>
