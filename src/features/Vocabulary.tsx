@@ -28,33 +28,33 @@ const allVocabulary: CategorizedWord[] = (() => {
   });
 })();
 
-function categoryIcon(name: string) {
+function categoryIconFile(name: string): string {
   const c = name.toLocaleLowerCase("de").trim();
-  if (/reči iz lekcija|reci iz lekcija|wörter aus lektionen|lekcij/.test(c)) return "📚";
-  if (/osnovne fraze|fraze|phrase|ausdruck/.test(c)) return "🗨️";
-  if (/porodic|famil/.test(c)) return "👨‍👩‍👧";
-  if (/^dom$|kuća|kuca|haus|wohn/.test(c)) return "🏠";
-  if (/nameštaj|namestaj|möbel|moebel/.test(c)) return "🛋️";
-  if (/piće|pice|getränk|getraenk|trink/.test(c)) return "🥤";
-  if (/hrana|essen|food|obrok/.test(c)) return "🍴";
-  if (/odeća|odeca|odeć|odec|kleid|bekleid/.test(c)) return "👕";
-  if (/^telo$|körper|koerper|body|anatom/.test(c)) return "🧍";
-  if (/zdrav|gesund|arzt|medizin/.test(c)) return "❤️";
-  if (/^grad$|stadt|city/.test(c)) return "🏙️";
-  if (/prevoz|transport|verkehr|fahrzeug/.test(c)) return "🚌";
-  if (/posao|arbeit|beruf|job/.test(c)) return "💼";
-  if (/škola|skola|schule|unterricht/.test(c)) return "🎓";
-  if (/priroda|natur|landschaft/.test(c)) return "🌳";
-  if (/vreme napolju|vremenske prilike|wetter|weather/.test(c)) return "🌤️";
-  if (/^vreme$|^zeit$|uhrzeit|sat/.test(c)) return "⏰";
-  if (/kupovina|shopping|einkauf|prodavn/.test(c)) return "🛍️";
-  if (/tehnolog|technik|computer|digital/.test(c)) return "💻";
-  if (/putov|reise|travel|urlaub/.test(c)) return "🧳";
-  if (/životinje|zivotinje|tier|animal/.test(c)) return "🐾";
-  if (/svakodnevni predmeti|predmeti|gegenstände|gegenstaende|alltag/.test(c)) return "🎒";
-  if (/broj|zahl/.test(c)) return "🔢";
-  if (/boj|farb/.test(c)) return "🎨";
-  return "✨";
+  if (/lekcij|lektionen/.test(c)) return "vocabulary";
+  if (/fraz|phrase|ausdruck/.test(c)) return "phrases";
+  if (/porodic|famil/.test(c)) return "family";
+  if (/nameštaj|namestaj|möbel|moebel/.test(c)) return "furniture";
+  if (/piće|pice|getränk|getraenk|trink/.test(c)) return "drink";
+  if (/hrana|essen|food|obrok/.test(c)) return "food";
+  if (/odeć|odec|kleid/.test(c)) return "clothes";
+  if (/telo|körper|koerper|body/.test(c)) return "body";
+  if (/zdrav|gesund|arzt|medizin/.test(c)) return "health";
+  if (/grad|stadt|city/.test(c)) return "city";
+  if (/prevoz|transport|verkehr/.test(c)) return "transport";
+  if (/posao|arbeit|beruf|job/.test(c)) return "work";
+  if (/škola|skola|schule/.test(c)) return "school";
+  if (/priroda|natur/.test(c)) return "nature";
+  if (/vreme napolju|vremenske prilike|wetter|weather/.test(c)) return "weather";
+  if (/vreme|zeit|uhrzeit|sat/.test(c)) return "time";
+  if (/kupovina|shopping|einkauf/.test(c)) return "shopping";
+  if (/tehnolog|technik|computer/.test(c)) return "technology";
+  if (/putov|reise|travel|urlaub/.test(c)) return "travel";
+  if (/životinje|zivotinje|tier|animal/.test(c)) return "animals";
+  if (/predmet|gegenstände|gegenstaende|alltag/.test(c)) return "objects";
+  if (/broj|zahl/.test(c)) return "numbers";
+  if (/boj|farb/.test(c)) return "colors";
+  if (/dom|kuća|kuca|haus|wohn/.test(c)) return "house";
+  return "vocabulary";
 }
 
 export default function Vocabulary({ state, lang, onMark, onToggleFavorite }: {
