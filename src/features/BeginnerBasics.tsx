@@ -165,8 +165,7 @@ className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics
   </>}
   {stage==="quiz"&&<>
     <p className="eyebrow">PITANJE {index+1}/{quiz.length}</p>
-    <progress className="bar" value={index} max={quiz.length} aria-label="Napredak testa"/>
-    <div className="picture" style={{minHeight:110}}><span style={{fontSize:55}} aria-hidden="true">{question.pair.visual||"📘"}</span></div>
+<progress className="bar dm-basics-quiz-progress" value={index} max={quiz.length} aria-label="Napredak testa"/>
 <div className="dm-rabbit-question dm-basics-rabbit-question">
   <img
     className="dm-rabbit-question-image"
@@ -179,6 +178,9 @@ className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics
       ? "Koja nemačka reč odgovara slici?"
       : `Kako se na nemačkom kaže: ${question.pair.sr}?`}
   </div>
+</div>
+    <div className="dm-basics-quiz-visual" aria-hidden="true">
+  <span>{question.pair.visual || "📘"}</span>
 </div>
       <div className="choices dm-basics-quiz">
   {choices.map((c, i) => {
