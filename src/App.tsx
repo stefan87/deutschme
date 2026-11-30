@@ -852,14 +852,11 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 
           ) : page === "learn" ? (
             <>
-             <section className="dm-map-hero dm-map-full-image-hero" aria-label={t("Mapa učenja", "Lernkarte")}>
+            <section className="dm-map-hero dm-map-full-image-hero" aria-label={t("Mapa učenja", "Lernkarte")}>
   <img
     className="dm-map-full-image"
     src={`${import.meta.env.BASE_URL}deutschly-map-full.png`}
-    alt={t(
-      "Mapa učenja: Deutschly zec, staza sa nivoima A1, A2, B1 i B2 i trofej. Nove lekcije se otključavaju nakon najmanje 80% na prethodnoj.",
-      "Lernkarte: Deutschly-Hase, Lernpfad A1, A2, B1 und B2 mit Pokal. Neue Lektionen werden nach mindestens 80 % in der vorherigen freigeschaltet."
-    )}
+    alt="Mapa učenja sa Deutschly zecom, stazom A1 do B2 i trofejom"
   />
 </section>
 
