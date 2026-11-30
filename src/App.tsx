@@ -1115,10 +1115,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
             </>
                    ) : page === "listen" ? (
             <>
-              {head(
-                t("Slušanje", "Hörverstehen"),
-                t("Izaberi temu i vežbaj razumevanje nemačkog.", "Wähle ein Thema und übe dein Hörverstehen."),
-              )}
+              
               <Listening
                 lang={lang}
                 sessions={drills.filter(x => x.id.endsWith("-listen"))}
@@ -1127,10 +1124,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
             </>
          ) : page === "grammar" ? (
             <>
-              {head(
-                t("Gramatika", "Grammatik"),
-                t("Nauči pravila, pogledaj primere i vežbaj korak po korak.", "Lerne Regeln, sieh dir Beispiele an und übe Schritt für Schritt."),
-              )}
+              
               <section className="dm-grammar">
                 <div className="dm-grammar-hero">
 <img className="dm-grammar-hero-icon dm-rabbit-hero-image" src={`${import.meta.env.BASE_URL}deutschly-grammar-banner.png`} alt="" aria-hidden="true" />                  <div>
@@ -1170,13 +1164,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 
           ) : page === "speak" ? (
             <>
-              {head(
-                t("Govor", "Sprechen"),
-                t(
-                  "Izaberi situaciju, poslušaj nemačku rečenicu i snimi svoj izgovor.",
-                  "Wähle eine Situation, höre den deutschen Satz und nimm deine Aussprache auf.",
-                ),
-              )}
+              
               <Speaking lang={lang} />
             </>
 
