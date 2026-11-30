@@ -5666,3 +5666,23 @@ body > .dm-vocab .dm-vocab-quiz > .dm-vocab-next {
   .dm-grammar .dm-grammar-topic,
   .dm-speak .dm-speak-topic { transition:none; }
 }
+.dm-grammar .dm-grammar-topic .dm-grammar-topic-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  min-width: 0;
+  min-height: 0;
+}
+.dm-grammar .dm-grammar-topic .dm-grammar-topic-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 740px) {
+  .dm-grammar .dm-grammar-topic .dm-grammar-topic-icon {
+    width: 44px;
+    height: 44px;
+  }
+}
