@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Study } from "../core/types";
+import CarrotConfetti from "./CarrotConfetti";
+
 
 type Pair = { de: string; sr: string; visual?: string; note?: string };
 type Unit = { id: string; title: string; description: string; pairs: Pair[] };
@@ -148,7 +150,19 @@ return <section
     <p className="eyebrow">PITANJE {index+1}/{quiz.length}</p>
     <progress className="bar" value={index} max={quiz.length} aria-label="Napredak testa"/>
     <div className="picture" style={{minHeight:110}}><span style={{fontSize:55}} aria-hidden="true">{question.pair.visual||"📘"}</span></div>
-    <h2>{unit.id==="objects"?"Koja nemačka reč odgovara slici?":`Kako se na nemačkom kaže: ${question.pair.sr}?`}</h2>
+<div className="dm-rabbit-question dm-basics-rabbit-question">
+  <img
+    className="dm-rabbit-question-image"
+    src={`${import.meta.env.BASE_URL}deutschly-rabbit.png`}
+    alt=""
+    aria-hidden="true"
+  />
+  <div className="dm-rabbit-question-bubble">
+    {unit.id === "objects"
+      ? "Koja nemačka reč odgovara slici?"
+      : `Kako se na nemačkom kaže: ${question.pair.sr}?`}
+  </div>
+</div>
       <div className="choices dm-basics-quiz">
   {choices.map((c, i) => {
     const isCorrect = c.de === question.pair.de;
@@ -187,17 +201,25 @@ return <section
 
 {submitted && selected !== null && (
   <div
-    className={`dm-basics-feedback ${
+    className={`dm-basics-premium-feedback ${
       choices[selected].de === question.pair.de ? "ok" : "miss"
     }`}
     role="status"
   >
-    {choices[selected].de === question.pair.de
-      ? "Sehr gut! Tačan odgovor!"
-      : <>Nije tačno. Tačan odgovor je <strong lang="de">{question.pair.de}</strong>.</>}
+    <span className="dm-basics-premium-icon" aria-hidden="true">
+      {choices[selected].de === question.pair.de ? "🏆" : "💡"}
+    </span>
+    <div className="dm-basics-premium-copy">
+      <strong>
+        {choices[selected].de === question.pair.de ? "Tačno!" : "Nije tačno"}
+      </strong>
+      <span lang="de"><u>{question.pair.de}</u></span>
+    </div>
   </div>
+)}
+<CarrotConfetti active={submitted && selected !== null && choices[selected].de === question.pair.de} />
 
-    )}    <button type="button" className="primary" disabled={selected===null} onClick={()=>submitted?next():setSubmitted(true)} style={{marginTop:16}}>{submitted?"Nastavi":"Proveri odgovor"}</button>
+    )}    <button type="button" className="primary dm-basics-neon-next" disabled={selected===null} onClick={()=>submitted?next():setSubmitted(true)} style={{marginTop:16}}>{submitted?"Nastavi":"Proveri odgovor"}</button>
   </>}
   {stage==="done"&&<><h2>Sehr gut! 🎉</h2><p>Rezultat: {Math.round(correct*100/quiz.length)}%</p><p>Rezultat je sačuvan u tvom profilu. Ponovljeni test ne donosi duple šargarepice.</p><button className="primary" type="button" onClick={()=>chooseUnit((unitIndex+1)%units.length)}>Sledeća celina →</button></>}
   {done&&stage!=="done"&&<p className="muted">Najbolji prethodni rezultat: {done.score}%</p>}
