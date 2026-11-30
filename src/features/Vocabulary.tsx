@@ -198,8 +198,13 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
       <div className="dm-vocab-categories">
         {(showAllCategories ? categoryItems : categoryItems.slice(0, 6)).map(c => {
           return <button type="button" key={c.id} className="dm-vocab-category" onClick={() => start("cards", c.id)}>
-            <span aria-hidden="true">{categoryIcon(c.label)}</span><strong>{c.label}</strong>
-          </button>;
+<span className="dm-vocab-category-icon" aria-hidden="true">
+  <img
+    src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.png`}
+    alt=""
+    loading="lazy"
+  />
+</span>          </button>;
         })}
       </div>
       <div className="dm-vocab-progress">
