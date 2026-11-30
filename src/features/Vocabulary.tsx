@@ -177,26 +177,13 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
     </div>}
 {mode === "home" && <>
   <div className="dm-vocab-integrated-hero">
-  <img
-    src={`${import.meta.env.BASE_URL}deutschly-vocabulary-integrated.png`}
-    alt={t("Deutschly zec uz knjige i kartice nemačkih reči", "Deutschly-Hase mit Büchern und Wortkarten")}
-  />
-</div>
-      aria-hidden="true"
-      style={{
-        position: "absolute",
-        inset: 0,
-        background: "linear-gradient(90deg, #031d2c 0%, #031d2cf2 27%, #031d2c8c 52%, transparent 76%)",
-      }}
+    <img
+      src={`${import.meta.env.BASE_URL}deutschly-vocabulary-integrated.png`}
+      alt={t(
+        "Deutschly zec uz knjige i kartice nemačkih reči",
+        "Deutschly-Hase mit Büchern und Wortkarten"
+      )}
     />
-    <div
-      className="dm-vocab-banner-copy"
-      style={{ position: "relative", zIndex: 1, width: "56%", minWidth: 0 }}
-    >
-      <span className="eyebrow">{t("VOKABULAR", "WORTSCHATZ")}</span>
-      <h2>{t("Uči nove reči", "Neue Wörter lernen")}</h2>
-      <p>{t("Proširi svoj rečnik korak po korak.", "Erweitere deinen Wortschatz Schritt für Schritt.")}</p>
-    </div>
   </div>
   <button
     type="button"
