@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-   import { createPortal } from "react-dom";
+import { createPortal } from "react-dom";
 
 import type { Study } from "../core/types";
 import CarrotConfetti from "./CarrotConfetti";
@@ -117,7 +117,7 @@ const [unitIndex, setUnitIndex] = useState(() => {
    if(index+1===quiz.length){const score=Math.round(count*100/quiz.length);onComplete(unit.id,score);setCorrect(count);setStage("done")}
    else{setCorrect(count);setIndex(index+1);setSelected(null);setSubmitted(false)}
  }
-return <section
+
 const fullscreen = stage === "match" || stage === "quiz" || stage === "done";
 const content = <section
   className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics-embedded" : ""} ${stage === "quiz" ? "dm-basics-neon-quiz" : ""} ${fullscreen ? "dm-basics-fullscreen" : ""}`}
@@ -266,5 +266,6 @@ const content = <section
   </>}
   {stage==="done"&&<><h2>Sehr gut! 🎉</h2><p>Rezultat: {Math.round(correct*100/quiz.length)}%</p><p>Rezultat je sačuvan u tvom profilu. Ponovljeni test ne donosi duple šargarepice.</p><button className="primary" type="button" onClick={()=>chooseUnit((unitIndex+1)%units.length)}>Sledeća celina →</button></>}
   {done&&stage!=="done"&&<p className="muted">Najbolji prethodni rezultat: {done.score}%</p>}
- </section>
+</section>;
+return fullscreen ? createPortal(content, document.body) : content;
 }
