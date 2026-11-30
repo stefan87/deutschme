@@ -4520,73 +4520,46 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
   outline: 2px solid #39dcff;
   outline-offset: -2px;
 }
-/* Mapa ucenja: ilustrirani Premium Neon hero */
-.dm-map-hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 3vw, 44px);
-  min-height: 285px;
-  padding: 22px clamp(22px, 5vw, 68px);
-  overflow: hidden;
-  border: 2px solid #0cdcff;
-  border-radius: 32px;
-  background-color: #06243d;
-  background-image:
-    linear-gradient(90deg, rgba(2,20,42,.25) 0%, rgba(2,20,42,.65) 40%, rgba(2,20,42,.20) 100%),
-    url("/deutschly-map-landscape.png");
-  background-position: center;
-  background-size: cover;
-  box-shadow: 0 0 23px rgba(0,209,255,.35), inset 0 0 15px rgba(0,209,255,.12);
-}
-.dm-map-hero::before,
-.dm-map-hero::after { pointer-events: none; }
-.dm-map-hero .dm-map-rabbit {
-  position: relative;
-  z-index: 2;
+/* Jedna kompletna mapa sa zecom; bez duplog backgrounda */
+.dm-map-hero.dm-map-full-image-hero {
   display: block;
-  flex: 0 0 auto;
-  width: clamp(115px, 22vw, 250px);
-  max-width: 30%;
-  height: auto;
-  max-height: 270px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 15px rgba(0,200,255,.5));
-}
-.dm-map-hero .dm-map-hero-copy {
   position: relative;
-  z-index: 2;
-  flex: 1 1 auto;
-  min-width: 0;
-  text-align: center;
-  text-shadow: 0 2px 15px rgba(0,12,30,.95);
+  box-sizing: border-box;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  margin: 0 auto 18px;
+  overflow: hidden;
+  border: 2px solid #16dfff;
+  border-radius: 24px;
+  background: #061a37 !important;
+  background-image: none !important;
+  box-shadow: 0 0 22px rgba(0,200,255,.38);
 }
-.dm-map-hero .dm-map-hero-copy h1 {
-  color: #fff;
-  font-size: clamp(29px, 5vw, 56px);
-  line-height: 1.12;
-  margin: 0 0 12px;
+.dm-map-hero.dm-map-full-image-hero::before,
+.dm-map-hero.dm-map-full-image-hero::after {
+  display: none !important;
 }
-.dm-map-hero .dm-map-hero-copy p {
-  color: #dcf8ff;
-  font-size: clamp(14px, 1.8vw, 21px);
-  line-height: 1.4;
+.dm-map-hero.dm-map-full-image-hero > img.dm-map-full-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: none !important;
+  object-fit: contain;
+  object-position: center;
   margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
 }
-@media (max-width: 600px) {
-  .dm-map-hero {
-    min-height: 195px;
-    padding: 16px 12px;
-    gap: 8px;
-    border-radius: 22px;
-    background-position: 57% center;
+@media (max-width:600px) {
+  .dm-map-hero.dm-map-full-image-hero {
+    border-radius: 16px;
+    margin-bottom: 12px;
   }
-  .dm-map-hero .dm-map-rabbit {
-    width: 100px;
-    max-width: 32%;
-    max-height: 175px;
-  }
-  .dm-map-hero .dm-map-hero-copy h1 { font-size: clamp(23px, 6vw, 32px); }
-  .dm-map-hero .dm-map-hero-copy p { font-size: 12px; }
 }
+
