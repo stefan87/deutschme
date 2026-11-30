@@ -4504,3 +4504,19 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     height: 34px;
   }
 }
+/* Hover samo za listu lekcija u Prvim koracima */
+.dm-map-basics-stop .dm-basics-lesson-list .dm-basics-lesson-row:hover:not(:disabled) {
+  background: linear-gradient(90deg, rgba(0, 191, 255, .17), rgba(7, 39, 72, .55)) !important;
+  color: #f6ffff !important;
+  border-color: rgba(57, 220, 255, .45) !important;
+  box-shadow: inset 3px 0 0 #39dcff, inset 0 0 14px rgba(0, 200, 255, .08) !important;
+  transform: none !important;
+}
+.dm-map-basics-stop .dm-basics-lesson-list .dm-basics-lesson-row:hover:not(:disabled) .lesson-icon {
+  background: linear-gradient(145deg, #075579, #063452) !important;
+  color: #7efdfa !important;
+}
+.dm-map-basics-stop .dm-basics-lesson-list .dm-basics-lesson-row:focus-visible {
+  outline: 2px solid #39dcff;
+  outline-offset: -2px;
+}
