@@ -852,20 +852,17 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 
           ) : page === "learn" ? (
             <>
-              <section className="dm-map-hero">
-                <img
-                  className="dm-map-rabbit"
-                  src={`${import.meta.env.BASE_URL}deutschly-rabbit.png`}
-                  alt="Deutschly zec sa diplomskom kapom i nemačkom zastavom"
-                />
-                <div className="dm-map-hero-copy">
-                  <h1>{t("Mapa učenja", "Lernkarte")}</h1>
-                  <p>{t(
-                    "Nove lekcije se otključavaju nakon najmanje 80% na prethodnoj.",
-                    "Neue Lektionen werden nach mindestens 80 % in der vorherigen freigeschaltet."
-                  )}</p>
-                </div>
-              </section>
+             <section className="dm-map-hero dm-map-full-image-hero" aria-label={t("Mapa učenja", "Lernkarte")}>
+  <img
+    className="dm-map-full-image"
+    src={`${import.meta.env.BASE_URL}deutschly-map-full.png`}
+    alt={t(
+      "Mapa učenja: Deutschly zec, staza sa nivoima A1, A2, B1 i B2 i trofej. Nove lekcije se otključavaju nakon najmanje 80% na prethodnoj.",
+      "Lernkarte: Deutschly-Hase, Lernpfad A1, A2, B1 und B2 mit Pokal. Neue Lektionen werden nach mindestens 80 % in der vorherigen freigeschaltet."
+    )}
+  />
+</section>
+
 
               <section className="dm-map-stats" aria-label={t("Statistika", "Statistik")}>
                 <div><span aria-hidden="true">🔥</span><strong>{run} {t("dana", "Tage")}</strong><small>{t("Dnevni niz", "Lernserie")}</small></div>
