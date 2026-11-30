@@ -5472,3 +5472,26 @@ body > .dm-vocab .dm-vocab-quiz > .dm-vocab-next {
 @media (prefers-reduced-motion: reduce) {
   .dm-speak .dm-speak-topic { transition: none; }
 }
+/* Unified info messages: Grammar and Listening */
+.dm-grammar .dm-grammar-note,
+.dm-listening .dm-listening-note,
+.dm-listening .dm-listening-tip,
+.dm-listening .dm-listening-info {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #2475aa !important;
+  border-radius: 16px;
+  background: linear-gradient(115deg, #092a49, #071d39) !important;
+  color: #d8efff !important;
+  box-shadow: 0 0 12px rgba(0,140,255,.12) !important;
+}
+
+@media (max-width:600px) {
+  .dm-grammar .dm-grammar-note,
+  .dm-listening .dm-listening-note,
+  .dm-listening .dm-listening-tip,
+  .dm-listening .dm-listening-info {
+    padding: 12px 14px;
+  }
+}
