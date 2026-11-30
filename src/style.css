@@ -4603,3 +4603,48 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     background-repeat: no-repeat, no-repeat !important;
   }
 }
+/* Mapa ucenja: cela ilustracija bez crop-a, responsive */
+.dm-map-hero.dm-map-full-image-hero {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 auto 18px;
+  overflow: hidden;
+  border: 2px solid #16dfff;
+  border-radius: 26px;
+  background: #061a37 !important;
+  background-image: none !important;
+  aspect-ratio: auto !important;
+  box-shadow: 0 0 22px rgba(0,200,255,.38);
+}
+.dm-map-hero.dm-map-full-image-hero::before,
+.dm-map-hero.dm-map-full-image-hero::after {
+  display: none !important;
+}
+.dm-map-hero.dm-map-full-image-hero .dm-map-full-image {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 430px;
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+@media (max-width: 600px) {
+  .dm-map-hero.dm-map-full-image-hero {
+    border-radius: 18px;
+    margin-bottom: 12px;
+  }
+  .dm-map-hero.dm-map-full-image-hero .dm-map-full-image {
+    max-height: none;
+  }
+}
