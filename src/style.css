@@ -4706,3 +4706,47 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
 .dm-basics-neon-quiz .dm-basics-quiz-visual {
   display: none !important;
 }
+/* Beginner Basics: dark round audio, matching Learning */
+.dm-basics-root .dm-basics-pronounce-btn {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 44px;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid #0d7597 !important;
+  border-radius: 50% !important;
+  background: #05283b !important;
+  color: #fff !important;
+  box-shadow: 0 0 9px rgba(0, 190, 255, .24) !important;
+  cursor: pointer;
+}
+.dm-basics-root .dm-basics-pronounce-btn svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+  color: #fff;
+}
+.dm-basics-root .dm-basics-pronounce-btn:hover {
+  border-color: #39dcff !important;
+  box-shadow: 0 0 15px rgba(0, 200, 255, .4) !important;
+}
+.dm-basics-root .dm-basics-pronounce-btn:focus-visible {
+  outline: 2px solid #39dcff;
+  outline-offset: 3px;
+}
+/* Audio dugme unutar tacnog odgovora ne siri karticu */
+.dm-basics-neon-quiz .dm-basics-answer-sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+}
