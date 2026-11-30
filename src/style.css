@@ -5206,3 +5206,35 @@ body > .dm-vocab .dm-vocab-quiz > .dm-vocab-next {
     min-height: calc(100dvh - 22px - env(safe-area-inset-bottom, 0px));
   }
 }
+/* Beginner Basics portal: sakrij samo vizuelni scrollbar */
+.dm-basics-root.dm-basics-fullscreen {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+.dm-basics-root.dm-basics-fullscreen::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Beginner Basics: isto narandzasto dugme pre i posle provere */
+.dm-basics-root.dm-basics-fullscreen.dm-basics-stage-quiz > button.dm-basics-neon-next,
+.dm-basics-root.dm-basics-fullscreen.dm-basics-stage-quiz > button.dm-basics-neon-next:not(:disabled) {
+  background: linear-gradient(110deg, #ffb900, #ff7b18) !important;
+  background-color: #ff9417 !important;
+  color: #ffffff !important;
+  border: 1px solid #ffcc57 !important;
+  box-shadow: 0 0 22px rgba(255,148,23,.5) !important;
+  opacity: 1 !important;
+}
+/* Dok odgovor nije izabran, dugme ostaje narandzasto, ali je onemoguceno */
+.dm-basics-root.dm-basics-fullscreen.dm-basics-stage-quiz > button.dm-basics-neon-next:disabled {
+  background: linear-gradient(110deg, #ffb900, #ff7b18) !important;
+  background-color: #ff9417 !important;
+  color: #ffffff !important;
+  border: 1px solid #ffcc57 !important;
+  opacity: .55 !important;
+  box-shadow: none !important;
+}
