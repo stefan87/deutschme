@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+   import { createPortal } from "react-dom";
+
 import type { Study } from "../core/types";
 import CarrotConfetti from "./CarrotConfetti";
 
@@ -116,8 +118,12 @@ const [unitIndex, setUnitIndex] = useState(() => {
    else{setCorrect(count);setIndex(index+1);setSelected(null);setSubmitted(false)}
  }
 return <section
-className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics-embedded" : ""} $  {stage === "quiz" ? "dm-basics-neon-quiz" : ""}`}  style={{ maxWidth: 780, margin: "0 auto" }}>
-         {stage === "quiz" && (
+const fullscreen = stage === "match" || stage === "quiz" || stage === "done";
+const content = <section
+  className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics-embedded" : ""} ${stage === "quiz" ? "dm-basics-neon-quiz" : ""} ${fullscreen ? "dm-basics-fullscreen" : ""}`}
+  style={{ maxWidth: 780, margin: "0 auto" }}
+>
+        {fullscreen && (
   <div className="dm-basics-quiz-topbar">
     <button
       type="button"
