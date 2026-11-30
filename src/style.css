@@ -5347,3 +5347,47 @@ body > .dm-vocab .dm-vocab-quiz > .dm-vocab-next {
 @media (prefers-reduced-motion:reduce) {
   .dm-vocab .dm-vocab-category { transition: none; }
 }
+/* Korak 38: zajednicke kartice Gramatika, Slusanje i Govor */
+.dm-grammar .dm-grammar-topic,
+.dm-listening .dm-listening-topic,
+.dm-speaking .dm-speaking-topic {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid #2475aa;
+  border-radius: 19px;
+  background: linear-gradient(145deg,#0b3156,#071d39 70%,#102a4b);
+  color: #f6fbff;
+  box-shadow: inset 0 1px 0 rgba(93,210,255,.12),0 0 10px rgba(0,140,255,.13);
+}
+.dm-grammar .dm-grammar-topic:hover,
+.dm-listening .dm-listening-topic:hover,
+.dm-speaking .dm-speaking-topic:hover {
+  border-color: #39dcff;
+  box-shadow: 0 0 16px rgba(0,200,255,.35);
+}
+.dm-grammar .dm-grammar-topic strong,
+.dm-listening .dm-listening-topic strong,
+.dm-speaking .dm-speaking-topic strong {
+  color: #f6fbff;
+}
+.dm-grammar .dm-grammar-section-title,
+.dm-listening h2,
+.dm-speaking h2 {
+  color: #f6fbff;
+}
+
+/* Samo Grammar banner: bez spoljnog rama i pozadine */
+.dm-grammar .dm-grammar-hero {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (max-width:740px) {
+  .dm-grammar .dm-grammar-topics {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width:360px) {
+  .dm-grammar .dm-grammar-topics { gap: 8px; }
+}
