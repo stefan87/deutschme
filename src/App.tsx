@@ -540,7 +540,7 @@ const levelCards = (
       </div>
     ) : null;
   return (
-    <div className="shell">
+  <div className={`shell ${active && current && s.cursor ? "dm-session-fullscreen" : ""}`}>
       <aside className={`sidebar ${sidebar ? "expanded" : ""}`}>
         <button className="brand-button" onClick={() => go("learn")}>
           {brand}
