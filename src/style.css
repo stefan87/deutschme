@@ -4348,3 +4348,63 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
 @media (prefers-reduced-motion:reduce) {
   .dm-map-basics-stop .dm-basics-chevron { transition: none !important; }
 }
+/* Centrirana geometrijska strelica bez font-glyph pomeranja */
+.dm-map-basics-stop .dm-basics-chevron {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(0,210,255,.35);
+  border-radius: 50%;
+  background: linear-gradient(145deg,#075579,#063452);
+  box-shadow: 0 0 14px rgba(0,200,255,.3);
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  overflow: hidden;
+}
+.dm-map-basics-stop .dm-basics-chevron::after {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border-right: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+  transform: translateY(-3px) rotate(45deg);
+  border-radius: 1px;
+  transition: transform .2s ease;
+}
+.dm-map-basics-stop .dm-map-basics-unit[open] .dm-basics-chevron {
+  transform: none;
+}
+.dm-map-basics-stop .dm-map-basics-unit[open] .dm-basics-chevron::after {
+  transform: translateY(3px) rotate(225deg);
+}
+/* Sakrij samo tekstualni kursor, ne i pristupacni fokus */
+.dm-map-basics-stop .dm-map-basics-unit > summary,
+.dm-map-basics-stop .dm-basics-chevron {
+  caret-color: transparent;
+}
+@media (max-width:600px) {
+  .dm-map-basics-stop .dm-basics-chevron {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+  .dm-map-basics-stop .dm-basics-chevron::after {
+    width: 10px;
+    height: 10px;
+    border-width: 0 2.5px 2.5px 0;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .dm-map-basics-stop .dm-basics-chevron::after {
+    transition: none !important;
+  }
+}
