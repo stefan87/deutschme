@@ -4841,3 +4841,25 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
   }
   .dm-vocab .dm-vocab-study > .picture .visual { font-size: 54px; }
 }
+/* Vocabulary - velicina ilustracije na racunaru */
+.dm-vocab-integrated-hero {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.dm-vocab-integrated-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+/* Vocabulary - velicina ilustracije na telefonu */
+@media (max-width: 600px) {
+  .dm-vocab-integrated-hero img {
+    max-height: 200px;
+  }
+}
