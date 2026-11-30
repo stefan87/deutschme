@@ -4136,3 +4136,43 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
 @media (prefers-reduced-motion:reduce) {
   .dm-basics-neon-quiz .dm-carrot-confetti { display: none; }
 }
+/* Premium tema samo za otvoreni modul Prvi koraci */
+.dm-map-basics-stop .dm-map-basics-unit[open] {
+  border: 1px solid #168dff;
+  border-radius: 25px;
+  background-color: #061a37;
+  background-image:
+    radial-gradient(ellipse 52% 34% at 99% 0%, rgba(255,148,23,.42), transparent 85%),
+    radial-gradient(ellipse 58% 38% at 2% 0%, rgba(0,169,255,.38), transparent 78%),
+    radial-gradient(ellipse 50% 25% at 105% 99%, rgba(255,126,20,.36), transparent 80%),
+    radial-gradient(ellipse 72% 34% at 18% 115%, rgba(0,112,255,.28), transparent 82%),
+    linear-gradient(152deg, #0b3563 0%, #071e3e 27%, #06172f 60%, #112343 100%);
+  box-shadow: 0 0 22px rgba(0,140,255,.24), inset 0 1px 0 rgba(93,210,255,.18);
+}
+
+/* Unutrasnji prostor zadrzava isti gradient, bez zasebnog tamnog panela */
+.dm-map-basics-stop .dm-map-basics-unit[open] > .dm-map-unit-body {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Spoljni BeginnerBasics kontejner ne dodaje drugu, konkurentnu temu */
+.dm-map-basics-stop .dm-basics-open-unit > .dm-basics-root {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100% !important;
+  margin: 0 auto;
+}
+
+/* Naslov modula i razdelna linija ostaju citljivi */
+.dm-map-basics-stop .dm-map-basics-unit[open] > summary {
+  border-bottom: 1px solid rgba(57,220,255,.28);
+}
+
+@media (max-width: 600px) {
+  .dm-map-basics-stop .dm-map-basics-unit[open] {
+    border-radius: 20px;
+  }
+}
