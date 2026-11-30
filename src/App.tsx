@@ -1138,7 +1138,24 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                   {curriculum.map((u, i) => (
                     <details className="dm-grammar-topic" key={u.id}>
                       <summary>
-                        <span className="dm-grammar-topic-icon" aria-hidden="true">{u.icon}</span>
+<span className="dm-grammar-topic-icon" aria-hidden="true">
+  <img
+    src={`${import.meta.env.BASE_URL}icons/dm-icon-${[
+      "alphabet",
+      "greeting",
+      "numbers",
+      "countries",
+      "personal-data",
+      "family",
+      "verbs",
+      "calendar",
+      "food",
+      "sentences"
+    ][i] || "grammar"}.png`}
+    alt=""
+    loading="lazy"
+  />
+</span>
                         <strong>{u.title[k]}</strong>
                         <small>{u.lessons.length} {t("lekcija", "Lektionen")}</small>
                         <span className="dm-grammar-chevron" aria-hidden="true">⌄</span>
