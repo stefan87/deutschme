@@ -1087,12 +1087,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 
           ) : page === "vocab" ? (
             <>
-              {head(
-                t("Vokabular", "Wortschatz"),
-                t(
-                  "Sto reči uz članove, množinu, ilustracije i izgovor.",
-                  "Hundert Wörter mit Artikeln, Plural, Bildern und Aussprache.",
-                ),
+              
               )}
               <Vocabulary
                 lang={lang}
