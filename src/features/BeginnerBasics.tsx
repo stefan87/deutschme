@@ -141,7 +141,7 @@ className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics
     {unit.pairs[card].note&&<div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:8}}><p lang="de">{unit.pairs[card].note}</p><Pronounce text={unit.pairs[card].note}/></div>}
     <div className="line" style={{marginTop:18}}><button type="button" className="secondary" disabled={card===0} onClick={()=>setCard(card-1)}>← Prethodna</button><span>{card+1}/{unit.pairs.length}</span><button type="button"   className="secondary dm-basics-cyan-action" disabled={card===unit.pairs.length-1} 
                                                                                                                                                                                                               onClick={()=>setCard(card+1)}>Sledeća →</button></div>
-    <button type="button" className="secondary dm-basics-cyan-action" style={{marginTop:16}} onClick={()=>{setStage(unit.id==="objects"||unit.id==="colors"?"match":"quiz");setIndex(0);setCorrect(0);setSelected(null);setSubmitted(false);setMatched({});setMatchingIndex(null)}}>Proveri znanje</button>
+    <button type="button" className="primary dm-basics-study-start" style={{marginTop:16}} onClick={()=>{setStage(unit.id==="objects"||unit.id==="colors"?"match":"quiz");setIndex(0);setCorrect(0);setSelected(null);setSubmitted(false);setMatched({});setMatchingIndex(null)}}>Proveri znanje</button>
   </>}
   {stage==="match"&&<>
     <p>Poveži 4 slike sa nemačkim rečima. Izaberi sliku, zatim odgovarajuću reč.</p>
