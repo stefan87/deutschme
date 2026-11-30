@@ -4967,3 +4967,85 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     padding-top: 28px !important;
   }
 }
+/* A1.1/A1.2 session header - isti Arctic Blue kao Beginner Basics */
+.shell.dm-session-fullscreen,
+.shell.dm-session-fullscreen > .main-shell,
+.shell.dm-session-fullscreen > .main-shell > .main {
+  background: linear-gradient(150deg,#0b3563 0%,#071e3e 35%,#06172f 75%,#112343 100%) !important;
+}
+.shell.dm-session-fullscreen > .main-shell > .main {
+  padding-top: 12px !important;
+}
+.shell.dm-session-fullscreen .session-head {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 16px !important;
+  padding: 4px 0 12px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #f6fbff;
+}
+.shell.dm-session-fullscreen .session-head > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.shell.dm-session-fullscreen .session-head strong {
+  color: #fff;
+  font-size: 18px;
+}
+.shell.dm-session-fullscreen .session-head small {
+  color: #bdefff;
+}
+.shell.dm-session-fullscreen .session-head > button.secondary {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0;
+  border: 1px solid #39dcff;
+  border-radius: 50%;
+  background: #082d48;
+  color: #fff;
+  box-shadow: none;
+}
+.shell.dm-session-fullscreen .session-head progress.bar {
+  width: 100%;
+  height: 7px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: #0b3557;
+  accent-color: #20caff;
+}
+.shell.dm-session-fullscreen .session-head progress.bar::-webkit-progress-bar {
+  background: #0b3557;
+  border-radius: 999px;
+}
+.shell.dm-session-fullscreen .session-head progress.bar::-webkit-progress-value {
+  background: linear-gradient(90deg,#168dff,#39dcff);
+  border-radius: 999px;
+}
+.shell.dm-session-fullscreen .session-head progress.bar::-moz-progress-bar {
+  background: linear-gradient(90deg,#168dff,#39dcff);
+  border-radius: 999px;
+}
+@media (max-width:600px) {
+  .shell.dm-session-fullscreen > .main-shell > .main {
+    padding: 8px 14px 28px !important;
+  }
+  .shell.dm-session-fullscreen .session-head {
+    gap: 12px;
+    margin-bottom: 12px !important;
+  }
+}
