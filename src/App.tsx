@@ -260,7 +260,7 @@ export default function App() {
         ...old,
         cursor: { id: item.id, index: 0, correct: 0, earned: 0 },
       }));
-      setIntro(!!item.intro);
+       setIntro(false);
     } else setIntro(false);
     setResult(null);
     showCertificate(false);
