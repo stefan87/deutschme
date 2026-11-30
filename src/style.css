@@ -4562,4 +4562,50 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     margin-bottom: 12px;
   }
 }
+/* Mapa integrisana u stranicu: bez rama, boxa i pozadinske slike */
+.dm-map-hero.dm-map-integrated-hero {
+  display: block !important;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  margin: 0 auto 12px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.dm-map-hero.dm-map-integrated-hero::before,
+.dm-map-hero.dm-map-integrated-hero::after {
+  content: none !important;
+  display: none !important;
+}
+.dm-map-hero.dm-map-integrated-hero > .dm-map-integrated-image {
+  display: block;
+  position: static;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .dm-map-hero.dm-map-integrated-hero {
+    margin-bottom: 8px;
+  }
+}
 
