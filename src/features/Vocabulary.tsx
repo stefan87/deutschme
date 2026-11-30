@@ -176,35 +176,12 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
 
     </div>}
 {mode === "home" && <>
-  <div
-    className="dm-listening-hero dm-vocab-banner-hero"
-    style={{
-      position: "relative",
-      overflow: "hidden",
-      minHeight: 205,
-      display: "flex",
-      alignItems: "center",
-      background: "#031d2c",
-      padding: 20,
-    }}
-  >
-    <img
-      src={`${import.meta.env.BASE_URL}deutschly-vocabulary-banner.webp`}
-      alt=""
-      aria-hidden="true"
-      style={{
-        position: "absolute",
-        inset: 0,
-        width: "100%",
-        height: "100%",
-        objectFit: "cover",
-        objectPosition: "right center",
-        border: 0,
-        borderRadius: 0,
-        maxWidth: "none",
-      }}
-    />
-    <div
+  <div className="dm-vocab-integrated-hero">
+  <img
+    src={`${import.meta.env.BASE_URL}deutschly-vocabulary-integrated.png`}
+    alt={t("Deutschly zec uz knjige i kartice nemačkih reči", "Deutschly-Hase mit Büchern und Wortkarten")}
+  />
+</div>
       aria-hidden="true"
       style={{
         position: "absolute",
