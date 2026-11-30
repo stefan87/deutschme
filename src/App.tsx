@@ -904,8 +904,10 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
             id => (s.basics?.[id]?.score ?? 0) >= 80
           ).length / 4)}% {t("završeno", "abgeschlossen")}</small>
         </span>
-        <span className="dm-map-status">{t("U toku", "Aktiv")}</span>
-      </summary>
+<span className="dm-map-status dm-basics-status">
+  <span>{t("U toku", "Aktiv")}</span>
+  <span className="dm-basics-chevron" aria-hidden="true">⌄</span>
+</span>      </summary>
      <div className="dm-map-unit-body dm-basics-list-body">
   {basicsUnitId === null ? (
     <div className="dm-basics-lesson-list">
