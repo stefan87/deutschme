@@ -4289,3 +4289,62 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     transition: none !important;
   }
 }
+/* Prvi koraci: jedna Premium Neon tema i kada je kartica zatvorena */
+.dm-map-basics-stop > .dm-map-basics-unit,
+.dm-map-basics-stop > .dm-map-basics-unit[open] {
+  box-sizing: border-box;
+  border: 1px solid #168dff;
+  border-radius: 25px;
+  background-color: #061a37;
+  background-image:
+    radial-gradient(ellipse 52% 34% at 99% 0%, rgba(255,148,23,.42), transparent 85%),
+    radial-gradient(ellipse 58% 38% at 2% 0%, rgba(0,169,255,.38), transparent 78%),
+    radial-gradient(ellipse 50% 25% at 105% 99%, rgba(255,126,20,.36), transparent 80%),
+    radial-gradient(ellipse 72% 34% at 18% 115%, rgba(0,112,255,.28), transparent 82%),
+    linear-gradient(152deg,#0b3563 0%,#071e3e 27%,#06172f 60%,#112343 100%);
+  box-shadow: 0 0 22px rgba(0,140,255,.24), inset 0 1px 0 rgba(93,210,255,.18);
+}
+
+/* Status i strelica, samo za Prvi koraci */
+.dm-map-basics-stop .dm-basics-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  white-space: nowrap;
+}
+.dm-map-basics-stop .dm-basics-chevron {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(0,210,255,.35);
+  border-radius: 50%;
+  background: linear-gradient(145deg,#075579,#063452);
+  color: #f6ffff;
+  box-shadow: 0 0 14px rgba(0,200,255,.3);
+  font-family: Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1;
+  padding-bottom: 7px;
+  transition: transform .2s ease;
+}
+.dm-map-basics-stop .dm-map-basics-unit[open] .dm-basics-chevron {
+  transform: rotate(180deg);
+}
+@media (max-width:600px) {
+  .dm-map-basics-stop .dm-basics-status { gap: 6px; }
+  .dm-map-basics-stop .dm-basics-chevron {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    font-size: 25px;
+    padding-bottom: 6px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .dm-map-basics-stop .dm-basics-chevron { transition: none !important; }
+}
