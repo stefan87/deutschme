@@ -204,7 +204,9 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
     alt=""
     loading="lazy"
   />
-</span>          </button>;
+</span>
+<strong>{c.label}</strong>
+</button>;       
         })}
       </div>
       <div className="dm-vocab-progress">
