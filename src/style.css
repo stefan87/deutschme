@@ -4863,3 +4863,59 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     max-height: 200px;
   }
 }
+/* Beginner Basics portal: zaseban ekran nezavisan od Mape ucenja */
+.dm-basics-root.dm-basics-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+  box-sizing: border-box;
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 22px max(18px, calc((100vw - 620px) / 2)) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: #061a37 !important;
+  background-image:
+    radial-gradient(ellipse 52% 34% at 99% 0%, rgba(255,148,23,.35), transparent 85%),
+    radial-gradient(ellipse 58% 38% at 2% 0%, rgba(0,169,255,.32), transparent 78%),
+    linear-gradient(152deg,#0b3563,#071e3e 35%,#06172f 75%,#112343) !important;
+  color: #f6fbff;
+}
+.dm-basics-fullscreen .dm-basics-quiz-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 18px;
+  color: #fff;
+  font-size: 18px;
+}
+.dm-basics-fullscreen .dm-basics-quiz-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid #39dcff;
+  border-radius: 50%;
+  background: #082d48;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+.dm-basics-fullscreen .dm-basics-quiz-close:focus-visible {
+  outline: 2px solid #ffcc57;
+  outline-offset: 3px;
+}
+@media (max-width:600px) {
+  .dm-basics-root.dm-basics-fullscreen {
+    padding: 14px 14px 28px !important;
+  }
+}
