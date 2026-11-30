@@ -117,6 +117,23 @@ const [unitIndex, setUnitIndex] = useState(() => {
  }
 return <section
 className={`card dm-basics-root dm-basics-stage-${stage} ${embedded ? "dm-basics-embedded" : ""} ${stage === "quiz" ? "dm-basics-neon-quiz" : ""}`}  style={{ maxWidth: 780, margin: "0 auto" }}
+         {stage === "quiz" && (
+  <div className="dm-basics-quiz-topbar">
+    <button
+      type="button"
+      className="dm-basics-quiz-close"
+      aria-label="Zatvori proveru znanja"
+      onClick={() => {
+        setStage("study");
+        setSelected(null);
+        setSubmitted(false);
+      }}
+    >
+      ✕
+    </button>
+    <strong>Proveri znanje</strong>
+  </div>
+)}
 >  
 {!embedded && (
   <>
