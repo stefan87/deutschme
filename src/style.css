@@ -8525,3 +8525,26 @@ body {
 }
 
 /* Nema izmena grid-a, dimenzija, fontova, ikonica i hero banera. */
+/* =====================================================
+   KORAK 58A - VOCABULARY FADE NIZE, KAO LISTENING
+   Samo Vocabulary hero slika. Ne menja visinu, kartice,
+   naslove, dugmad, navigaciju ili Listening.
+   Dodati na KRAJ src/style.css.
+   ===================================================== */
+
+.shell:not(.dm-session-fullscreen)
+.dm-vocab:has(.dm-vocab-integrated-hero)
+.dm-vocab-integrated-hero > img {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 88%,
+    transparent 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 88%,
+    transparent 100%
+  ) !important;
+}
