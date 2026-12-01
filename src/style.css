@@ -7207,74 +7207,80 @@ body {
     font-size: 12px !important;
   }
 }
-/* =====================================================
-   KORAK 48A - LISTENING HERO BLENDED INTO PAGE
-   Add at END of src/style.css, after earlier Listening CSS.
-   Uses public/deutschly-listening-premium.png.
-   ===================================================== */
+/* KORAK 48B - LISTENING: NO DARK VEIL OVER RABBIT */
+/* REPLACE the entire previous KORAK 48A block with this one. */
+
 .dm-listening {
-  position: relative;
-  isolation: isolate;
-  background: linear-gradient(180deg, #03132f 0%, #031a39 58%, #03132e 100%) !important;
+  position: relative !important;
+  isolation: auto !important;
+  background: #03132f !important;
   border: 0 !important;
   border-radius: 0 !important;
   overflow: visible !important;
 }
-/* Full-width artwork behind hero and top of the page. */
-.dm-listening::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto 0;
-  height: clamp(340px, 45vw, 560px);
-  background-image:
-    linear-gradient(180deg, rgba(2, 14, 40, .04) 0%, rgba(2, 16, 43, .10) 50%, #03132f 100%),
-    url("/deutschly-listening-premium.png");
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
-  pointer-events: none;
-}
-/* No separate framed banner card. */
+
+/* Disable the extra image layer from 48A. */
+.dm-listening::before { content: none !important; display: none !important; }
+
 .dm-listening .dm-listening-banner {
-  min-height: clamp(290px, 36vw, 430px) !important;
-  background: transparent !important;
+  position: relative !important;
+  width: 100% !important;
+  min-height: clamp(300px, 38vw, 470px) !important;
+  overflow: hidden !important;
   border: 0 !important;
   border-radius: 0 !important;
+  background: transparent !important;
   box-shadow: none !important;
-  overflow: visible !important;
 }
-/* The artwork now lives on the whole section, not in the img tag. */
-.dm-listening .dm-listening-banner-image { display: none !important; }
+
+/* Show the actual illustration, fading only its lower edge into page color. */
+.dm-listening .dm-listening-banner-image {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+}
+
+/* Remove the overlay that was visibly darkening the rabbit. */
 .dm-listening .dm-listening-banner-fade {
-  background: linear-gradient(90deg, rgba(2, 13, 38, .91), rgba(2, 16, 44, .52) 45%, transparent 80%) !important;
-  border-radius: 0 !important;
+  display: none !important;
+  background: none !important;
 }
+
 .dm-listening .dm-listening-banner-copy {
   position: relative !important;
-  z-index: 1 !important;
-  max-width: min(55%, 540px) !important;
+  z-index: 2 !important;
+  max-width: min(52%, 520px) !important;
+  padding: clamp(22px, 4vw, 46px) !important;
+  color: #fff !important;
+  background: transparent !important;
+  text-shadow: 0 2px 10px rgba(0, 9, 28, .8);
 }
-/* Keep the cards and lower content above the background. */
+
 .dm-listening .dm-listening-heading,
 .dm-listening .dm-listening-topics,
 .dm-listening .dm-listening-example,
 .dm-listening .dm-listening-note {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
+
 @media (max-width: 600px) {
-  .dm-listening::before {
-    height: 440px;
-    background-position: 62% top;
-  }
   .dm-listening .dm-listening-banner {
     min-height: 340px !important;
   }
-  .dm-listening .dm-listening-banner-fade {
-    background: linear-gradient(90deg, rgba(2, 13, 38, .92), rgba(2, 16, 44, .58) 68%, rgba(2, 16, 44, .15)) !important;
+  .dm-listening .dm-listening-banner-image {
+    object-position: 63% center !important;
   }
   .dm-listening .dm-listening-banner-copy {
-    max-width: 78% !important;
+    max-width: 74% !important;
+    padding: 18px 12px !important;
   }
 }
