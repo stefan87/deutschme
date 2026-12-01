@@ -1479,14 +1479,14 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
      {!active && grammarTopicIndex === null && basicsUnitId === null && (
           <nav className={`dm-bottom-nav ${exerciseMenu ? "dm-bottom-nav-open" : ""}`} aria-label={t("Glavna navigacija", "Hauptnavigation")}>
   <button type="button" className={page === "vocab" ? "selected" : ""} onClick={() => go("vocab")}>
-    <Layers3 size={21} aria-hidden="true" /><span>{t("Vokabular", "Wortschatz")}</span>
+   <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-vocab.png`} alt="" aria-hidden="true" />
   </button>
 
   <div className="dm-bottom-exercises">
     <button type="button" aria-expanded={exerciseMenu} aria-controls="dm-exercise-menu"
       className={["grammar", "speak", "listen", "germany"].includes(page) ? "selected" : ""}
       onClick={() => setExerciseMenu(v => !v)}>
-      <GraduationCap size={21} aria-hidden="true" /><span>{t("Vežbe", "Übungen")}</span>
+   <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-exercises.png`} alt="" aria-hidden="true" />
     </button>
   </div>
 
@@ -1497,11 +1497,11 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
   </button>
 
   <button type="button" className={page === "progress" ? "selected" : ""} onClick={() => go("progress")}>
-    <TrendingUp size={21} aria-hidden="true" /><span>{t("Napredak", "Fortschritt")}</span>
+   <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-progress.png`} alt="" aria-hidden="true" />
   </button>
 
   <button type="button" className={page === "profile" ? "selected" : ""} onClick={() => go("profile")}>
-    <CircleUserRound size={21} aria-hidden="true" /><span>{t("Podešavanja", "Einstellungen")}</span>
+   <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-settings.png`} alt="" aria-hidden="true" />
   </button>
 
   {exerciseMenu && (
