@@ -7894,7 +7894,7 @@ body {
   flex: 0 0 44px !important;
   box-sizing: border-box !important;
   border-radius: 50% !important;
-  object-fit: cover !important;
+  object-fit: contain !important;
   object-position: center 42% !important;
   background: #08345e !important;
   padding: 0 !important;
