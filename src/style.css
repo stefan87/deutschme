@@ -7681,3 +7681,80 @@ body {
     padding-top: 90px !important;
   }
 }
+/* ====================================================
+   KORAK 54 - WIDE LISTENING HERO, CYAN TITLE, PROFILE
+   Add at END of src/style.css after Korak 53A.
+   ==================================================== */
+/* Both header sides visible over the artwork */
+.shell:not(.dm-session-fullscreen):has(.dm-listening) .main-shell > .top {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-listening) .main-shell > .top .top-left {
+  display: flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  pointer-events: auto;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-listening) .main-shell > .top .top-left > .menu { display: none !important; }
+.dm-top-profile {
+  display: flex; align-items: center; gap: 8px;
+  max-width: min(42vw, 235px); min-height: 49px;
+  padding: 5px 10px 5px 5px;
+  border: 1px solid rgba(57, 213, 255, .55); border-radius: 26px;
+  background: rgba(3, 26, 64, .76); color: #f2faff;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 0 14px rgba(0, 191, 255, .16); cursor: pointer;
+}
+.dm-top-profile img { width: 39px; height: 39px; flex: 0 0 39px; object-fit: contain; border-radius: 50%; background: #08345e; }
+.dm-top-profile-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.dm-top-profile-text strong { font-size: 13px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dm-top-profile-text small { color: #9deeff; font-size: 11px; font-weight: 800; }
+.dm-top-profile:focus-visible { outline: 2px solid #a4f6ff; outline-offset: 3px; }
+
+/* Extended, panoramic artwork; keep the rabbit at the right. */
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner {
+  min-height: clamp(390px, 41vw, 600px) !important;
+}
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-image {
+  object-fit: cover !important;
+  object-position: center 48% !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-copy {
+  width: min(48%, 660px) !important;
+  max-width: 660px !important;
+  padding-top: clamp(125px, 13vw, 190px) !important;
+  padding-left: clamp(20px, 3vw, 54px) !important;
+}
+.dm-listening .dm-listening-banner-copy .eyebrow { color: #60f0ff !important; letter-spacing: .12em; }
+.dm-listening .dm-listening-banner-copy h2 {
+  font-size: clamp(34px, 4.2vw, 64px) !important;
+  line-height: 1.03 !important;
+  font-weight: 900 !important;
+  color: #f5f9ff !important;
+  text-shadow: 0 3px 14px rgba(0, 9, 32, .55);
+}
+.dm-listening .dm-listening-banner-copy h2 span {
+  color: #35eaff !important;
+  text-shadow: 0 0 16px rgba(0, 206, 255, .24);
+}
+.dm-listening .dm-listening-banner-copy p { color: #c7dcf5 !important; font-size: clamp(14px, 1.5vw, 18px) !important; line-height: 1.5 !important; }
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen):has(.dm-listening) .main-shell > .top { padding: 8px 8px !important; gap: 5px !important; }
+  .dm-top-profile { max-width: 39vw; min-height: 38px; gap: 4px; padding: 3px 6px 3px 3px; }
+  .dm-top-profile img { width: 31px; height: 31px; flex-basis: 31px; }
+  .dm-top-profile-text strong { font-size: 11px; max-width: 68px; }
+  .dm-top-profile-text small { font-size: 10px; }
+  .dm-top-profile > svg { display: none; }
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner { min-height: 410px !important; }
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-image { object-position: 63% center !important; }
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-copy {
+    width: 73% !important; max-width: 73% !important;
+    padding: 125px 12px 20px !important;
+  }
+  .dm-listening .dm-listening-banner-copy h2 { font-size: clamp(27px, 7.2vw, 36px) !important; }
+  .dm-listening .dm-listening-banner-copy p { font-size: 13px !important; }
+}
