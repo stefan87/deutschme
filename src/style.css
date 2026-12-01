@@ -7549,3 +7549,33 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .dm-bottom-nav { transition: none !important; }
 }
+/* KORAK 52 - PREMIUM 3D BOTTOM NAV ICONS */
+.dm-bottom-nav .dm-nav-3d-icon {
+  display: block !important;
+  width: 38px !important;
+  height: 38px !important;
+  max-width: none !important;
+  flex-shrink: 0 !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+.dm-bottom-nav .dm-bottom-map {
+  margin-top: 0 !important;
+  align-self: stretch !important;
+}
+.dm-bottom-nav .dm-bottom-map img {
+  width: 42px !important;
+  height: 42px !important;
+  object-fit: contain !important;
+}
+@media (max-width: 600px) {
+  .dm-bottom-nav .dm-nav-3d-icon {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .dm-bottom-nav .dm-bottom-map img {
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
