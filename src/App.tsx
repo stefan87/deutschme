@@ -581,12 +581,34 @@ const levelCards = (
             >
               {sidebar ? <X size={22} /> : <Menu size={22} />}
             </button>
-            <span className="crumb">
-              Studio <ChevronRight size={15} />{" "}
-              {active
-                ? t("Vežba", "Übung")
-                : nav.find((x) => x[0] === page)?.[de ? 2 : 1]}
-            </span>
+            {page === "listen" && !active ? (
+  <button type="button" className="dm-top-profile" onClick={() => go("profile")}
+    aria-label={t("Otvori profil", "Profil öffnen")}>
+    <img
+      src={
+        (s.profile as Profile & { avatarUrl?: string; photoURL?: string }).avatarUrl ||
+        (s.profile as Profile & { avatarUrl?: string; photoURL?: string }).photoURL ||
+        `${import.meta.env.BASE_URL}deutschly-map-rabbit.png`
+      }
+      alt=""
+      onError={(event) => {
+        event.currentTarget.onerror = null;
+        event.currentTarget.src = `${import.meta.env.BASE_URL}deutschly-map-rabbit.png`;
+      }}
+    />
+    <span className="dm-top-profile-text">
+      <strong>{s.profile.name}</strong>
+      <small>{s.profile.start}</small>
+    </span>
+    <ChevronRight size={15} aria-hidden="true" />
+  </button>
+) : (
+  <span className="crumb">
+    Studio <ChevronRight size={15} />{" "}
+    {active ? t("Vežba", "Übung") : nav.find((x) => x[0] === page)?.[de ? 2 : 1]}
+  </span>
+)}
+
           </div>
           <div className="top-right">
             {cloud&&account&&<button className="secondary" type="button" onClick={()=>void cloud?.auth.signOut()}>Odjavi se</button>}
