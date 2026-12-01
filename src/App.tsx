@@ -1486,7 +1486,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
             </button>
             <button type="button" className={`dm-bottom-map ${page === "learn" ? "selected" : ""}`} onClick={() => go("learn")}
               aria-label={t("Mapa učenja", "Lernkarte")}>
-              <img src={`${import.meta.env.BASE_URL}deutschly-home-rabbit.png`} alt=""/>
+              <img src={`${import.meta.env.BASE_URL}deutschly-map-rabbit.png`} alt=""/>
               <span>{t("Mapa", "Karte")}</span>
             </button>
             <div className="dm-bottom-exercises">
