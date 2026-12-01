@@ -8069,3 +8069,58 @@ body {
     width: 40px !important; height: 40px !important; object-fit: contain !important;
   }
 }
+/* =====================================================
+   KORAK 56E - VOCABULARY = LISTENING
+   Isti fade i visina hero sekcije, naslovi kartica 14px.
+   Dodati na SAM KRAJ src/style.css, iza Koraka 56.
+   ===================================================== */
+
+/* Ujednacena pozadina i visina oba hero banera. */
+.shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) {
+  background: #03132f !important;
+}
+.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-integrated-hero,
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner {
+  min-height: clamp(390px, 41vw, 600px) !important;
+  height: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #03132f !important;
+}
+
+/* Isti fade donje ivice kao na Listening stranici. */
+.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-integrated-hero > img {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%) !important;
+}
+
+@media (max-width: 600px) {
+  /* Listening trenutno koristi 330px, pa isto postavljamo Vocabulary. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-integrated-hero,
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner {
+    min-height: 330px !important;
+    height: 330px !important;
+  }
+
+  .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-integrated-hero > img {
+    object-position: 63% center !important;
+  }
+
+  /* Samo naslovi Vocabulary kartica: 14px. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category strong {
+    font-size: 14px !important;
+    line-height: 1.15 !important;
+    font-weight: 800 !important;
+    overflow-wrap: anywhere;
+  }
+}
