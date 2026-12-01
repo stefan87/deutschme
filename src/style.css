@@ -7011,3 +7011,45 @@ body {
       !important;
   }
 }
+/* ==========================================
+   KORAK 45D - GOLDEN CORNER GLOW
+   ========================================== */
+
+.dm-grammar .dm-grammar-topic,
+.dm-vocab .dm-vocab-category,
+.dm-speak .dm-speak-topic,
+.dm-listening .dm-listening-topic {
+
+  background:
+    radial-gradient(
+      ellipse 115px 85px at 0% 0%,
+      rgba(255, 180, 65, 0.68) 0%,
+      rgba(255, 130, 50, 0.30) 38%,
+      transparent 100%
+    ),
+
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(0, 115, 255, 0.35),
+      transparent 60%
+    ),
+
+    linear-gradient(
+      135deg,
+      #25344f 0%,
+      #10264a 45%,
+      #041630 100%
+    ) !important;
+
+  border: 1px solid rgba(255, 175, 75, 0.7) !important;
+
+  box-shadow:
+    inset 2px 2px 8px rgba(255, 190, 95, 0.38),
+    inset 0 0 18px rgba(255, 145, 55, 0.12),
+    0 0 8px rgba(255, 160, 65, 0.35),
+    0 0 18px rgba(255, 140, 45, 0.15),
+    0 12px 24px rgba(0, 0, 0, 0.35)
+    !important;
+
+  border-radius: 18px;
+}
