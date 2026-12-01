@@ -7479,3 +7479,73 @@ body {
   .dm-bottom-map img { width: 30px; height: 30px; }
   .dm-bottom-popover { right: -50px; width: min(210px, 76vw); }
 }
+/* KORAK 51 - FIVE BUTTON NAV + EXPANDED MENU INSIDE THE GLASS BAR */
+.dm-bottom-nav {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  overflow: visible;
+  transition: padding-top .2s ease;
+}
+.dm-bottom-nav.dm-bottom-nav-open {
+  padding-top: 180px !important;
+}
+.dm-bottom-nav .dm-bottom-exercises {
+  position: relative;
+  min-width: 0;
+}
+.dm-bottom-nav .dm-bottom-exercises > button {
+  width: 100%;
+  height: 100%;
+}
+/* Menu is INSIDE nav's border, not floating above or outside it. */
+.dm-bottom-nav .dm-bottom-popover {
+  position: absolute !important;
+  box-sizing: border-box !important;
+  top: 8px !important;
+  left: 8px !important;
+  right: 8px !important;
+  bottom: auto !important;
+  width: auto !important;
+  height: 160px !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  padding: 8px !important;
+  border: 1px solid rgba(64, 215, 255, .24) !important;
+  border-radius: 14px !important;
+  background: rgba(9, 36, 75, .96) !important;
+  box-shadow: inset 0 0 14px rgba(0, 195, 255, .12) !important;
+  z-index: 1;
+}
+.dm-bottom-nav .dm-bottom-popover button {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  gap: 8px !important;
+  padding: 8px !important;
+  border: 1px solid rgba(66, 207, 255, .18) !important;
+  border-radius: 10px !important;
+  background: rgba(0, 165, 255, .10) !important;
+  color: #e5f8ff !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  white-space: normal !important;
+  text-align: center !important;
+}
+.dm-bottom-nav .dm-bottom-popover button:hover {
+  background: rgba(0, 194, 255, .22) !important;
+}
+@media (max-width: 600px) {
+  .dm-bottom-nav.dm-bottom-nav-open { padding-top: 168px !important; }
+  .dm-bottom-nav .dm-bottom-popover { height: 148px !important; gap: 6px !important; padding: 6px !important; }
+  .dm-bottom-nav .dm-bottom-popover button { font-size: 11px !important; gap: 5px !important; padding: 5px !important; }
+  .dm-bottom-nav .dm-bottom-popover button svg { flex-shrink: 0; width: 16px; height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-bottom-nav { transition: none !important; }
+}
