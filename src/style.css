@@ -7082,3 +7082,86 @@ body {
 
   flex-shrink: 0;
 }
+/* ==========================================
+   KORAK 46B - LISTENING CARD SIZE FIX
+   ========================================== */
+
+/* Same grid structure as Grammar */
+
+.dm-listening .dm-listening-topics {
+  display: grid !important;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+}
+
+/* Same card dimensions */
+
+.dm-listening .dm-listening-topic {
+  box-sizing: border-box !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 260px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  text-align: center !important;
+  gap: 12px !important;
+
+  padding: 24px !important;
+}
+
+/* Uniform 3D PNG icons */
+
+.dm-listening .dm-listening-topic-icon {
+  width: 88px !important;
+  height: 88px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  flex-shrink: 0 !important;
+}
+
+.dm-listening .dm-listening-topic-icon img {
+  display: block !important;
+
+  width: 88px !important;
+  height: 88px !important;
+
+  object-fit: contain !important;
+}
+
+/* Consistent title alignment */
+
+.dm-listening .dm-listening-topic strong {
+  text-align: center !important;
+  line-height: 1.3 !important;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .dm-listening .dm-listening-topics {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .dm-listening .dm-listening-topics {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .dm-listening .dm-listening-topic {
+    min-height: 220px !important;
+  }
+}
