@@ -8694,16 +8694,7 @@ body {
     height: 14px !important;
   }
 }
-/* KORAK 60C - MALO VECE IKONICE NA KARTICAMA (MOBILE) */
-/* Samo kategorije: Vocabulary i Listening. */
-@media (max-width: 600px) {
-  .dm-vocab .dm-vocab-category-icon,
-  .dm-vocab .dm-vocab-category-icon img,
-  .dm-listening .dm-listening-topic-icon,
-  .dm-listening .dm-listening-topic-icon img {
-    width: 60px !important;
-    height: 60px !important;
-    object-fit: contain !important;
+
     /* KORAK 60E - MOBILE CATEGORY ICON SIZE: SPECIFICITY FIX */
 /* REPLACE entire old KORAK 60C block with this block. */
 @media (max-width: 600px) {
