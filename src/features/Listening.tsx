@@ -35,7 +35,7 @@ export default function Listening({
       <div className="dm-listening-hero dm-listening-banner">
         <img
           className="dm-listening-banner-image"
-          src={`${import.meta.env.BASE_URL}deutschly-listening-banner.png`}
+          src={`${import.meta.env.BASE_URL}deutschly-listening-wide.png`}
           alt=""
           aria-hidden="true"
         />
