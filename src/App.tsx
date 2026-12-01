@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowRight,
   Award,
@@ -139,6 +140,7 @@ return Icon ? <Icon size={19} aria-hidden="true" /> : <GraduationCap size={18} /
 }
 export default function App() {
   const [s, setState] = useState<Study>(() => cloud?fresh():repository.load());
+  const [grammarTopicIndex, setGrammarTopicIndex] = useState<number | null>(null);
   const [account,setAccount]=useState<Account|null>(null);
   const [authReady,setAuthReady]=useState(!cloud);
   const [cloudError,setCloudError]=useState("");
@@ -228,6 +230,7 @@ export default function App() {
   }, [page, active, result, certificate, s.cursor?.index]);
   function go(p: Page) {
     setPage(p);
+    setGrammarTopicIndex(null);
     setSidebar(false);
     setActive(false);
     setResult(null);
@@ -1134,47 +1137,62 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                   </div>
                 </div>
                 <h2 className="dm-grammar-section-title">{t("Izaberi temu", "Thema auswählen")}</h2>
-                <div className="dm-grammar-topics">
-                  {curriculum.map((u, i) => (
-                    <details className="dm-grammar-topic" key={u.id}>
-                      <summary>
-<span className="dm-grammar-topic-icon" aria-hidden="true">
-  <img
-    src={`${import.meta.env.BASE_URL}icons/dm-icon-${[
-      "alphabet",
-      "greeting",
-      "numbers",
-      "countries",
-      "personal-data",
-      "family",
-      "verbs",
-      "calendar",
-      "food",
-      "sentences"
-    ][i] || "grammar"}.png`}
-    alt=""
-    loading="lazy"
-  />
-</span>
-                        <strong>{u.title[k]}</strong>
-                        <small>{u.lessons.length} {t("lekcija", "Lektionen")}</small>
-                        <span className="dm-grammar-chevron" aria-hidden="true">⌄</span>
-                      </summary>
-                      <div className="dm-grammar-topic-content">
-                        {u.lessons.map(x => (
-                          <section className="dm-grammar-rule" key={x.id}>
-                            <strong>{x.title[k]}</strong>
-                            <p>{x.intro?.[k]}</p>
-                            <p lang="de" className="dm-grammar-example">{x.example}</p>
-                          </section>
-                        ))}
-                        <div className="dm-grammar-drill">
-                          {renderObj(drills.find(x => x.id === `drill-${i}-grammar`)!)}
-                        </div>
-                      </div>
-                    </details>
-                  ))}
-                </div>
+             <div className="dm-grammar-topics">
+  {curriculum.map((u, i) => (
+    <button
+      type="button"
+      className="dm-grammar-topic dm-grammar-topic-launch"
+      key={u.id}
+      onClick={() => setGrammarTopicIndex(i)}
+    >
+      <span className="dm-grammar-topic-icon" aria-hidden="true">
+        <img
+          src={`${import.meta.env.BASE_URL}icons/dm-icon-${[
+            "alphabet", "greeting", "numbers", "countries", "personal-data",
+            "family", "verbs", "calendar", "food", "sentences"
+          ][i] || "grammar"}.png`}
+          alt=""
+          loading="lazy"
+        />
+      </span>
+      <strong>{u.title[k]}</strong>
+    </button>
+  ))}
+</div>
+{grammarTopicIndex !== null && curriculum[grammarTopicIndex] &&
+  createPortal(
+    <section className="dm-grammar-fullscreen" role="dialog" aria-modal="true" aria-label={curriculum[grammarTopicIndex].title[k]}>
+      <div className="dm-grammar-fullscreen-inner">
+        <header className="dm-grammar-fullscreen-head">
+          <button
+            type="button"
+            className="dm-grammar-fullscreen-close"
+            aria-label={t("Nazad na teme", "Zurück zu den Themen")}
+            onClick={() => setGrammarTopicIndex(null)}
+          >
+            <X size={22} />
+          </button>
+          <h2>{curriculum[grammarTopicIndex].title[k]}</h2>
+        </header>
+        <div className="dm-grammar-fullscreen-rules">
+          {curriculum[grammarTopicIndex].lessons.map(x => (
+            <section className="dm-grammar-rule" key={x.id}>
+              <strong>{x.title[k]}</strong>
+              <p>{x.intro?.[k]}</p>
+              <p lang="de" className="dm-grammar-example">{x.example}</p>
+            </section>
+          ))}
+          <div className="dm-grammar-drill">
+            {renderObj(drills.find(x => x.id === `drill-${grammarTopicIndex}-grammar`)!)}
+          </div>
+        </div>
+      </div>
+    </section>,
+    document.body
+  )
+}
+
+
                 <p className="dm-grammar-note">💡 {t("Klikni na temu da otvoriš pravila i vežbu.", "Klicke auf ein Thema, um Regeln und Übungen zu öffnen.")}</p>
               </section>
             </>
