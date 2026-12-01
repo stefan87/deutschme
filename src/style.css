@@ -7165,3 +7165,45 @@ body {
     min-height: 220px !important;
   }
 }
+/* =====================================================
+   KORAK 46C - LISTENING MOBILE GRID (2 KARTICE U REDU)
+   Dodati na SAM KRAJ src/style.css, ispod Koraka 46B.
+   ===================================================== */
+
+@media (max-width: 600px) {
+  .dm-listening .dm-listening-topics {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .dm-listening .dm-listening-topic {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 190px !important;
+    padding: 22px 10px 16px !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  .dm-listening .dm-listening-topic-icon {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  .dm-listening .dm-listening-topic-icon img {
+    width: 64px !important;
+    height: 64px !important;
+    object-fit: contain !important;
+  }
+
+  .dm-listening .dm-listening-topic strong {
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .dm-listening .dm-listening-topic small {
+    font-size: 12px !important;
+  }
+}
