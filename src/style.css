@@ -8298,3 +8298,57 @@ body {
   }
   /* Ne menjamo boje, senke, ikonice ni font kartica. */
 }
+/* =====================================================
+   KORAK 56H - FIKSNA POZICIJA VOCABULARY KARTICA
+   Listening ostaje nepromenjen.
+   Dodati na kraj src/style.css, iza Koraka 56G.
+   ===================================================== */
+@media (max-width: 600px) {
+  /* Vocabulary hero zauzima tacno isti vertikalni prostor kao Listening. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero {
+    box-sizing: border-box !important;
+    height: 330px !important;
+    min-height: 330px !important;
+    max-height: 330px !important;
+    overflow: hidden !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Hero tekst i dugme ne smeju da povecaju visinu banera. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-integrated-hero > .dm-vocab-hero-copy {
+    position: absolute !important;
+    z-index: 2 !important;
+    top: 116px !important;
+    left: 12px !important;
+    width: 73% !important;
+    max-width: 73% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Kompaktnije dugme, i dalje unutar banera. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-hero-copy .dm-vocab-start {
+    position: static !important;
+    margin-top: 6px !important;
+    padding: 7px 10px !important;
+    min-height: 34px !important;
+    font-size: 11px !important;
+  }
+
+  /* Nema dodatnog razmaka izmedju hero, naslova i kategorija. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) {
+    display: grid !important;
+    row-gap: 8px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-section-title {
+    margin-top: -8px !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-categories {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
