@@ -7794,3 +7794,34 @@ body {
     height: 330px !important;
   }
 }
+/* =====================================================
+   KORAK 55B - LISTENING: 3 KARTICE U REDU NA TELEFONU
+   Samo raspored, bez menjanja boja, senki i dizajna.
+   Dodati na SAM KRAJ src/style.css.
+   ===================================================== */
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topics {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px 5px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic strong {
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic small {
+    font-size: 10px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic-icon,
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic-icon img {
+    width: 48px !important;
+    height: 48px !important;
+  }
+}
