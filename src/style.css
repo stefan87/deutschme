@@ -8548,3 +8548,23 @@ body {
     transparent 100%
   ) !important;
 }
+/* KORAK 58B - IDENTICAN FADE: VOCABULARY = LISTENING */
+/* Dodati na kraj src/style.css, umesto Koraka 58A. */
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero {
+    height: 330px !important;
+    min-height: 330px !important;
+    max-height: 330px !important;
+  }
+}
+.shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero > img {
+  object-fit: cover !important;
+  object-position: center 48% !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%) !important;
+}
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero > img {
+    object-position: 63% center !important;
+  }
+}
