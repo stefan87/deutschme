@@ -7879,30 +7879,27 @@ body {
     overflow-wrap: anywhere;
   }
 }
-/* =====================================================
-   KORAK 55E - BOLJE UKLOPLJEN ZEC U PROFILU
-   Dodaj na kraj src/style.css.
-   Menja samo avatar u gornjem profilnom dugmetu.
-   ===================================================== */
+/* KORAK 55F - RABBIT EARS VISIBLE */
 .dm-top-profile {
-  overflow: hidden;
+  overflow: visible !important;
 }
 .dm-top-profile img {
   display: block !important;
   width: 44px !important;
   height: 44px !important;
   flex: 0 0 44px !important;
-  box-sizing: border-box !important;
-  border-radius: 50% !important;
   object-fit: contain !important;
-  object-position: center 42% !important;
-  background: #08345e !important;
+  object-position: center center !important;
+  border-radius: 0 !important;
+  background: transparent !important;
   padding: 0 !important;
+  transform: scale(.85);
+  transform-origin: center center;
 }
 @media (max-width: 600px) {
   .dm-top-profile img {
-    width: 36px !important;
-    height: 36px !important;
-    flex-basis: 36px !important;
+    width: 38px !important;
+    height: 38px !important;
+    flex-basis: 38px !important;
   }
 }
