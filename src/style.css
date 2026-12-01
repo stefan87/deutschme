@@ -8408,3 +8408,68 @@ body {
     gap: 8px !important;
   }
 }
+/* =====================================================
+   KORAK 57 - JEDINSTVENI NASLOVI IZNAD KARTICA
+   Vocabulary / Listening / Grammar / Speaking
+   Dodati na KRAJ src/style.css.
+   Ne menja kartice, boje kartica ili pozicije hero banera.
+   ===================================================== */
+
+/* Jedinstvena tipografija naslova sekcija. */
+.dm-vocab .dm-vocab-section-title h2,
+.dm-listening .dm-listening-heading h2,
+.dm-grammar .dm-grammar-heading h2,
+.dm-speak .dm-speak-heading h2 {
+  margin: 0 !important;
+  font-size: 22px !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: #f5f9ff !important;
+}
+
+/* Jedinstven cyan stil desnog tekstualnog linka/dugmeta. */
+.dm-vocab .dm-vocab-section-title button,
+.dm-vocab .dm-vocab-section-title a,
+.dm-listening .dm-listening-heading button,
+.dm-listening .dm-listening-heading a,
+.dm-grammar .dm-grammar-heading button,
+.dm-grammar .dm-grammar-heading a,
+.dm-speak .dm-speak-heading button,
+.dm-speak .dm-speak-heading a {
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  color: #39e5ff !important;
+  text-decoration: none !important;
+}
+
+/* Zadrzi postojeci raspored naslova i linka u istom redu. */
+.dm-vocab .dm-vocab-section-title,
+.dm-listening .dm-listening-heading,
+.dm-grammar .dm-grammar-heading,
+.dm-speak .dm-speak-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+
+@media (max-width: 600px) {
+  .dm-vocab .dm-vocab-section-title h2,
+  .dm-listening .dm-listening-heading h2,
+  .dm-grammar .dm-grammar-heading h2,
+  .dm-speak .dm-speak-heading h2 {
+    font-size: 20px !important;
+  }
+  .dm-vocab .dm-vocab-section-title button,
+  .dm-vocab .dm-vocab-section-title a,
+  .dm-listening .dm-listening-heading button,
+  .dm-listening .dm-listening-heading a,
+  .dm-grammar .dm-grammar-heading button,
+  .dm-grammar .dm-grammar-heading a,
+  .dm-speak .dm-speak-heading button,
+  .dm-speak .dm-speak-heading a {
+    font-size: 13px !important;
+  }
+}
