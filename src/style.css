@@ -6484,4 +6484,106 @@ body > .dm-vocab .dm-vocab-quiz > .dm-vocab-next {
   .dm-vocab .dm-vocab-category > strong,
   .dm-speak .dm-speak-topic > strong { font-size: 13px !important; }
 }
+/* 42: kartice Gramatike su dugmad, bez strelica */
+.dm-grammar .dm-grammar-topic-launch {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  cursor: pointer;
+  font: inherit;
+  text-align: center !important;
+}
+.dm-grammar .dm-grammar-topic-launch .dm-grammar-topic-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 76px !important;
+  width: 76px !important;
+  height: 76px !important;
+  margin: 0 auto !important;
+}
+.dm-grammar .dm-grammar-topic-launch .dm-grammar-topic-icon img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+.dm-grammar .dm-grammar-topic-launch > strong {
+  display: block !important;
+  width: 100% !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+}
+.dm-grammar .dm-grammar-topic-launch:focus-visible {
+  outline: 2px solid #a2f7ff;
+  outline-offset: 3px;
+}
+/* Fullscreen prikaz pravila, bez menija i dodatnog boxa */
+.dm-grammar-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  box-sizing: border-box;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 16px calc(30px + env(safe-area-inset-bottom,0px));
+  color: #f6fbff;
+  background: linear-gradient(150deg,#0b3563,#071e3e 35%,#06172f 75%,#112343);
+}
+.dm-grammar-fullscreen-inner {
+  width: min(100%, 680px);
+  margin: 0 auto;
+}
+.dm-grammar-fullscreen-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+}
+.dm-grammar-fullscreen-head h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(18px,4vw,25px);
+}
+.dm-grammar-fullscreen-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #39dcff;
+  border-radius: 50%;
+  background: #082d48;
+  color: #fff;
+  cursor: pointer;
+}
+.dm-grammar-fullscreen-close:focus-visible {
+  outline: 2px solid #ffcc57;
+  outline-offset: 3px;
+}
+.dm-grammar-fullscreen-rules {
+  display: grid;
+  gap: 14px;
+}
+.dm-grammar-fullscreen .dm-grammar-rule {
+  border: 1px solid #2475aa;
+  border-radius: 18px;
+  padding: 16px;
+  background: linear-gradient(145deg,#0b3156,#071d39);
+  color: #f6fbff;
+}
+.dm-grammar-fullscreen .dm-grammar-rule strong { color: #fff; }
+.dm-grammar-fullscreen .dm-grammar-example { color: #bcefff; }
+.dm-grammar-fullscreen .dm-grammar-drill { margin-top: 8px; }
+@media (max-width:740px) {
+  .dm-grammar-fullscreen { padding: 12px 14px 30px; }
+  .dm-grammar .dm-grammar-topic-launch { height: 174px !important; }
+}
 
