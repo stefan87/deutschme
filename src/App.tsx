@@ -153,6 +153,7 @@ export default function App() {
     () => repository.load().profile?.start || "A1.1",
   );
   const [sidebar, setSidebar] = useState(false);
+  const [exerciseMenu, setExerciseMenu] = useState(false);
   const [basicsUnitId, setBasicsUnitId] = useState<string | null>(null);
   const [active, setActive] = useState(false);
   const [intro, setIntro] = useState(false);
@@ -232,6 +233,7 @@ export default function App() {
     setPage(p);
     setGrammarTopicIndex(null);
     setSidebar(false);
+    setExerciseMenu(false);
     setActive(false);
     setResult(null);
     showCertificate(false);
@@ -646,7 +648,7 @@ const levelCards = (
 
           {active && current && s.cursor ? (
           <div className="session">
-    {!current.id.endsWith("-listen") && sessionHeader}
+      {sessionHeader}
               {intro && current.intro ? (
                 <article className="card exercise">
                   <span className="eyebrow">
@@ -1474,23 +1476,41 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
           )}
         </main>
       </div>
-      {!active && (
-        <nav className="mobile-bottom-nav" aria-label={t("Mobilna navigacija", "Mobile Navigation")}>
- {nav.filter(([id]) => ["learn", "vocab", "progress", "profile"].includes(id))
-            .map(([id, sr, deLabel, Icon]) => (
-              <button
-                key={id}
-                type="button"
-                className={`mobile-bottom-item ${page === id ? "selected" : ""}`}
-                aria-current={page === id ? "page" : undefined}
-                onClick={() => go(id)}
-              >
-                <Icon size={21} aria-hidden="true" />
-                <span>{t(sr, deLabel)}</span>
+     {!active && grammarTopicIndex === null && basicsUnitId === null && (
+          <nav className="dm-bottom-nav" aria-label={t("Glavna navigacija", "Hauptnavigation")}>
+            <button type="button" className={page === "vocab" ? "selected" : ""} onClick={() => go("vocab")}>
+              <Layers3 size={21} aria-hidden="true"/><span>{t("Vokabular", "Wortschatz")}</span>
+            </button>
+            <button type="button" className={page === "grammar" ? "selected" : ""} onClick={() => go("grammar")}>
+              <BookOpen size={21} aria-hidden="true"/><span>{t("Gramatika", "Grammatik")}</span>
+            </button>
+            <button type="button" className={`dm-bottom-map ${page === "learn" ? "selected" : ""}`} onClick={() => go("learn")}
+              aria-label={t("Mapa učenja", "Lernkarte")}>
+              <img src={`${import.meta.env.BASE_URL}deutschly-home-rabbit.png`} alt=""/>
+              <span>{t("Mapa", "Karte")}</span>
+            </button>
+            <div className="dm-bottom-exercises">
+              {exerciseMenu && (
+                <div className="dm-bottom-popover" id="dm-exercise-menu">
+                  <button type="button" onClick={() => go("speak")}><Mic size={18}/>{t("Govor", "Sprechen")}</button>
+                  <button type="button" onClick={() => go("listen")}><Headphones size={18}/>{t("Slušanje", "Hören")}</button>
+                  <button type="button" onClick={() => go("germany")}><Map size={18}/>German in Germany</button>
+                </div>
+              )}
+              <button type="button" aria-expanded={exerciseMenu} aria-controls="dm-exercise-menu"
+                className={["speak", "listen", "germany"].includes(page) ? "selected" : ""}
+                onClick={() => setExerciseMenu(v => !v)}>
+                <GraduationCap size={21} aria-hidden="true"/><span>{t("Vežbe", "Übungen")}</span>
               </button>
-            ))}
-        </nav>
-      )}
+            </div>
+            <button type="button" className={page === "progress" ? "selected" : ""} onClick={() => go("progress")}>
+              <TrendingUp size={21} aria-hidden="true"/><span>{t("Napredak", "Fortschritt")}</span>
+            </button>
+            <button type="button" className={page === "profile" ? "selected" : ""} onClick={() => go("profile")}>
+              <CircleUserRound size={21} aria-hidden="true"/><span>{t("Podešavanja", "Einstellungen")}</span>
+            </button>
+          </nav>
+        )}
     </div>
   );
 }
