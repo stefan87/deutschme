@@ -7284,3 +7284,198 @@ body {
     padding: 18px 12px !important;
   }
 }
+/* =====================================================
+   KORAK 49 - GLOBAL APP LAYOUT + SEAMLESS HERO
+   Add at END of src/style.css.
+   ===================================================== */
+/* True full-width app shell, no sidebar column or 1250px cap. */
+.shell:not(.dm-session-fullscreen) {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  background: #03132f !important;
+}
+.shell:not(.dm-session-fullscreen) > .sidebar { display: none !important; }
+.shell:not(.dm-session-fullscreen) > .main-shell {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+}
+.shell:not(.dm-session-fullscreen) .top .menu { display: none !important; }
+.shell:not(.dm-session-fullscreen) > .main-shell > .main {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 0 calc(125px + env(safe-area-inset-bottom, 0px)) !important;
+  background: #03132f !important;
+}
+/* Main content pages use nearly full width without empty teal gutters. */
+.shell:not(.dm-session-fullscreen) .dm-listening,
+.shell:not(.dm-session-fullscreen) .dm-grammar,
+.shell:not(.dm-session-fullscreen) .dm-vocab,
+.shell:not(.dm-session-fullscreen) .dm-speak,
+.shell:not(.dm-session-fullscreen) .dm-germany,
+.shell:not(.dm-session-fullscreen) .dm-profile-page {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding-inline: clamp(12px, 3vw, 44px);
+}
+/* Listening: the image blends with the exact same page navy. */
+.shell:not(.dm-session-fullscreen) .dm-listening {
+  display: grid !important;
+  gap: 16px !important;
+  background: #03132f !important;
+}
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: calc(100% + 2 * clamp(12px, 3vw, 44px)) !important;
+  margin-inline: calc(-1 * clamp(12px, 3vw, 44px)) !important;
+  min-height: clamp(340px, 39vw, 550px) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #03132f !important;
+}
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-image {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center 48% !important;
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 75%, transparent 100%) !important;
+}
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-fade { display: none !important; }
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-copy {
+  position: relative !important;
+  z-index: 2 !important;
+  box-sizing: border-box !important;
+  width: min(52%, 580px) !important;
+  max-width: 580px !important;
+  padding: clamp(22px, 5vw, 76px) !important;
+  background: transparent !important;
+  text-shadow: 0 2px 8px rgba(0, 9, 28, .75);
+}
+/* Match category grid density to the reference, without touching card click behavior. */
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topics {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic {
+  min-height: 174px !important;
+  padding: 14px !important;
+  gap: 8px !important;
+}
+/* Bottom glass navigation on both desktop and mobile. */
+.dm-bottom-nav {
+  position: fixed;
+  z-index: 9000;
+  left: 50%;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 3px;
+  box-sizing: border-box;
+  width: min(780px, calc(100% - 20px));
+  padding: 8px;
+  min-height: 74px;
+  border: 1px solid rgba(64, 215, 255, .55);
+  border-radius: 22px;
+  background: rgba(3, 20, 52, .94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 0 24px rgba(0, 174, 255, .28), 0 10px 30px rgba(0, 0, 0, .55);
+}
+.dm-bottom-nav button {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 54px;
+  padding: 5px 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #d7eaff;
+  cursor: pointer;
+}
+.dm-bottom-nav button > span { font-size: 11px; font-weight: 800; white-space: nowrap; }
+.dm-bottom-nav button.selected { background: rgba(0, 191, 255, .16); color: #72f1ff; }
+.dm-bottom-nav button:focus-visible { outline: 2px solid #8df7ff; outline-offset: 2px; }
+.dm-bottom-nav .dm-bottom-map {
+  margin-top: -19px;
+  border: 1px solid #3edbff;
+  background: linear-gradient(#0e4f83, #092347);
+  box-shadow: 0 0 16px rgba(0, 209, 255, .35);
+}
+.dm-bottom-map img { display: block; width: 36px; height: 36px; object-fit: contain; }
+.dm-bottom-exercises { position: relative; min-width: 0; }
+.dm-bottom-exercises > button { width: 100%; height: 100%; }
+.dm-bottom-popover {
+  position: absolute;
+  right: -70px;
+  bottom: calc(100% + 16px);
+  width: 210px;
+  padding: 8px;
+  border: 1px solid #2bbce6;
+  border-radius: 16px;
+  background: #061a3bf7;
+  box-shadow: 0 0 22px #00c8ff55;
+}
+.dm-bottom-nav .dm-bottom-popover button {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  font-size: 13px;
+}
+.dm-bottom-nav .dm-bottom-popover button:hover { background: #0b4a76; }
+.shell.dm-session-fullscreen .dm-bottom-nav { display: none !important; }
+.mobile-bottom-nav { display: none !important; }
+@media (max-width: 740px) {
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner {
+    min-height: 340px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-image {
+    object-position: 63% center !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-copy {
+    width: 74% !important;
+    max-width: 74% !important;
+    padding: 18px 12px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic {
+    min-height: 174px !important;
+    padding: 10px !important;
+  }
+  .dm-bottom-nav { width: calc(100% - 10px); padding: 5px 2px; gap: 0; min-height: 66px; }
+  .dm-bottom-nav button > span { font-size: clamp(8px, 2.2vw, 10px); }
+  .dm-bottom-map img { width: 30px; height: 30px; }
+  .dm-bottom-popover { right: -50px; width: min(210px, 76vw); }
+}
