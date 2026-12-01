@@ -8730,4 +8730,62 @@ body {
     object-fit: contain !important;
   }
 }
+/* =====================================================
+   KORAK 61 - VOCABULARY HEADER = LISTENING HEADER
+   Samo profil levo i Odjavi se desno na Vocabulary home.
+   Ne menja Listening, kartice, hero ni navigaciju.
+   ===================================================== */
+
+/* Levi profil: ista visina kao na Listening stranici. */
+.shell:not(.dm-session-fullscreen):has(.dm-vocab-integrated-hero) .dm-top-profile {
+  box-sizing: border-box !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  padding: 4px 9px 4px 5px !important;
+}
+
+/* Zec u profilnom dugmetu: isti prikaz i velicina. */
+.shell:not(.dm-session-fullscreen):has(.dm-vocab-integrated-hero) .dm-top-profile img {
+  display: block !important;
+  width: 36px !important;
+  height: 36px !important;
+  flex: 0 0 36px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  transform: scale(.82) !important;
+}
+
+/* Odjava: ista velicina kao na Listening stranici. */
+.shell:not(.dm-session-fullscreen):has(.dm-vocab-integrated-hero)
+.main-shell > .top .top-right > .secondary {
+  box-sizing: border-box !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  padding: 8px 15px !important;
+  font-size: 13px !important;
+  border-radius: 24px !important;
+}
+
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen):has(.dm-vocab-integrated-hero) .dm-top-profile {
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 3px 8px 3px 4px !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-vocab-integrated-hero) .dm-top-profile img {
+    width: 33px !important;
+    height: 33px !important;
+    flex-basis: 33px !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-vocab-integrated-hero)
+  .main-shell > .top .top-right > .secondary {
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 7px 12px !important;
+    font-size: 12px !important;
+  }
+}
 
