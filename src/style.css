@@ -7825,3 +7825,47 @@ body {
     height: 48px !important;
   }
 }
+/* =====================================================
+   KORAK 55C - LISTENING: KVADRATNE KARTICE + BEZ BROJA ZADATAKA
+   Dodati na SAM KRAJ src/style.css, posle Koraka 55B.
+   Ne menja neon boje, senke, ikonice ni logiku.
+   ===================================================== */
+
+/* Sakrij samo broj zadataka u Listening karticama. */
+.dm-listening .dm-listening-topic > small {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  /* Ostaju 3 kartice u redu. */
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topics {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  /* Sirina i visina su jednake: prave kocke. */
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 9px 5px !important;
+    gap: 5px !important;
+  }
+
+  /* Da naslov stane i na uze telefone. */
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic strong {
+    font-size: 10px !important;
+    line-height: 1.18 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic-icon,
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic-icon img {
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
