@@ -8704,5 +8704,41 @@ body {
     width: 60px !important;
     height: 60px !important;
     object-fit: contain !important;
+    /* KORAK 60E - MOBILE CATEGORY ICON SIZE: SPECIFICITY FIX */
+/* REPLACE entire old KORAK 60C block with this block. */
+@media (max-width: 600px) {
+  /* Vocabulary: override stronger home-page selectors and fixed flex basis. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero)
+  .dm-vocab-category > .dm-vocab-category-icon,
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero)
+  .dm-vocab-category > .dm-vocab-category-icon > img {
+    box-sizing: border-box !important;
+    flex: 0 0 60px !important;
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px !important;
+    min-height: 60px !important;
+    max-width: 60px !important;
+    max-height: 60px !important;
+    object-fit: contain !important;
+  }
+
+  /* Listening: override .shell-specific 40px rule from KORAK 55C. */
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic
+  .dm-listening-topic-icon,
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic
+  .dm-listening-topic-icon img {
+    box-sizing: border-box !important;
+    flex: 0 0 60px !important;
+    width: 60px !important;
+    height: 60px !important;
+    min-width: 60px !important;
+    min-height: 60px !important;
+    max-width: 60px !important;
+    max-height: 60px !important;
+    object-fit: contain !important;
+  }
+}
+
   }
 }
