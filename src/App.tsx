@@ -581,7 +581,7 @@ const levelCards = (
             >
               {sidebar ? <X size={22} /> : <Menu size={22} />}
             </button>
-            {page === "listen" || page === "vocab") && !active ? 
+            ({page === "listen" || page === "vocab") && !active ? 
               (
   <button type="button" className="dm-top-profile" onClick={() => go("profile")}
     aria-label={t("Otvori profil", "Profil öffnen")}>
