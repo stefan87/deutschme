@@ -8473,3 +8473,55 @@ body {
     font-size: 13px !important;
   }
 }
+/* =====================================================
+   KORAK 58 - DEUTSCHLY BLUE NEON CATEGORY CARDS
+   Samo izgled: bez narandzastog neona, isti raspored.
+   Zalepiti na kraj src/style.css.
+   ===================================================== */
+
+/* Premium plavi sjaj za kategorije na glavnim stranicama. */
+.dm-vocab .dm-vocab-category,
+.dm-listening .dm-listening-topic,
+.dm-grammar .dm-grammar-topic,
+.dm-speak .dm-speak-topic {
+  --dm-card-accent: #23bfff !important;
+  --dm-card-glow: #23bfff !important;
+  border: 1px solid rgba(57, 195, 255, .8) !important;
+  background:
+    radial-gradient(ellipse 75% 65% at 0% 0%, rgba(39, 173, 255, .36), transparent 85%),
+    radial-gradient(ellipse 55% 60% at 100% 100%, rgba(0, 91, 234, .24), transparent 90%),
+    linear-gradient(135deg, #153d72 0%, #08244d 52%, #051633 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(174, 236, 255, .42),
+    inset 0 0 16px rgba(27, 136, 255, .18),
+    0 0 9px rgba(0, 183, 255, .45),
+    0 0 20px rgba(0, 127, 255, .19),
+    0 10px 20px rgba(0, 8, 28, .32) !important;
+}
+
+/* Mekan cyan odsjaj po gornjoj ivici, bez dodatnih elemenata. */
+.dm-vocab .dm-vocab-category:hover,
+.dm-listening .dm-listening-topic:hover,
+.dm-grammar .dm-grammar-topic:hover,
+.dm-speak .dm-speak-topic:hover {
+  border-color: #83e8ff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(206, 247, 255, .6),
+    inset 0 0 18px rgba(29, 156, 255, .22),
+    0 0 14px rgba(0, 196, 255, .62),
+    0 0 26px rgba(0, 116, 255, .28),
+    0 10px 20px rgba(0, 8, 28, .32) !important;
+}
+
+/* Postojeci arrow, gde postoji, postaje plavo svetlece dugme. */
+.dm-listening .dm-listening-topic-arrow,
+.dm-grammar .dm-grammar-topic-arrow,
+.dm-speak .dm-speak-topic-arrow,
+.dm-vocab .dm-vocab-category-arrow {
+  color: #f2fcff !important;
+  background: linear-gradient(145deg, #147bdb, #06418e) !important;
+  border: 1px solid rgba(100, 218, 255, .7) !important;
+  box-shadow: 0 0 9px rgba(0, 160, 255, .38) !important;
+}
+
+/* Nema izmena grid-a, dimenzija, fontova, ikonica i hero banera. */
