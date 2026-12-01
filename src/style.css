@@ -7873,7 +7873,7 @@ body {
 /* Dodaj na kraj src/style.css, posle Koraka 55C. */
 @media (max-width: 600px) {
   .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic strong {
-    font-size: 12px !important;
+    font-size: 14px !important;
     line-height: 1.2 !important;
     font-weight: 800 !important;
     overflow-wrap: anywhere;
