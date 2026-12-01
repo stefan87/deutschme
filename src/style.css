@@ -8352,3 +8352,59 @@ body {
     gap: 8px !important;
   }
 }
+/* ========================================================
+   KORAK 56I - VOCABULARY: PRVI RED NA ISTOJ VISINI KAO LISTENING
+   Zamena za stare blokove 56G i 56H. Samo mobilni home.
+   ======================================================== */
+@media (max-width: 600px) {
+  /* Jednaka visina hero kontejnera. Listening se NE menja. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero {
+    box-sizing: border-box !important;
+    height: 330px !important;
+    min-height: 330px !important;
+    max-height: 330px !important;
+    margin-bottom: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Tekst i dugme ostaju UNUTAR hero, ne uticu na grid redove. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) .dm-vocab-hero-copy {
+    position: absolute !important;
+    top: 116px !important;
+    left: 12px !important;
+    width: 73% !important;
+    max-width: 73% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Isti razmak hero -> naslov -> kartice kao Listening. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) {
+    display: grid !important;
+    row-gap: 8px !important;
+  }
+
+  /* KLJUCNA ISPRAVKA: Listening heading sadrzi dugme visine ~45px.
+     Vocabulary heading ranije nije imao rezervisanu tu visinu. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-section-title {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    min-height: 45px !important;
+    height: 45px !important;
+    margin: -8px 0 0 !important;
+    padding: 0 !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-section-title h2 {
+    margin: 0 !important;
+    font-size: 1.25rem !important;
+    line-height: 1.22 !important;
+  }
+
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-categories {
+    margin: 0 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
