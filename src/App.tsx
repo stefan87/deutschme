@@ -1477,39 +1477,51 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
         </main>
       </div>
      {!active && grammarTopicIndex === null && basicsUnitId === null && (
-          <nav className="dm-bottom-nav" aria-label={t("Glavna navigacija", "Hauptnavigation")}>
-            <button type="button" className={page === "vocab" ? "selected" : ""} onClick={() => go("vocab")}>
-              <Layers3 size={21} aria-hidden="true"/><span>{t("Vokabular", "Wortschatz")}</span>
-            </button>
-            <button type="button" className={page === "grammar" ? "selected" : ""} onClick={() => go("grammar")}>
-              <BookOpen size={21} aria-hidden="true"/><span>{t("Gramatika", "Grammatik")}</span>
-            </button>
-            <button type="button" className={`dm-bottom-map ${page === "learn" ? "selected" : ""}`} onClick={() => go("learn")}
-              aria-label={t("Mapa učenja", "Lernkarte")}>
-              <img src={`${import.meta.env.BASE_URL}deutschly-map-rabbit.png`} alt=""/>
-              <span>{t("Mapa", "Karte")}</span>
-            </button>
-            <div className="dm-bottom-exercises">
-              {exerciseMenu && (
-                <div className="dm-bottom-popover" id="dm-exercise-menu">
-                  <button type="button" onClick={() => go("speak")}><Mic size={18}/>{t("Govor", "Sprechen")}</button>
-                  <button type="button" onClick={() => go("listen")}><Headphones size={18}/>{t("Slušanje", "Hören")}</button>
-                  <button type="button" onClick={() => go("germany")}><Map size={18}/>German in Germany</button>
-                </div>
-              )}
-              <button type="button" aria-expanded={exerciseMenu} aria-controls="dm-exercise-menu"
-                className={["speak", "listen", "germany"].includes(page) ? "selected" : ""}
-                onClick={() => setExerciseMenu(v => !v)}>
-                <GraduationCap size={21} aria-hidden="true"/><span>{t("Vežbe", "Übungen")}</span>
-              </button>
-            </div>
-            <button type="button" className={page === "progress" ? "selected" : ""} onClick={() => go("progress")}>
-              <TrendingUp size={21} aria-hidden="true"/><span>{t("Napredak", "Fortschritt")}</span>
-            </button>
-            <button type="button" className={page === "profile" ? "selected" : ""} onClick={() => go("profile")}>
-              <CircleUserRound size={21} aria-hidden="true"/><span>{t("Podešavanja", "Einstellungen")}</span>
-            </button>
-          </nav>
+          <nav className={`dm-bottom-nav ${exerciseMenu ? "dm-bottom-nav-open" : ""}`} aria-label={t("Glavna navigacija", "Hauptnavigation")}>
+  <button type="button" className={page === "vocab" ? "selected" : ""} onClick={() => go("vocab")}>
+    <Layers3 size={21} aria-hidden="true" /><span>{t("Vokabular", "Wortschatz")}</span>
+  </button>
+
+  <div className="dm-bottom-exercises">
+    <button type="button" aria-expanded={exerciseMenu} aria-controls="dm-exercise-menu"
+      className={["grammar", "speak", "listen", "germany"].includes(page) ? "selected" : ""}
+      onClick={() => setExerciseMenu(v => !v)}>
+      <GraduationCap size={21} aria-hidden="true" /><span>{t("Vežbe", "Übungen")}</span>
+    </button>
+  </div>
+
+  <button type="button" className={`dm-bottom-map ${page === "learn" ? "selected" : ""}`}
+    onClick={() => go("learn")} aria-label={t("Mapa učenja", "Lernkarte")}>
+    <img src={`${import.meta.env.BASE_URL}deutschly-map-rabbit.png?v=2`} alt="" />
+    <span>{t("Mapa", "Karte")}</span>
+  </button>
+
+  <button type="button" className={page === "progress" ? "selected" : ""} onClick={() => go("progress")}>
+    <TrendingUp size={21} aria-hidden="true" /><span>{t("Napredak", "Fortschritt")}</span>
+  </button>
+
+  <button type="button" className={page === "profile" ? "selected" : ""} onClick={() => go("profile")}>
+    <CircleUserRound size={21} aria-hidden="true" /><span>{t("Podešavanja", "Einstellungen")}</span>
+  </button>
+
+  {exerciseMenu && (
+    <div className="dm-bottom-popover" id="dm-exercise-menu">
+      <button type="button" onClick={() => { setExerciseMenu(false); go("grammar"); }}>
+        <BookOpen size={19} aria-hidden="true" />{t("Gramatika", "Grammatik")}
+      </button>
+      <button type="button" onClick={() => { setExerciseMenu(false); go("speak"); }}>
+        <Mic size={19} aria-hidden="true" />{t("Govor", "Sprechen")}
+      </button>
+      <button type="button" onClick={() => { setExerciseMenu(false); go("listen"); }}>
+        <Headphones size={19} aria-hidden="true" />{t("Slušanje", "Hören")}
+      </button>
+      <button type="button" onClick={() => { setExerciseMenu(false); go("germany"); }}>
+        <Map size={19} aria-hidden="true" />German in Germany
+      </button>
+    </div>
+  )}
+</nav>
+
         )}
     </div>
   );
