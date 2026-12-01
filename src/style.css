@@ -6913,3 +6913,101 @@ body {
     transition: none !important;
   }
 }
+/* =====================================================
+   KORAK 45C - PREMIUM 3D NEON SHADOWS
+   ===================================================== */
+
+.dm-grammar .dm-grammar-topic,
+.dm-vocab .dm-vocab-category,
+.dm-speak .dm-speak-topic,
+.dm-listening .dm-listening-topic {
+
+  /* Premium dark blue base */
+
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      color-mix(
+        in srgb,
+        var(--dm-card-glow, #00d9ff) 48%,
+        transparent
+      ),
+      transparent 48%
+    ),
+
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(0, 125, 255, 0.42),
+      transparent 55%
+    ),
+
+    linear-gradient(
+      135deg,
+      #143b68 0%,
+      #08244d 48%,
+      #03132f 100%
+    ) !important;
+
+  /* Thin illuminated border */
+
+  border:
+    1px solid
+    color-mix(
+      in srgb,
+      var(--dm-card-glow, #00d9ff) 65%,
+      #ffffff
+    ) !important;
+
+  /* Multilayer neon glow */
+
+  box-shadow:
+    0 0 8px
+      color-mix(
+        in srgb,
+        var(--dm-card-glow, #00d9ff) 50%,
+        transparent
+      ),
+
+    0 0 22px
+      color-mix(
+        in srgb,
+        var(--dm-card-glow, #00d9ff) 24%,
+        transparent
+      ),
+
+    inset 0 1px 2px rgba(255,255,255,.35),
+
+    inset 0 0 18px
+      color-mix(
+        in srgb,
+        var(--dm-card-glow, #00d9ff) 16%,
+        transparent
+      ),
+
+    0 12px 24px rgba(0,0,0,.35)
+
+    !important;
+}
+
+/* Hover: stronger premium glow */
+
+@media (hover: hover) {
+
+  .dm-grammar .dm-grammar-topic:hover,
+  .dm-vocab .dm-vocab-category:hover,
+  .dm-speak .dm-speak-topic:hover,
+  .dm-listening .dm-listening-topic:hover {
+
+    box-shadow:
+      0 0 14px var(--dm-card-glow, #00d9ff),
+      0 0 32px
+        color-mix(
+          in srgb,
+          var(--dm-card-glow, #00d9ff) 45%,
+          transparent
+        ),
+      inset 0 0 20px rgba(255,255,255,.12),
+      0 14px 28px rgba(0,0,0,.4)
+      !important;
+  }
+}
