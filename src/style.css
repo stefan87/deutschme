@@ -8265,3 +8265,36 @@ body {
     object-fit: contain !important;
   }
 }
+/* =====================================================
+   KORAK 56G - ISTA POZICIJA KARTICA NA TELEFONU
+   Listening je referenca. Menjamo SAMO Vocabulary home.
+   Dodati na KRAJ src/style.css, iza Koraka 56F.
+   ===================================================== */
+@media (max-width: 600px) {
+  /* Jednaka visina hero sekcije na obe stranice. */
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner,
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero {
+    height: 330px !important;
+    min-height: 330px !important;
+    max-height: 330px !important;
+  }
+
+  /* U Vocabulary uklanjamo dodatni razmak izmedju hero, naslova i kocki. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) {
+    row-gap: 8px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero {
+    margin-bottom: 0 !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-section-title {
+    margin-top: -8px !important;
+    margin-bottom: 0 !important;
+    min-height: 0 !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-categories {
+    margin-top: 0 !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  /* Ne menjamo boje, senke, ikonice ni font kartica. */
+}
