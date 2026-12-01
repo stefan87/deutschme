@@ -212,7 +212,9 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
   />
 </span>
 <strong>{c.label}</strong>
-</button>;       
+<span className="dm-vocab-category-arrow" aria-hidden="true">
+  <ArrowRight size={17} />
+</span></button>;       
         })}
       </div>
       <div className="dm-vocab-progress">
