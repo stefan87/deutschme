@@ -185,21 +185,20 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
 {mode === "home" && <>
   <div className="dm-vocab-integrated-hero">
     <img
-      src={`${import.meta.env.BASE_URL}deutschly-vocabulary-integrated.png`}
-      alt={t(
-        "Deutschly zec uz knjige i kartice nemačkih reči",
-        "Deutschly-Hase mit Büchern und Wortkarten"
-      )}
+      src={`${import.meta.env.BASE_URL}deutschly-vocabulary-premium.png`}
+      alt=""
+      aria-hidden="true"
     />
+    <div className="dm-vocab-hero-copy">
+      <span className="eyebrow">{t("UČI NEMAČKI", "DEUTSCH LERNEN")}</span>
+      <h2>{t("Obogati svoj", "Erweitere deinen")}<br /><span>{t("vokabular", "Wortschatz")}</span></h2>
+      <p>{t("Izaberi temu, uči nove reči i proveri znanje.", "Wähle ein Thema, lerne neue Wörter und teste dein Wissen.")}</p>
+      <button type="button" className="primary dm-vocab-start" onClick={() => start("quiz", "all")}>
+        {t("Započni vežbu", "Übung starten")}
+        <ArrowRight size={19} />
+      </button>
+    </div>
   </div>
-  <button
-    type="button"
-    className="primary dm-vocab-start"
-    onClick={() => start("quiz", "all")}
-  >
-    {t("Započni vežbu", "Übung starten")}
-    <ArrowRight size={19} />
-  </button>
 
       <div className="dm-vocab-section-title"><h2>{t("Kategorije", "Kategorien")}</h2><button type="button" onClick={() => setShowAllCategories(v => !v)}>{showAllCategories ? t("Manje", "Weniger") : t("Sve kategorije", "Alle Kategorien")} →</button></div>
       <div className="dm-vocab-categories">
