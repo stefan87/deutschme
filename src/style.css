@@ -7758,3 +7758,31 @@ body {
   .dm-listening .dm-listening-banner-copy h2 { font-size: clamp(27px, 7.2vw, 36px) !important; }
   .dm-listening .dm-listening-banner-copy p { font-size: 13px !important; }
 }
+/* =====================================================
+   KORAK 55 - LISTENING: MANJE PRAZNOG PROSTORA NA MOBILNOM
+   Dodaj na SAM KRAJ src/style.css, posle Koraka 54.
+   ===================================================== */
+
+@media (max-width: 600px) {
+  /* Skrati hero za oko 55px: tema i kartice dolaze ranije. */
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner {
+    min-height: 355px !important;
+    height: 355px !important;
+  }
+
+  /* Ne diramo zeca, poziciju slike ni gornja dugmad. */
+  .shell:not(.dm-session-fullscreen) .dm-listening {
+    gap: 8px !important;
+  }
+
+  /* Naslov Izaberi temu blize ilustraciji. */
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-heading {
+    margin-top: -8px !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Kartice odmah ispod naslova, uz mali razmak. */
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topics {
+    margin-top: 0 !important;
+  }
+}
