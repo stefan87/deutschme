@@ -799,7 +799,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                   <h1>Hallo, {s.profile.name}!</h1>
                   <p>{t("Bravo! Nastavi da učiš, korak po korak.", "Weiter so – du machst tolle Fortschritte!")}</p>
                 </div>
-                <img src={`${import.meta.env.BASE_URL}deutschly-map-rabbit.png`} alt={t("Deutschly zec sa nemačkom zastavom", "Deutschly-Hase mit deutscher Flagge")} />
+                <img src={`${import.meta.env.BASE_URL}deutschly-home-rabbit.png`} alt={t("Deutschly zec sa nemačkom zastavom", "Deutschly-Hase mit deutscher Flagge")} />
               </section>
 
               <section className="dm-home-stats" aria-label={t("Tvoj napredak", "Dein Fortschritt")}>
