@@ -7786,3 +7786,11 @@ body {
     margin-top: 0 !important;
   }
 }
+/* KORAK 55A - LISTENING: JOS 25px GORE NA TELEFONU */
+/* Dodaj na kraj src/style.css, posle Koraka 55. */
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner {
+    min-height: 330px !important;
+    height: 330px !important;
+  }
+}
