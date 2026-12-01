@@ -6778,3 +6778,104 @@ body {
     font-size: 15px;
   }
 }
+/* KORAK 45 - DEUTSCHLY UNIFIED PREMIUM NEON */
+
+:root {
+  --dm-neon-cyan: #00d9ff;
+  --dm-neon-orange: #ff9a25;
+  --dm-neon-purple: #a77aff;
+  --dm-neon-blue: #329dff;
+}
+
+/* Zajednicki premium stil kategorijskih kartica */
+.dm-grammar-topic,
+.dm-vocab-category,
+.dm-speak-topic,
+.dm-listening-topic {
+  --dm-card-glow: var(--dm-neon-cyan);
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      circle at 8% 5%,
+      color-mix(in srgb, var(--dm-card-glow) 24%, transparent),
+      transparent 45%
+    ),
+    linear-gradient(135deg, #12365d, #071b38) !important;
+
+  border: 1.5px solid var(--dm-card-glow) !important;
+  border-radius: 22px !important;
+
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--dm-card-glow) 55%, transparent),
+    0 0 28px color-mix(in srgb, var(--dm-card-glow) 25%, transparent),
+    inset 0 0 14px rgba(0, 140, 255, 0.12) !important;
+
+  transition:
+    box-shadow .25s ease,
+    border-color .25s ease,
+    background .25s ease !important;
+}
+
+/* Razliciti neon akcenti */
+.dm-grammar-topic:nth-child(4n+1),
+.dm-vocab-category:nth-child(4n+1),
+.dm-speak-topic:nth-child(4n+1),
+.dm-listening-topic:nth-child(4n+1) {
+  --dm-card-glow: var(--dm-neon-cyan);
+}
+
+.dm-grammar-topic:nth-child(4n+2),
+.dm-vocab-category:nth-child(4n+2),
+.dm-speak-topic:nth-child(4n+2),
+.dm-listening-topic:nth-child(4n+2) {
+  --dm-card-glow: var(--dm-neon-orange);
+}
+
+.dm-grammar-topic:nth-child(4n+3),
+.dm-vocab-category:nth-child(4n+3),
+.dm-speak-topic:nth-child(4n+3),
+.dm-listening-topic:nth-child(4n+3) {
+  --dm-card-glow: var(--dm-neon-purple);
+}
+
+.dm-grammar-topic:nth-child(4n+4),
+.dm-vocab-category:nth-child(4n+4),
+.dm-speak-topic:nth-child(4n+4),
+.dm-listening-topic:nth-child(4n+4) {
+  --dm-card-glow: var(--dm-neon-blue);
+}
+
+/* Jaci glow na hover i tastaturni fokus */
+@media (hover: hover) {
+  .dm-grammar-topic:hover,
+  .dm-vocab-category:hover,
+  .dm-speak-topic:hover,
+  .dm-listening-topic:hover {
+    box-shadow:
+      0 0 18px var(--dm-card-glow),
+      0 0 38px color-mix(in srgb, var(--dm-card-glow) 55%, transparent),
+      inset 0 0 18px rgba(0, 140, 255, .2) !important;
+  }
+}
+
+.dm-grammar-topic:focus-visible,
+.dm-vocab-category:focus-visible,
+.dm-speak-topic:focus-visible,
+.dm-listening-topic:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Postuj podesavanje smanjenih animacija */
+@media (prefers-reduced-motion: reduce) {
+  .dm-grammar-topic,
+  .dm-vocab-category,
+  .dm-speak-topic,
+  .dm-listening-topic {
+    transition: none !important;
+  }
+}
