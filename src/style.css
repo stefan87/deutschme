@@ -7053,3 +7053,32 @@ body {
 
   border-radius: 18px;
 }
+/* ==========================================
+   KORAK 46 - UNIFIED CATEGORY ICON SIZE
+   ========================================== */
+
+:root {
+  --dm-category-icon-size: 88px;
+}
+
+/* Grammar */
+.dm-grammar .dm-grammar-topic img,
+
+/* Vocabulary */
+.dm-vocab .dm-vocab-category img,
+
+/* Speaking */
+.dm-speak .dm-speak-topic img,
+
+/* Listening */
+.dm-listening .dm-listening-topic img {
+
+  width: var(--dm-category-icon-size) !important;
+  height: var(--dm-category-icon-size) !important;
+
+  max-width: 100%;
+
+  object-fit: contain !important;
+
+  flex-shrink: 0;
+}
