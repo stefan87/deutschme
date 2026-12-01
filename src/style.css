@@ -6669,3 +6669,112 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-next:disabled {
     padding: 10px 14px calc(18px + env(safe-area-inset-bottom,0px)) !important;
   }
 }
+/* Deutschly Typography System v1 */
+:root {
+  --dm-font: "Nunito", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --dm-text-xs: 13px;
+  --dm-text-sm: 14px;
+  --dm-text-base: 16px;
+  --dm-text-question: 18px;
+  --dm-text-page: 28px;
+}
+
+html, body, button, input, select, textarea, summary, dialog {
+  font-family: var(--dm-font) !important;
+}
+body {
+  font-size: var(--dm-text-base);
+  line-height: 1.5;
+}
+
+/* Naslovi stranica, bez menjanja velicine velikih hero ilustracija */
+.page-head h1,
+.dm-vocab-head h2,
+.dm-grammar-section-title,
+.dm-speak-section-head h2,
+.dm-map-achievement strong {
+  font-family: var(--dm-font) !important;
+  font-weight: 800;
+}
+.page-head h1 { font-size: clamp(24px, 3vw, var(--dm-text-page)); }
+
+/* Naslovi kategorijskih kartica */
+.dm-grammar .dm-grammar-topic > summary strong,
+.dm-grammar .dm-grammar-topic-launch > strong,
+.dm-vocab .dm-vocab-category > strong,
+.dm-speak .dm-speak-topic > strong {
+  font-family: var(--dm-font) !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+}
+
+/* Pitanja i govorni oblacici */
+.dm-rabbit-question-bubble,
+.exercise .prompt,
+.dm-basics-rabbit-question .dm-rabbit-question-bubble,
+.dm-vocab-rabbit-question .dm-rabbit-question-bubble {
+  font-family: var(--dm-font) !important;
+  font-size: var(--dm-text-question);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Odgovori */
+.exercise .choice,
+.dm-basics-answer-button,
+.dm-vocab-quiz-option {
+  font-family: var(--dm-font) !important;
+  font-size: var(--dm-text-base);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Glavna akcijska dugmad */
+.primary,
+.exercise-action,
+.dm-basics-neon-next,
+.dm-vocab-next,
+.dm-vocab-start,
+.dm-speak-record {
+  font-family: var(--dm-font) !important;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Pomocni tekst i oznake */
+.eyebrow,
+.dm-map-unit-info > small,
+.dm-vocab .dm-vocab-category small,
+.dm-speak .dm-speak-topic small {
+  font-family: var(--dm-font) !important;
+  font-size: var(--dm-text-xs);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Samo tipografija: ne diraj dimenzije kartica ni audio dugmadi */
+@media (max-width: 740px) {
+  .dm-grammar .dm-grammar-topic > summary strong,
+  .dm-grammar .dm-grammar-topic-launch > strong,
+  .dm-vocab .dm-vocab-category > strong,
+  .dm-speak .dm-speak-topic > strong {
+    font-size: 13px !important;
+  }
+  .dm-rabbit-question-bubble,
+  .exercise .prompt,
+  .dm-basics-rabbit-question .dm-rabbit-question-bubble,
+  .dm-vocab-rabbit-question .dm-rabbit-question-bubble {
+    font-size: 17px;
+  }
+  .exercise .choice,
+  .dm-basics-answer-button,
+  .dm-vocab-quiz-option {
+    font-size: 15px;
+  }
+}
