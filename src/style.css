@@ -6879,3 +6879,68 @@ body {
     transition: none !important;
   }
 }
+/* =====================================================
+   KORAK 45A - UNIFIED PREMIUM NEON FIX
+   Grammar / Vocabulary / Speaking / Listening
+   ===================================================== */
+
+/* 1. Unified neon colors */
+
+:root {
+  --dm-neon-cyan: #00d9ff;
+  --dm-neon-orange: #ff9a25;
+  --dm-neon-purple: #a77aff;
+  --dm-neon-blue: #329dff;
+}
+
+/* 2. Unify old and new accent variables */
+
+.dm-grammar .dm-grammar-topic,
+.dm-vocab .dm-vocab-category,
+.dm-speak .dm-speak-topic,
+.dm-listening .dm-listening-topic {
+
+  --dm-card-accent: var(--dm-card-glow);
+
+  border: 1.5px solid var(--dm-card-glow) !important;
+
+  background:
+    radial-gradient(
+      circle at 8% 5%,
+      color-mix(
+        in srgb,
+        var(--dm-card-glow) 24%,
+        transparent
+      ),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      #12365d,
+      #071b38
+    ) !important;
+
+  box-shadow:
+    0 0 12px color-mix(
+      in srgb,
+      var(--dm-card-glow) 55%,
+      transparent
+    ),
+    0 0 28px color-mix(
+      in srgb,
+      var(--dm-card-glow) 25%,
+      transparent
+    ),
+    inset 0 0 14px rgba(0,140,255,.12)
+    !important;
+
+  transition:
+    box-shadow .25s ease,
+    border-color .25s ease,
+    background .25s ease;
+}
+
+/* 3. Preserve four neon accent colors */
+
+.dm-grammar .dm-grammar-topic:nth-child(4n+1),
+.dm-vocab .dm-vocab-category:nth-child(4n+1),
