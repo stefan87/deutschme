@@ -7903,3 +7903,61 @@ body {
     flex-basis: 38px !important;
   }
 }
+/* =====================================================
+   KORAK 55G - LISTENING HEADER BALANCE
+   Remove duplicate S avatar, balance left profile and logout.
+   Add at END of src/style.css, after Korak 55F.
+   ===================================================== */
+
+/* Listening only: hide the small S profile button on the right.
+   The rabbit profile button on the left remains clickable. */
+.shell:not(.dm-session-fullscreen):has(.dm-listening)
+.main-shell > .top .top-right > .avatar {
+  display: none !important;
+}
+
+/* Equal visual height for left profile and logout button. */
+.shell:not(.dm-session-fullscreen):has(.dm-listening) .dm-top-profile {
+  min-height: 44px !important;
+  height: 44px !important;
+  padding: 4px 9px 4px 5px !important;
+  box-sizing: border-box !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-listening)
+.main-shell > .top .top-right > .secondary {
+  min-height: 44px !important;
+  height: 44px !important;
+  padding: 8px 15px !important;
+  font-size: 13px !important;
+  box-sizing: border-box !important;
+}
+
+/* Rabbit head slightly smaller; keep the ears visible. */
+.shell:not(.dm-session-fullscreen):has(.dm-listening) .dm-top-profile img {
+  width: 36px !important;
+  height: 36px !important;
+  flex: 0 0 36px !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  transform: scale(.82) !important;
+}
+
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen):has(.dm-listening) .dm-top-profile {
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 3px 8px 3px 4px !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-listening)
+  .main-shell > .top .top-right > .secondary {
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 7px 12px !important;
+    font-size: 12px !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-listening) .dm-top-profile img {
+    width: 33px !important;
+    height: 33px !important;
+    flex-basis: 33px !important;
+  }
+}
