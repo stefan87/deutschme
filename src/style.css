@@ -8568,3 +8568,17 @@ body {
     object-position: 63% center !important;
   }
 }
+/* KORAK 59 - ISTO ZAOBLJENJE SVIH KATEGORIJSKIH KARTICA */
+/* Dodaj na SAM KRAJ src/style.css */
+
+.dm-vocab .dm-vocab-category,
+.dm-listening .dm-listening-topic,
+.dm-grammar .dm-grammar-topic,
+.dm-speak .dm-speak-topic {
+  border-radius: 18px !important;
+}
+
+/* Grammar kartice su details elementi: isto zaobljenje i kada su otvorene. */
+.dm-grammar .dm-grammar-topic[open] {
+  border-radius: 18px !important;
+}
