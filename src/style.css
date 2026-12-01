@@ -8701,8 +8701,8 @@ body {
   .dm-vocab .dm-vocab-category-icon img,
   .dm-listening .dm-listening-topic-icon,
   .dm-listening .dm-listening-topic-icon img {
-    width: 56px !important;
-    height: 56px !important;
+    width: 60px !important;
+    height: 60px !important;
     object-fit: contain !important;
   }
 }
