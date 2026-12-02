@@ -9418,3 +9418,67 @@ body {
     min-width: 0 !important;
   }
 }
+/* KORAK 73 - MAPA UCENJA: LEVA MARGINA + PREMIUM STATISTIKA */
+/* Samo mobilni pregled Mape ucenja, do 600px. */
+@media (max-width: 600px) {
+  /* Jednake spoljasnje margine za kartice lekcija. */
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-map-path {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-map-path > .dm-map-stop {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-map-stop > .dm-map-unit,
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-map-stop > .dm-map-continue {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Statistika: kompaktan neon okvir unutar ekrana. */
+  .shell:not(.dm-session-fullscreen) .dm-map-stats {
+    box-sizing: border-box !important;
+    width: calc(100% - 24px) !important;
+    max-width: calc(100% - 24px) !important;
+    min-width: 0 !important;
+    margin: 0 12px 16px !important;
+    padding: 10px 8px !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    border: 1px solid rgba(64, 216, 255, .85) !important;
+    border-radius: 20px !important;
+    background: linear-gradient(135deg, #092b57, #061b3a) !important;
+    box-shadow: inset 0 1px 0 rgba(183, 245, 255, .18), 0 0 13px rgba(0, 199, 255, .38) !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-map-stats > div {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 4px 5px !important;
+    gap: 4px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-map-stats > div > span {
+    flex-shrink: 0 !important;
+    font-size: 21px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-map-stats strong {
+    font-size: clamp(11px, 3vw, 14px) !important;
+    line-height: 1.2 !important;
+    overflow-wrap: anywhere !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-map-stats small {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    overflow-wrap: anywhere !important;
+  }
+}
