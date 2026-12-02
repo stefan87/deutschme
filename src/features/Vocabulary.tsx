@@ -193,10 +193,7 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
       <span className="eyebrow">{t("UČI NEMAČKI", "DEUTSCH LERNEN")}</span>
       <h2>{t("Obogati svoj", "Erweitere deinen")}<br /><span>{t("vokabular", "Wortschatz")}</span></h2>
       <p>{t("Izaberi temu, uči nove reči i proveri znanje.", "Wähle ein Thema, lerne neue Wörter und teste dein Wissen.")}</p>
-      <button type="button" className="primary dm-vocab-start" onClick={() => start("quiz", "all")}>
-        {t("Započni vežbu", "Übung starten")}
-        <ArrowRight size={19} />
-      </button>
+      
     </div>
   </div>
 
