@@ -9705,3 +9705,50 @@ body {
     padding: 4px !important;
   }
 }
+/* KORAK 82C - VEZBE MENI CENTRIRAN IZNAD IKONICE + NEON LEVAK */
+/* Dodaj na KRAJ src/style.css, iza Koraka 82B. */
+@media (max-width: 700px) {
+  /* Druga od pet stavki je Vezbe: sredina na 30% sirine navigacije. */
+  .dm-bottom-nav.dm-bottom-nav-open .dm-bottom-popover {
+    position: absolute !important;
+    top: auto !important;
+    bottom: calc(100% + 17px) !important;
+    left: 30% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    width: min(190px, calc(100vw - 28px)) !important;
+    max-width: calc(100vw - 28px) !important;
+    overflow: visible !important;
+    isolation: isolate !important;
+  }
+
+  /* Mali neon levak / strelica koja spaja meni sa dugmetom Vezbe. */
+  .dm-bottom-nav.dm-bottom-nav-open .dm-bottom-popover::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -13px;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 11px solid transparent;
+    border-right: 11px solid transparent;
+    border-top: 13px solid #0b4b8c;
+    filter: drop-shadow(0 2px 3px rgba(0, 208, 255, .8));
+    pointer-events: none;
+  }
+
+  /* Uski svetleci spoj ispod poslednjeg dugmeta. */
+  .dm-bottom-nav.dm-bottom-nav-open .dm-bottom-popover::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -20px;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 8px;
+    background: #55e8ff;
+    box-shadow: 0 0 8px #00cfff;
+    pointer-events: none;
+  }
+}
