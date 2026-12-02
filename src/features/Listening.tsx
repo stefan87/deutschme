@@ -1,4 +1,5 @@
 import { useState } from "react";
+import QuickExampleSound from "./QuickExampleSound";
 import { ArrowRight } from "./icons";
 import { choose } from "../core/i18n";
 import type { Lang, Session } from "../core/types";
@@ -73,7 +74,7 @@ export default function Listening({
       {showExample && (
         <div className="dm-listening-example">
           <strong>{t("Poslušaj primer", "Beispiel anhören")}</strong>
-          <Sound clip="l19" lang={lang} />
+   <QuickExampleSound lang={lang} />
         </div>
       )}
 
