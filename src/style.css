@@ -10244,3 +10244,8 @@ body {
     font-size: 10px !important;
   }
 }
+/* KORAK 91 - GOVOR: ZELENA REC U DRUGOM REDU */
+.dm-speak .dm-speak-banner-copy h2 .dm-speak-green-word {
+  color: #55f0a0 !important;
+  text-shadow: 0 0 13px rgba(58, 237, 151, .3) !important;
+}
