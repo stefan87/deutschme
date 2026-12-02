@@ -579,7 +579,7 @@ const levelCards = (
           {t("RADNI PROSTOR", "ARBEITSBEREICH")}
         </span>
         <nav aria-label={t("Glavna navigacija", "Hauptnavigation")}>
-     {nav.filter(([id]) => id !== "home").map(([id, sr, de, I]) => (
+     {nav.filter(([id]) => id !== "learn").map(([id, sr, de, I]) => (
             <button
               key={id}
               aria-current={page === id && !active ? "page" : undefined}
