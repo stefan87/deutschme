@@ -8879,3 +8879,109 @@ body {
     font-size: 12px !important;
   }
 }
+/* =====================================================
+   KORAK 62 - ACTIONS ALIGNED WITH SECTION HEADINGS
+   Listening Quick Example + Vocabulary Start button.
+   No change to hero height, category positions, neon cards.
+   ===================================================== */
+
+/* Listening: turn text-like Quick Example into compact glass button. */
+.dm-listening .dm-listening-heading > button.quiet {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  min-height: 34px !important;
+  padding: 6px 12px !important;
+  border: 1px solid rgba(57, 220, 255, .65) !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, rgba(11, 69, 117, .94), rgba(5, 35, 74, .94)) !important;
+  color: #66efff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 10px rgba(0,200,255,.2) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+.dm-listening .dm-listening-heading > button.quiet:hover {
+  border-color: #a0f6ff !important;
+  box-shadow: 0 0 15px rgba(0,200,255,.4) !important;
+}
+
+/* Vocabulary: compact Start button, right of Kategorije. */
+.dm-vocab .dm-vocab-category-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.dm-vocab .dm-vocab-category-heading .dm-vocab-heading-start {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  flex: 0 0 auto !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-height: 34px !important;
+  padding: 6px 11px !important;
+  margin: 0 !important;
+  border: 1px solid #4edfff !important;
+  border-radius: 11px !important;
+  background: linear-gradient(110deg, #66edff, #08c8ff) !important;
+  color: #032844 !important;
+  box-shadow: 0 0 12px rgba(0,200,255,.3) !important;
+  font-size: 13px !important;
+  font-weight: 850 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+.dm-vocab .dm-vocab-category-heading .dm-vocab-heading-start:hover {
+  box-shadow: 0 0 18px rgba(0,200,255,.55) !important;
+}
+
+/* All categories link: below grid, right aligned, before progress. */
+.dm-vocab .dm-vocab-all-categories-row {
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  min-height: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.dm-vocab .dm-vocab-all-categories-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  width: auto !important;
+  min-height: 30px !important;
+  padding: 3px 2px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #39e5ff !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+.dm-vocab .dm-vocab-all-categories-btn:hover { color: #a0f6ff !important; }
+
+/* Mobile: both actions are the same height and remain in the heading row. */
+@media (max-width: 600px) {
+  .dm-listening .dm-listening-heading > button.quiet,
+  .dm-vocab .dm-vocab-category-heading .dm-vocab-heading-start {
+    min-height: 32px !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+  }
+  .dm-vocab .dm-vocab-category-heading .dm-vocab-heading-start svg {
+    width: 14px;
+    height: 14px;
+  }
+  /* Preserve the 45px heading rhythm already used to align both pages. */
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-category-heading {
+    height: 45px !important;
+    min-height: 45px !important;
+  }
+}
