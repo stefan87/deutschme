@@ -8985,3 +8985,46 @@ body {
     min-height: 45px !important;
   }
 }
+/* KORAK 62A - LISTENING QUICK EXAMPLE SAME AS VOCAB START */
+.dm-listening .dm-listening-heading > .dm-listening-example-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  flex: 0 0 auto !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-height: 34px !important;
+  padding: 6px 11px !important;
+  margin: 0 !important;
+  border: 1px solid #4edfff !important;
+  border-radius: 11px !important;
+  background: linear-gradient(110deg, #66edff, #08c8ff) !important;
+  color: #032844 !important;
+  box-shadow: 0 0 12px rgba(0,200,255,.3) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+.dm-listening .dm-listening-heading > .dm-listening-example-btn svg {
+  flex-shrink: 0 !important;
+  width: 16px !important;
+  height: 16px !important;
+  color: #032844 !important;
+}
+.dm-listening .dm-listening-heading > .dm-listening-example-btn:hover {
+  box-shadow: 0 0 18px rgba(0,200,255,.55) !important;
+}
+@media (max-width: 600px) {
+  .dm-listening .dm-listening-heading > .dm-listening-example-btn {
+    min-height: 32px !important;
+    padding: 6px 8px !important;
+    font-size: 11px !important;
+  }
+  .dm-listening .dm-listening-heading > .dm-listening-example-btn svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+}
