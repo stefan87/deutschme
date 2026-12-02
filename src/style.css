@@ -9213,23 +9213,36 @@ body {
 .dm-listening .dm-listening-example button {
   border-color: rgba(85, 219, 255, .75) !important;
 }
-/* KORAK 64B - CENTRIRAJ I PODEBLJAJ SLUSAJ NEMACKI */
-/* Samo tekst pored audio dugmeta u panelu Brzi primer. */
-.dm-listening .dm-listening-example {
+/* KORAK 64C - PRECISE SOUND LABEL ALIGNMENT IN QUICK EXAMPLE */
+/* Scope ONLY to Listening quick-example, not other audio players. */
+.dm-listening .dm-listening-example .sound.dm-neon-sound {
   display: flex !important;
+  flex-direction: row !important;
   flex-wrap: wrap !important;
   align-items: center !important;
+  justify-content: flex-start !important;
   column-gap: 16px !important;
-  row-gap: 12px !important;
+  row-gap: 8px !important;
+  width: 100% !important;
 }
-.dm-listening .dm-listening-example > strong {
-  flex: 0 0 100% !important;
+.dm-listening .dm-listening-example .sound.dm-neon-sound > .dm-neon-audio-player {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
 }
-.dm-listening .dm-listening-example > :not(strong):not(button) {
+.dm-listening .dm-listening-example .sound.dm-neon-sound > .dm-neon-sound-label {
+  display: block !important;
+  flex: 1 1 130px !important;
   align-self: center !important;
-}
-/* Ako je tekst renderovan kao label uz Sound komponentu. */
-.dm-listening .dm-listening-example :is(span, p, label) {
+  margin: 0 !important;
+  padding: 0 !important;
   font-weight: 800 !important;
   line-height: 1.25 !important;
+  color: #f5f9ff !important;
+  text-align: left !important;
+}
+.dm-listening .dm-listening-example .sound.dm-neon-sound > small[role="alert"] {
+  flex-basis: 100% !important;
 }
