@@ -9412,3 +9412,15 @@ body {
     overflow-wrap: anywhere !important;
   }
 }
+/* KORAK 75 - SAMO KARTICE I NASTAVI UCENJE NA TELEFONU */
+/* Dodaj na kraj src/style.css. Ne diraj statistiku. */
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-map-unit,
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-map-continue {
+    box-sizing: border-box !important;
+    width: calc(100% - 16px) !important;
+    max-width: calc(100% - 16px) !important;
+    margin-left: 8px !important;
+    margin-right: 8px !important;
+  }
+}
