@@ -9586,3 +9586,86 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .dm-bottom-nav button { transition: none !important; }
 }
+/* KORAK 82 - VEZBE: CETIRI ODVOJENE STAVKE IZNAD DONJEG MENIJA */
+/* Dodati na kraj src/style.css, iza Koraka 81. */
+@media (max-width: 700px) {
+  /* Otvaranje ne sme da povecava visinu donje navigacije. */
+  .dm-bottom-nav.dm-bottom-nav-open {
+    padding-top: 9px !important;
+    min-height: 72px !important;
+  }
+
+  /* Cetiri odvojena reda koja se otvaraju NAGORE, bez velikog 2x2 boxa. */
+  .dm-bottom-nav .dm-bottom-exercises > .dm-bottom-popover {
+    position: absolute !important;
+    z-index: 30 !important;
+    top: auto !important;
+    bottom: calc(100% + 17px) !important;
+    left: auto !important;
+    right: -10px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    width: min(218px, 75vw) !important;
+    height: auto !important;
+    max-height: min(350px, 58dvh) !important;
+    overflow-y: auto !important;
+    gap: 9px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .dm-bottom-nav .dm-bottom-popover > button {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: 51px !important;
+    min-height: 51px !important;
+    gap: 11px !important;
+    padding: 7px 13px !important;
+    border: 1px solid rgba(75, 221, 255, .8) !important;
+    border-radius: 16px !important;
+    background: linear-gradient(115deg, rgba(11, 69, 130, .98), rgba(4, 27, 69, .98)) !important;
+    box-shadow: inset 0 1px 0 rgba(180, 241, 255, .18), 0 0 10px rgba(0, 176, 255, .32) !important;
+    color: #e8faff !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+  }
+
+  /* Postojece ikonice: plava 3D/neon plocica kao na navigaciji. */
+  .dm-bottom-nav .dm-bottom-popover > button > svg,
+  .dm-bottom-nav .dm-bottom-popover > button > img,
+  .dm-bottom-nav .dm-bottom-popover > button > .dm-nav-3d-icon {
+    box-sizing: border-box !important;
+    display: block !important;
+    flex: 0 0 33px !important;
+    width: 33px !important;
+    height: 33px !important;
+    padding: 5px !important;
+    border: 1px solid rgba(115, 229, 255, .75) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(145deg, #176eb9, #08376e) !important;
+    color: #9deaff !important;
+    filter: drop-shadow(0 0 5px rgba(0, 195, 255, .55)) !important;
+    object-fit: contain !important;
+  }
+  .dm-bottom-nav .dm-bottom-popover > button:hover,
+  .dm-bottom-nav .dm-bottom-popover > button:focus-visible {
+    background: linear-gradient(115deg, #1267b5, #07518f) !important;
+    box-shadow: 0 0 15px rgba(0, 206, 255, .6) !important;
+  }
+}
