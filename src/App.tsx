@@ -1122,11 +1122,11 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                 {mapOpen && createPortal(
   <LearningAdventureMap
     levels={levels}
-    currentLevel={levels.find(l => progress(s, l) < 100) ?? levels[levels.length - 1]}
-    getProgress={(l) => progress(s, l as LevelId)}
+    currentLevel={levels.find((l: LevelId) => progress(s, l) < 100) ?? levels[levels.length - 1]}
+    getProgress={(l: string) => progress(s, l as LevelId)}
     german={de}
     onClose={() => setMapOpen(false)}
-    onChooseLevel={(l) => {
+    onChooseLevel={(l: string) => {
       setLevel(l as LevelId);
       setMapOpen(false);
     }}
