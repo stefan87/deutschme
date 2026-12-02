@@ -52,9 +52,15 @@ export default function Listening({
 
       <div className="dm-listening-heading">
         <h2>{t("Izaberi temu", "Thema auswählen")}</h2>
-        <button type="button" className="quiet" onClick={() => setShowExample(v => !v)}>
-          {showExample ? t("Sakrij primer", "Beispiel ausblenden") : t("Brzi primer", "Kurzes Beispiel")}
-        </button>
+        <button
+  type="button"
+  className="quiet dm-listening-example-btn"
+  onClick={() => setShowExample(v => !v)}
+  aria-expanded={showExample}
+>
+  <span>{showExample ? t("Sakrij primer", "Beispiel ausblenden") : t("Brzi primer", "Kurzes Beispiel")}</span>
+  <ArrowRight size={16} aria-hidden="true" />
+</button>
       </div>
 
       {showExample && (
