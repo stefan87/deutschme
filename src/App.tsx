@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import LearningAdventureMap from "./features/LearningAdventureMap";
 import { createPortal } from "react-dom";
 import {
   ArrowRight,
@@ -153,6 +154,7 @@ export default function App() {
     () => repository.load().profile?.start || "A1.1",
   );
   const [sidebar, setSidebar] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   const [exerciseMenu, setExerciseMenu] = useState(false);
   const [basicsUnitId, setBasicsUnitId] = useState<string | null>(null);
   const [active, setActive] = useState(false);
@@ -232,6 +234,7 @@ export default function App() {
   function go(p: Page) {
     setPage(p);
     setGrammarTopicIndex(null);
+    setMapOpen(false);
     setSidebar(false);
     setExerciseMenu(false);
     setActive(false);
@@ -581,7 +584,8 @@ const levelCards = (
             >
               {sidebar ? <X size={22} /> : <Menu size={22} />}
             </button>
-{(page === "listen" || page === "vocab") && !active ? (
+{(page === "listen" || page === "vocab" || page === "learn") && !active (
+
   <button
     type="button"
     className="dm-top-profile"
@@ -883,7 +887,6 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 
           ) : page === "learn" ? (
             <>
-            <section className="dm-map-hero dm-map-integrated-hero" aria-label={t("Mapa učenja", "Lernkarte")}>
   <img
     className="dm-map-integrated-image"
     src={`${import.meta.env.BASE_URL}deutschly-map-integrated.png`}
@@ -897,6 +900,13 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                 <div><span aria-hidden="true">🥕</span><strong>{s.xp} šargarepica </strong><small>{t("šargarepica", "Punkte")}</small></div>
                 <div><span aria-hidden="true">🎯</span><strong>{Math.min(100, Math.floor(daily * 100 / (goal * 60)))}%</strong><small>{t("Dnevni cilj", "Tagesziel")}</small></div>
               </section>
+    <div className="dm-map-adventure-trigger-row">
+  <button type="button" className="dm-map-adventure-trigger" onClick={() => setMapOpen(true)}>
+    {t("Pogledaj svoju mapu", "Deine Lernkarte ansehen")}
+    <ArrowRight size={17} aria-hidden="true" />
+  </button>
+</div>
+
 
               <div className="dm-map-levels" role="group" aria-label={t("Izaberi nivo", "Niveau wählen")}>
                 {levels.map(l => (
@@ -1114,6 +1124,20 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                 <span><strong>{t("Tvoj napredak", "Dein Fortschritt")}</strong><small>{t("Ti si na dobrom putu!", "Du bist auf dem richtigen Weg!")}</small></span>
                 <ChevronRight size={22}/>
               </button>
+                {mapOpen && createPortal(
+  <LearningAdventureMap
+    levels={levels}
+    currentLevel={levels.find(l => progress(s, l) < 100) ?? levels[levels.length - 1]}
+    getProgress={(l) => progress(s, l as LevelId)}
+    german={de}
+    onClose={() => setMapOpen(false)}
+    onChooseLevel={(l) => {
+      setLevel(l as LevelId);
+      setMapOpen(false);
+    }}
+  />,
+  document.body
+)}
             </>
 
           ) : page === "vocab" ? (
