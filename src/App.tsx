@@ -606,7 +606,7 @@ const levelCards = (
             >
               {sidebar ? <X size={22} /> : <Menu size={22} />}
             </button>
-  {(page === "listen" || page === "vocab" || page === "learn" || page === "progress" || page === "grammar" || page === "speak") && !active ? (
+  {(page === "listen" || page === "vocab" || page === "learn" || page === "progress" || page === "grammar || page === "germany" || page === "speak") && !active ? (
 
   <button
     type="button"
@@ -1218,25 +1218,21 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 
           ) : page === "germany" ? (
             <>
-              {head(
-                "German in Germany",
-                t(
-                  "Praktični nemački za svakodnevne situacije u Nemačkoj.",
-                  "Praktisches Deutsch für Alltagssituationen in Deutschland.",
-                ),
-              )}
+              
               <section className="dm-germany">
                 <div className="dm-germany-hero dm-germany-banner">
   <img
     className="dm-germany-banner-image"
-    src={`${import.meta.env.BASE_URL}deutschly-germany-banner.png`}
+    src={`${import.meta.env.BASE_URL}deutschly-germany-premium-92.png`}
     alt=""
     aria-hidden="true"
   />
   <div className="dm-germany-banner-fade" aria-hidden="true" />
   <div className="dm-germany-banner-copy">
     <span className="eyebrow">GERMAN IN GERMANY</span>
-    <h2>{t("Snađi se u Nemačkoj", "Im deutschen Alltag zurechtkommen")}</h2>
+<h2>{t("Snađi se u Nemačkoj", "Im deutschen Alltag zurechtkommen")}</h2>
+   SA:
+   <h2>{t("Snađi se", "Finde dich")}<br /><span>{t("u Nemačkoj", "in Deutschland zurecht")}</span></h2>
     <p>{t("Vežbaj razgovore iz svakodnevnog života u Nemačkoj.", "Übe Gespräche aus dem Alltag in Deutschland.")}</p>
   </div>
 
