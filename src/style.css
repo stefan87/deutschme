@@ -9152,4 +9152,20 @@ body {
 .dm-listening .dm-listening-banner-fade {
   display: none !important;
 }
+/* KORAK 63E - VOCABULARY HEADING ALIGNMENT (MOBILE ONLY) */
+/* Listening stays unchanged; preserve card row position. */
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen)
+  .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-category-heading {
+    height: 45px !important;
+    min-height: 45px !important;
+    margin-top: -8px !important;
+    padding-top: 0 !important;
+    align-items: flex-start !important;
+  }
+  .shell:not(.dm-session-fullscreen)
+  .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-category-heading > h2 {
+    margin: 0 !important;
+  }
+}
 
