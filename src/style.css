@@ -9246,3 +9246,18 @@ body {
 .dm-listening .dm-listening-example .sound.dm-neon-sound > small[role="alert"] {
   flex-basis: 100% !important;
 }
+/* KORAK 65 - QUICK EXAMPLE AUDIO ONLY */
+.dm-listening .dm-listening-example .dm-quick-audio { width: 100%; min-width: 0; }
+.dm-listening .dm-listening-example .dm-quick-audio-row {
+  display: flex; align-items: center; justify-content: flex-start; gap: 16px;
+}
+.dm-listening .dm-listening-example .dm-quick-audio-play {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; margin: 0;
+}
+.dm-listening .dm-listening-example .dm-quick-audio-label {
+  font-size: 15px; line-height: 1.25; font-weight: 800; color: #f5f9ff;
+}
+.dm-listening .dm-listening-example .dm-quick-audio-transcript {
+  margin: 12px 0 0; color: #bceeff; font-size: 13px; line-height: 1.5;
+}
