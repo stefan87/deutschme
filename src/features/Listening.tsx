@@ -42,8 +42,11 @@ export default function Listening({
         <div className="dm-listening-banner-fade" aria-hidden="true" />
         <div className="dm-listening-banner-copy">
           <span className="eyebrow">{t("VEŽBA SLUŠANJA", "HÖRVERSTEHEN")}</span>
-          <h2>{t("Vežbaj nemačko slušanje", "Deutsch hören üben")}</h2>
-          <p>{t(
+<h2>
+  {t("Vežbaj nemačko", "Deutsch üben")}
+  <br />
+  <span>{t("slušanje", "Hören")}</span>
+</h2>          <p>{t(
             "Izaberi temu, poslušaj rečenicu i proveri razumevanje.",
             "Wähle ein Thema, höre einen Satz und überprüfe dein Verständnis.",
           )}</p>
