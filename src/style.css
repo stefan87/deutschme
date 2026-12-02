@@ -9420,7 +9420,7 @@ body {
     box-sizing: border-box !important;
     width: calc(100% - 16px) !important;
     max-width: calc(100% - 16px) !important;
-    margin-left: 10px !important;
+    margin-left: 12px !important;
     margin-right: 8px !important;
   }
 }
