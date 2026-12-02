@@ -9261,3 +9261,58 @@ body {
 .dm-listening .dm-listening-example .dm-quick-audio-transcript {
   margin: 12px 0 0; color: #bceeff; font-size: 13px; line-height: 1.5;
 }
+/* KORAK 67 - MAPA UCENJA: NO HERO, PREMIUM HEADER, INTERACTIVE MAP */
+/* Header on Learn: same layout as Listening / Vocabulary. */
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell { position: relative !important; }
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top {
+  display: flex !important; position: absolute !important; z-index: 30 !important;
+  top: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important;
+  box-sizing: border-box !important; align-items: center !important;
+  justify-content: space-between !important; padding: 8px 10px !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  pointer-events: none;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-left,
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right { display: flex !important; align-items: center !important; pointer-events: auto; }
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right { margin-left: auto !important; }
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .avatar,
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > button[aria-label="Promeni temu"],
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > button[aria-label="Farbschema wechseln"] { display: none !important; }
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .secondary {
+  height: 40px !important; min-height: 40px !important; padding: 7px 12px !important;
+  border: 1px solid rgba(75,220,255,.65) !important; border-radius: 24px !important;
+  background: rgba(5,29,64,.72) !important; color: #e8f9ff !important;
+  box-shadow: 0 0 13px rgba(0,200,255,.2) !important;
+}
+/* Hide old map banner only. */
+.dm-map-integrated-hero { display: none !important; }
+/* Leave room for floating top profile without the old banner. */
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .main { padding-top: 68px !important; }
+.dm-map-stats { margin-top: 0 !important; }
+.dm-map-adventure-trigger-row { display: flex; justify-content: center; padding: 8px 14px 10px; }
+.dm-map-adventure-trigger {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  width: min(290px, 100%); min-height: 42px; padding: 8px 18px;
+  border: 1px solid #6af5ff; border-radius: 999px;
+  background: linear-gradient(105deg,#83f8fa,#09cadb); color: #032b47;
+  font-size: 14px; font-weight: 850; box-shadow: 0 0 15px rgba(0,210,255,.36);
+  cursor: pointer;
+}
+.dm-map-adventure-trigger:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.dm-adventure-overlay { position: fixed; z-index: 20000; inset: 0; display: flex; flex-direction: column; background: #03132f; color: white; }
+.dm-adventure-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: max(12px, env(safe-area-inset-top,0px)) 14px 12px; background: #051c3d; border-bottom: 1px solid #23bfff; }
+.dm-adventure-head button { width: 42px; height: 42px; border-radius: 14px; border: 1px solid #39c8ff; background: #0b3560; color: white; }
+.dm-adventure-head strong { font-size: 17px; }
+.dm-adventure-head > span { color: #79f4ff; font-weight: 800; }
+.dm-adventure-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.dm-adventure-scene { position: relative; width: 100%; min-height: 1100px; height: max(160vh, 1200px); background-position: center; background-size: 100% 100%; background-repeat: no-repeat; }
+.dm-adventure-stop { position: absolute; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; gap: 3px; border: 0; background: transparent; color: white; cursor: pointer; z-index: 2; }
+.dm-adventure-badge { display: block; min-width: 64px; padding: 8px 12px; border: 2px solid #6aeaff; border-radius: 14px; background: #06254be8; color: white; font-weight: 900; font-size: 14px; box-shadow: 0 0 15px #00cfff88; }
+.dm-adventure-stop.future { opacity: .75; cursor: not-allowed; }
+.dm-adventure-stop.current .dm-adventure-badge { background: #00a8d8; animation: dm-adventure-pulse 1.7s ease-in-out infinite; }
+.dm-adventure-rabbit { width: 70px; height: 70px; object-fit: contain; filter: drop-shadow(0 0 12px #00dfff); }
+.dm-adventure-stop small { padding: 4px 8px; border-radius: 8px; background: #052a57ee; color: #b9ffff; font-size: 10px; font-weight: 900; white-space: nowrap; }
+.dm-adventure-finish { position: absolute; top: 3%; right: 15%; font-size: 30px; filter: drop-shadow(0 0 10px gold); }
+@keyframes dm-adventure-pulse { 50% { box-shadow: 0 0 30px 9px #00dfff; transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .dm-adventure-stop.current .dm-adventure-badge { animation: none; } }
+@media (max-width:600px) { .dm-adventure-scene { height: 1500px; min-height: 1500px; } .dm-map-adventure-trigger { min-height: 40px; font-size: 13px; } }
