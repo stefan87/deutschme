@@ -9371,80 +9371,10 @@ body {
     font-size: 12px !important;
   }
 }
-/* KORAK 72 - MAPA UCENJA: KARTICE STAJU NA TELEFON */
-/* Samo mobilni pregled nivoa, ne interaktivna fullscreen mapa. */
-@media (max-width: 600px) {
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell,
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .main {
-    box-sizing: border-box !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
 
-  /* Vremenska linija ostaje levo; kartice dobijaju sigurnu desnu marginu. */
-  .shell:not(.dm-session-fullscreen) .dm-map-path {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    padding-right: 12px !important;
-  }
-  .shell:not(.dm-session-fullscreen) .dm-map-path > .dm-map-stop {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-  }
-  .shell:not(.dm-session-fullscreen) .dm-map-stop > .dm-map-unit,
-  .shell:not(.dm-session-fullscreen) .dm-map-stop > .dm-map-continue {
-    box-sizing: border-box !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-  }
-  .shell:not(.dm-session-fullscreen) .dm-map-unit > summary {
-    box-sizing: border-box !important;
-    min-width: 0 !important;
-  }
-  .shell:not(.dm-session-fullscreen) .dm-map-unit-info {
-    min-width: 0 !important;
-  }
-  .shell:not(.dm-session-fullscreen) .dm-map-unit-info > strong,
-  .shell:not(.dm-session-fullscreen) .dm-map-unit-info > small {
-    overflow-wrap: anywhere !important;
-  }
-  .shell:not(.dm-session-fullscreen) .dm-map-levels {
-    box-sizing: border-box !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-  }
-}
-/* KORAK 73 - MAPA UCENJA: LEVA MARGINA + PREMIUM STATISTIKA */
-/* Samo mobilni pregled Mape ucenja, do 600px. */
+/* KORAK 74 - ZAMENA ZA CEO KORAK 72 I CEO KORAK 73 */
+/* Samo mobilna statistika. Ne menjamo sirinu ni poziciju lekcija ili Nastavi ucenje. */
 @media (max-width: 600px) {
-  /* Jednake spoljasnje margine za kartice lekcija. */
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-map-path {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-map-path > .dm-map-stop {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-map-stop > .dm-map-unit,
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-map-stop > .dm-map-continue {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  /* Statistika: kompaktan neon okvir unutar ekrana. */
   .shell:not(.dm-session-fullscreen) .dm-map-stats {
     box-sizing: border-box !important;
     width: calc(100% - 24px) !important;
