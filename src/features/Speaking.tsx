@@ -136,8 +136,10 @@ export default function Speaking({ lang }: { lang: Lang }) {
   <div className="dm-speak-banner-fade" aria-hidden="true" />
   <div className="dm-speak-banner-copy">
     <span className="eyebrow">{t("VEŽBA IZGOVORA", "AUSSPRACHE ÜBEN")}</span>
-    <h2>{t("Vežbaj nemački govor", "Deutsch sprechen üben")}</h2>
-    <p>{t("Slušaj, ponovi i snimi svoj glas. Vežbaj svojim tempom.", "Höre zu, sprich nach und nimm deine Stimme auf.")}</p>
+{t("Vežbaj nemački", "Übe Deutsch")}
+  <br />
+  <span className="dm-speak-green-word">{t("govor", "Sprechen")}</span>
+</h2>    <p>{t("Slušaj, ponovi i snimi svoj glas. Vežbaj svojim tempom.", "Höre zu, sprich nach und nimm deine Stimme auf.")}</p>
   </div>
 </div>
       <div className="dm-speak-section-head"><h2>{t("Izaberi situaciju", "Situation auswählen")}</h2></div>
