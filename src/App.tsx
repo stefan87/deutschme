@@ -1140,7 +1140,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
               
               <section className="dm-grammar">
                 <div className="dm-grammar-hero">
-<img className="dm-grammar-hero-icon dm-rabbit-hero-image" src={`${import.meta.env.BASE_URL}deutschly-grammar-banner.png`} alt="" aria-hidden="true" />                  <div>
+<img className="dm-grammar-hero-icon dm-rabbit-hero-image" src={`${import.meta.env.BASE_URL}deutschly-grammar-premium-86.png`} alt="" aria-hidden="true" />                  <div>
                     <span className="eyebrow">{t("NEMAČKA GRAMATIKA", "DEUTSCHE GRAMMATIK")}</span>
 <h2>{t("Savladaj nemačku", "Deutsche")}<br /><span>{t("gramatiku", "Grammatik meistern")}</span></h2>
                     <p>{t("Kratka pravila, jasni primeri i vežbe za svaku celinu.", "Kurze Regeln, klare Beispiele und Übungen für jede Einheit.")}</p>
@@ -1166,6 +1166,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
         />
       </span>
       <strong>{u.title[k]}</strong>
+      <span className="dm-grammar-topic-arrow" aria-hidden="true"><ArrowRight size={14}/></span
     </button>
   ))}
 </div>
