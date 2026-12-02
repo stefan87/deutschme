@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import LearningAdventureMap from "./features/LearningAdventureMap";
+import LearningAdventureMap, { type WorldId, type MapLesson } from "./features/LearningAdventureMap";
 import { createPortal } from "react-dom";
 import {
   ArrowRight,
@@ -155,6 +155,7 @@ export default function App() {
   );
   const [sidebar, setSidebar] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
+  const [mapWorld, setMapWorld] = useState<WorldId | null>(null);
   const [exerciseMenu, setExerciseMenu] = useState(false);
   const [basicsUnitId, setBasicsUnitId] = useState<string | null>(null);
   const [active, setActive] = useState(false);
@@ -274,6 +275,28 @@ export default function App() {
     showCertificate(false);
     setActive(true);
     setSidebar(false);
+  }
+  const forestSessions = [...curriculum.flatMap(unit => [...unit.lessons, unit.test]), exam];
+  const sessionsByWorld: Partial<Record<WorldId, readonly Session[]>> = {
+    "A1.1": forestSessions,
+    "A1.2": a12Sessions,
+  };
+  function mapLessons(items: readonly Session[]): MapLesson[] {
+    const used = new Set<string>();
+    return items.filter(item => {
+      if (used.has(item.id)) return false;
+      used.add(item.id);
+      return true;
+    }).map(item => ({
+      id: item.id,
+      title: item.title[k],
+      description: item.intro?.[k] || (item.type === "exam"
+        ? t(`Završni ispit · ${item.items.length} zadataka`, `Abschlussprüfung · ${item.items.length} Aufgaben`)
+        : t(`Vežba iz kursa · ${item.items.length} zadataka`, `Kursübung · ${item.items.length} Aufgaben`)),
+      score: s.results[item.id]?.score,
+      date: s.results[item.id]?.date,
+      unlocked: unlocked(s, item.id),
+    }));
   }
   const known = Object.values(s.cards).filter(
     (x) => x.status === "known",
@@ -814,12 +837,12 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                 )}
                 <button
                   className="secondary"
-                  onClick={() =>
-                    go(result.session.type === "practice" ? page : "learn")
-                  }
+                  onClick={() => {
+  if (mapOpen && mapWorld) { setResult(null); return; }
+  go(result.session.type === "practice" ? page : "learn");
+}}
                 >
-                  {t("Nazad na pregled", "Zurück zur Übersicht")}
-                </button>
+{mapOpen && mapWorld ? t("Nazad na mapu sveta", "Zurück zur Weltkarte") : t("Nazad na pregled", "Zurück zur Übersicht")}                </button>
               </div>
             </article>
           ) : page === "home" ? (
@@ -896,7 +919,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                 <div><span aria-hidden="true">🎯</span><strong>{Math.min(100, Math.floor(daily * 100 / (goal * 60)))}%</strong><small>{t("Dnevni cilj", "Tagesziel")}</small></div>
               </section>
     <div className="dm-map-adventure-trigger-row">
-  <button type="button" className="dm-map-adventure-trigger" onClick={() => setMapOpen(true)}>
+  <button type="button" className="dm-map-adventure-trigger" onClick={() => { setMapWorld(null); setMapOpen(true); }}>
     {t("Pogledaj svoju mapu", "Deine Lernkarte ansehen")}
     <ArrowRight size={17} aria-hidden="true" />
   </button>
@@ -1121,14 +1144,16 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
               </button>
                 {mapOpen && createPortal(
   <LearningAdventureMap
-    levels={levels}
-    currentLevel={levels.find((l: LevelId) => progress(s, l) < 100) ?? levels[levels.length - 1]}
-    getProgress={(l: string) => progress(s, l as LevelId)}
+    world={mapWorld}
+    onWorldChange={setMapWorld}
+    lessonsByWorld={{ "A1.1": mapLessons(forestSessions), "A1.2": mapLessons(a12Sessions) }}
+    activeLessonId={s.cursor?.id}
     german={de}
     onClose={() => setMapOpen(false)}
-    onChooseLevel={(l: string) => {
-      setLevel(l as LevelId);
-      setMapOpen(false);
+    onOpenLesson={(id) => {
+      if (!mapWorld) return;
+      const item = sessionsByWorld[mapWorld]?.find(session => session.id === id);
+      if (item) open(item);
     }}
   />,
   document.body
