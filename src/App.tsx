@@ -606,7 +606,7 @@ const levelCards = (
             >
               {sidebar ? <X size={22} /> : <Menu size={22} />}
             </button>
-{(page === "listen" || page === "vocab" || page === "learn" || page === "progress") && !active ? (
+{(page === "listen" || page === "vocab" || page === "learn" || page === "grammar" || page === "progress") && !active ? (
 
   <button
     type="button"
@@ -1142,7 +1142,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                 <div className="dm-grammar-hero">
 <img className="dm-grammar-hero-icon dm-rabbit-hero-image" src={`${import.meta.env.BASE_URL}deutschly-grammar-banner.png`} alt="" aria-hidden="true" />                  <div>
                     <span className="eyebrow">{t("NEMAČKA GRAMATIKA", "DEUTSCHE GRAMMATIK")}</span>
-                    <h2>{t("Savladaj nemačku gramatiku", "Deutsche Grammatik meistern")}</h2>
+<h2>{t("Savladaj nemačku", "Deutsche")}<br /><span>{t("gramatiku", "Grammatik meistern")}</span></h2>
                     <p>{t("Kratka pravila, jasni primeri i vežbe za svaku celinu.", "Kurze Regeln, klare Beispiele und Übungen für jede Einheit.")}</p>
                   </div>
                 </div>
