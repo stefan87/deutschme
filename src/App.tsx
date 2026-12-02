@@ -74,8 +74,7 @@ import AccountSettings from "./features/AccountSettings";
 import Speaking from "./features/Speaking";
 import Listening from "./features/Listening";
 const nav = [
-  ["home", "Početna", "Start", House],
-  ["learn", "Učenje", "Lernen", Route],
+    ["learn", "Učenje", "Lernen", Route],
   ["vocab", "Vokabular", "Wortschatz", Layers3],
   ["grammar", "Gramatika", "Grammatik", BookOpen],
   ["listen", "Slušanje", "Hörverstehen", Headphones],
@@ -148,7 +147,7 @@ export default function App() {
   const cloudLoaded=useRef(false);
   const activeUserId=useRef<string|null>(null);
   const pendingSave=useRef<ReturnType<typeof setTimeout>|null>(null);
-  const [page, setPage] = useState<Page>("home");
+  const [page, setPage] = useState<Page>("learn");
   const [retakePlacement, setRetakePlacement] = useState(false);
   const [level, setLevel] = useState<LevelId>(
     () => repository.load().profile?.start || "A1.1",
@@ -845,68 +844,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 {mapOpen && mapWorld ? t("Nazad na mapu sveta", "Zurück zur Weltkarte") : t("Nazad na pregled", "Zurück zur Übersicht")}                </button>
               </div>
             </article>
-          ) : page === "home" ? (
-           <>
-              <section className="dm-home-welcome">
-                <div className="dm-home-welcome-copy">
-                  <h1>Hallo, {s.profile.name}!</h1>
-                  <p>{t("Bravo! Nastavi da učiš, korak po korak.", "Weiter so – du machst tolle Fortschritte!")}</p>
-                </div>
-                <img src={`${import.meta.env.BASE_URL}deutschly-home-rabbit.png`} alt={t("Deutschly zec sa nemačkom zastavom", "Deutschly-Hase mit deutscher Flagge")} />
-              </section>
-
-              <section className="dm-home-stats" aria-label={t("Tvoj napredak", "Dein Fortschritt")}>
-                <div><span aria-hidden="true">🔥</span><strong>{run}</strong><small>{t("Dana u nizu", "Tage in Folge")}</small></div>
-                <div><span aria-hidden="true">🥕</span><strong>{s.xp}</strong><small>{t("Šargarepice", "Karotten")}</small></div>
-                <div><span aria-hidden="true">🎯</span><strong>{Math.min(100, Math.round(daily * 100 / (goal * 60)))}%</strong><small>{t("Dnevni cilj", "Tagesziel")}</small></div>
-              </section>
-
-              <section className="dm-home-continue">
-                <div className="dm-home-continue-copy">
-                  <span className="dm-home-pill">▶ {t("NASTAVI UČENJE", "WEITERLERNEN")}</span>
-                  <h2>{current?.title[k] || next?.title[k] || t("Tvoj sledeći korak", "Dein nächster Schritt")}</h2>
-                  <p>{t("A1.1 · Tvoj put učenja", "A1.1 · Dein Lernweg")}</p>
-                  <div className="dm-home-progress-line"><span style={{width:`${Math.max(0,Math.min(100,pct))}%`}} /></div>
-                  <small>{pct}% {t("nivoa završeno", "des Niveaus abgeschlossen")}</small>
-                  {current || next ? (
-                    <button type="button" className="primary" onClick={() => open((current || next)!)}>
-                      {t("Nastavi učenje", "Weiterlernen")} <ArrowRight size={19}/>
-                    </button>
-                  ) : (
-                    <button type="button" className="primary" onClick={() => showCertificate(true)}>
-                      {t("Otvori sertifikat", "Zertifikat öffnen")} <ArrowRight size={19}/>
-                    </button>
-                  )}
-                </div>
-                <div className="dm-home-book" aria-hidden="true">📖<span>ABC</span></div>
-              </section>
-
-              <nav className="dm-home-shortcuts" aria-label={t("Brzi pristup", "Schnellzugriff")}>
-                <button type="button" onClick={() => go("vocab")}><span aria-hidden="true">📘</span><strong>{t("Vokabular", "Wortschatz")}</strong></button>
-                <button type="button" onClick={() => go("grammar")}><span aria-hidden="true">🏛️</span><strong>{t("Gramatika", "Grammatik")}</strong></button>
-                <button type="button" onClick={() => go("listen")}><span aria-hidden="true">🎧</span><strong>{t("Vežbe", "Übungen")}</strong></button>
-                <button type="button" onClick={() => go("speak")}><span aria-hidden="true">🎤</span><strong>{t("Govor", "Sprechen")}</strong></button>
-              </nav>
-
-              <section className="dm-home-roadmap">
-                <div className="dm-home-row"><h2>{t("Tvoj put u učenju", "Dein Lernweg")}</h2><button type="button" className="quiet" onClick={() => go("learn")}>{t("Pogledaj mapu", "Lernkarte ansehen")} <ArrowRight size={17}/></button></div>
-                <div className="dm-home-path">
-                  {levels.map((l, index) => {
-                    const percent = progress(s, l);
-                    return <button type="button" key={l} onClick={() => {setLevel(l);go("learn");}}>
-                      <span className={`dm-home-path-node ${percent >= 100 ? "done" : percent > 0 || (index === 0 && pct === 0) ? "active" : "locked"}`}>{percent >= 100 ? "✓" : percent > 0 || index === 0 ? "📖" : "🔒"}</span>
-                      <strong>{l}</strong>
-                    </button>;
-                  })}
-                </div>
-              </section>
-
-              <section className="dm-home-challenge">
-                <span aria-hidden="true">🎯</span>
-                <div><h2>{t("Mali koraci, veliki rezultati!", "Kleine Schritte, große Erfolge!")}</h2><p>{t("Uči redovno i ostvari svoj dnevni cilj.", "Lerne regelmäßig und erreiche dein Tagesziel.")}</p></div>
-                <button type="button" className="primary" onClick={() => go("progress")}>{t("Moj napredak", "Mein Fortschritt")}</button>
-              </section>
-            </>
+          
 
           ) : page === "learn" ? (
             <>
