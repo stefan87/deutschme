@@ -9424,3 +9424,11 @@ body {
     margin-right: 8px !important;
   }
 }
+/* KORAK 76 - POMERI SAMO KRUZNE OZNAKE */
+
+@media (max-width: 600px) {
+  .dm-map-path .dm-map-node {
+    position: relative !important;
+    left: 8px !important;
+  }
+}
