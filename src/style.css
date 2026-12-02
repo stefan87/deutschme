@@ -9432,3 +9432,17 @@ body {
     left: 8px !important;
   }
 }
+/* KORAK 77 - CENTRIRAJ OZNAKE NA SVETLECOJ LINIJI */
+
+@media (max-width: 600px) {
+
+  .dm-map-path .dm-map-node {
+    position: absolute !important;
+    left: -40px !important;
+    top: 30px !important;
+    width: 32px !important;
+    height: 32px !important;
+    transform: none !important;
+  }
+
+}
