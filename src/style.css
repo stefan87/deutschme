@@ -9152,20 +9152,49 @@ body {
 .dm-listening .dm-listening-banner-fade {
   display: none !important;
 }
-/* KORAK 63E - VOCABULARY HEADING ALIGNMENT (MOBILE ONLY) */
-/* Listening stays unchanged; preserve card row position. */
+  /* =====================================================
+   KORAK 63F - VOCABULARY MOBILE: HEADING + CARDS
+   Listening ostaje referenca i ne menja se.
+   ===================================================== */
 @media (max-width: 600px) {
+  /* Vocabulary heading: title and button centered on same line. */
   .shell:not(.dm-session-fullscreen)
   .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-category-heading {
-    height: 45px !important;
-    min-height: 45px !important;
-    margin-top: -8px !important;
-    padding-top: 0 !important;
-    align-items: flex-start !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 8px !important;
   }
   .shell:not(.dm-session-fullscreen)
   .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-category-heading > h2 {
     margin: 0 !important;
+    line-height: 1.2 !important;
+    align-self: center !important;
+  }
+  .shell:not(.dm-session-fullscreen)
+  .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-category-heading > .dm-vocab-heading-start {
+    align-self: center !important;
+    margin: 0 !important;
+  }
+  /* Same spacing between heading and first row as Listening. */
+  .shell:not(.dm-session-fullscreen)
+  .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-categories {
+    margin: 0 !important;
+    padding: 0 !important;
   }
 }
 
+/* Fade adjustment only for Vocabulary: show more of the lower image.
+   This compensates for darker pixels in the Vocabulary artwork. */
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen)
+  .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero > img {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%) !important;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%) !important;
+  }
+}
