@@ -10082,3 +10082,13 @@ body {
 .shell:not(.dm-session-fullscreen):has(.dm-grammar) .dm-grammar > .dm-grammar-hero > img.dm-grammar-hero-icon {
   object-position: 63% 42% !important;
 }
+/* KORAK 88 - ODJAVI SE NA GRAMATICI: ISTA BOJA KAO VOCABULARY */
+/* Samo boja, okvir, blur i senka. Ne menjamo dimenzije ili poziciju. */
+.shell:not(.dm-session-fullscreen):has(.dm-grammar) > .main-shell > .top .top-right > .secondary {
+  color: #e8f9ff !important;
+  background: rgba(5, 29, 64, .72) !important;
+  border: 1px solid rgba(75, 220, 255, .65) !important;
+  box-shadow: 0 0 13px rgba(0, 200, 255, .2) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
