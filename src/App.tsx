@@ -584,7 +584,7 @@ const levelCards = (
             >
               {sidebar ? <X size={22} /> : <Menu size={22} />}
             </button>
-{(page === "listen" || page === "vocab" || page === "learn") && !active (
+{(page === "listen" || page === "vocab" || page === "learn") && !active ? (
 
   <button
     type="button"
@@ -887,12 +887,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 
           ) : page === "learn" ? (
             <>
-  <img
-    className="dm-map-integrated-image"
-    src={`${import.meta.env.BASE_URL}deutschly-map-integrated.png`}
-    alt={t("Mapa učenja sa Deutschly zecom, stazom A1 do B2 i trofejom", "Lernkarte mit Deutschly-Hase, Lernpfad A1 bis B2 und Pokal")}
-  />
-</section>
+
 
 
               <section className="dm-map-stats" aria-label={t("Statistika", "Statistik")}>
