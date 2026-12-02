@@ -9213,3 +9213,23 @@ body {
 .dm-listening .dm-listening-example button {
   border-color: rgba(85, 219, 255, .75) !important;
 }
+/* KORAK 64B - CENTRIRAJ I PODEBLJAJ SLUSAJ NEMACKI */
+/* Samo tekst pored audio dugmeta u panelu Brzi primer. */
+.dm-listening .dm-listening-example {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  column-gap: 16px !important;
+  row-gap: 12px !important;
+}
+.dm-listening .dm-listening-example > strong {
+  flex: 0 0 100% !important;
+}
+.dm-listening .dm-listening-example > :not(strong):not(button) {
+  align-self: center !important;
+}
+/* Ako je tekst renderovan kao label uz Sound komponentu. */
+.dm-listening .dm-listening-example :is(span, p, label) {
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
