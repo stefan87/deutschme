@@ -606,7 +606,7 @@ const levelCards = (
             >
               {sidebar ? <X size={22} /> : <Menu size={22} />}
             </button>
-{(page === "listen" || page === "vocab" || page === "learn") && !active ? (
+{(page === "listen" || page === "vocab" || page === "learn" || page === "progress") && !active ? (
 
   <button
     type="button"
@@ -1265,13 +1265,10 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 
           ) : page === "progress" ? (
             <>
-              {head(
-                t("Tvoj napredak", "Dein Fortschritt"),
-                t(
-                  "Prati završene lekcije, poene i vreme koje ulažeš u učenje.",
-                  "Verfolge Lektionen, Punkte und deine Lernzeit.",
-                ),
-              )}
+              <div className="dm-progress-head">
+                <h1>{t("Tvoj napredak", "Dein Fortschritt")}</h1>
+                <p>{t("Prati završene lekcije, poene i vreme koje ulažeš u učenje.", "Verfolge Lektionen, Punkte und deine Lernzeit.")}</p>
+              </div>
 <div className="dm-progress-summary">
                 <article className="dm-progress-tile">
                   <span aria-hidden="true">🔥</span>
