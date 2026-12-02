@@ -202,10 +202,7 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
 
 <div className="dm-vocab-section-title dm-vocab-category-heading">
   <h2>{t("Kategorije", "Kategorien")}</h2>
-  <button type="button" className="dm-vocab-heading-start" onClick={() => start("quiz", "all")}>
-    {t("Započni vežbu", "Übung starten")}
-    <ArrowRight size={16} aria-hidden="true" />
-  </button>
+  
 </div>      <div className="dm-vocab-categories">
         {(showAllCategories ? categoryItems : categoryItems.slice(0, 6)).map(c => {
           return <button type="button" key={c.id} className="dm-vocab-category" onClick={() => start("cards", c.id)}>
