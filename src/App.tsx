@@ -606,7 +606,7 @@ const levelCards = (
             >
               {sidebar ? <X size={22} /> : <Menu size={22} />}
             </button>
-{(page === "listen" || page === "vocab" || page === "learn" || page === "grammar" || page === "progress") && !active ? (
+{(page === "listen" || page === "vocab" || page === "learn" || page === "progress" || page === "grammar") && !active ? (
 
   <button
     type="button"
