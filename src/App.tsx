@@ -1165,8 +1165,10 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
           loading="lazy"
         />
       </span>
-      <strong>{u.title[k]}</strong>
-      <span className="dm-grammar-topic-arrow" aria-hidden="true"><ArrowRight size={14}/></span
+     <strong>{u.title[k]}</strong>
+      <span className="dm-grammar-topic-arrow" aria-hidden="true">
+        <ArrowRight size={14} />
+      </span>
     </button>
   ))}
 </div>
