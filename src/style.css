@@ -9316,3 +9316,58 @@ body {
 @keyframes dm-adventure-pulse { 50% { box-shadow: 0 0 30px 9px #00dfff; transform: scale(1.07); } }
 @media (prefers-reduced-motion: reduce) { .dm-adventure-stop.current .dm-adventure-badge { animation: none; } }
 @media (max-width:600px) { .dm-adventure-scene { height: 1500px; min-height: 1500px; } .dm-map-adventure-trigger { min-height: 40px; font-size: 13px; } }
+/* KORAK 71 - MAPA UCENJA: ISTI HEADER KAO VOCABULARY */
+/* Menja samo profil i Odjavi se u gornjem headeru Mape ucenja. */
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top {
+    box-sizing: border-box !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-height: 56px !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-left,
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-top-profile {
+    box-sizing: border-box !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 3px 8px 3px 4px !important;
+    margin: 0 !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-top-profile img {
+    width: 33px !important;
+    height: 33px !important;
+    flex: 0 0 33px !important;
+    object-fit: contain !important;
+    transform: scale(.82) !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    justify-content: flex-end !important;
+    gap: 0 !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .secondary {
+    box-sizing: border-box !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 7px 12px !important;
+    border-radius: 24px !important;
+    font-size: 12px !important;
+  }
+}
