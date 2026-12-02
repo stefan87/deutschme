@@ -9152,49 +9152,41 @@ body {
 .dm-listening .dm-listening-banner-fade {
   display: none !important;
 }
-  /* =====================================================
-   KORAK 63F - VOCABULARY MOBILE: HEADING + CARDS
-   Listening ostaje referenca i ne menja se.
-   ===================================================== */
+/* KORAK 63G - MOBILE SECTION RHYTHM: LISTENING REFERENCE */
+/* Replace KORAK 63F with this block. */
 @media (max-width: 600px) {
-  /* Vocabulary heading: title and button centered on same line. */
-  .shell:not(.dm-session-fullscreen)
-  .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-category-heading {
+  /* Identical spacing model on both pages */
+  .shell:not(.dm-session-fullscreen) .dm-listening,
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) {
+    row-gap: 8px !important;
+  }
+  /* Same heading row height; centered title and action */
+  .shell:not(.dm-session-fullscreen) .dm-listening > .dm-listening-heading,
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-category-heading {
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
     box-sizing: border-box !important;
     height: 36px !important;
     min-height: 36px !important;
-    margin: 0 !important;
+    margin: -8px 0 0 !important;
     padding: 0 !important;
     gap: 8px !important;
   }
-  .shell:not(.dm-session-fullscreen)
-  .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-category-heading > h2 {
+  .dm-listening > .dm-listening-heading > h2,
+  .dm-vocab > .dm-vocab-category-heading > h2 {
     margin: 0 !important;
     line-height: 1.2 !important;
     align-self: center !important;
   }
-  .shell:not(.dm-session-fullscreen)
-  .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-category-heading > .dm-vocab-heading-start {
-    align-self: center !important;
+  .dm-listening > .dm-listening-heading > button,
+  .dm-vocab > .dm-vocab-category-heading > button {
     margin: 0 !important;
+    align-self: center !important;
   }
-  /* Same spacing between heading and first row as Listening. */
-  .shell:not(.dm-session-fullscreen)
-  .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-categories {
+  .shell:not(.dm-session-fullscreen) .dm-listening > .dm-listening-topics,
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-categories {
     margin: 0 !important;
     padding: 0 !important;
-  }
-}
-
-/* Fade adjustment only for Vocabulary: show more of the lower image.
-   This compensates for darker pixels in the Vocabulary artwork. */
-@media (max-width: 600px) {
-  .shell:not(.dm-session-fullscreen)
-  .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero > img {
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%) !important;
-    mask-image: linear-gradient(to bottom, #000 0%, #000 86%, transparent 100%) !important;
   }
 }
