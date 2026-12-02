@@ -200,8 +200,13 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
     </div>
   </div>
 
-      <div className="dm-vocab-section-title"><h2>{t("Kategorije", "Kategorien")}</h2><button type="button" onClick={() => setShowAllCategories(v => !v)}>{showAllCategories ? t("Manje", "Weniger") : t("Sve kategorije", "Alle Kategorien")} →</button></div>
-      <div className="dm-vocab-categories">
+<div className="dm-vocab-section-title dm-vocab-category-heading">
+  <h2>{t("Kategorije", "Kategorien")}</h2>
+  <button type="button" className="dm-vocab-heading-start" onClick={() => start("quiz", "all")}>
+    {t("Započni vežbu", "Übung starten")}
+    <ArrowRight size={16} aria-hidden="true" />
+  </button>
+</div>      <div className="dm-vocab-categories">
         {(showAllCategories ? categoryItems : categoryItems.slice(0, 6)).map(c => {
           return <button type="button" key={c.id} className="dm-vocab-category" onClick={() => start("cards", c.id)}>
 <span className="dm-vocab-category-icon" aria-hidden="true">
@@ -217,6 +222,16 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
 </span></button>;       
         })}
       </div>
+  <div className="dm-vocab-all-categories-row">
+  <button
+    type="button"
+    className="dm-vocab-all-categories-btn"
+    onClick={() => setShowAllCategories(v => !v)}
+  >
+    {showAllCategories ? t("Manje", "Weniger") : t("Sve kategorije", "Alle Kategorien")}
+    <ArrowRight size={16} aria-hidden="true" />
+  </button>
+</div>
       <div className="dm-vocab-progress">
         <div className="dm-vocab-section-title"><h2>{t("Tvoj napredak", "Dein Fortschritt")}</h2><button type="button" onClick={() => start("cards", "all")}>{t("Pogledaj reči", "Wörter ansehen")} →</button></div>
         <div className="dm-vocab-progress-content"><div className="dm-vocab-ring" style={{"--percent": `${percent}%`} as React.CSSProperties}><strong>{percent}%</strong></div>
