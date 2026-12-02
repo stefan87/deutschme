@@ -9660,3 +9660,48 @@ body {
     box-shadow: 0 0 17px #00d2ff9c !important;
   }
 }
+/* KORAK 82B - KRACI MENI VEZBE, POMEREN ULEVO, BLUR POZADINE */
+/* Dodaj na kraj src/style.css, iza Koraka 82A. */
+@media (max-width: 700px) {
+  /* Zamagli ostatak aplikacije, ali ne i navigaciju / otvoreni meni. */
+  body:has(.dm-bottom-nav.dm-bottom-nav-open)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 8999;
+    background: rgba(1, 12, 34, .38);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    pointer-events: none;
+  }
+
+  /* Navigacija ostaje iznad blur sloja. */
+  .dm-bottom-nav.dm-bottom-nav-open {
+    z-index: 9000 !important;
+    overflow: visible !important;
+  }
+
+  /* Uzi vertikalni meni, pomeren ulevo od desne ivice. */
+  .dm-bottom-nav.dm-bottom-nav-open .dm-bottom-popover {
+    left: auto !important;
+    right: 76px !important;
+    width: min(190px, calc(100vw - 100px)) !important;
+    max-width: calc(100vw - 100px) !important;
+  }
+
+  .dm-bottom-nav.dm-bottom-nav-open .dm-bottom-popover button {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 7px 9px !important;
+    gap: 8px !important;
+    font-size: 12px !important;
+    overflow-wrap: anywhere !important;
+  }
+  .dm-bottom-nav.dm-bottom-nav-open .dm-bottom-popover button svg,
+  .dm-bottom-nav.dm-bottom-nav-open .dm-bottom-popover button img {
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 4px !important;
+  }
+}
