@@ -9127,4 +9127,29 @@ body {
     color: #35eaff !important;
   }
 }
+/* =====================================================
+   KORAK 63B - ISTI FADE NA LISTENING I VOCABULARY
+   Samo donji prelaz hero slike, bez menjanja pozicija.
+   Dodati na kraj src/style.css.
+   ===================================================== */
+
+/* Jedinstvena podloga ispod obe ilustracije. */
+.dm-listening .dm-listening-banner,
+.dm-vocab .dm-vocab-integrated-hero {
+  background-color: #03132f !important;
+}
+
+/* Isti postepeni prelaz: puna slika do 78%, zatim nestaje do 100%. */
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-image,
+.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-integrated-hero > img {
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%) !important;
+}
+
+/* Ukloni samo dodatni tamni sloj na Listening baneru. */
+.dm-listening .dm-listening-banner-fade {
+  display: none !important;
+}
 
