@@ -10420,3 +10420,73 @@ body {
 
   border: 1px solid rgba(57,255,136,.65) !important;
 }
+/* DEUTSCHLY GREEN HEX PATTERN NAVIGATION */
+
+.dm-bottom-nav {
+  background-color: #063d2c !important;
+
+  background-image:
+    linear-gradient(
+      30deg,
+      rgba(57,255,136,.13) 12%,
+      transparent 12.5%,
+      transparent 87%,
+      rgba(57,255,136,.13) 87.5%,
+      rgba(57,255,136,.13)
+    ),
+    linear-gradient(
+      150deg,
+      rgba(57,255,136,.13) 12%,
+      transparent 12.5%,
+      transparent 87%,
+      rgba(57,255,136,.13) 87.5%,
+      rgba(57,255,136,.13)
+    ),
+    linear-gradient(
+      30deg,
+      rgba(57,255,136,.13) 12%,
+      transparent 12.5%,
+      transparent 87%,
+      rgba(57,255,136,.13) 87.5%,
+      rgba(57,255,136,.13)
+    ),
+    linear-gradient(
+      150deg,
+      rgba(57,255,136,.13) 12%,
+      transparent 12.5%,
+      transparent 87%,
+      rgba(57,255,136,.13) 87.5%,
+      rgba(57,255,136,.13)
+    ),
+    linear-gradient(
+      60deg,
+      rgba(57,255,136,.08) 25%,
+      transparent 25.5%,
+      transparent 75%,
+      rgba(57,255,136,.08) 75%,
+      rgba(57,255,136,.08)
+    ),
+    linear-gradient(
+      60deg,
+      rgba(57,255,136,.08) 25%,
+      transparent 25.5%,
+      transparent 75%,
+      rgba(57,255,136,.08) 75%,
+      rgba(57,255,136,.08)
+    ) !important;
+
+  background-size: 36px 63px !important;
+
+  background-position:
+    0 0,
+    0 0,
+    18px 31.5px,
+    18px 31.5px,
+    0 0,
+    18px 31.5px !important;
+
+  box-shadow:
+    0 0 8px rgba(57,255,136,.25),
+    0 0 16px rgba(57,255,136,.10),
+    inset 0 0 12px rgba(57,255,136,.10) !important;
+}
