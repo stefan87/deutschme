@@ -10420,13 +10420,13 @@ body {
 
   border: 1px solid rgba(57,255,136,.65) !important;
 }
-/* KORAK 64 - DEUTSCHLY TOPOGRAPHIC NAV /
+/* KORAK 64 - DEUTSCHLY TOPOGRAPHIC NAV */
 .mobile-bottom-nav,
 .dm-bottom-nav {
 position: fixed;
 isolation: isolate;
 }
-/* Suptilne topografske konture /
+/* Suptilne topografske konture */
 .mobile-bottom-nav::before,
 .dm-bottom-nav::before {
 content: "";
@@ -10468,8 +10468,8 @@ black 88%,
 transparent
 );
 }
-/* Ikonice i dugmad ostaju iznad kontura /
-.mobile-bottom-nav > ,
+/* Ikonice i dugmad ostaju iznad kontura */
+.mobile-bottom-nav > *,
 .dm-bottom-nav > * {
 position: relative;
 z-index: 1;
