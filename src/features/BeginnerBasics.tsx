@@ -40,14 +40,14 @@ const units: Unit[] = [
 ];
 
 function scramble<T>(items:T[], seed:number):T[]{
- const copy=[...items];let x=seed+104729;
- for(let i=copy.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=x%(i+1);[copy[i],copy[j]]=[copy[j],copy[i]]}
+  copy=[...items];let x=seed+104729;
+ for(let i=copy.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0; j=x%(i+1);[copy[i],copy[j]]=[copy[j],copy[i]]}
  return copy;
 }
 // Plays pronunciation on demand, including on mobile browsers that require a tap.
 function Pronounce({ text }: { text: string }) {
- const [error, setError] = useState("");
- const spoken = text.replace(/\s*\([^)]*\)/g, "").trim();
+  [error, setError] = useState("");
+  spoken = text.replace(/\s*\([^)]*\)/g, "").trim();
  useEffect(() => () => {
    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
  }, []);
@@ -59,11 +59,11 @@ function Pronounce({ text }: { text: string }) {
    }
    try {
      window.speechSynthesis.cancel();
-     const u = new SpeechSynthesisUtterance(spoken);
+      u = new SpeechSynthesisUtterance(spoken);
      u.lang = "de-DE";
      u.rate = 0.85;
      u.pitch = 1;
-     const german = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("de"));
+      german = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("de"));
      u.voice = german.find(v => /natural|neural|premium|enhanced/i.test(v.name)) || german[0] || null;
      u.onerror = e => {
        if (e.error !== "canceled" && e.error !== "interrupted") setError("Zvuk nije dostupan. Proveri glasove telefona.");
@@ -95,24 +95,31 @@ export default function BeginnerBasics({
   onComplete: (unitId: string, score: number) => void;
   initialUnitId?: string;
   embedded?: boolean;
-}) { const completed:BasicsRecord=state.basics||{};
-const [unitIndex, setUnitIndex] = useState(() => {
-  const found = units.findIndex(u => u.id === initialUnitId);
+}) {  completed:BasicsRecord=state.basics||{};
+ [unitIndex, setUnitIndex] = useState(() => {
+   found = units.findIndex(u => u.id === initialUnitId);
   return found >= 0 ? found : 0;
-}); const [stage,setStage]=useState<"study"|"match"|"quiz"|"done">("study");
- const [card,setCard]=useState(0);
- const [index,setIndex]=useState(0);
- const [selected,setSelected]=useState<number|null>(null);
+});  [stage,setStage]=useState<"study"|"match"|"quiz"|"done">("study");
+  [card,setCard]=useState(0);
+  [index,setIndex]=useState(0);
+  [selected,setSelected]=useState<number|null>(null);
  const [correct,setCorrect]=useState(0);
  const [submitted,setSubmitted]=useState(false);
+const [showWrongRabbit, setShowWrongRabbit] = useState(false);
  const [matched,setMatched]=useState<Record<number,string>>({});
  const [matchingIndex,setMatchingIndex]=useState<number|null>(null);
+     useEffect(() => {
+     if (!showWrongRabbit) return;
+     const timer = window.setTimeout(() => setShowWrongRabbit(false), 2000);
+     return () => window.clearTimeout(timer);
+   }, [showWrongRabbit]);
  const unit=units[unitIndex];
  const quiz=unit.pairs.map((pair,i)=>({pair,i}));
  const question=quiz[index];
  const choices=scramble([question.pair,...scramble(unit.pairs.filter(x=>x!==question.pair),index+unitIndex*77).slice(0,3)],index+unitIndex*301);
  const done=completed[unit.id];
- function chooseUnit(i:number){setUnitIndex(i);setStage("study");setCard(0);setIndex(0);setSelected(null);setCorrect(0);setSubmitted(false);setMatched({});setMatchingIndex(null)}
+ function chooseUnit(i:number){setUnitIndex(i);setStage("study");setCard(0);setIndex(0);setSelected(null);setCorrect(0);setSubmitted(false);setShowWrongRabbit(false);
+setMatched({});setMatchingIndex(null)}
  function next(){if(!submitted)return;const count=correct+Number(selected!==null&&choices[selected].de===question.pair.de);
    if(index+1===quiz.length){const score=Math.round(count*100/quiz.length);onComplete(unit.id,score);setCorrect(count);setStage("done")}
    else{setCorrect(count);setIndex(index+1);setSelected(null);setSubmitted(false)}
@@ -195,11 +202,11 @@ const content = <section
 <progress className="bar dm-basics-quiz-progress" value={index} max={quiz.length} aria-label="Napredak testa"/>
 <div className="dm-rabbit-question dm-basics-rabbit-question">
   <img
-    className="dm-rabbit-question-image"
-    src={`${import.meta.env.BASE_URL}deutschly-rabbit.png`}
-    alt=""
-    aria-hidden="true"
-  />
+      className="dm-rabbit-question-image"
+      src={`${import.meta.env.BASE_URL}${showWrongRabbit ? "deutschly-no-no.webp" : "deutschly-rabbit.png"}`}
+      alt=""
+      aria-hidden="true"
+    />
   <div className="dm-rabbit-question-bubble">
     {unit.id === "objects"
       ? "Koja nemačka reč odgovara slici?"
@@ -262,7 +269,17 @@ const content = <section
 )}
 <CarrotConfetti active={submitted && selected !== null && choices[selected].de === question.pair.de} />
 
-<button type="button" className="primary dm-basics-neon-next" disabled={selected===null} onClick={()=>submitted?next():setSubmitted(true)} style={{marginTop:16}}>{submitted?"Nastavi":"Proveri odgovor"}</button>
+<button type="button" className="primary dm-basics-neon-next" disabled={selected===null} onClick={() => {
+  if (submitted) {
+    setShowWrongRabbit(false);
+    next();
+  } else {
+    setShowWrongRabbit(
+      selected !== null && choices[selected].de !== question.pair.de
+    );
+    setSubmitted(true);
+  }
+}} style={{marginTop:16}}>{submitted?"Nastavi":"Proveri odgovor"}</button>
   </>}
   {stage==="done"&&<><h2>Sehr gut! 🎉</h2><p>Rezultat: {Math.round(correct*100/quiz.length)}%</p><p>Rezultat je sačuvan u tvom profilu. Ponovljeni test ne donosi duple šargarepice.</p><button className="primary" type="button" onClick={()=>chooseUnit((unitIndex+1)%units.length)}>Sledeća celina →</button></>}
   {done&&stage!=="done"&&<p className="muted">Najbolji prethodni rezultat: {done.score}%</p>}
