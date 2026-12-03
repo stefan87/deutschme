@@ -1482,15 +1482,18 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
       </div>
      {!active && grammarTopicIndex === null && basicsUnitId === null && (
           <nav className={`dm-bottom-nav ${exerciseMenu ? "dm-bottom-nav-open" : ""}`} aria-label={t("Glavna navigacija", "Hauptnavigation")}>
-  <button type="button" className={page === "vocab" ? "selected" : ""} onClick={() => go("vocab")}>
-   <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-vocab.png`} alt="" aria-hidden="true" />
+  <button type="button" className={page === "vocab" ? "selected" : ""} onClick={() => go("vocab")} aria-label={t("Reči", "Wörter")}>
+    <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-vocab.png`} alt="" aria-hidden="true" />
+    <span className="dm-nav-label">{t("Reči", "Wörter")}</span>
   </button>
 
   <div className="dm-bottom-exercises">
     <button type="button" aria-expanded={exerciseMenu} aria-controls="dm-exercise-menu"
+      aria-label={t("Učenje", "Lernen")}
       className={["grammar", "speak", "listen", "germany"].includes(page) ? "selected" : ""}
       onClick={() => setExerciseMenu(v => !v)}>
-   <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-exercises.png`} alt="" aria-hidden="true" />
+      <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-exercises.png`} alt="" aria-hidden="true" />
+      <span className="dm-nav-label">{t("Učenje", "Lernen")}</span>
     </button>
   </div>
 
@@ -1500,12 +1503,14 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
     <span>{t("Mapa", "Karte")}</span>
   </button>
 
-  <button type="button" className={page === "progress" ? "selected" : ""} onClick={() => go("progress")}>
-   <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-progress.png`} alt="" aria-hidden="true" />
+  <button type="button" className={page === "progress" ? "selected" : ""} onClick={() => go("progress")} aria-label={t("Napredak", "Fortschritt")}>
+    <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-progress.png`} alt="" aria-hidden="true" />
+    <span className="dm-nav-label">{t("Napredak", "Fortschritt")}</span>
   </button>
 
-  <button type="button" className={page === "profile" ? "selected" : ""} onClick={() => go("profile")}>
-   <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-settings.png`} alt="" aria-hidden="true" />
+  <button type="button" className={page === "profile" ? "selected" : ""} onClick={() => go("profile")} aria-label={t("Podešavanja", "Einstellungen")}>
+    <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-settings.png`} alt="" aria-hidden="true" />
+    <span className="dm-nav-label">{t("Podešavanja", "Einstellungen")}</span>
   </button>
 
   {exerciseMenu && (
@@ -1525,7 +1530,6 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
     </div>
   )}
 </nav>
-
         )}
     </div>
   );
