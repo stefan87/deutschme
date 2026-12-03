@@ -10538,4 +10538,20 @@ z-index: 1;
   background: linear-gradient(145deg, #1556a8, #063a85) !important;
   color: #e8faff !important;
 }
+/* Deutschly: bez hover osvetljenja pri dodiru i skrolovanju */
+@media (hover: none), (pointer: coarse) {
+  .dm-map-path .lesson-row:hover:not(:disabled),
+  .dm-map-basics-stop .dm-basics-lesson-list .dm-basics-lesson-row:hover:not(:disabled) {
+    background: transparent !important;
+    color: var(--ink) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .dm-map-basics-stop .dm-basics-lesson-list .dm-basics-lesson-row:hover:not(:disabled) .lesson-icon:not(.done) {
+    background: linear-gradient(145deg, #1556a8, #063a85) !important;
+    color: #e8faff !important;
+  }
+}
 
