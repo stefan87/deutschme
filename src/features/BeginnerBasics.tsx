@@ -40,14 +40,14 @@ const units: Unit[] = [
 ];
 
 function scramble<T>(items:T[], seed:number):T[]{
-  copy=[...items];let x=seed+104729;
- for(let i=copy.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0; j=x%(i+1);[copy[i],copy[j]]=[copy[j],copy[i]]}
+  const copy=[...items];let x=seed+104729;
+ for(let i=copy.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0; const j=x%(i+1);[copy[i],copy[j]]=[copy[j],copy[i]]}
  return copy;
 }
 // Plays pronunciation on demand, including on mobile browsers that require a tap.
 function Pronounce({ text }: { text: string }) {
-  [error, setError] = useState("");
-  spoken = text.replace(/\s*\([^)]*\)/g, "").trim();
+  const [error, setError] = useState("");
+  const spoken = text.replace(/\s*\([^)]*\)/g, "").trim();
  useEffect(() => () => {
    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
  }, []);
@@ -59,11 +59,11 @@ function Pronounce({ text }: { text: string }) {
    }
    try {
      window.speechSynthesis.cancel();
-      u = new SpeechSynthesisUtterance(spoken);
+      const u = new SpeechSynthesisUtterance(spoken);
      u.lang = "de-DE";
      u.rate = 0.85;
      u.pitch = 1;
-      german = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("de"));
+      const german = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("de"));
      u.voice = german.find(v => /natural|neural|premium|enhanced/i.test(v.name)) || german[0] || null;
      u.onerror = e => {
        if (e.error !== "canceled" && e.error !== "interrupted") setError("Zvuk nije dostupan. Proveri glasove telefona.");
@@ -95,14 +95,14 @@ export default function BeginnerBasics({
   onComplete: (unitId: string, score: number) => void;
   initialUnitId?: string;
   embedded?: boolean;
-}) {  completed:BasicsRecord=state.basics||{};
- [unitIndex, setUnitIndex] = useState(() => {
-   found = units.findIndex(u => u.id === initialUnitId);
+}) {  const completed:BasicsRecord=state.basics||{};
+ const [unitIndex, setUnitIndex] = useState(() => {
+   const found = units.findIndex(u => u.id === initialUnitId);
   return found >= 0 ? found : 0;
-});  [stage,setStage]=useState<"study"|"match"|"quiz"|"done">("study");
-  [card,setCard]=useState(0);
-  [index,setIndex]=useState(0);
-  [selected,setSelected]=useState<number|null>(null);
+});  const [stage,setStage]=useState<"study"|"match"|"quiz"|"done">("study");
+  const [card,setCard]=useState(0);
+  const [index,setIndex]=useState(0);
+  const [selected,setSelected]=useState<number|null>(null);
  const [correct,setCorrect]=useState(0);
  const [submitted,setSubmitted]=useState(false);
 const [showWrongRabbit, setShowWrongRabbit] = useState(false);
