@@ -10516,3 +10516,26 @@ z-index: 1;
 .dm-basics-neon-quiz .dm-basics-rabbit-question .dm-rabbit-question-image {
   transform: translateY(12px);
 }
+/* DEUTSCHLY MAP - ZAVRSENO ZELENO, NEZAVRSENO PLAVO */
+.dm-map-path .dm-map-unit-body .lesson-row .lesson-icon:not(.done) {
+  background: linear-gradient(145deg, #1556a8 0%, #087bc8 52%, #063a85 100%) !important;
+  color: #e8faff !important;
+  border: 1px solid #48dfff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2),
+              0 0 10px rgba(0,190,255,.35) !important;
+}
+
+.dm-map-path .dm-map-unit-body .lesson-row .lesson-icon.done {
+  background: linear-gradient(180deg, #126b45 0%, #084d35 45%, #032d24 100%) !important;
+  color: #eafff1 !important;
+  border: 1px solid rgba(57,255,136,.65) !important;
+  box-shadow: 0 0 8px rgba(57,255,136,.25),
+              inset 0 0 12px rgba(57,255,136,.1) !important;
+}
+
+/* Ista boja i pri dodiru na lekciju u Prvim koracima. */
+.dm-map-basics-stop .dm-basics-lesson-list .dm-basics-lesson-row:hover:not(:disabled) .lesson-icon:not(.done) {
+  background: linear-gradient(145deg, #1556a8, #063a85) !important;
+  color: #e8faff !important;
+}
+
