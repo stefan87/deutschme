@@ -26,7 +26,8 @@ export default function Exercise({
   checkMode: boolean;
   neonLearning?: boolean;
 }) {
-  const de = lang === "de";
+  const premium = neonLearning || checkMode;
+    const de = lang === "de";
   const t = (sr: string, german: string) => choose(lang, sr, german);
   const [text, setText] = useState("");
   const [single, setSingle] = useState("");
@@ -101,7 +102,7 @@ const tokens = typeMode && isAssistedTranslation
   );
 
    const rawPrompt = de && ["translate", "order"].includes(q.kind) ? "" : q.prompt;
-  const prompt = neonLearning
+  const prompt = premium
     ? rawPrompt.replace(/^Welcher bestimmte Artikel passt im Nominativ\?\s*/i, "")
     : rawPrompt;
   const pronunciationText = (() => {
@@ -152,7 +153,7 @@ const tokens = typeMode && isAssistedTranslation
 
 
     <form
-  className={`exercise card ${q.kind === "listen" ? "dm-neon-listening" : ""} ${neonLearning ? "dm-neon-learning" : ""}`}
+  className={`exercise card ${q.kind === "listen" ? "dm-neon-listening" : ""} ${premium ? "dm-neon-learning" : ""}`}
       data-kind={q.kind}
         onSubmit={(e) => {
         e.preventDefault();
@@ -174,10 +175,10 @@ const tokens = typeMode && isAssistedTranslation
         <p>Formuliere diesen Satz auf Deutsch. Die Vorlage ist auf Serbisch.</p>
       )}
 {prompt && !(q.kind === "listen" && prompt.trim() === "Was hörst du?") && (
-neonLearning && (["translate", "order", "image", "correct", "conversation", "dialog", "grammar", "fill"].includes(q.kind) || /_{3,}/.test(prompt)) ? (    <div className="dm-rabbit-question">
+(checkMode || (premium && (["translate", "order", "image", "correct", "conversation", "dialog", "grammar", "fill"].includes(q.kind) || /_{3,}/.test(prompt)))) ? (    <div className="dm-rabbit-question">
       <img
         className="dm-rabbit-question-image"
-        src={`${import.meta.env.BASE_URL}deutschly-rabbit.png`}
+        src={`${import.meta.env.BASE_URL}${!checkMode ? "deutschly-rabbit.png" : !cursor.graded ? "deutschly-rabbit-question.png" : cursor.graded.ok ? "deutschly-tacan-palac-zastavica.webp" : "deutschly-no-no-bez-crnog-traga.webp"}`}
         alt=""
         aria-hidden="true"
       />
@@ -210,7 +211,7 @@ neonLearning && (["translate", "order", "image", "correct", "conversation", "dia
 )}
 
 
-{disabled && !q.options && !q.questions && !/_{3,}/.test(prompt) && feedbackValue && !neonLearning && (
+{disabled && !q.options && !q.questions && !/_{3,}/.test(prompt) && feedbackValue && !premium && (
   <div className="prompt" role="status">
           {feedbackBox(feedbackValue)}
         </div>
@@ -349,7 +350,7 @@ neonLearning && (["translate", "order", "image", "correct", "conversation", "dia
       {q.options && !isWrite && !tokens.length && !q.questions && !q.pairs && (
 <div
   className="choices dm-answer-choices"
-  style={neonLearning ? {
+  style={premium ? {
     display: "grid",
     gridTemplateColumns: "minmax(0, 1fr)",
     gap: 10,
@@ -381,13 +382,13 @@ neonLearning && (["translate", "order", "image", "correct", "conversation", "dia
           })}
         </div>
       )}
-{q.kind === "listen" || neonLearning ? (
+{q.kind === "listen" || premium ? (
   <CarrotConfetti active={!!cursor.graded?.ok} />
 ) : (
   <MiniConfetti active={!!cursor.graded?.ok} />
 )}
       {disabled && (
-  (q.kind === "listen" || neonLearning) ? (
+  (q.kind === "listen" || premium) ? (
           <div className={`dm-neon-result ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">
             <span className="dm-neon-result-trophy" aria-hidden="true">{cursor.graded?.ok ? "🏆" : "💡"}</span>
             <div className="dm-neon-result-copy">
@@ -442,8 +443,8 @@ neonLearning && (["translate", "order", "image", "correct", "conversation", "dia
       )}
 
 
-<button type="submit" className={`primary exercise-action ${q.kind === "listen" || neonLearning ? "dm-neon-next" : ""}`} disabled={!disabled && !valid}>  {disabled
-          ? (q.kind === "listen" || neonLearning) ? t("Sledeći zadatak", "Nächste Aufgabe") : t("Nastavi", "Weiter")
+<button type="submit" className={`primary exercise-action ${q.kind === "listen" || premium ? "dm-neon-next" : ""}`} disabled={!disabled && !valid}>  {disabled
+          ? (q.kind === "listen" || premium) ? t("Sledeći zadatak", "Nächste Aufgabe") : t("Nastavi", "Weiter")
 
 
           : checkMode
