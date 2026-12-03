@@ -10474,3 +10474,29 @@ transparent
 position: relative;
 z-index: 1;
 }
+/* DEUTSCHLY NAV - LABELS UNDER ICONS */
+.dm-bottom-nav > button:not(.dm-bottom-map),
+.dm-bottom-nav > .dm-bottom-exercises > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.dm-bottom-nav .dm-nav-label {
+  display: block;
+  max-width: 100%;
+  color: #eafff1;
+  font-size: clamp(8px, 2.2vw, 11px);
+  font-weight: 650;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow: 0 0 4px rgba(57, 255, 136, 0.2);
+  pointer-events: none;
+}
+
+.dm-bottom-nav button.selected .dm-nav-label {
+  color: #7dffb3;
+}
