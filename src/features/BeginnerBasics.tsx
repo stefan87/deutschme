@@ -105,20 +105,14 @@ export default function BeginnerBasics({
   const [selected,setSelected]=useState<number|null>(null);
  const [correct,setCorrect]=useState(0);
  const [submitted,setSubmitted]=useState(false);
-const [showWrongRabbit, setShowWrongRabbit] = useState(false);
  const [matched,setMatched]=useState<Record<number,string>>({});
  const [matchingIndex,setMatchingIndex]=useState<number|null>(null);
-     useEffect(() => {
-     if (!showWrongRabbit) return;
-     const timer = window.setTimeout(() => setShowWrongRabbit(false), 2000);
-     return () => window.clearTimeout(timer);
-   }, [showWrongRabbit]);
  const unit=units[unitIndex];
  const quiz=unit.pairs.map((pair,i)=>({pair,i}));
  const question=quiz[index];
  const choices=scramble([question.pair,...scramble(unit.pairs.filter(x=>x!==question.pair),index+unitIndex*77).slice(0,3)],index+unitIndex*301);
  const done=completed[unit.id];
- function chooseUnit(i:number){setUnitIndex(i);setStage("study");setCard(0);setIndex(0);setSelected(null);setCorrect(0);setSubmitted(false);setShowWrongRabbit(false);
+ function chooseUnit(i:number){setUnitIndex(i);setStage("study");setCard(0);setIndex(0);setSelected(null);setCorrect(0);setSubmitted(false);
 setMatched({});setMatchingIndex(null)}
  function next(){if(!submitted)return;const count=correct+Number(selected!==null&&choices[selected].de===question.pair.de);
    if(index+1===quiz.length){const score=Math.round(count*100/quiz.length);onComplete(unit.id,score);setCorrect(count);setStage("done")}
@@ -203,7 +197,7 @@ const content = <section
 <div className="dm-rabbit-question dm-basics-rabbit-question">
   <img
       className="dm-rabbit-question-image"
-      src={`${import.meta.env.BASE_URL}${showWrongRabbit ? "deutschly-no-no.webp" : "deutschly-rabbit.png"}`}
+      src={`${import.meta.env.BASE_URL}${!submitted || selected === null ? "deutschly-rabbit-question.png" : choices[selected].de === question.pair.de ? "deutschly-tacan-palac-zastavica.webp" : "deutschly-no-no-uskladjen.webp"}`}
       alt=""
       aria-hidden="true"
     />
@@ -271,12 +265,8 @@ const content = <section
 
 <button type="button" className="primary dm-basics-neon-next" disabled={selected===null} onClick={() => {
   if (submitted) {
-    setShowWrongRabbit(false);
     next();
   } else {
-    setShowWrongRabbit(
-      selected !== null && choices[selected].de !== question.pair.de
-    );
     setSubmitted(true);
   }
 }} style={{marginTop:16}}>{submitted?"Nastavi":"Proveri odgovor"}</button>
