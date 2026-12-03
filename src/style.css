@@ -10544,7 +10544,6 @@ z-index: 1;
   .dm-map-basics-stop .dm-basics-lesson-list .dm-basics-lesson-row:hover:not(:disabled) {
     background: transparent !important;
     color: var(--ink) !important;
-    border-color: transparent !important;
     box-shadow: none !important;
     transform: none !important;
   }
