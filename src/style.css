@@ -10407,8 +10407,12 @@ body {
     inset 0 0 15px rgba(57,255,136,.3) !important;
 }
 
-.dm-bottom-nav button:hover {
-  background: rgba(57,255,136,.2) !important;
+/* Hover samo za mis, ne za dodir na telefonu. */
+@media (hover: hover) and (pointer: fine) {
+  .dm-bottom-nav > button:not(.selected):hover,
+  .dm-bottom-nav > .dm-bottom-exercises > button:not(.selected):hover {
+    background: rgba(57, 255, 136, .10) !important;
+  }
 }
 /* DEUTSCHLY SOFT GREEN NEON FIX */
 
@@ -10499,4 +10503,12 @@ z-index: 1;
 
 .dm-bottom-nav button.selected .dm-nav-label {
   color: #7dffb3;
+}
+/* Na touch uredjajima samo .selected dobija aktivni neon. */
+@media (hover: none) {
+  .dm-bottom-nav > button:not(.selected),
+  .dm-bottom-nav > .dm-bottom-exercises > button:not(.selected) {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
 }
