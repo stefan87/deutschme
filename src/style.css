@@ -10578,10 +10578,22 @@ body {
   background-attachment: fixed !important;
 }
 
-/* Osnovni omotaci ne prekrivaju pozadinu. */
-.shell,
-.main-shell,
-.shell > .main-shell > .main {
+/* DEUTSCHLY - GREEN BACKGROUND VISIBLE THROUGH PAGE LAYERS */
+.shell:not(.dm-session-fullscreen),
+.shell:not(.dm-session-fullscreen) > .main-shell,
+.shell:not(.dm-session-fullscreen) > .main-shell > .main,
+.shell:not(.dm-session-fullscreen) .dm-listening,
+.shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero),
+.shell:not(.dm-session-fullscreen) .dm-grammar,
+.shell:not(.dm-session-fullscreen) .dm-speak,
+.shell:not(.dm-session-fullscreen) .dm-germany {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Mapa i napredak imaju sopstvene tamnoplave slojeve. */
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .main,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) > .main-shell > .main {
   background-color: transparent !important;
   background-image: none !important;
 }
