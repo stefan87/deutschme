@@ -10553,4 +10553,36 @@ z-index: 1;
     color: #e8faff !important;
   }
 }
+/* DEUTSCHLY - APP BACKGROUND / SOFT GREEN TOPOGRAPHIC */
+html,
+body {
+  background-color: #0b4a37 !important;
+  background-image:
+    repeating-radial-gradient(
+      ellipse 110px 65px at 15% 35%,
+      transparent 0px,
+      transparent 13px,
+      rgba(92, 255, 159, 0.15) 14px,
+      transparent 15px,
+      transparent 25px
+    ),
+    repeating-radial-gradient(
+      ellipse 135px 90px at 85% 75%,
+      transparent 0px,
+      transparent 17px,
+      rgba(92, 255, 159, 0.12) 18px,
+      transparent 19px,
+      transparent 31px
+    ),
+    linear-gradient(180deg, #116044 0%, #0b4a37 48%, #063a2d 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Osnovni omotaci ne prekrivaju pozadinu. */
+.shell,
+.main-shell,
+.shell > .main-shell > .main {
+  background-color: transparent !important;
+  background-image: none !important;
+}
 
