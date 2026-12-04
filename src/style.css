@@ -10680,3 +10680,11 @@ body {
   }
 
 }
+/* VOCABULARY - RABBIT ANSWER FEEDBACK */
+
+.dm-vocab-neon-result-icon .dm-vocab-result-rabbit {
+  display: block;
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
