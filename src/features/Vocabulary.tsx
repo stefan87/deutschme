@@ -251,11 +251,17 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
       
 <div className="dm-rabbit-question dm-vocab-rabbit-question">
   <img
-    className="dm-rabbit-question-image"
-    src={`${import.meta.env.BASE_URL}deutschly-rabbit.png`}
-    alt=""
-    aria-hidden="true"
-  />
+ className="dm-rabbit-question-image"
+ src={`${import.meta.env.BASE_URL}${
+   !checked
+     ? "deutschly-rabbit-question.png"
+     : selected !== null && quizOptions[selected]?.id === quizWord.id
+       ? "deutschly-tacan-palac-zastavica.png"
+       : "deutschly-no-no-uskladjen.png"
+ }`}
+ alt=""
+ aria-hidden="true"
+/>
   <div className="dm-rabbit-question-bubble">
     {t("Šta znači reč", "Was bedeutet das Wort")}{" "}
     <span lang="de">„{quizWord.de}“</span>?
