@@ -10765,3 +10765,10 @@ body > .dm-vocab.dm-vocab-fullscreen
     font-size: 32px !important;
   }
 }
+.dm-vocab .dm-vocab-study .dm-vocab-audio .dm-neon-sound-label { display: none !important; }
+.dm-vocab .dm-vocab-study .dm-vocab-audio { display: flex; justify-content: center; margin: 12px auto 22px; }
+.dm-vocab .dm-vocab-study .dm-vocab-card-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 14px; }
+.dm-vocab .dm-vocab-study .dm-vocab-card-navigation { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.dm-vocab .dm-vocab-study .dm-vocab-card-navigation button { border: 1px solid #23cfff; border-radius: 999px; box-shadow: 0 0 14px #00cfff44; }
+.dm-vocab .dm-vocab-study .dm-vocab-card-navigation button:disabled { opacity: .35; box-shadow: none; }
+
