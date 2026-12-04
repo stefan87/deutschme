@@ -256,8 +256,8 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
    !checked
      ? "deutschly-rabbit-question.png"
      : selected !== null && quizOptions[selected]?.id === quizWord.id
-       ? "deutschly-tacan-palac-zastavica.png"
-       : "deutschly-no-no-uskladjen.png"
+       ? "deutschly-tacan-palac-zastavica.webp"
+       : "deutschly-no-no-uskladjen.webp"
  }`}
  alt=""
  aria-hidden="true"
