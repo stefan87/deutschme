@@ -203,12 +203,8 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
 </div>      <div className="dm-vocab-categories">
         {(showAllCategories ? categoryItems : categoryItems.slice(0, 6)).map(c => {
           return <button type="button" key={c.id} className="dm-vocab-category" onClick={() => start("cards", c.id)}>
-<span className="dm-vocab-category-icon" aria-hidden="true">
-  <img
-    src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.png`}
-    alt=""
-    loading="lazy"
-  />
+<span className="dm-vocab-neon-result-icon" aria-hidden="true">
+  {selected !== null && quizOptions[selected]?.id === quizWord.id ? "🏆" : "💡"}
 </span>
 <strong>{c.label}</strong>
 <span className="dm-vocab-category-arrow" aria-hidden="true">
