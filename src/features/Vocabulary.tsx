@@ -305,8 +305,16 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
           role="status"
         >
           <span className="dm-vocab-neon-result-icon" aria-hidden="true">
-            {selected !== null && quizOptions[selected]?.id === quizWord.id ? "🏆" : "💡"}
-          </span>
+  <img
+    src={`${import.meta.env.BASE_URL}${
+      selected !== null && quizOptions[selected]?.id === quizWord.id
+        ? "deutschly-tacan-palac-zastavica.png"
+        : "deutschly-no-no-uskladjen.png"
+    }`}
+    alt=""
+    className="dm-vocab-result-rabbit"
+  />
+</span>
           <div className="dm-vocab-neon-result-copy">
             <strong>
               {selected !== null && quizOptions[selected]?.id === quizWord.id
