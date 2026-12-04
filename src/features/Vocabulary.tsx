@@ -232,20 +232,62 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.png`
       <button type="button" className="secondary dm-vocab-favorites" onClick={() => favoritesDialog.current?.showModal()}>★ {t("Omiljene reči", "Lieblingswörter")} ({savedWords.length})</button>
     </>}
 
-    {mode === "cards" && (w ? <article className="dm-vocab-study" key={w.id}>
+   {mode === "cards" && (
+  w ? (
+    <article className="dm-vocab-study" key={w.id}>
       <span className="eyebrow">{pos + 1} / {eligible.length}</span>
-      <div className="picture"><Visual value={w.visual}/></div>
+      <div className="picture"><Visual value={w.visual} /></div>
       <h2 lang="de">{w.de}</h2>
-      {w.audio ? <Sound key={w.audio} clip={w.audio} lang={lang}/> : <PronounceText text={w.de}/>}
-      <button type="button" className="secondary" onClick={() => flip(!face)}><RotateCcw size={17}/>{face ? t("Sakrij prevod", "Übersetzung ausblenden") : t("Okreni karticu", "Karte umdrehen")}</button>
-      <button type="button" className="secondary" onClick={() => onToggleFavorite(w.id)}>{favorites.includes(w.id) ? "★ " + t("Ukloni iz omiljenih", "Aus Favoriten entfernen") : "☆ " + t("Sačuvaj reč", "Wort speichern")}</button>
-      {face && <div className="reveal"><strong lang="sr">{w.sr}</strong><p>{t("Množina", "Plural")}: {w.plural === "—" ? t("Nije navedena", "Nicht angegeben") : w.plural}</p>
-        {w.example && <p lang="de">{w.example}</p>}
-        <div className="tiles">{(Object.keys(statuses) as CardStatus[]).map(k => <button type="button" className="tile" key={k} onClick={() => { onMark(w.id, k); if (filter !== "due") setIndex(Math.min(pos + 1, eligible.length - 1)); flip(false); }}>{statuses[k]}</button>)}</div>
-      </div>}
-      <div className="pager"><button type="button" className="secondary" disabled={pos === 0} onClick={() => { setIndex(pos - 1); flip(false); }}><ArrowLeft size={19}/></button>
-        <button type="button" className="secondary" disabled={pos === eligible.length - 1} onClick={() => { setIndex(pos + 1); flip(false); }}><ArrowRight size={19}/></button></div>
-    </article> : <p className="card">{t("Nema reči za ovaj filter.", "Keine Wörter für diesen Filter.")}</p>)}
+
+      <div className="dm-vocab-audio">
+        {w.audio ? (
+          <Sound key={w.audio} clip={w.audio} lang={lang} />
+        ) : (
+          <PronounceText text={w.de} />
+        )}
+      </div>
+
+      <div className="dm-vocab-card-actions">
+        <button type="button" className="secondary dm-vocab-flip-btn" onClick={() => flip(!face)}>
+          <RotateCcw size={18} />
+          {face ? t("Sakrij prevod", "Übersetzung ausblenden") : t("Okreni karticu", "Karte umdrehen")}
+        </button>
+        <button type="button" className="secondary dm-vocab-save-btn" onClick={() => onToggleFavorite(w.id)}>
+          <span aria-hidden="true">{favorites.includes(w.id) ? "★" : "☆"}</span>
+          {favorites.includes(w.id) ? t("Ukloni iz omiljenih", "Aus Favoriten entfernen") : t("Sačuvaj reč", "Wort speichern")}
+        </button>
+      </div>
+
+      {face && (
+        <div className="reveal">
+          <strong lang="sr">{w.sr}</strong>
+          <p>{t("Množina", "Plural")}: {w.plural === "—" ? t("Nije navedena", "Nicht angegeben") : w.plural}</p>
+          {w.example && <p lang="de">{w.example}</p>}
+          <div className="tiles">
+            {(Object.keys(statuses) as CardStatus[]).map(k => (
+              <button type="button" className="tile" key={k} onClick={() => {
+                onMark(w.id, k);
+                if (filter !== "due") setIndex(Math.min(pos + 1, eligible.length - 1));
+                flip(false);
+              }}>{statuses[k]}</button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="dm-vocab-card-navigation">
+        <button type="button" className="secondary dm-vocab-card-prev" disabled={pos === 0} onClick={() => { setIndex(pos - 1); flip(false); }}>
+          <ArrowLeft size={18} />{t("Prethodna", "Zurück")}
+        </button>
+        <button type="button" className="secondary dm-vocab-card-next" disabled={pos === eligible.length - 1} onClick={() => { setIndex(pos + 1); flip(false); }}>
+          {t("Sledeća reč", "Nächstes Wort")}<ArrowRight size={18} />
+        </button>
+      </div>
+    </article>
+  ) : (
+    <p className="card">{t("Nema reči za ovaj filter.", "Keine Wörter für diesen Filter.")}</p>
+  )
+)}
 
 {mode === "quiz" && (quizWord ? <div className="dm-vocab-quiz dm-unified-exercise-surface">
       <div className="line"><strong>{t("Pitanje", "Frage")} {quizPos + 1}/{quizWords.length}</strong><button type="button" className="quiet" onClick={() => setMode("home")}>{t("Završi", "Beenden")}</button></div>
