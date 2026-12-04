@@ -10688,3 +10688,37 @@ body {
   height: 65px;
   object-fit: contain;
 }
+/* KORAK 96 - VOCABULARY CARDS FULLSCREEN */
+
+body > .dm-vocab.dm-vocab-fullscreen {
+  background: linear-gradient(
+    150deg,
+    #0b3563 0%,
+    #071e3e 35%,
+    #06172f 75%,
+    #112343 100%
+  ) !important;
+}
+
+body > .dm-vocab.dm-vocab-fullscreen > .dm-vocab-study {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 620px !important;
+  margin: 0 auto !important;
+  padding: 16px 0 !important;
+
+  border: 0 !important;
+  border-radius: 0 !important;
+
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+body > .dm-vocab.dm-vocab-fullscreen > .dm-vocab-head
+.dm-vocab-icon:first-child {
+  border-radius: 50% !important;
+  color: #ffffff !important;
+  border-color: #39dcff !important;
+  background: #082d48 !important;
+}
