@@ -10771,4 +10771,146 @@ body > .dm-vocab.dm-vocab-fullscreen
 .dm-vocab .dm-vocab-study .dm-vocab-card-navigation { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .dm-vocab .dm-vocab-study .dm-vocab-card-navigation button { border: 1px solid #23cfff; border-radius: 999px; box-shadow: 0 0 14px #00cfff44; }
 .dm-vocab .dm-vocab-study .dm-vocab-card-navigation button:disabled { opacity: .35; box-shadow: none; }
+/* DEUTSCHLY - VOCABULARY: LISTENING STYLE AUDIO + SIDE NAV */
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study {
+  position: relative;
+  padding-left: clamp(52px, 13vw, 88px);
+  padding-right: clamp(52px, 13vw, 88px);
+}
+
+/* Centriran neon plejer */
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100%;
+  margin: 14px auto 25px !important;
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-sound-label {
+  display: none !important;
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 13px !important;
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-play {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 66px !important;
+  width: 66px !important;
+  height: 66px !important;
+  min-width: 66px !important;
+  min-height: 66px !important;
+  padding: 0 !important;
+  border: 4px solid #17baff !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at center, #203b62 0%, #0a1d3b 72%) !important;
+  box-shadow: 0 0 12px #00bbff, 0 0 28px #009fff88, inset 0 0 12px #00baff55 !important;
+  color: white !important;
+}
+/* Zamenjuje samo ikonicu u Vocabulary, ne u Listening */
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-play svg {
+  display: none !important;
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-play::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 5px;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 19px solid #fff;
+  filter: drop-shadow(0 0 5px #ffffffaa);
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-wave {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-wave span {
+  display: block !important;
+  width: 4px !important;
+  height: 9px;
+  border-radius: 2px;
+  background: #22d8ff !important;
+  box-shadow: 0 0 6px #22d8ff;
+  transform-origin: center;
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-wave:last-child span {
+  background: #ffae36 !important;
+  box-shadow: 0 0 6px #ffae36;
+}
+@keyframes dmVocabWave {
+  0%, 100% { transform: scaleY(.55); }
+  50% { transform: scaleY(2.5); }
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span {
+  animation: dmVocabWave .65s ease-in-out infinite alternate !important;
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span:nth-child(2) { animation-delay: .1s !important; }
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span:nth-child(3) { animation-delay: .2s !important; }
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span:nth-child(4) { animation-delay: .3s !important; }
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span:nth-child(5) { animation-delay: .4s !important; }
+
+/* Prethodna levo, Sledeća desno, u sredini visine kartice */
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-navigation {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  pointer-events: none;
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-navigation button {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  border-radius: 50% !important;
+  border: 1px solid #21cfff !important;
+  background: #092b46 !important;
+  box-shadow: 0 0 14px #00cfff66 !important;
+  color: #e8fbff !important;
+  pointer-events: auto;
+  z-index: 2;
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-navigation button svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-prev { left: 6px !important; right: auto !important; }
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-next { right: 6px !important; left: auto !important; }
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-navigation button:disabled { opacity: .3 !important; box-shadow: none !important; }
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-navigation button:focus-visible { outline: 2px solid #fff !important; outline-offset: 3px; }
+
+/* Dugmad ispod plejera */
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 13px !important;
+  margin-top: 8px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span {
+    animation: none !important;
+  }
+}
 
