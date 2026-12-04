@@ -239,7 +239,7 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.png`
       <div className="picture"><Visual value={w.visual} /></div>
       <h2 lang="de">{w.de}</h2>
 
-      <div className="dm-vocab-audio">
+<div className="dm-vocab-audio dm-vocab-listening-player">
         {w.audio ? (
           <Sound key={w.audio} clip={w.audio} lang={lang} />
         ) : (
@@ -275,15 +275,14 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.png`
         </div>
       )}
 
-      <div className="dm-vocab-card-navigation">
+<nav className="dm-vocab-card-navigation" aria-label={t("Navigacija reči", "Wortnavigation")}>
         <button type="button" className="secondary dm-vocab-card-prev" disabled={pos === 0} onClick={() => { setIndex(pos - 1); flip(false); }}>
           <ArrowLeft size={18} />{t("Prethodna", "Zurück")}
         </button>
         <button type="button" className="secondary dm-vocab-card-next" disabled={pos === eligible.length - 1} onClick={() => { setIndex(pos + 1); flip(false); }}>
           {t("Sledeća reč", "Nächstes Wort")}<ArrowRight size={18} />
         </button>
-      </div>
-    </article>
+</nav>    </article>
   ) : (
     <p className="card">{t("Nema reči za ovaj filter.", "Keine Wörter für diesen Filter.")}</p>
   )
