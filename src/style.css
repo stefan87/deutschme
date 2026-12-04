@@ -10722,3 +10722,46 @@ body > .dm-vocab.dm-vocab-fullscreen > .dm-vocab-head
   border-color: #39dcff !important;
   background: #082d48 !important;
 }
+/* KORAK 97 - VOCABULARY WORD CARDS 2X */
+
+body > .dm-vocab.dm-vocab-fullscreen
+.dm-vocab-study > .picture .visual {
+  font-size: clamp(104px, 20vw, 148px) !important;
+  line-height: 1.1 !important;
+}
+
+/* Duplo veci naziv reci */
+body > .dm-vocab.dm-vocab-fullscreen
+.dm-vocab-study > h2 {
+  font-size: clamp(32px, 6vw, 48px) !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  overflow-wrap: anywhere;
+}
+
+/* Vise prostora za ilustraciju */
+body > .dm-vocab.dm-vocab-fullscreen
+.dm-vocab-study > .picture {
+  min-height: 180px !important;
+  margin: 20px auto 16px !important;
+}
+
+/* Veci tekst prevoda */
+body > .dm-vocab.dm-vocab-fullscreen
+.dm-vocab-study .reveal {
+  font-size: 20px !important;
+  line-height: 1.5 !important;
+}
+
+/* Telefon */
+@media (max-width: 600px) {
+  body > .dm-vocab.dm-vocab-fullscreen
+  .dm-vocab-study > .picture .visual {
+    font-size: 108px !important;
+  }
+
+  body > .dm-vocab.dm-vocab-fullscreen
+  .dm-vocab-study > h2 {
+    font-size: 32px !important;
+  }
+}
