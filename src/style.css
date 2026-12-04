@@ -10614,4 +10614,11 @@ body {
   background-color: transparent !important;
   background-image: none !important;
 }
+/* VOCABULARY - ZEC 50% MANJI */
 
+.shell:not(.dm-session-fullscreen)
+.dm-vocab:has(.dm-vocab-integrated-hero)
+.dm-vocab-integrated-hero > img {
+  transform: scale(0.5) !important;
+  transform-origin: right center !important;
+}
