@@ -203,9 +203,12 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
 </div>      <div className="dm-vocab-categories">
         {(showAllCategories ? categoryItems : categoryItems.slice(0, 6)).map(c => {
           return <button type="button" key={c.id} className="dm-vocab-category" onClick={() => start("cards", c.id)}>
-<span className="dm-vocab-neon-result-icon" aria-hidden="true">
-  {selected !== null && quizOptions[selected]?.id === quizWord.id ? "🏆" : "💡"}
-</span>
+<img
+  className="dm-vocab-category-icon"
+  src={`${import.meta.env.BASE_URL}vocab-${categoryIconFile(c.label)}.png`}
+  alt=""
+  aria-hidden="true"
+/>
 <strong>{c.label}</strong>
 <span className="dm-vocab-category-arrow" aria-hidden="true">
   <ArrowRight size={17} />
@@ -307,15 +310,7 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
           role="status"
         >
           <span className="dm-vocab-neon-result-icon" aria-hidden="true">
-  <img
-    src={`${import.meta.env.BASE_URL}${
-      selected !== null && quizOptions[selected]?.id === quizWord.id
-        ? "deutschly-tacan-palac-zastavica.png"
-        : "deutschly-no-no-uskladjen.png"
-    }`}
-    alt=""
-    className="dm-vocab-result-rabbit"
-  />
+  {selected !== null && quizOptions[selected]?.id === quizWord.id ? "🏆" : "💡"}
 </span>
           <div className="dm-vocab-neon-result-copy">
             <strong>
