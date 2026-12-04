@@ -10659,3 +10659,24 @@ body {
     height: 200px !important;
   }
 }
+/* KORAK 95 - VOCABULARY KATEGORIJE 25PX GORE */
+
+@media (max-width: 600px) {
+
+  .shell:not(.dm-session-fullscreen)
+  .dm-vocab:has(.dm-vocab-integrated-hero)
+  > .dm-vocab-category-heading,
+
+  .shell:not(.dm-session-fullscreen)
+  .dm-vocab:has(.dm-vocab-integrated-hero)
+  > .dm-vocab-categories,
+
+  .shell:not(.dm-session-fullscreen)
+  .dm-vocab:has(.dm-vocab-integrated-hero)
+  > .dm-vocab-all-categories-row {
+
+    transform: translateY(-25px) !important;
+
+  }
+
+}
