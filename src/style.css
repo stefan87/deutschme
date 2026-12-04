@@ -10605,4 +10605,13 @@ body {
   background-color: transparent !important;
   background-image: none !important;
 }
+/* KORAK 93 - VOCABULARY HERO TRANSPARENT */
+
+.shell:not(.dm-session-fullscreen)
+.dm-vocab:has(.dm-vocab-integrated-hero)
+.dm-vocab-integrated-hero {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
 
