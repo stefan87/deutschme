@@ -10651,7 +10651,7 @@ body {
   .shell:not(.dm-session-fullscreen)
   .dm-vocab:has(.dm-vocab-integrated-hero)
   .dm-vocab-integrated-hero > img {
-    top: 65px !important;
+    top: 40px !important;
     right: 5px !important;
 
     width: 45% !important;
