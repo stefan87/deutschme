@@ -10605,4 +10605,17 @@ body {
   background-color: transparent !important;
   background-image: none !important;
 }
+/* KORAK 93 - BANERI 50% MANJI */
 
+/* Mobilni telefoni */
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner,
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero,
+  .shell:not(.dm-session-fullscreen) .dm-grammar > .dm-grammar-hero,
+  .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-hero.dm-speak-banner,
+  .shell:not(.dm-session-fullscreen) .dm-germany > .dm-germany-hero.dm-germany-banner {
+    height: 165px !important;
+    min-height: 165px !important;
+    max-height: 165px !important;
+  }
+}
