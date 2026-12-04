@@ -9092,7 +9092,7 @@ body {
   .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner > .dm-listening-banner-copy,
   .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero > .dm-vocab-hero-copy {
     position: absolute !important;
-    top: 116px !important;
+    top: 96px !important;
     left: 12px !important;
     right: auto !important;
     z-index: 2 !important;
