@@ -120,7 +120,7 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
     setCategory(cat); setFilter("all"); setQuery(""); reset(); setMode(nextMode);
   };
 
-  const content = <section className={`dm-vocab ${mode === "quiz" ? "dm-vocab-fullscreen" : ""}`}>
+  const content = <section className={`dm-vocab ${mode !== "home" ? "dm-vocab-fullscreen" : ""}`}>
     <div className="dm-vocab-head">
 <button
   type="button"
@@ -128,7 +128,7 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
   onClick={() => { setMode("home"); reset(); setSearchOpen(false); }}
   aria-label={t("Nazad na vokabular", "Zurück zum Wortschatz")}
 >
-  {mode === "quiz" ? <span aria-hidden="true">✕</span> : <ArrowLeft size={21}/>}
+  {mode !== "home" ? <span aria-hidden="true">✕</span> : <ArrowLeft size={21}/>}
 </button>      <h2>{mode === "home" ? t("Vokabular", "Wortschatz") : mode === "quiz" ? t("Vežba reči", "Wortübung") : t("Kartice reči", "Wortkarten")}</h2>
  <button type="button" className="dm-vocab-icon" onClick={() => setSearchOpen(v => !v)} aria-label={t("Pretraga i filteri", "Suche und Filter")} aria-expanded={searchOpen}>🔍</button>    </div>
 
@@ -342,5 +342,4 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.png`
         </div>)}</div>}
     </dialog>
   </section>;
-    return mode === "quiz" ? createPortal(content, document.body) : content;
-}
+return mode !== "home" ? createPortal(content, document.body) : content;}
