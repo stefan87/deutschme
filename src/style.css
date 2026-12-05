@@ -11280,44 +11280,55 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 }
 /* DEUTSCHLY - SMALLER CATEGORY TEXT */
 
+/* DEUTSCHLY - SMALLER CATEGORY TEXT */
+
 @media (max-width: 700px) {
 
-  .shell:not(.dm-session-fullscreen)
-  .dm-vocab .dm-vocab-category > strong,
+  /* VOCABULARY */
 
   .shell:not(.dm-session-fullscreen)
-  .dm-listening .dm-listening-topic > strong,
-
-  .shell:not(.dm-session-fullscreen)
-  .dm-speak .dm-speak-topic > strong,
-
-  .shell:not(.dm-session-fullscreen)
-  .dm-germany .dm-germany-topic > strong {
-
+  .dm-vocab:has(.dm-vocab-integrated-hero)
+  .dm-vocab-category > strong {
     font-size: 10px !important;
     line-height: 1.2 !important;
     font-weight: 700 !important;
-    text-align: center !important;
-    overflow-wrap: anywhere !important;
-    /* VOCABULARY - SMALLER CATEGORY TEXT */
+  }
 
-.shell:not(.dm-session-fullscreen)
-.dm-vocab:has(.dm-vocab-integrated-hero)
-.dm-vocab-category > strong {
-  font-size: 10px !important;
-  line-height: 1.2 !important;
-  font-weight: 700 !important;
-}
+  /* GRAMMAR */
 
-/* GRAMMAR - SMALLER CATEGORY TEXT */
+  .shell:not(.dm-session-fullscreen):has(.dm-grammar)
+  .dm-grammar .dm-grammar-topics
+  > button.dm-grammar-topic > strong {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+  }
 
-.shell:not(.dm-session-fullscreen):has(.dm-grammar)
-.dm-grammar .dm-grammar-topic > strong {
-  font-size: 10px !important;
-  line-height: 1.2 !important;
-  font-weight: 700 !important;
-}
+  /* LISTENING */
 
+  .shell:not(.dm-session-fullscreen)
+  .dm-listening .dm-listening-topic > strong {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+  }
+
+  /* SPEAKING */
+
+  .shell:not(.dm-session-fullscreen)
+  .dm-speak .dm-speak-topic > strong {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+  }
+
+  /* GERMAN IN GERMANY */
+
+  .shell:not(.dm-session-fullscreen)
+  .dm-germany .dm-germany-topic > strong {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
   }
 
 }
