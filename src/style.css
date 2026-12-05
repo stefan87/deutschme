@@ -10188,8 +10188,39 @@ background:
  box-shadow:inset 0 1px 0 #b6f5ff40,0 0 10px #00baff70,0 8px 15px #0005!important;
  color:#f5fbff!important;transform:none!important;
 }
-.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic > span:not(.dm-speak-topic-arrow) {font-size:clamp(27px,8vw,42px)!important;line-height:1!important;flex:0 0 auto!important}
-.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic > strong {font-size:clamp(10px,2.8vw,12px)!important;line-height:1.2!important;font-weight:800!important;text-align:center!important;overflow-wrap:anywhere!important}
+.shell:not(.dm-session-fullscreen)
+.dm-speak .dm-speak-topic > span:not(.dm-speak-topic-arrow) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  flex: 0 0 var(--dm-category-icon-size) !important;
+
+  width: var(--dm-category-icon-size) !important;
+  height: var(--dm-category-icon-size) !important;
+
+  max-width: 100% !important;
+  max-height: var(--dm-category-icon-size) !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  overflow: visible !important;
+  line-height: 1 !important;
+}
+
+.shell:not(.dm-session-fullscreen)
+.dm-speak .dm-speak-topic > span:not(.dm-speak-topic-arrow) > img {
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: 100% !important;
+  max-height: 100% !important;
+
+  object-fit: contain !important;
+}.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic > strong {font-size:clamp(10px,2.8vw,12px)!important;line-height:1.2!important;font-weight:800!important;text-align:center!important;overflow-wrap:anywhere!important}
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic > small {font-size:clamp(9px,2.4vw,11px)!important;line-height:1.1!important;text-align:center!important;color:#b9dbf4!important}
 @media(min-width:701px){
  .shell:not(.dm-session-fullscreen) .dm-speak {padding:0 24px 130px!important;gap:14px!important}
