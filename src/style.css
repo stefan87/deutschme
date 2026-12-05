@@ -10528,11 +10528,13 @@ z-index: 1;
 }
 /* Na touch uredjajima samo .selected dobija aktivni neon. */
 @media (hover: none) {
-  .dm-bottom-nav > button:not(.selected),
+
+  .dm-bottom-nav > button:not(.selected):not(.dm-bottom-map),
   .dm-bottom-nav > .dm-bottom-exercises > button:not(.selected) {
     background: transparent !important;
     box-shadow: none !important;
   }
+
 }
 /* Beginner Basics: zec malo nize, oblak pitanja ostaje na mestu */
 .dm-basics-neon-quiz .dm-basics-rabbit-question .dm-rabbit-question-image {
