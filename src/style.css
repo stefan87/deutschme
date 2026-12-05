@@ -11151,3 +11151,79 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
     font-size: 46px;
   }
 }
+/* DEUTSCHLY - FAVORITES FULLSCREEN PAGE */
+.dm-vocab-favorites-page {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483000 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  padding: calc(env(safe-area-inset-top, 0px) + 22px) 16px calc(env(safe-area-inset-bottom, 0px) + 28px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  color: #f3fbff !important;
+  background: radial-gradient(ellipse at 80% 0%, #134a7a77, transparent 55%),
+    repeating-radial-gradient(ellipse 170px 105px at 20% 35%, transparent 0 20px, #00cfff13 21px 22px, transparent 23px 42px),
+    linear-gradient(180deg, #06152e, #03112b) !important;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-header {
+  display: flex; align-items: center; gap: 16px;
+  max-width: 800px; margin: 0 auto 24px;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-back {
+  display: grid; place-items: center; flex: 0 0 48px;
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid #32cfff; background: #08294d;
+  color: white; box-shadow: 0 0 14px #00cfff44;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-kicker {
+  color: #57eaff; font-size: 11px; font-weight: 800; letter-spacing: .17em;
+}
+.dm-vocab-favorites-page h1 {
+  color: #fff; font-size: clamp(23px, 6vw, 34px);
+  line-height: 1.12; margin: 5px 0 !important;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-header p {
+  margin: 0; color: #a9d5ec; font-size: 13px;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-list {
+  display: grid; gap: 12px; max-width: 800px; margin: 0 auto;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-word {
+  display: flex; align-items: center; gap: 12px; min-width: 0;
+  padding: 15px 13px; border-radius: 18px;
+  border: 1px solid #39cfff80;
+  background: linear-gradient(145deg, #133a69e8, #071d40f5);
+  box-shadow: inset 0 1px 0 #b6f5ff22, 0 6px 18px #0004;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-word-copy {
+  display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 3px;
+  overflow-wrap: anywhere;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-word-copy strong {
+  font-size: 18px; color: #fff;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-word-copy span {
+  font-size: 14px; color: #9deaff;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-word-copy small {
+  font-size: 12px; color: #b9d1e7;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-remove {
+  flex: 0 0 42px; width: 42px; height: 42px;
+  border-radius: 50%; border: 1px solid #f8ce63;
+  color: #ffd66d; background: #302a27; font-size: 23px;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-empty {
+  max-width: 800px; margin: 30px auto; padding: 35px 20px;
+  border: 1px solid #39cfff80; border-radius: 20px;
+  text-align: center; background: #09264b;
+}
+.dm-vocab-favorites-page .dm-vocab-favorites-empty span {
+  display: block; font-size: 48px; color: #ffd66d;
+}
+.dm-vocab-favorites-page button:focus-visible {
+  outline: 2px solid white; outline-offset: 3px;
+}
