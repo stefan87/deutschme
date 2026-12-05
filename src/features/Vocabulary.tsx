@@ -185,7 +185,7 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
 {mode === "home" && <>
   <div className="dm-vocab-integrated-hero">
     <img
-      src={`${import.meta.env.BASE_URL}deutschly-vocabulary-listening-style.png`}
+      src={`${import.meta.env.BASE_URL}deutschly-vocabulary-listening-style.webp`}
       alt=""
       aria-hidden="true"
     />
