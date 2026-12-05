@@ -10355,7 +10355,18 @@ many {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8
  box-shadow:inset 0 1px 0 #b6f5ff40,0 0 10px #00baff70,0 8px 15px #0005!important;
  color:#f5fbff!important;transform:none!important;
 }
-.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic-icon {display:grid!important;place-items:center!important;flex:0 0 auto!important;width:54px!important;height:54px!important;margin:0!important;padding:0!important;font-size:clamp(28px,8vw,42px)!important;line-height:1!important}
+.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic-icon {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 var(--dm-category-icon-size) !important;
+  width: var(--dm-category-icon-size) !important;
+  height: var(--dm-category-icon-size) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic > strong {font-size:clamp(10px,2.8vw,12px)!important;line-height:1.2!important;font-weight:800!important;text-align:center!important;overflow-wrap:anywhere!important}
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic > small {font-size:clamp(9px,2.4vw,11px)!important;line-height:1.1!important;text-align:center!important;color:#b9dbf4!important}
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-note {box-sizing:border-box!important;min-width:0!important;border:1px solid #38bde7!important;border-radius:15px!important;background:#092448!important;color:#c6eaff!important}
