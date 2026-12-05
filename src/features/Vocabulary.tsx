@@ -193,7 +193,26 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
       <h2>{t("Obogati svoj", "Erweitere deinen")}<br /><span>{t("vokabular", "Wortschatz")}</span></h2>      
     </div>
   </div>
-
+<div className="dm-vocab-progress dm-vocab-progress-premium">
+  <div className="dm-vocab-premium-trophy" aria-hidden="true">🏆</div>
+  <div className="dm-vocab-premium-stats">
+    <div className="dm-vocab-premium-stats-top">
+      <span>{t("Tvoj napredak", "Dein Fortschritt")}</span>
+      <strong>{percent}%</strong>
+    </div>
+    <div
+      className="dm-vocab-premium-track"
+      role="progressbar"
+      aria-label={t("Naučene reči", "Gelernte Wörter")}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={percent}
+    >
+      <div className="dm-vocab-premium-fill" style={{ width: `${percent}%` }} />
+    </div>
+    <p>{t("Poznaješ", "Du kennst")} {knownCount} {t("od", "von")} {allVocabulary.length} {t("reči", "Wörtern")}</p>
+  </div>
+</div>
 <div className="dm-vocab-section-title dm-vocab-category-heading">
   <h2>{t("Kategorije", "Kategorien")}</h2>
   <button type="button" className="dm-vocab-heading-start" onClick={() => start("quiz", "all")}>
@@ -224,11 +243,7 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.png`
     <ArrowRight size={16} aria-hidden="true" />
   </button>
 </div>
-      <div className="dm-vocab-progress">
-        <div className="dm-vocab-section-title"><h2>{t("Tvoj napredak", "Dein Fortschritt")}</h2><button type="button" onClick={() => start("cards", "all")}>{t("Pogledaj reči", "Wörter ansehen")} →</button></div>
-        <div className="dm-vocab-progress-content"><div className="dm-vocab-ring" style={{"--percent": `${percent}%`} as React.CSSProperties}><strong>{percent}%</strong></div>
-          <p>{t("Poznaješ", "Du kennst")}<br/><strong>{knownCount}</strong> {t("od", "von")} <strong>{allVocabulary.length}</strong> {t("reči", "Wörtern")}</p></div>
-      </div>
+     
       <button type="button" className="secondary dm-vocab-favorites" onClick={() => favoritesDialog.current?.showModal()}>★ {t("Omiljene reči", "Lieblingswörter")} ({savedWords.length})</button>
     </>}
 
