@@ -9191,6 +9191,13 @@ max-height: 270px !important;
     padding: 0 !important;
   }
 }
+/* VOCABULARY - SPUSTI KATEGORIJE */
+
+.shell:not(.dm-session-fullscreen)
+.dm-vocab:has(.dm-vocab-integrated-hero)
+> .dm-vocab-category-heading {
+  margin-top: 25px !important;
+}
 /* KORAK 64 - LISTENING QUICK EXAMPLE PANEL: PREMIUM BLUE */
 .dm-listening .dm-listening-example {
   box-sizing: border-box !important;
