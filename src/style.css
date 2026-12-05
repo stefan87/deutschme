@@ -10913,4 +10913,78 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
     animation: none !important;
   }
 }
+/* DEUTSCHLY - VOCABULARY PREMIUM CARD BUTTONS */
 
+.dm-vocab .dm-vocab-study
+.dm-vocab-card-actions {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 14px !important;
+  margin-top: 28px !important;
+}
+
+/* OBA DUGMETA */
+
+.dm-vocab .dm-vocab-study
+.dm-vocab-card-actions button {
+  width: 200px !important;
+  min-height: 52px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+
+  padding: 12px 18px !important;
+
+  background: rgba(5, 35, 65, 0.85) !important;
+
+  border: 1px solid #18cfff !important;
+  border-radius: 16px !important;
+
+  color: #ffffff !important;
+
+  font-size: 15px !important;
+  font-weight: 600 !important;
+
+  box-shadow:
+    0 0 10px rgba(0, 200, 255, 0.2),
+    inset 0 0 12px rgba(0, 200, 255, 0.05) !important;
+
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease !important;
+}
+
+/* IKONICE */
+
+.dm-vocab .dm-vocab-study
+.dm-vocab-card-actions button svg {
+  color: #39dfff !important;
+}
+
+/* PRITISAK */
+
+.dm-vocab .dm-vocab-study
+.dm-vocab-card-actions button:active {
+  transform: scale(0.97) !important;
+
+  background: rgba(0, 85, 125, 0.65) !important;
+
+  box-shadow:
+    0 0 18px rgba(0, 200, 255, 0.5) !important;
+}
+
+/* HOVER */
+
+@media (hover: hover) {
+  .dm-vocab .dm-vocab-study
+  .dm-vocab-card-actions button:hover {
+    border-color: #65eaff !important;
+
+    box-shadow:
+      0 0 18px rgba(0, 200, 255, 0.4) !important;
+  }
+}
