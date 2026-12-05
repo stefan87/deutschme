@@ -1308,9 +1308,20 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
       loading={i < 6 ? "eager" : "lazy"}
       decoding="async"
     />
-  ) : (
-    (["📋", "☎️", "🏦"])[i - 7]
-  )}
+ ) : (
+  <img
+    className="dm-germany-topic-webp"
+    src={`${import.meta.env.BASE_URL}icons/${[
+      "dm-germany-s7-institucija.webp",
+      "dm-germany-s8-telefon.webp",
+      "dm-germany-s9-banka.webp",
+    ][i - 7]}`}
+    alt=""
+    loading="lazy"
+    decoding="async"
+  />
+)}
+
 </span>
 
                       <strong>{session.title[k]}</strong>
