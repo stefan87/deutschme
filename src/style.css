@@ -8705,13 +8705,13 @@ max-height: 270px !important;
   .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero)
   .dm-vocab-category > .dm-vocab-category-icon > img {
     box-sizing: border-box !important;
-    flex: 0 0 60px !important;
-    width: 60px !important;
-    height: 60px !important;
-    min-width: 60px !important;
-    min-height: 60px !important;
-    max-width: 60px !important;
-    max-height: 60px !important;
+   flex: 0 0 var(--dm-category-icon-size) !important;
+width: var(--dm-category-icon-size) !important;
+height: var(--dm-category-icon-size) !important;
+min-width: var(--dm-category-icon-size) !important;
+min-height: var(--dm-category-icon-size) !important;
+max-width: var(--dm-category-icon-size) !important;
+max-height: var(--dm-category-icon-size) !important;
     object-fit: contain !important;
   }
 
