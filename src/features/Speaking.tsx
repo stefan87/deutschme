@@ -20,7 +20,14 @@ const topicGroups = [
   { icon: "💼", sr: "Na poslu", de: "Bei der Arbeit", sceneIds: [2, 3], extras: [] },
   { icon: "🏠", sr: "Svakodnevica", de: "Alltag", sceneIds: [0, 1, 5, 6, 7, 8, 9], extras: [] },
 ];
-
+const speakingIconFiles = [
+  "dm-speaking-predstavljanje.webp",
+  "dm-speaking-u-kaficu.webp",
+  "dm-speaking-kupovina.webp",
+  "dm-speaking-snalazenje.webp",
+  "dm-speaking-na-poslu.webp",
+  "dm-speaking-svakodnevica.webp",
+];
 const topics: SpeakingTopic[] = topicGroups.map(group => {
   const sentences: string[] = [...group.extras];
   for (const sceneId of group.sceneIds) {
@@ -146,7 +153,15 @@ export default function Speaking({ lang }: { lang: Lang }) {
       <div className="dm-speak-section-head"><h2>{t("Izaberi situaciju", "Situation auswählen")}</h2></div>
       <div className="dm-speak-topics">
         {topics.map((item, index) => <button type="button" key={item.sr} className="dm-speak-topic" onClick={() => openTopic(index)}>
-          <span aria-hidden="true">{item.icon}</span>
+<span aria-hidden="true">
+  <img
+    src={`${import.meta.env.BASE_URL}icons/${speakingIconFiles[index]}`}
+    alt=""
+    loading={index < 3 ? "eager" : "lazy"}
+    decoding="async"
+    style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+  />
+</span>
           <strong>{t(item.sr, item.de)}</strong>
           <small>{item.prompts.length} {t("rečenice", "Sätze")}</small>
         </button>)}
