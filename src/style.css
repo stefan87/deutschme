@@ -11299,6 +11299,24 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
     font-weight: 700 !important;
     text-align: center !important;
     overflow-wrap: anywhere !important;
+    /* VOCABULARY - SMALLER CATEGORY TEXT */
+
+.shell:not(.dm-session-fullscreen)
+.dm-vocab:has(.dm-vocab-integrated-hero)
+.dm-vocab-category > strong {
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+}
+
+/* GRAMMAR - SMALLER CATEGORY TEXT */
+
+.shell:not(.dm-session-fullscreen):has(.dm-grammar)
+.dm-grammar .dm-grammar-topic > strong {
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+}
 
   }
 
