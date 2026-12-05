@@ -8361,9 +8361,9 @@ body {
   /* Jednaka visina hero kontejnera. Listening se NE menja. */
   .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero {
     box-sizing: border-box !important;
-    height: 330px !important;
-    min-height: 330px !important;
-    max-height: 330px !important;
+   height: 270px !important;
+min-height: 270px !important;
+max-height: 270px !important;
     margin-bottom: 0 !important;
     overflow: hidden !important;
   }
