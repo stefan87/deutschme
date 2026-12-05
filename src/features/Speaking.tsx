@@ -163,7 +163,6 @@ export default function Speaking({ lang }: { lang: Lang }) {
   />
 </span>
           <strong>{t(item.sr, item.de)}</strong>
-          <small>{item.prompts.length} {t("rečenice", "Sätze")}</small>
         </button>)}
       </div>
       <div className="dm-speak-note">🎧 {t("Izgovor možeš slušati više puta pre snimanja.", "Du kannst die Aussprache vor der Aufnahme beliebig oft anhören.")}</div>
