@@ -11227,3 +11227,41 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .dm-vocab-favorites-page button:focus-visible {
   outline: 2px solid white; outline-offset: 3px;
 }
+/* GERMANY IMAGE - SAME SIZE AS VOCABULARY */
+
+.shell:not(.dm-session-fullscreen)
+.dm-germany .dm-germany-banner-image {
+  position: absolute !important;
+  top: 75px !important;
+  right: 10px !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  width: 45% !important;
+  height: 210px !important;
+
+  max-width: none !important;
+  max-height: none !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  transform: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  z-index: 1 !important;
+}
+
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen)
+  .dm-germany .dm-germany-banner-image {
+    top: 40px !important;
+    right: 5px !important;
+    width: 45% !important;
+    height: 200px !important;
+  }
+}
