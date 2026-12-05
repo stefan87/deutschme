@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, RotateCcw } from "./icons";
 import { choose } from "../core/i18n";
@@ -65,13 +65,12 @@ export default function Vocabulary({ state, lang, onMark, onToggleFavorite }: {
   onToggleFavorite: (id: string) => void;
 }) {
   const t = (a: string, b: string) => choose(lang, a, b);
-  const favoritesDialog = useRef<HTMLDialogElement>(null);
   const [filter, setFilter] = useState("all");
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [i, setIndex] = useState(0);
   const [face, flip] = useState(false);
-  const [mode, setMode] = useState<"home" | "cards" | "quiz">("home");
+const [mode, setMode] = useState<"home" | "cards" | "quiz" | "favorites">("home");
   const [quizIndex, setQuizIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
@@ -119,7 +118,17 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
   const start = (nextMode: "cards" | "quiz", cat = category) => {
     setCategory(cat); setFilter("all"); setQuery(""); reset(); setMode(nextMode);
   };
-
+useEffect(() => {
+  if (mode !== "favorites") return;
+  const oldBody = document.body.style.overflow;
+  const oldHtml = document.documentElement.style.overflow;
+  document.body.style.overflow = "hidden";
+  document.documentElement.style.overflow = "hidden";
+  return () => {
+    document.body.style.overflow = oldBody;
+    document.documentElement.style.overflow = oldHtml;
+  };
+}, [mode]);
   const content = <section className={`dm-vocab ${mode !== "home" ? "dm-vocab-fullscreen" : ""}`}>
     <div className="dm-vocab-head">
 <button
@@ -244,7 +253,7 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
   </button>
 </div>
      
-      <button type="button" className="secondary dm-vocab-favorites" onClick={() => favoritesDialog.current?.showModal()}>★ {t("Omiljene reči", "Lieblingswörter")} ({savedWords.length})</button>
+      <button type="button" className="secondary dm-vocab-favorites" onClick={() => setMode("favorites")}>★ {t("Omiljene reči", "Lieblingswörter")} ({savedWords.length})</button>
     </>}
 
    {mode === "cards" && (
@@ -389,13 +398,57 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
       <small className="muted">{t("Vežba ne menja status naučenih reči. Za označavanje koristi kartice.", "Diese Übung ändert den Lernstatus nicht. Verwende dazu die Karten.")}</small>
     </div> : <p className="card">{t("Nema reči za vežbu.", "Keine Wörter zum Üben.")}</p>)}
 
-    <dialog ref={favoritesDialog} aria-labelledby="saved-words-heading" onClick={e => { if (e.target === favoritesDialog.current) favoritesDialog.current?.close(); }}
-      style={{width:"min(94vw,760px)",maxHeight:"82dvh",padding:20,border:"1px solid var(--primary)",borderRadius:20,background:"var(--panel)",color:"var(--ink)"}}>
-      <div className="line"><h2 id="saved-words-heading">★ {t("Omiljene reči", "Lieblingswörter")}</h2><button type="button" className="secondary" onClick={() => favoritesDialog.current?.close()}>{t("Zatvori", "Schließen")} ✕</button></div>
-      {savedWords.length === 0 ? <p className="callout">{t("Još nema sačuvanih reči.", "Noch keine Lieblingswörter.")}</p> :
-        <div style={{display:"grid",gap:10,maxHeight:"60dvh",overflowY:"auto",marginTop:12}}>{savedWords.map(word => <div key={word.id} className="line" style={{padding:10,border:"1px solid var(--border)",borderRadius:12}}>
-          <div><strong lang="de">{word.de}</strong><br/><span className="muted">{word.sr}</span>{word.plural && word.plural !== "—" && <small style={{display:"block"}}>{t("Množina", "Plural")}: {word.plural}</small>}</div><PronounceText text={word.de}/>
-        </div>)}</div>}
-    </dialog>
+   
   </section>;
-return mode !== "home" ? createPortal(content, document.body) : content;}
+if (mode === "favorites") {
+  return createPortal(
+    <section className="dm-vocab-favorites-page" aria-labelledby="saved-words-heading">
+      <header className="dm-vocab-favorites-header">
+        <button
+          type="button"
+          className="dm-vocab-favorites-back"
+          onClick={() => setMode("home")}
+          aria-label={t("Nazad na vokabular", "Zurück zum Wortschatz")}
+        >
+          <ArrowLeft size={22} />
+        </button>
+        <div>
+          <span className="dm-vocab-favorites-kicker">DEUTSCHLY</span>
+          <h1 id="saved-words-heading">★ {t("Omiljene reči", "Lieblingswörter")}</h1>
+          <p>{savedWords.length} {t("sačuvanih reči", "gespeicherte Wörter")}</p>
+        </div>
+      </header>
+
+      {savedWords.length === 0 ? (
+        <div className="dm-vocab-favorites-empty">
+          <span aria-hidden="true">☆</span>
+          <p>{t("Još nema sačuvanih reči.", "Noch keine Lieblingswörter.")}</p>
+        </div>
+      ) : (
+        <div className="dm-vocab-favorites-list">
+          {savedWords.map(word => (
+            <article key={word.id} className="dm-vocab-favorites-word">
+              <div className="dm-vocab-favorites-word-copy">
+                <strong lang="de">{word.de}</strong>
+                <span>{word.sr}</span>
+                {word.plural && word.plural !== "—" && (
+                  <small>{t("Množina", "Plural")}: {word.plural}</small>
+                )}
+              </div>
+              <PronounceText text={word.de} />
+              <button
+                type="button"
+                className="dm-vocab-favorites-remove"
+                onClick={() => onToggleFavorite(word.id)}
+                aria-label={`${t("Ukloni iz omiljenih", "Aus Favoriten entfernen")}: ${word.de}`}
+              >★</button>
+            </article>
+          ))}
+        </div>
+      )}
+    </section>,
+    document.body
+  );
+}
+return mode !== "home" ? createPortal(content, document.body) : content;
+}
