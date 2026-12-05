@@ -11265,3 +11265,16 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
     height: 200px !important;
   }
 }
+/* DEUTSCHLY - GERMANY 3D WEBP CATEGORY ICONS */
+.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic-icon .dm-germany-topic-webp {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
