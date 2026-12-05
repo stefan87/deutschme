@@ -18,18 +18,18 @@ export default function Listening({
   const [showExample, setShowExample] = useState(false);
 
   // Same 3D PNG icon names used by Grammar.
-  const icons = [
-    "alphabet",
-    "greeting",
-    "numbers",
-    "countries",
-    "personal-data",
-    "family",
-    "verbs",
-    "calendar",
-    "food",
-    "sentences",
-  ];
+ const icons = [
+  "listen-abeceda-izgovor",
+  "listen-pozdravi-predstavljanje",
+  "listen-brojevi",
+  "listen-drzave-nacionalnosti",
+  "listen-licni-podaci",
+  "listen-porodica",
+  "listen-osnovni-glagoli",
+  "listen-dani-meseci",
+  "listen-hrana-pice",
+  "listen-osnovno-formiranje-recenica",
+];
 
   return (
     <section className="dm-listening">
@@ -88,7 +88,7 @@ export default function Listening({
           >
             <span className="dm-listening-topic-icon" aria-hidden="true">
               <img
-                src={`${import.meta.env.BASE_URL}icons/dm-icon-${icons[index % icons.length]}.png`}
+src={`${import.meta.env.BASE_URL}icons/${icons[index % icons.length]}.webp`}
                 alt=""
                 loading="lazy"
               />
