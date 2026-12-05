@@ -10299,7 +10299,7 @@ background:
 .shell:not(.dm-session-fullscreen):has(.dm-germany) .dm-top-profile img {width:33px!important;height:33px!important;object-fit:contain!important;transform:scale(.82)!important}
 .shell:not(.dm-session-fullscreen):has(.dm-germany) > .main-shell > .top .top-right > .secondary {padding:7px 12px!important;font-size:12px!important}
 .shell:not(.dm-session-fullscreen):has(.dm-germany) > .main-shell > .main {padding-top:0!important}
-.shell:not(.dm-session-fullscreen) .dm-germany {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0 14px 130px!important;background:#03132f!important}
+many {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0 14px 130px!important;background:#03132f!important}
 .shell:not(.dm-session-fullscreen) .dm-germany > .dm-germany-hero.dm-germany-banner {
  position:relative!important;isolation:isolate!important;display:block!important;
  box-sizing:border-box!important;width:calc(100% + 28px)!important;max-width:none!important;
@@ -10307,12 +10307,24 @@ background:
  margin:0 -14px!important;padding:0!important;border:0!important;border-radius:0!important;
  overflow:hidden!important;background:#03132f!important;box-shadow:none!important;
 }
-.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-banner-image {
- position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
- max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:63% center!important;
- opacity:1!important;filter:none!important;transform:none!important;
- -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)!important;
- mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)!important;
+.shell:not(.dm-session-fullscreen) .dm-germany > .dm-germany-hero.dm-germany-banner {
+  position: relative !important;
+  isolation: isolate !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: calc(100% + 28px) !important;
+  max-width: none !important;
+  height: 330px !important;
+  min-height: 330px !important;
+  max-height: 330px !important;
+  margin: 0 -14px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
 }
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-banner-fade {display:none!important}
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-banner-copy {
