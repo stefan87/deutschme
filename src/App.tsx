@@ -156,6 +156,7 @@ export default function App() {
   const [mapOpen, setMapOpen] = useState(false);
   const [mapWorld, setMapWorld] = useState<WorldId | null>(null);
   const [exerciseMenu, setExerciseMenu] = useState(false);
+  const [navCompact, setNavCompact] = useState(false);
   const [basicsUnitId, setBasicsUnitId] = useState<string | null>(null);
   const [active, setActive] = useState(false);
   const [intro, setIntro] = useState(false);
@@ -231,6 +232,51 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [page, active, result, certificate, s.cursor?.index]);
+  useEffect(() => {
+  let lastY = window.scrollY;
+  let accumulated = 0;
+  let frame = 0;
+
+  const handleScroll = () => {
+    if (frame) return;
+
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      const currentY = Math.max(0, window.scrollY);
+      const difference = currentY - lastY;
+      lastY = currentY;
+
+      if (currentY < 40) {
+        accumulated = 0;
+        setNavCompact(false);
+        return;
+      }
+      if (difference === 0) return;
+      if (Math.sign(difference) !== Math.sign(accumulated)) {
+        accumulated = 0;
+      }
+      accumulated += difference;
+      if (accumulated > 35) {
+        setNavCompact(true);
+        accumulated = 0;
+      }
+      if (accumulated < -25) {
+        setNavCompact(false);
+        accumulated = 0;
+      }
+    });
+  };
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+    if (frame) window.cancelAnimationFrame(frame);
+  };
+}, []);
+
+useEffect(() => {
+  setNavCompact(false);
+}, [page, active]);
   function go(p: Page) {
     setPage(p);
     setGrammarTopicIndex(null);
@@ -1481,7 +1527,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
         </main>
       </div>
      {!active && grammarTopicIndex === null && basicsUnitId === null && (
-          <nav className={`dm-bottom-nav ${exerciseMenu ? "dm-bottom-nav-open" : ""}`} aria-label={t("Glavna navigacija", "Hauptnavigation")}>
+          <nav className={`dm-bottom-nav ${exerciseMenu ? "dm-bottom-nav-open" : ""} ${navCompact && !exerciseMenu ? "dm-bottom-nav-compact" : ""}`} aria-label={t("Glavna navigacija", "Hauptnavigation")}>
   <button type="button" className={page === "vocab" && !exerciseMenu ? "selected" : ""}
  onClick={() => go("vocab")} aria-label={t("Reči", "Wörter")}>
     <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-vocab.png`} alt="" aria-hidden="true" />
