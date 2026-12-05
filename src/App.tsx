@@ -1325,7 +1325,6 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 </span>
 
                       <strong>{session.title[k]}</strong>
-                      <small>{session.items.length} {t("zadataka", "Aufgaben")}</small>
                     </button>
                   ))}
                 </div>
