@@ -11278,21 +11278,27 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   border: 0 !important;
   box-shadow: none !important;
 }
-/* DEUTSCHLY - SMALLER CATEGORY LABELS */
+/* DEUTSCHLY - SMALLER CATEGORY TEXT */
 
 @media (max-width: 700px) {
 
-  .dm-vocab .dm-vocab-category > strong,
-  .dm-listening .dm-listening-topic > strong,
-  .dm-speak .dm-speak-topic > strong,
-  .dm-germany .dm-germany-topic > strong {
+  *shell:not(.dm-session-fullscreen)
+* .dm-vocab .dm-vocab-category > st*ong,
+
+  .shell:not(.dm-session-ful*screen)
+  .dm-listening .dm-listen*ng-topic > strong,
+
+  .shell:not(.*m-session-fullscreen)
+  .dm-speak *dm-speak-topic > strong,
+
+  .shell*not(.dm-session-fullscreen)
+  .dm-*ermany .dm-germany-topic > strong *
 
     font-size: 10px !important;
-    line-height: 1.25 !important;
-    font-weight: 700 !important;
-
-    text-align: center !important;
-    overflow-wrap: anywhere;
+*   line-height: 1.2 !important;
+  * font-weight: 700 !important;
+    *ext-align: center !important;
+    *verflow-wrap: anywhere !important;*
   }
 
 }
