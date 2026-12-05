@@ -10988,3 +10988,53 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
       0 0 18px rgba(0, 200, 255, 0.4) !important;
   }
 }
+/* DEUTSCHLY - COMPACT BOTTOM NAV ON SCROLL */
+@media (max-width: 700px) {
+  .dm-bottom-nav {
+    transition: min-height 250ms ease, padding 250ms ease,
+      border-radius 250ms ease, width 250ms ease !important;
+  }
+  .dm-bottom-nav.dm-bottom-nav-compact {
+    min-height: 52px !important;
+    padding: 4px 5px !important;
+    width: calc(100% - 24px) !important;
+    border-radius: 20px !important;
+  }
+  .dm-bottom-nav.dm-bottom-nav-compact button:not(.dm-bottom-map) {
+    min-height: 44px !important;
+    padding: 3px 1px !important;
+    gap: 0 !important;
+  }
+  .dm-bottom-nav.dm-bottom-nav-compact .dm-nav-3d-icon {
+    width: 25px !important;
+    height: 25px !important;
+    transition: width 250ms ease, height 250ms ease !important;
+  }
+  .dm-bottom-nav.dm-bottom-nav-compact .dm-nav-label {
+    display: none !important;
+  }
+  .dm-bottom-nav.dm-bottom-nav-compact .dm-bottom-map {
+    width: 52px !important;
+    height: 52px !important;
+    margin: -16px 0 0 !important;
+    padding: 4px !important;
+  }
+  .dm-bottom-nav.dm-bottom-nav-compact .dm-bottom-map img {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .dm-bottom-nav.dm-bottom-nav-compact .dm-bottom-map > span {
+    display: none !important;
+  }
+  .dm-bottom-nav .dm-bottom-map {
+    transition: width 250ms ease, height 250ms ease,
+      margin 250ms ease !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-bottom-nav,
+  .dm-bottom-nav .dm-bottom-map,
+  .dm-bottom-nav .dm-nav-3d-icon {
+    transition: none !important;
+  }
+}
