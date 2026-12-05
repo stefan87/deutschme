@@ -153,7 +153,7 @@ export default function Speaking({ lang }: { lang: Lang }) {
       <div className="dm-speak-section-head"><h2>{t("Izaberi situaciju", "Situation auswählen")}</h2></div>
       <div className="dm-speak-topics">
         {topics.map((item, index) => <button type="button" key={item.sr} className="dm-speak-topic" onClick={() => openTopic(index)}>
-<span aria-hidden="true">
+<span className="dm-speak-topic-icon" aria-hidden="true">
   <img
     src={`${import.meta.env.BASE_URL}icons/${speakingIconFiles[index]}`}
     alt=""
