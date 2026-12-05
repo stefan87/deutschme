@@ -8553,9 +8553,9 @@ max-height: 270px !important;
 /* Dodati na kraj src/style.css, umesto Koraka 58A. */
 @media (max-width: 600px) {
   .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero {
-    height: 330px !important;
-    min-height: 330px !important;
-    max-height: 330px !important;
+    height: 270px !important;
+    min-height: 270px !important;
+    max-height: 270px !important;
   }
 }
 .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) > .dm-vocab-integrated-hero > img {
