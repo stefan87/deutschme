@@ -1266,24 +1266,22 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
             <>
               
               <section className="dm-germany">
-                <div className="dm-germany-hero dm-germany-banner">
+               <div className="dm-germany-hero dm-germany-banner dm-germany-vocab-match">
   <img
     className="dm-germany-banner-image"
     src={`${import.meta.env.BASE_URL}deutschly-germany-premium-92.png`}
     alt=""
     aria-hidden="true"
   />
-  <div className="dm-germany-banner-fade" aria-hidden="true" />
+
   <div className="dm-germany-banner-copy">
-    <span className="eyebrow">GERMAN IN GERMANY</span>
-<h2>{t("Snađi se u Nemačkoj", "Im deutschen Alltag zurechtkommen")}</h2>
-   SA:
-   <h2>{t("Snađi se", "Finde dich")}<br /><span>{t("u Nemačkoj", "in Deutschland zurecht")}</span></h2>
-    <p>{t("Vežbaj razgovore iz svakodnevnog života u Nemačkoj.", "Übe Gespräche aus dem Alltag in Deutschland.")}</p>
+    <h2>
+      {t("Snađi se", "Finde dich")}
+      <br />
+      <span>{t("u Nemačkoj", "in Deutschland zurecht")}</span>
+    </h2>
   </div>
-
-
-                </div>
+</div>
                 <h2 className="dm-germany-section-title">{t("Izaberi situaciju", "Situation auswählen")}</h2>
                 <div className="dm-germany-topics">
                   {practiceScenes.slice(0, 10).map((session, i) => (
