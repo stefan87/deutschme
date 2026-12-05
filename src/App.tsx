@@ -1292,8 +1292,27 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                       onClick={() => open(session)}
                     >
                       <span className="dm-germany-topic-icon" aria-hidden="true">
-                        {(["🏛️", "🩺", "💼", "👥", "🛒", "🏠", "🎓", "📋", "☎️", "🏦"])[i]}
-                      </span>
+  {i < 7 ? (
+    <img
+      className="dm-germany-topic-webp"
+      src={`${import.meta.env.BASE_URL}icons/${[
+        "dm-germany-s0-auslaenderbehoerde.webp",
+        "dm-germany-s1-lekar.webp",
+        "dm-germany-s2-poslodavac.webp",
+        "dm-germany-s3-kolege.webp",
+        "dm-germany-s4-supermarket.webp",
+        "dm-germany-s5-stan.webp",
+        "dm-germany-s6-skola.webp",
+      ][i]}`}
+      alt=""
+      loading={i < 6 ? "eager" : "lazy"}
+      decoding="async"
+    />
+  ) : (
+    (["📋", "☎️", "🏦"])[i - 7]
+  )}
+</span>
+
                       <strong>{session.title[k]}</strong>
                       <small>{session.items.length} {t("zadataka", "Aufgaben")}</small>
                     </button>
