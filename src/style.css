@@ -9128,6 +9128,15 @@ max-height: var(--dm-category-icon-size) !important;
     padding: 0 !important;
   }
 }
+/* LISTENING - ISTA VISINA NASLOVA I KARTICA KAO GERMANY */
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen) .dm-listening > .dm-listening-heading {
+    margin: -58px 0 0 !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-listening > .dm-listening-topics {
+    margin: -20px 0 0 !important;
+  }
+}
 /* VOCABULARY - SPUSTI KATEGORIJE */
 
 .shell:not(.dm-session-fullscreen)
