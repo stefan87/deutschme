@@ -137,7 +137,7 @@ export default function Speaking({ lang }: { lang: Lang }) {
      <div className="dm-speak-hero dm-speak-banner">
   <img
     className="dm-speak-banner-image"
-    src={`${import.meta.env.BASE_URL}deutschly-speaking-banner.png`}
+src={`${import.meta.env.BASE_URL}deutschly-speaking-aligned.webp`}
     alt=""
     aria-hidden="true"
   />
