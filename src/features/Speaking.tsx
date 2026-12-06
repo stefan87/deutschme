@@ -56,6 +56,8 @@ export default function Speaking({ lang }: { lang: Lang }) {
   const [mode, setMode] = useState<"idle" | "waiting" | "recording">("idle");
   const [audio, setAudio] = useState("");
   const [error, setError] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const speechToken = useRef(0);
   const [topicIndex, setTopicIndex] = useState<number | null>(null);
   const [showAllSpeaking, setShowAllSpeaking] = useState(false);
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -85,17 +87,27 @@ export default function Speaking({ lang }: { lang: Lang }) {
         window.speechSynthesis?.cancel();
       };
     }, [topicIndex]);
+    function stopSpeech() {
+      speechToken.current += 1;
+      if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+    }
     function sayPhrase() {
       if (!phrase || typeof window === "undefined" || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
+      stopSpeech();
+      const token = speechToken.current;
       const utterance = new SpeechSynthesisUtterance(phrase);
       utterance.lang = "de-DE";
       utterance.rate = 0.88;
+      utterance.onstart = () => { if (speechToken.current === token) setIsSpeaking(true); };
+      const finish = () => { if (speechToken.current === token) setIsSpeaking(false); };
+      utterance.onend = finish;
+      utterance.onerror = finish;
       window.speechSynthesis.speak(utterance);
     }
     function closePractice() {
       if (mode !== "idle") return;
-      window.speechSynthesis?.cancel();
+      stopSpeech();
       clearAudio();
       setTopicIndex(null);
     }
@@ -107,12 +119,14 @@ export default function Speaking({ lang }: { lang: Lang }) {
   }
   function openTopic(index: number) {
     if (mode !== "idle") return;
+    stopSpeech();
     clearAudio();
     setPhraseIndex(0);
     setTopicIndex(index);
   }
   function changePhrase(next: number) {
     if (!topic || mode !== "idle") return;
+    stopSpeech();
     clearAudio();
     setPhraseIndex(Math.max(0, Math.min(next, topic.prompts.length - 1)));
   }
@@ -177,9 +191,9 @@ export default function Speaking({ lang }: { lang: Lang }) {
 
               </div>
             </div>
-            <button type="button" className="dm-speaking-play-main" onClick={sayPhrase} aria-label={t("Pusti izgovor", "Aussprache abspielen")}>
+            <button type="button" className={`dm-speaking-play-main ${isSpeaking ? "is-speaking" : ""}`} onClick={() => isSpeaking ? stopSpeech() : sayPhrase()} aria-label={isSpeaking ? t("Zaustavi izgovor", "Aussprache stoppen") : t("Pusti izgovor", "Aussprache abspielen")}>
               <span className="dm-speaking-equalizer" aria-hidden="true">▮▮▮▮▮</span>
-              <span className="dm-speaking-play-circle" aria-hidden="true">▶</span>
+              <span className="dm-speaking-play-circle" aria-hidden="true">{isSpeaking ? "■" : "▶"}</span>
               <span className="dm-speaking-equalizer dm-speaking-equalizer-warm" aria-hidden="true">▮▮▮▮▮</span>
             </button>
             <div className="dm-speaking-bottom">
