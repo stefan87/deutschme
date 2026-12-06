@@ -142,6 +142,7 @@ export default function App() {
   const [s, setState] = useState<Study>(() => cloud?fresh():repository.load());
   const [grammarTopicIndex, setGrammarTopicIndex] = useState<number | null>(null);
   const [showAllGrammar, setShowAllGrammar] = useState(false);
+const [showAllGermany, setShowAllGermany] = useState(false);
 
   const [account,setAccount]=useState<Account|null>(null);
   const [authReady,setAuthReady]=useState(!cloud);
@@ -1308,7 +1309,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 </div>
                 <h2 className="dm-germany-section-title">{t("Izaberi situaciju", "Situation auswählen")}</h2>
                 <div className="dm-germany-topics">
-                  {practiceScenes.slice(0, 10).map((session, i) => (
+{practiceScenes.slice(0, showAllGermany ? 10 : 6).map((session, i) => (
                     <button
                       type="button"
                       className="dm-germany-topic"
@@ -1356,6 +1357,20 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                     </button>
                   ))}
                 </div>
+                {practiceScenes.length > 6 && (
+  <div className="dm-category-more-row">
+    <button
+      type="button"
+      className="dm-category-more-btn"
+      onClick={() => setShowAllGermany(v => !v)}
+      aria-expanded={showAllGermany}
+    >
+      {showAllGermany ? t("Manje", "Weniger") : t("Sve kategorije", "Alle Kategorien")}
+      <ArrowRight size={16} aria-hidden="true" />
+    </button>
+  </div>
+)}
+
                 <p className="dm-germany-note">💡 {t(
                   "Izaberi situaciju da započneš razgovor. Neke rečenice su zahtevnije od nivoa A1.1.",
                   "Wähle eine Situation, um ein Gespräch zu üben. Einige Sätze liegen über A1.1.",
