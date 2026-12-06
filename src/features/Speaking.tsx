@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import { Mic, Square, ArrowLeft, ArrowRight } from "./icons";
 import { choose } from "../core/i18n";
 import type { Lang } from "../core/types";
-import PronounceText from "./PronounceText";
 import { scenes } from "../data/scenes";
 import { extraSceneDialogues } from "../data/germany-extra-dialogues";
 type SpeakingTopic = {
@@ -175,9 +174,14 @@ export default function Speaking({ lang }: { lang: Lang }) {
               </button>
               <div className="dm-speaking-phrase" lang="de">
                 <strong>{phrase}</strong>
-                <div className="dm-speaking-modern-sound"><PronounceText text={phrase}/></div>
+
               </div>
             </div>
+            <button type="button" className="dm-speaking-play-main" onClick={sayPhrase} aria-label={t("Pusti izgovor", "Aussprache abspielen")}>
+              <span className="dm-speaking-equalizer" aria-hidden="true">▮▮▮▮▮</span>
+              <span className="dm-speaking-play-circle" aria-hidden="true">▶</span>
+              <span className="dm-speaking-equalizer dm-speaking-equalizer-warm" aria-hidden="true">▮▮▮▮▮</span>
+            </button>
             <div className="dm-speaking-bottom">
               <div className="dm-speak-pager">
                 <button type="button" className="secondary" disabled={phraseIndex === 0 || mode !== "idle"} onClick={() => changePhrase(phraseIndex - 1)}><ArrowLeft size={17}/>{t("Prethodna", "Zurück")}</button>
