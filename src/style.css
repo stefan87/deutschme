@@ -10145,7 +10145,7 @@ overflow:hidden!important;background:transparent!important;box-shadow:none!impor
   
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-banner-fade {display:none!important}
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-banner-copy {
- position:absolute!important;z-index:2!important;top:116px!important;left:12px!important;
+ position:absolute!important;z-index:2!important;top:96px!important;left:12px!important;
  box-sizing:border-box!important;width:73%!important;max-width:73%!important;
  margin:0!important;padding:0!important;transform:none!important;
 }
@@ -10154,10 +10154,10 @@ overflow:hidden!important;background:transparent!important;box-shadow:none!impor
 .dm-speak .dm-speak-banner-copy h2 span {color:#35eaff!important}
 .dm-speak .dm-speak-banner-copy p {font-size:13px!important;line-height:1.45!important;color:#c7dcf5!important;max-width:300px!important}
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-heading,
-.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-section-head {display:flex!important;align-items:center!important;box-sizing:border-box!important;height:36px!important;min-height:36px!important;margin:-8px 0 0!important;padding:0!important}
+.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-section-head {display:flex!important;align-items:center!important;box-sizing:border-box!important;height:36px!important;min-height:36px!important;margin:-58px 0 0!important;padding:0!important}
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-heading h2,
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-section-head h2 {font-size:20px!important;line-height:1.2!important;font-weight:800!important;color:#f5f9ff!important;margin:0!important}
-.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topics {box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topics {box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important;width:100%!important;min-width:0!important;margin:-20px 0 0!important;padding:0!important}
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topics > .dm-speak-topic {
  box-sizing:border-box!important;position:relative!important;display:flex!important;flex-direction:column!important;
  align-items:center!important;justify-content:center!important;gap:7px!important;
@@ -10286,9 +10286,8 @@ overflow:hidden!important;background:transparent!important;box-shadow:none!impor
 }
 /* KORAK 91 - GOVOR: ZELENA REC U DRUGOM REDU */
 .dm-speak .dm-speak-banner-copy h2 .dm-speak-green-word {
-  color: #55f0a0 !important;
-  text-shadow: 0 0 13px rgba(58, 237, 151, .3) !important;
-}
+color: #35eaff !important;
+text-shadow: 0 0 16px rgba(0, 206, 255, .24) !important;}
 /* KORAK 92 - GERMAN IN GERMANY: VOCABULARY / LISTENING PREMIUM STANDARD */
 /* Scope ONLY to the Germany landing page, not the exercises. */
 .shell:not(.dm-session-fullscreen):has(.dm-germany) > .main-shell { position:relative!important; }
