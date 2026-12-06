@@ -170,7 +170,7 @@ export const extraVocabulary: ExtraVocabWord[] = [
     "de": "der Balkon",
     "sr": "balkon",
     "plural": "die Balkone",
-    "visual": "🏡",
+    "visual": "🏢",
     "example": "",
     "audio": ""
   },
@@ -210,7 +210,7 @@ export const extraVocabulary: ExtraVocabWord[] = [
     "de": "der Tisch",
     "sr": "sto",
     "plural": "die Tische",
-    "visual": "🪑",
+    "visual": "🍽️",
     "example": "",
     "audio": ""
   },
@@ -250,7 +250,7 @@ export const extraVocabulary: ExtraVocabWord[] = [
     "de": "der Schrank",
     "sr": "ormar",
     "plural": "die Schränke",
-    "visual": "🚪",
+    "visual": "🗄️",
     "example": "",
     "audio": ""
   },
@@ -290,7 +290,7 @@ export const extraVocabulary: ExtraVocabWord[] = [
     "de": "der Teppich",
     "sr": "tepih",
     "plural": "die Teppiche",
-    "visual": "🧶",
+    "visual": "🟫",
     "example": "",
     "audio": ""
   },
@@ -300,7 +300,7 @@ export const extraVocabulary: ExtraVocabWord[] = [
     "de": "der Kühlschrank",
     "sr": "frižider",
     "plural": "die Kühlschränke",
-    "visual": "🧊",
+    "visual": "🧊🥛",
     "example": "",
     "audio": ""
   },
@@ -440,7 +440,7 @@ export const extraVocabulary: ExtraVocabWord[] = [
     "de": "die Limonade",
     "sr": "limunada",
     "plural": "die Limonaden",
-    "visual": "🍋",
+    "visual": "🍋🥤",
     "example": "",
     "audio": ""
   },
@@ -470,7 +470,7 @@ export const extraVocabulary: ExtraVocabWord[] = [
     "de": "der Kakao",
     "sr": "kakao",
     "plural": "—",
-    "visual": "☕",
+    "visual": "🍫☕",
     "example": "",
     "audio": ""
   },
@@ -600,7 +600,7 @@ export const extraVocabulary: ExtraVocabWord[] = [
     "de": "der Gürtel",
     "sr": "kaiš",
     "plural": "die Gürtel",
-    "visual": "👖",
+    "visual": "👖🔗",
     "example": "",
     "audio": ""
   },
@@ -1530,7 +1530,7 @@ export const extraVocabulary: ExtraVocabWord[] = [
     "de": "die Kasse",
     "sr": "kasa",
     "plural": "die Kassen",
-    "visual": "💳",
+    "visual": "🛒💶",
     "example": "",
     "audio": ""
   },
@@ -1950,7 +1950,7 @@ export const extraVocabulary: ExtraVocabWord[] = [
     "de": "die Flasche",
     "sr": "flaša",
     "plural": "die Flaschen",
-    "visual": "🍾",
+    "visual": "🍶",
     "example": "",
     "audio": ""
   },
