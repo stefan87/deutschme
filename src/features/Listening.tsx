@@ -16,6 +16,8 @@ export default function Listening({
 }) {
   const t = (sr: string, de: string) => choose(lang, sr, de);
   const [showExample, setShowExample] = useState(false);
+  const [showAllListening, setShowAllListening] = useState(false);
+
 
   // Same 3D PNG icon names used by Grammar.
  const icons = [
@@ -79,7 +81,7 @@ export default function Listening({
       )}
 
       <div className="dm-listening-topics">
-        {sessions.map((session, index) => (
+{(showAllListening ? sessions : sessions.slice(0, 6)).map((session, index) => (
           <button
             type="button"
             className="dm-listening-topic"
@@ -99,7 +101,19 @@ src={`${import.meta.env.BASE_URL}icons/${icons[index % icons.length]}.webp`}
           </button>
         ))}
       </div>
-
+{sessions.length > 6 && (
+  <div className="dm-category-more-row">
+    <button
+      type="button"
+      className="dm-category-more-btn"
+      onClick={() => setShowAllListening(v => !v)}
+      aria-expanded={showAllListening}
+    >
+      {showAllListening ? t("Manje", "Weniger") : t("Sve kategorije", "Alle Kategorien")}
+      <ArrowRight size={16} aria-hidden="true" />
+    </button>
+  </div>
+)}
       {sessions.length === 0 && (
         <p className="callout">{t("Trenutno nema vežbi slušanja.", "Derzeit keine Hörübungen verfügbar.")}</p>
       )}
