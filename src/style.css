@@ -11495,20 +11495,8 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   opacity: 1 !important;
   filter: none !important;
 
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 78%,
-    transparent 100%
-  ) !important;
-
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 78%,
-    transparent 100%
-  ) !important;
-}
+  -webkit-mask-image: none !important;
+mask-image: none !important;
 
 /* LISTENING - BEZ FADE SLOJA */
 
