@@ -9836,7 +9836,7 @@ background:
 .shell:not(.dm-session-fullscreen):has(.dm-grammar) .dm-grammar-hero > div {
   position: absolute !important;
   z-index: 2 !important;
-  top: 116px !important;
+  top: 96px !important;
   left: 12px !important;
   width: 73% !important;
   max-width: 73% !important;
@@ -10355,7 +10355,7 @@ text-shadow: 0 0 16px rgba(0, 206, 255, .24) !important;}
 }
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-banner-fade {display:none!important}
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-banner-copy {
- position:absolute!important;z-index:2!important;top:116px!important;left:12px!important;
+ position:absolute!important;z-index:2!important;top:96px!important;left:12px!important;
  box-sizing:border-box!important;width:73%!important;max-width:73%!important;
  margin:0!important;padding:0!important;transform:none!important;text-align:left!important;
 }
