@@ -8093,7 +8093,7 @@ background: transparent !important;}
 
 /* Ujednacena pozadina i visina oba hero banera. */
 .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) {
-  background: #03132f !important;
+  background: transparent !important;
 }
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-integrated-hero,
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner {
