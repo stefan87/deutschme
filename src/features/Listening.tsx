@@ -44,15 +44,11 @@ src={`${import.meta.env.BASE_URL}deutschly-listening-wide-aligned.webp`}
         />
         <div className="dm-listening-banner-fade" aria-hidden="true" />
         <div className="dm-listening-banner-copy">
-          <span className="eyebrow">{t("VEŽBA SLUŠANJA", "HÖRVERSTEHEN")}</span>
 <h2>
   {t("Vežbaj nemačko", "Deutsch üben")}
   <br />
   <span>{t("slušanje", "Hören")}</span>
-</h2>          <p>{t(
-            "Izaberi temu, poslušaj rečenicu i proveri razumevanje.",
-            "Wähle ein Thema, höre einen Satz und überprüfe dein Verständnis.",
-          )}</p>
+</h2>         
         </div>
       </div>
 
