@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Mic, Square, ArrowLeft, ArrowRight } from "./icons";
+import { createPortal } from "react-dom";
+import { Mic, Square, ArrowLeft, ArrowRight, X } from "./icons";
 import { choose } from "../core/i18n";
 import type { Lang } from "../core/types";
 import PronounceText from "./PronounceText";
@@ -73,6 +74,32 @@ export default function Speaking({ lang }: { lang: Lang }) {
     };
   }, []);
 
+    useEffect(() => {
+      if (topicIndex === null) return;
+      const previousBody = document.body.style.overflow;
+      const previousHtml = document.documentElement.style.overflow;
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = previousBody;
+        document.documentElement.style.overflow = previousHtml;
+        window.speechSynthesis?.cancel();
+      };
+    }, [topicIndex]);
+    function sayPhrase() {
+      if (!phrase || typeof window === "undefined" || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(phrase);
+      utterance.lang = "de-DE";
+      utterance.rate = 0.88;
+      window.speechSynthesis.speak(utterance);
+    }
+    function closePractice() {
+      if (mode !== "idle") return;
+      window.speechSynthesis?.cancel();
+      clearAudio();
+      setTopicIndex(null);
+    }
   function clearAudio() {
     if (url.current) URL.revokeObjectURL(url.current);
     url.current = "";
@@ -132,6 +159,43 @@ export default function Speaking({ lang }: { lang: Lang }) {
     }
   }
 
+    if (topic !== null) {
+      return createPortal(
+        <section className="dm-speaking-fullscreen" role="dialog" aria-modal="true" aria-label={t("Vežba govora", "Sprechübung")}>
+          <div className="dm-speaking-fullscreen-inner">
+            <header className="dm-speaking-fullscreen-head">
+              <button type="button" className="dm-speaking-close" onClick={closePractice} disabled={mode !== "idle"} aria-label={t("Nazad na situacije", "Zurück zu den Situationen")}><X size={22}/></button>
+              <div className="dm-speaking-fullscreen-heading"><strong>{t(topic.sr, topic.de)}</strong><small>{phraseIndex + 1} / {topic.prompts.length}</small></div>
+            </header>
+            <progress className="bar dm-speaking-progress" value={phraseIndex + 1} max={topic.prompts.length} aria-label={t("Napredak vežbe", "Übungsfortschritt")}/>
+            <p className="dm-speaking-instruction">{t("Poslušaj zeca, pa ponovi rečenicu:", "Höre dem Hasen zu und sprich nach:")}</p>
+            <div className="dm-speaking-rabbit-row">
+              <button type="button" className="dm-speaking-rabbit" onClick={sayPhrase} aria-label={t("Zec izgovara rečenicu", "Hase spricht den Satz")}>
+                <img src={`${import.meta.env.BASE_URL}deutschly-rabbit.png`} alt=""/>
+              </button>
+              <div className="dm-speaking-phrase" lang="de">
+                <strong>{phrase}</strong>
+                <div className="dm-speaking-modern-sound"><PronounceText text={phrase}/></div>
+              </div>
+            </div>
+            <div className="dm-speaking-bottom">
+              <div className="dm-speak-pager">
+                <button type="button" className="secondary" disabled={phraseIndex === 0 || mode !== "idle"} onClick={() => changePhrase(phraseIndex - 1)}><ArrowLeft size={17}/>{t("Prethodna", "Zurück")}</button>
+                <button type="button" className="primary" disabled={mode !== "idle"} onClick={() => phraseIndex === topic.prompts.length - 1 ? closePractice() : changePhrase(phraseIndex + 1)}>{phraseIndex === topic.prompts.length - 1 ? t("Završi", "Fertig") : t("Sledeća", "Weiter")}<ArrowRight size={17}/></button>
+              </div>
+              <button type="button" className={mode === "recording" ? "secondary dm-speak-record" : "primary dm-speak-record"} disabled={mode === "waiting"} onClick={() => mode === "recording" ? rec.current?.stop() : void start()}>
+                {mode === "recording" ? <Square size={18}/> : <Mic size={18}/>}
+                {mode === "recording" ? t("Zaustavi snimanje", "Aufnahme stoppen") : mode === "waiting" ? t("Čeka se mikrofon", "Mikrofonfreigabe ausstehend") : t("Snimi izgovor", "Aussprache aufnehmen")}
+              </button>
+              {mode === "recording" && <p className="dm-speak-recording" role="status">● {t("Snimanje je u toku (najviše 30 sekundi)", "Aufnahme läuft (maximal 30 Sekunden)")}</p>}
+              {error && <p role="alert" className="callout">{t("Mikrofon nije dostupan. Proveri dozvolu i koristi HTTPS ili localhost.", "Mikrofon nicht verfügbar. Prüfe die Freigabe und verwende HTTPS oder localhost.")}</p>}
+              {audio && <div className="dm-speak-playback"><strong>{t("Poslušaj svoj snimak", "Deine Aufnahme anhören")}</strong><audio controls src={audio} aria-label={t("Tvoj snimak", "Deine Aufnahme")}/></div>}
+              <small className="dm-speaking-privacy">{t("Snimak ostaje samo u ovom tabu. Nema automatskog ocenjivanja.", "Die Aufnahme bleibt nur in diesem Tab. Keine automatische Bewertung.")}</small>
+            </div>
+          </div>
+        </section>, document.body
+      );
+    }
   return <section className="dm-speak">
     {topic === null ? <>
      <div className="dm-speak-hero dm-speak-banner">
@@ -184,25 +248,6 @@ src={`${import.meta.env.BASE_URL}deutschly-speaking-aligned.webp`}
 )}
 
       <div className="dm-speak-note">🎧 {t("Izgovor možeš slušati više puta pre snimanja.", "Du kannst die Aussprache vor der Aufnahme beliebig oft anhören.")}</div>
-    </> : <>
-      <button type="button" className="dm-speak-back" disabled={mode !== "idle"} onClick={() => { clearAudio(); setTopicIndex(null); }}><ArrowLeft size={18}/> {t("Sve situacije", "Alle Situationen")}</button>
-      <article className="dm-speak-practice">
-        <div className="dm-speak-practice-top"><span className="eyebrow">{topic.icon} {t(topic.sr, topic.de)}</span><span className="chip">{phraseIndex + 1}/{topic.prompts.length}</span></div>
-        <progress className="bar" value={phraseIndex + 1} max={topic.prompts.length} aria-label={t("Napredak vežbe", "Übungsfortschritt")}/>
-        <p className="muted">{t("Poslušaj i izgovori ovu rečenicu:", "Höre zu und sprich diesen Satz nach:")}</p>
-        <div className="dm-speak-sentence" lang="de"><strong>{phrase}</strong><PronounceText text={phrase}/></div>
-        <div className="dm-speak-microphone" aria-hidden="true"><Mic size={40}/></div>
-        <button type="button" className={mode === "recording" ? "secondary dm-speak-record" : "primary dm-speak-record"} disabled={mode === "waiting"} onClick={() => mode === "recording" ? rec.current?.stop() : void start()}>
-          {mode === "recording" ? <Square size={18}/> : <Mic size={18}/>}
-          {mode === "recording" ? t("Zaustavi snimanje", "Aufnahme stoppen") : mode === "waiting" ? t("Čeka se mikrofon", "Mikrofonfreigabe ausstehend") : t("Snimi izgovor", "Aussprache aufnehmen")}
-        </button>
-        {mode === "recording" && <p className="dm-speak-recording" role="status">● {t("Snimanje je u toku (najviše 30 sekundi)", "Aufnahme läuft (maximal 30 Sekunden)")}</p>}
-        {error && <p role="alert" className="callout">{t("Mikrofon nije dostupan. Proveri dozvolu i koristi HTTPS ili localhost.", "Mikrofon nicht verfügbar. Prüfe die Freigabe und verwende HTTPS oder localhost.")}</p>}
-        {audio && <div className="dm-speak-playback"><strong>{t("Poslušaj svoj snimak", "Deine Aufnahme anhören")}</strong><audio controls src={audio} aria-label={t("Tvoj snimak", "Deine Aufnahme")}/></div>}
-        <div className="dm-speak-pager"><button type="button" className="secondary" disabled={phraseIndex === 0 || mode !== "idle"} onClick={() => changePhrase(phraseIndex - 1)}><ArrowLeft size={17}/> {t("Prethodna", "Zurück")}</button>
-          <button type="button" className="primary" disabled={mode !== "idle"} onClick={() => phraseIndex === topic.prompts.length - 1 ? (clearAudio(), setTopicIndex(null)) : changePhrase(phraseIndex + 1)}>{phraseIndex === topic.prompts.length - 1 ? t("Završi", "Fertig") : t("Sledeća", "Weiter")} <ArrowRight size={17}/></button></div>
-        <small className="muted">{t("Snimak ostaje samo u ovom tabu. Nema automatskog ocenjivanja ni dodele šargarepica.", "Die Aufnahme bleibt nur in diesem Tab. Keine automatische Bewertung oder Karottenvergabe.")}</small>
-      </article>
-    </>}
+          </>}
   </section>;
 }
