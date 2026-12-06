@@ -10094,13 +10094,13 @@ background:
 .shell:not(.dm-session-fullscreen):has(.dm-speak) .dm-top-profile img {width:33px!important;height:33px!important;object-fit:contain!important;transform:scale(.82)!important}
 .shell:not(.dm-session-fullscreen):has(.dm-speak) > .main-shell > .top .top-right > .secondary {padding:7px 12px!important;font-size:12px!important}
 .shell:not(.dm-session-fullscreen):has(.dm-speak) > .main-shell > .main {padding-top:0!important}
-.shell:not(.dm-session-fullscreen) .dm-speak {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0 14px 130px!important;background:#03132f!important}
+.shell:not(.dm-session-fullscreen) .dm-speak {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0 14px 130px!important;background:transparent!important}
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-hero.dm-speak-banner {
  position:relative!important;isolation:isolate!important;display:block!important;
  box-sizing:border-box!important;width:calc(100% + 28px)!important;max-width:none!important;
  height:330px!important;min-height:330px!important;max-height:330px!important;
  margin:0 -14px!important;padding:0!important;border:0!important;border-radius:0!important;
- overflow:hidden!important;background:#03132f!important;box-shadow:none!important;
+overflow:hidden!important;background:transparent!important;box-shadow:none!important;
 }
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-banner-image {
   position: absolute !important;
