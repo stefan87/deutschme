@@ -57,6 +57,7 @@ export default function Speaking({ lang }: { lang: Lang }) {
   const [audio, setAudio] = useState("");
   const [error, setError] = useState(false);
   const [topicIndex, setTopicIndex] = useState<number | null>(null);
+  const [showAllSpeaking, setShowAllSpeaking] = useState(false);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const topic = topicIndex === null ? null : topics[topicIndex];
   const phrase = topic?.prompts[phraseIndex] || "";
@@ -152,7 +153,8 @@ export default function Speaking({ lang }: { lang: Lang }) {
 </div>
       <div className="dm-speak-section-head"><h2>{t("Izaberi situaciju", "Situation auswählen")}</h2></div>
       <div className="dm-speak-topics">
-        {topics.map((item, index) => <button type="button" key={item.sr} className="dm-speak-topic" onClick={() => openTopic(index)}>
+        {(showAllSpeaking ? topics : topics.slice(0, 6)).map((item, index) =>
+ <button type="button" key={item.sr} className="dm-speak-topic" onClick={() => openTopic(index)}>
 <span className="dm-speak-topic-icon" aria-hidden="true">
   <img
     src={`${import.meta.env.BASE_URL}icons/${speakingIconFiles[index]}`}
@@ -168,6 +170,20 @@ export default function Speaking({ lang }: { lang: Lang }) {
 </span>  
         </button>)}
       </div>
+      {topics.length > 6 && (
+  <div className="dm-category-more-row">
+    <button
+      type="button"
+      className="dm-category-more-btn"
+      onClick={() => setShowAllSpeaking(v => !v)}
+      aria-expanded={showAllSpeaking}
+    >
+      {showAllSpeaking ? t("Manje", "Weniger") : t("Sve kategorije", "Alle Kategorien")}
+      <ArrowRight size={16} aria-hidden="true" />
+    </button>
+  </div>
+)}
+
       <div className="dm-speak-note">🎧 {t("Izgovor možeš slušati više puta pre snimanja.", "Du kannst die Aussprache vor der Aufnahme beliebig oft anhören.")}</div>
     </> : <>
       <button type="button" className="dm-speak-back" disabled={mode !== "idle"} onClick={() => { clearAudio(); setTopicIndex(null); }}><ArrowLeft size={18}/> {t("Sve situacije", "Alle Situationen")}</button>
