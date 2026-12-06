@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Mic, Square, ArrowLeft, ArrowRight, X } from "./icons";
+import { Mic, Square, ArrowLeft, ArrowRight } from "./icons";
 import { choose } from "../core/i18n";
 import type { Lang } from "../core/types";
 import PronounceText from "./PronounceText";
@@ -164,7 +164,7 @@ export default function Speaking({ lang }: { lang: Lang }) {
         <section className="dm-speaking-fullscreen" role="dialog" aria-modal="true" aria-label={t("Vežba govora", "Sprechübung")}>
           <div className="dm-speaking-fullscreen-inner">
             <header className="dm-speaking-fullscreen-head">
-              <button type="button" className="dm-speaking-close" onClick={closePractice} disabled={mode !== "idle"} aria-label={t("Nazad na situacije", "Zurück zu den Situationen")}><X size={22}/></button>
+              <button type="button" className="dm-speaking-close" onClick={closePractice} disabled={mode !== "idle"} aria-label={t("Nazad na situacije", "Zurück zu den Situationen")}><span aria-hidden="true">✕</span></button>
               <div className="dm-speaking-fullscreen-heading"><strong>{t(topic.sr, topic.de)}</strong><small>{phraseIndex + 1} / {topic.prompts.length}</small></div>
             </header>
             <progress className="bar dm-speaking-progress" value={phraseIndex + 1} max={topic.prompts.length} aria-label={t("Napredak vežbe", "Übungsfortschritt")}/>
@@ -197,7 +197,7 @@ export default function Speaking({ lang }: { lang: Lang }) {
       );
     }
   return <section className="dm-speak">
-    {topic === null ? <>
+    <>
      <div className="dm-speak-hero dm-speak-banner">
   <img
     className="dm-speak-banner-image"
@@ -248,6 +248,6 @@ src={`${import.meta.env.BASE_URL}deutschly-speaking-aligned.webp`}
 )}
 
       <div className="dm-speak-note">🎧 {t("Izgovor možeš slušati više puta pre snimanja.", "Du kannst die Aussprache vor der Aufnahme beliebig oft anhören.")}</div>
-          </>}
+          </>
   </section>;
 }
