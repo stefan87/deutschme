@@ -72,6 +72,7 @@ import Vocabulary from "./features/Vocabulary";
 import ProfileForm from "./features/Profile";
 import AccountSettings from "./features/AccountSettings";
 import Speaking from "./features/Speaking";
+import MojNastavnik from "./features/MojNastavnik";
 import Listening from "./features/Listening";
 const nav = [
     ["learn", "Učenje", "Lernen", Route],
@@ -79,6 +80,7 @@ const nav = [
   ["grammar", "Gramatika", "Grammatik", BookOpen],
   ["listen", "Slušanje", "Hörverstehen", Headphones],
   ["speak", "Govor", "Sprechen", Mic],
+  ["teacher", "Moj nastavnik", "Mein Lehrer", GraduationCap],
   ["germany", "German in Germany", "Deutsch in Deutschland", Map],
   ["progress", "Napredak", "Fortschritt", TrendingUp],
   ["awards", "Dostignuća", "Erfolge", Trophy],
@@ -655,7 +657,7 @@ const levelCards = (
             >
               {sidebar ? <X size={22} /> : <Menu size={22} />}
             </button>
-{(page === "listen" || page === "vocab" || page === "learn" || page === "progress" || page === "grammar" || page === "germany" || page === "speak") && !active ? (
+{(page === "listen" || page === "vocab" || page === "learn" || page === "progress" || page === "grammar" || page === "germany" || page === "speak" || page === "teacher") && !active ? (
 
   <button
     type="button"
@@ -1286,6 +1288,9 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
               
               <Speaking lang={lang} />
             </>
+
+          ) : page === "teacher" ? (
+            <MojNastavnik />
 
           ) : page === "germany" ? (
             <>
