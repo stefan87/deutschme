@@ -9150,7 +9150,10 @@ max-height: var(--dm-category-icon-size) !important;
    ===================================================== */
 
 /* Jedinstvena podloga ispod obe ilustracije. */
-.dm-listening .dm-listening-banner,
+.dm-listening .dm-listening-banner {
+  background-color: transparent !important;
+}
+
 .dm-vocab .dm-vocab-integrated-hero {
   background-color: #03132f !important;
 }
