@@ -192,9 +192,9 @@ export default function Speaking({ lang }: { lang: Lang }) {
               </div>
             </div>
             <button type="button" className={`dm-speaking-play-main ${isSpeaking ? "is-speaking" : ""}`} onClick={() => isSpeaking ? stopSpeech() : sayPhrase()} aria-label={isSpeaking ? t("Zaustavi izgovor", "Aussprache stoppen") : t("Pusti izgovor", "Aussprache abspielen")}>
-              <span className="dm-speaking-equalizer" aria-hidden="true">▮▮▮▮▮</span>
+              <span className="dm-speaking-equalizer" aria-hidden="true">{[0,1,2,3,4].map(n => <i key={n} />)}</span>
               <span className="dm-speaking-play-circle" aria-hidden="true">{isSpeaking ? "■" : "▶"}</span>
-              <span className="dm-speaking-equalizer dm-speaking-equalizer-warm" aria-hidden="true">▮▮▮▮▮</span>
+              <span className="dm-speaking-equalizer dm-speaking-equalizer-warm" aria-hidden="true">{[0,1,2,3,4].map(n => <i key={n} />)}</span>
             </button>
             <div className="dm-speaking-bottom">
               <div className="dm-speak-pager">
