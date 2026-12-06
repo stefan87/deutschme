@@ -11572,3 +11572,30 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .dm-speaking-fullscreen button:focus-visible{outline:2px solid white;outline-offset:3px}
 @media(max-width:360px){.dm-speaking-rabbit-row{grid-template-columns:72px minmax(0,1fr)}.dm-speaking-rabbit,.dm-speaking-rabbit img{width:72px}.dm-speaking-phrase strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.dm-speaking-play-main.is-speaking .dm-speaking-equalizer i{animation:none}}
+/* Deutschly Moj nastavnik - isolated */
+.dm-teacher{min-height:100%;padding:20px 14px 110px;color:#f3fbff;background:transparent;box-sizing:border-box}
+.dm-teacher-header{display:flex;align-items:center;gap:15px;margin-bottom:22px}
+.dm-teacher-header>span{font-size:60px;filter:drop-shadow(0 0 12px #00cfff66)}
+.dm-teacher-header small,.dm-teacher-answer small,.dm-teacher-grid small{color:#5deaff;letter-spacing:.09em;font-size:11px;font-weight:800}
+.dm-teacher-header h1{font-size:clamp(25px,7vw,35px);margin:4px 0;color:white}
+.dm-teacher-header p{font-size:13px;color:#c0d8eb;margin:0;line-height:1.5}
+.dm-teacher-search{display:grid;gap:8px;font-size:13px;color:#bde8f8;font-weight:700}
+.dm-teacher-search input{box-sizing:border-box;width:100%;min-height:46px;padding:12px;border:1px solid #48c9f5;border-radius:14px;background:#071e42;color:#fff;font-size:15px}
+.dm-teacher-tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 18px}
+.dm-teacher-tabs button{flex:0 0 auto;padding:9px 13px;border:1px solid #287ea7;border-radius:20px;background:#0a2d50;color:#cceeff}
+.dm-teacher-tabs button[aria-pressed="true"]{background:#0b7da9;border-color:#59e9ff;color:white}
+.dm-teacher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.dm-teacher-grid button{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:116px;padding:15px;text-align:left;border:1px solid #32c6ed;border-radius:18px;background:linear-gradient(145deg,#103f68,#071b3e);color:white;box-shadow:0 0 10px #00cfff22}
+.dm-teacher-grid strong{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.dm-teacher-grid button span{align-self:flex-end;color:#64e9ff;font-size:20px;margin-top:auto}
+.dm-teacher-answer{padding:20px;border:1px solid #4cdbff;border-radius:20px;background:linear-gradient(140deg,#103e67,#061b3d);box-shadow:0 0 17px #00cfff33}
+.dm-teacher-answer>button{border:0;background:transparent;color:#69e9ff;padding:0 0 18px;font-weight:700}
+.dm-teacher-answer h2{font-size:22px;margin:10px 0 16px;color:white}
+.dm-teacher-answer p{line-height:1.65;color:#e5f3fb}
+.dm-teacher-answer h3{font-size:15px;color:#7eeaff;margin-top:22px}
+.dm-teacher-answer li{margin:9px 0;line-height:1.5}
+.dm-teacher-practice{margin-top:20px;padding:14px;border-radius:13px;background:#0a5268;border:1px solid #3dd4e8}
+.dm-teacher-practice p{margin-bottom:0}
+.dm-teacher-disclaimer{font-size:11px;color:#a7c8dd;margin-top:24px}
+.dm-teacher button:focus-visible,.dm-teacher input:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:370px){.dm-teacher-grid{grid-template-columns:1fr}}
