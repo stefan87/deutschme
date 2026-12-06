@@ -10142,12 +10142,7 @@ background:
     height: 200px !important;
   }
 }
-position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
- max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:63% center!important;
- opacity:1!important;filter:none!important;transform:none!important;
- -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)!important;
- mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)!important;
-}
+  
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-banner-fade {display:none!important}
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-banner-copy {
  position:absolute!important;z-index:2!important;top:116px!important;left:12px!important;
