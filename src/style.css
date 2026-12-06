@@ -11599,3 +11599,22 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .dm-teacher-disclaimer{font-size:11px;color:#a7c8dd;margin-top:24px}
 .dm-teacher button:focus-visible,.dm-teacher input:focus-visible{outline:2px solid white;outline-offset:3px}
 @media(max-width:370px){.dm-teacher-grid{grid-template-columns:1fr}}
+/* DEUTSCHLY - SETTINGS NEXT TO LOGOUT */
+.top-right .dm-top-settings-circle {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(95,228,255,.75) !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg,#104a79,#06274b) !important;
+  color: #e8fbff !important;
+  box-shadow: 0 0 8px rgba(0,205,255,.28) !important;
+  font-size: 17px !important;
+  line-height: 1 !important;
+}
+.top-right .dm-top-settings-circle:focus-visible {outline:2px solid white;outline-offset:3px}
