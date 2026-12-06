@@ -1109,7 +1109,7 @@ h1, h2, h3, .brand {
 .dm-germany-topic strong{font-size:1rem;line-height:1.2}
 .dm-germany-topic small{font-size:.74rem;color:#c4e1e5}
 .dm-germany-note{padding:13px 16px;border:1px solid #176f7d;border-radius:14px;background:#073442;color:#d4edf1;font-size:.9rem}
-@media(max-width:740px){.dm-germany{gap:13px}.dm-germany-hero{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:13px}.dm-germany-hero-icon{width:85px;height:85px;font-size:2.9rem}.dm-germany-topics{gap:8px}.dm-germany-topic{min-height:122px;padding:10px 5px}.dm-germany-topic-icon{font-size:2.3rem}.dm-germany-topic strong{font-size:.86rem}.dm-germany-topic small{font-size:.68rem}}
+@media(max-width:740px){.dm-germany{gap:8px}.dm-germany-hero{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:13px}.dm-germany-hero-icon{width:85px;height:85px;font-size:2.9rem}.dm-germany-topics{gap:8px}.dm-germany-topic{min-height:122px;padding:10px 5px}.dm-germany-topic-icon{font-size:2.3rem}.dm-germany-topic strong{font-size:.86rem}.dm-germany-topic small{font-size:.68rem}}
 @media(max-width:390px){.dm-germany-topics{gap:6px}.dm-germany-topic{min-height:113px;padding:8px 4px}.dm-germany-topic-icon{font-size:2rem}.dm-germany-topic strong{font-size:.78rem}.dm-germany-topic small{font-size:.62rem}.dm-germany-hero h2{font-size:1.2rem}.dm-germany-hero p{font-size:.82rem}}
 :root[data-theme="light"] .dm-germany-hero,:root[data-theme="light"] .dm-germany-topic,:root[data-theme="light"] .dm-germany-note{background:#f4fcfd;color:#10303b;border-color:#9bcdd1}
 :root[data-theme="light"] .dm-germany-hero p,:root[data-theme="light"] .dm-germany-topic small{color:#526a73}
