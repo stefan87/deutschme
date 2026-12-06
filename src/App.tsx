@@ -141,6 +141,8 @@ return Icon ? <Icon size={19} aria-hidden="true" /> : <GraduationCap size={18} /
 export default function App() {
   const [s, setState] = useState<Study>(() => cloud?fresh():repository.load());
   const [grammarTopicIndex, setGrammarTopicIndex] = useState<number | null>(null);
+  const [showAllGrammar, setShowAllGrammar] = useState(false);
+
   const [account,setAccount]=useState<Account|null>(null);
   const [authReady,setAuthReady]=useState(!cloud);
   const [cloudError,setCloudError]=useState("");
@@ -1194,7 +1196,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                 </div>
                 <h2 className="dm-grammar-section-title">{t("Izaberi temu", "Thema auswählen")}</h2>
              <div className="dm-grammar-topics">
-  {curriculum.map((u, i) => (
+{(showAllGrammar ? curriculum : curriculum.slice(0, 6)).map((u, i) => (
     <button
       type="button"
       className="dm-grammar-topic dm-grammar-topic-launch"
@@ -1227,6 +1229,19 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
     </button>
   ))}
 </div>
+                {curriculum.length > 6 && (
+  <div className="dm-category-more-row">
+    <button
+      type="button"
+      className="dm-category-more-btn"
+      onClick={() => setShowAllGrammar(v => !v)}
+      aria-expanded={showAllGrammar}
+    >
+      {showAllGrammar ? t("Manje", "Weniger") : t("Sve kategorije", "Alle Kategorien")}
+      <ArrowRight size={16} aria-hidden="true" />
+    </button>
+  </div>
+)}
 {grammarTopicIndex !== null && curriculum[grammarTopicIndex] &&
   createPortal(
     <section className="dm-grammar-fullscreen" role="dialog" aria-modal="true" aria-label={curriculum[grammarTopicIndex].title[k]}>
