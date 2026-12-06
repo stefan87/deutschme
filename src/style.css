@@ -1473,8 +1473,7 @@ h1, h2, h3, .brand {
   overflow: hidden;
   border: 1px solid #168a93;
   border-radius: 20px;
-  background: #031d2c;
-}
+background: transparent;}
 .dm-listening .dm-listening-banner-image {
   position: absolute;
   inset: 0;
@@ -7345,8 +7344,7 @@ body {
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  background: #03132f !important;
-}
+background: transparent !important;}
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-image {
   display: block !important;
   position: absolute !important;
