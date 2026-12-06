@@ -1203,13 +1203,22 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
     >
       <span className="dm-grammar-topic-icon" aria-hidden="true">
         <img
-          src={`${import.meta.env.BASE_URL}icons/dm-icon-${[
-            "alphabet", "greeting", "numbers", "countries", "personal-data",
-            "family", "verbs", "calendar", "food", "sentences"
-          ][i] || "grammar"}.png`}
-          alt=""
-          loading="lazy"
-        />
+  src={`${import.meta.env.BASE_URL}icons/${[
+    "listen-abeceda-izgovor.webp",
+    "listen-pozdravi-predstavljanje.webp",
+    "listen-brojevi.webp",
+    "listen-drzave-nacionalnosti.webp",
+    "listen-licni-podaci.webp",
+    "listen-porodica.webp",
+    "listen-osnovni-glagoli.webp",
+    "listen-dani-meseci.webp",
+    "listen-hrana-pice.webp",
+    "listen-osnovno-formiranje-recenica.webp",
+  ][i] ?? "listen-abeceda-izgovor.webp"}`}
+  alt=""
+  loading="lazy"
+  decoding="async"
+/>
       </span>
      <strong>{u.title[k]}</strong>
       <span className="dm-grammar-topic-arrow" aria-hidden="true">
