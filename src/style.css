@@ -7331,7 +7331,7 @@ body {
 .shell:not(.dm-session-fullscreen) .dm-listening {
   display: grid !important;
   gap: 16px !important;
-  background: #03132f !important;
+ background: transparent !important;
 }
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner {
   position: relative !important;
