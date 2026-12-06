@@ -11488,15 +11488,15 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   background-image: none !important;
 }
 
-/* VOCABULARY - ZADRZI POSTOJECI FADE */
+/* VOCABULARY - BEZ FADE MASKE */
 
 .shell:not(.dm-session-fullscreen)
 .dm-vocab .dm-vocab-integrated-hero > img {
   opacity: 1 !important;
   filter: none !important;
-
   -webkit-mask-image: none !important;
-mask-image: none !important;
+  mask-image: none !important;
+}
 
 /* LISTENING - BEZ FADE SLOJA */
 
