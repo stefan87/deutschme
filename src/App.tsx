@@ -692,6 +692,15 @@ const levelCards = (
 
           </div>
           <div className="top-right">
+            <button
+  type="button"
+  className="dm-top-settings-circle"
+  onClick={() => go("profile")}
+  aria-label={t("Podešavanja", "Einstellungen")}
+  title={t("Podešavanja", "Einstellungen")}
+>
+  <span aria-hidden="true">🔧</span>
+</button>
             {cloud&&account&&<button className="secondary" type="button" onClick={()=>void cloud?.auth.signOut()}>Odjavi se</button>}
 
             <button
@@ -1630,10 +1639,10 @@ className={exerciseMenu || ["grammar", "speak", "listen", "germany"].includes(pa
     <span className="dm-nav-label">{t("Napredak", "Fortschritt")}</span>
   </button>
 
-  <button type="button" className={page === "profile" ? "selected" : ""} onClick={() => go("profile")} aria-label={t("Podešavanja", "Einstellungen")}>
-    <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-settings.png`} alt="" aria-hidden="true" />
-    <span className="dm-nav-label">{t("Podešavanja", "Einstellungen")}</span>
-  </button>
+<button type="button" className={page === "teacher" ? "selected" : ""} onClick={() => go("teacher")} aria-label={t("Moj nastavnik", "Mein Lehrer")}>
+  <GraduationCap className="dm-nav-3d-icon" size={30} aria-hidden="true" />
+  <span className="dm-nav-label">{t("Nastavnik", "Lehrer")}</span>
+</button>
 
   {exerciseMenu && (
     <div className="dm-bottom-popover" id="dm-exercise-menu">
