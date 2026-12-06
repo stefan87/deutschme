@@ -6609,7 +6609,8 @@ body > .dm-vocab.dm-vocab-fullscreen {
 }
 body > .dm-vocab.dm-vocab-fullscreen::-webkit-scrollbar { display:none; }
 body > .dm-vocab.dm-vocab-fullscreen > .dm-vocab-head {
-  display: flex;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   flex: 0 0 auto;
   align-items: center;
   gap: 12px;
@@ -6621,7 +6622,8 @@ body > .dm-vocab.dm-vocab-fullscreen > .dm-vocab-head {
   box-shadow: none !important;
 }
 body > .dm-vocab.dm-vocab-fullscreen > .dm-vocab-head > h2 {
-  flex: 1;
+  grid-column: 2;
+text-align: center;
   min-width: 0;
   margin: 0;
   color: #fff;
