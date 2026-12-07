@@ -1201,7 +1201,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
               
               <section className="dm-grammar">
                 <div className="dm-grammar-hero">
-<img className="dm-grammar-hero-icon dm-rabbit-hero-image" src={`${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.png`} alt="" aria-hidden="true" />                  <div>
+<img className="dm-grammar-hero-icon dm-rabbit-hero-image" src={`${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`} alt="" aria-hidden="true" />                  <div>
                     
 <h2>{t("Savladaj nemačku", "Deutsche")}<br /><span>{t("gramatiku", "Grammatik meistern")}</span></h2>
                    
