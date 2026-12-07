@@ -8759,7 +8759,7 @@ max-height: var(--dm-category-icon-size) !important;
    ===================================================== */
 
 /* Jedan zajednicki polozaj headera za obe stranice. */
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top {
+.shell:not(.dm-session-fullscreen)::is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top {
   position: absolute !important;
   top: 0 !important;
   left: 0 !important;
@@ -8779,8 +8779,8 @@ max-height: var(--dm-category-icon-size) !important;
   pointer-events: none;
 }
 
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top .top-left,
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top .top-right {
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top .top-left,
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top .top-right {
   display: flex !important;
   align-items: center !important;
   padding: 0 !important;
@@ -8789,11 +8789,11 @@ max-height: var(--dm-category-icon-size) !important;
   pointer-events: auto;
 }
 
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top .top-left {
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top .top-left {
   margin-left: 0 !important;
 }
 
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top .top-right {
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top .top-right {
   margin-left: auto !important;
   margin-right: 0 !important;
   justify-content: flex-end !important;
@@ -8801,22 +8801,22 @@ max-height: var(--dm-category-icon-size) !important;
 }
 
 /* Sakrij samo promena teme i dupli profil S. */
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top .top-right > button[aria-label="Promeni temu"],
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top .top-right > button[aria-label="Farbschema wechseln"],
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top .top-right > .avatar {
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top .top-right > button[aria-label="Promeni temu"],
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top .top-right > button[aria-label="Farbschema wechseln"],
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top .top-right > .avatar {
   display: none !important;
 }
 
 /* Isti profil i isto dugme za odjavu. */
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) .dm-top-profile,
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top .top-right > .secondary {
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) .dm-top-profile,
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top .top-right > .secondary {
   box-sizing: border-box !important;
   height: 44px !important;
   min-height: 44px !important;
   margin: 0 !important;
 }
 
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top .top-right > .secondary {
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top .top-right > .secondary {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -8826,19 +8826,19 @@ max-height: var(--dm-category-icon-size) !important;
 }
 
 @media (max-width: 600px) {
-  .shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top {
+  .shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top {
     top: 0 !important;
     padding: 8px 10px !important;
     min-height: 56px !important;
   }
 
-  .shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) .dm-top-profile,
-  .shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top .top-right > .secondary {
+  .shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) .dm-top-profile,
+  .shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top .top-right > .secondary {
     height: 40px !important;
     min-height: 40px !important;
   }
 
-  .shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero)) > .main-shell > .top .top-right > .secondary {
+  .shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top .top-right > .secondary {
     padding: 7px 12px !important;
     font-size: 12px !important;
   }
@@ -9219,8 +9219,6 @@ max-height: var(--dm-category-icon-size) !important;
 }
 /* KORAK 67 - MAPA UCENJA: NO HERO, PREMIUM HEADER, INTERACTIVE MAP */
 /* Header on Learn: same layout as Listening / Vocabulary. */
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell { position: relative !important; }
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top {
   display: flex !important; position: absolute !important; z-index: 30 !important;
   top: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important;
   box-sizing: border-box !important; align-items: center !important;
@@ -9228,13 +9226,7 @@ max-height: var(--dm-category-icon-size) !important;
   background: transparent !important; border: 0 !important; box-shadow: none !important;
   pointer-events: none;
 }
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-left,
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right { display: flex !important; align-items: center !important; pointer-events: auto; }
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right { margin-left: auto !important; }
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .avatar,
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > button[aria-label="Promeni temu"],
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > button[aria-label="Farbschema wechseln"] { display: none !important; }
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .secondary {
+
   height: 40px !important; min-height: 40px !important; padding: 7px 12px !important;
   border: 1px solid rgba(75,220,255,.65) !important; border-radius: 24px !important;
   background: rgba(5,29,64,.72) !important; color: #e8f9ff !important;
@@ -9243,7 +9235,6 @@ max-height: var(--dm-category-icon-size) !important;
 /* Hide old map banner only. */
 .dm-map-integrated-hero { display: none !important; }
 /* Leave room for floating top profile without the old banner. */
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .main { padding-top: 68px !important; }
 .dm-map-stats { margin-top: 0 !important; }
 .dm-map-adventure-trigger-row { display: flex; justify-content: center; padding: 8px 14px 10px; }
 .dm-map-adventure-trigger {
@@ -9272,61 +9263,6 @@ max-height: var(--dm-category-icon-size) !important;
 @keyframes dm-adventure-pulse { 50% { box-shadow: 0 0 30px 9px #00dfff; transform: scale(1.07); } }
 @media (prefers-reduced-motion: reduce) { .dm-adventure-stop.current .dm-adventure-badge { animation: none; } }
 @media (max-width:600px) { .dm-adventure-scene { height: 1500px; min-height: 1500px; } .dm-map-adventure-trigger { min-height: 40px; font-size: 13px; } }
-/* KORAK 71 - MAPA UCENJA: ISTI HEADER KAO VOCABULARY */
-/* Menja samo profil i Odjavi se u gornjem headeru Mape ucenja. */
-@media (max-width: 600px) {
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top {
-    box-sizing: border-box !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    min-height: 56px !important;
-    margin: 0 !important;
-    padding: 8px 10px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-left,
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    padding: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-top-profile {
-    box-sizing: border-box !important;
-    height: 40px !important;
-    min-height: 40px !important;
-    padding: 3px 8px 3px 4px !important;
-    margin: 0 !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-top-profile img {
-    width: 33px !important;
-    height: 33px !important;
-    flex: 0 0 33px !important;
-    object-fit: contain !important;
-    transform: scale(.82) !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right {
-    margin-left: auto !important;
-    margin-right: 0 !important;
-    justify-content: flex-end !important;
-    gap: 0 !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .secondary {
-    box-sizing: border-box !important;
-    height: 40px !important;
-    min-height: 40px !important;
-    margin: 0 !important;
-    padding: 7px 12px !important;
-    border-radius: 24px !important;
-    font-size: 12px !important;
-  }
-}
 
 /* KORAK 74 - ZAMENA ZA CEO KORAK 72 I CEO KORAK 73 */
 /* Samo mobilna statistika. Ne menjamo sirinu ni poziciju lekcija ili Nastavi ucenje. */
