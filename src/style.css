@@ -11622,7 +11622,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-vocab:not(.dm-vocab-fullscreen) .dm-vocab-integrated-hero) {
     background-color: #03132f !important;
-    background-image: url("/deutschly-vocabulary-munich-bg.webp") !important;
+    background-image: url("/deutschly-vocabulary-munich-soft.webp") !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
