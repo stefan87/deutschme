@@ -108,7 +108,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         })}
       </div>
       {level === "A1" && (
-          <div className="lm-sublesson-screen" style={{paddingBottom:96}}>
+          <div className="lm-sublesson-screen lm-a11-units" style={{paddingBottom:96}}>
             
             
             {Array.from({length:10},(_,unitIndex)=>{
@@ -117,7 +117,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
               const titles = ["Slova i izgovor","Pozdravi i upoznavanje","Brojevi","Zemlje i jezici","Lični podaci","Porodica","Osnovni glagoli","Dani i vreme","Hrana i piće","Osnovna gramatika"];
               const expanded = expandedUnit === unitIndex;
               const statusClass = items.length === 6 && completedCount === 6 ? "lm-unit-complete" : completedCount > 0 ? "lm-unit-progress" : "lm-unit-idle";
-              return <div key={unitIndex} className={`lm-unit-card ${statusClass}`}>
+              return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
                 <button type="button" onClick={()=>setExpandedUnit(expanded?-1:unitIndex)} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
                   <span style={{display:"grid",placeItems:"center",minWidth:42,height:42,borderRadius:12,background:"rgba(35,190,230,.15)",color:"#6be9ff",fontWeight:800}}>{String(unitIndex+1).padStart(2,"0")}</span>
                   <span style={{flex:1,minWidth:0}}><strong style={{display:"block",fontSize:16}}>Celina {unitIndex+1}: {titles[unitIndex]}</strong><small style={{display:"block",marginTop:4,opacity:.7}}>{completedCount} / {items.length} završeno</small></span>
