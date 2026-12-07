@@ -203,8 +203,13 @@ useEffect(() => {
     </div>
   </div>
 <div className="dm-vocab-progress dm-vocab-progress-premium">
-  <div className="dm-vocab-premium-trophy" aria-hidden="true">🏆</div>
-  <div className="dm-vocab-premium-stats">
+<div className="dm-vocab-premium-trophy" aria-hidden="true">
+     <img
+       src={`${import.meta.env.BASE_URL}deutschly-vocabulary-trophy-D.webp`}
+       alt=""
+       style={{ width: "100%", height: "auto", display: "block", objectFit: "contain" }}
+     />
+   </div>  <div className="dm-vocab-premium-stats">
     <div className="dm-vocab-premium-stats-top">
       <span>{t("Tvoj napredak", "Dein Fortschritt")}</span>
       <strong>{percent}%</strong>
