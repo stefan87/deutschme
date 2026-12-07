@@ -1334,7 +1334,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                <div className="dm-germany-hero dm-germany-banner dm-germany-vocab-match">
   <img
     className="dm-germany-banner-image"
-src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-larger.webp`}
+src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
     alt=""
     aria-hidden="true"
   />
