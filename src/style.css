@@ -11618,3 +11618,22 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   line-height: 1 !important;
 }
 .top-right .dm-top-settings-circle:focus-visible {outline:2px solid white;outline-offset:3px}
+/* DEUTSCHLY - VOCABULARY MUNICH BACKGROUND, MOBILE TEST */
+@media (max-width: 740px) {
+  body:has(.dm-vocab:not(.dm-vocab-fullscreen) .dm-vocab-integrated-hero) {
+    background-color: #03132f !important;
+    background-image: url("/deutschly-vocabulary-munich-bg.webp") !important;
+    background-repeat: no-repeat !important;
+    background-position: center top !important;
+    background-size: 100% auto !important;
+    background-attachment: scroll !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-vocab:not(.dm-vocab-fullscreen) .dm-vocab-integrated-hero),
+  .shell:not(.dm-session-fullscreen):has(.dm-vocab:not(.dm-vocab-fullscreen) .dm-vocab-integrated-hero) > .main-shell,
+  .shell:not(.dm-session-fullscreen):has(.dm-vocab:not(.dm-vocab-fullscreen) .dm-vocab-integrated-hero) > .main-shell > .main,
+  .shell:not(.dm-session-fullscreen) .dm-vocab:not(.dm-vocab-fullscreen):has(.dm-vocab-integrated-hero),
+  .shell:not(.dm-session-fullscreen) .dm-vocab:not(.dm-vocab-fullscreen) .dm-vocab-integrated-hero {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+}
