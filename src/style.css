@@ -11637,3 +11637,19 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
     background-image: none !important;
   }
 }
+/* DEUTSCHLY - BERLIN POZADINA SAMO ZA POCETNI GOVOR */
+@media (max-width: 740px) {
+  body:has(.dm-speak .dm-speak-hero.dm-speak-banner) {
+    background-color: #03132f !important;
+    background-image: url('/deutschly-speaking-berlin-bg.webp') !important;
+    background-repeat: no-repeat !important;
+    background-position: center top !important;
+    background-size: 100% auto !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-speak .dm-speak-hero.dm-speak-banner),
+  .shell:not(.dm-session-fullscreen) .dm-speak:has(.dm-speak-hero.dm-speak-banner),
+  .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-hero.dm-speak-banner {
+    background: transparent !important;
+    background-image: none !important;
+  }
+}
