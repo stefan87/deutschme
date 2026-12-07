@@ -12025,3 +12025,26 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
     background-attachment: fixed !important;
   }
 }
+
+/* PREMIUM 3D KARTICE: Vocabulary, Speaking, Listening ONLY.
+   Match Learning Map cards without changing layout, icons or progress. */
+.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category,
+.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topics > .dm-speak-topic,
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topics > .dm-listening-topic,
+.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic,
+.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topics > .dm-germany-topic {
+  background: linear-gradient(155deg,#2b3c57 0%,#1b2b43 55%,#0e2547 100%) !important;
+  border: 1px solid rgba(169,197,232,.24) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 15px 27px rgba(0,0,0,.48), inset 0 2px 2px rgba(255,255,255,.13) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* Preserve category content and interaction; only style arrow controls. */
+.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow {
+  background: linear-gradient(145deg,#31577d,#102b52) !important;
+  border: 1px solid rgba(174,209,244,.32) !important;
+  border-radius: 50% !important;
+  color: #eef7ff !important;
+  box-shadow: 0 5px 9px rgba(0,0,0,.27) !important;
+}
