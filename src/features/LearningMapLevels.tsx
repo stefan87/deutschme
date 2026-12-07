@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import "./LearningMapLevels.css";
 
 type Level = "A1" | "A2" | "B1" | "B2";
@@ -84,12 +84,12 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
       {levels.map((l,i)=>{
         const active=i===0;
         const known=completed.A1 !== undefined;
-        const percent=known?Math.round(Math.max(0,Math.min(6,completed.A1!))/6*100):null;
+        const percent=active ? Math.round(a11Percent * 0.5) : known ? Math.round(Math.max(0,Math.min(6,completed.A1!))/6*100) : null;
         return <button type="button" className={`lm-level ${active?"lm-level-active":"lm-level-locked"}`} key={l}
           onClick={()=>{if(active){setLevel(l);setExpandedUnit(-1);setNotice("");setBlocked(null)}else{setNotice(`Prvo završi ${levels[i-1]} da otključaš ${l}.`)}}}
           aria-label={`${l}${active?", u toku":", zaključano"}`}>
           <span className="lm-level-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></span>
-          <span className="lm-level-icon-ring"><span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span></span>
+          <span className={`lm-level-icon-ring ${active ? "lm-level-icon-progress" : ""}`} style={active ? { "--lm-level-percent": `${percent ?? 0}%` } as CSSProperties : undefined}><span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span></span>
           <strong>{l}</strong>
           {active?<span className="lm-level-status">{percent===null?"U toku":`${percent}% završeno`}</span>
             :<><span className="lm-level-lock">🔒 Zaključano</span><small>Dovrši {levels[i-1]} da otključaš</small></>}
