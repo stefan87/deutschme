@@ -699,7 +699,12 @@ const levelCards = (
   aria-label={t("Podešavanja", "Einstellungen")}
   title={t("Podešavanja", "Einstellungen")}
 >
-  <span aria-hidden="true">🔧</span>
+ <img
+     src={`${import.meta.env.BASE_URL}deutschme-settings-3d.webp`}
+     alt=""
+     aria-hidden="true"
+     style={{ width: 25, height: 25, objectFit: "contain", display: "block" }}
+   />
 </button>
             {cloud&&account&&<button className="secondary" type="button" onClick={()=>void cloud?.auth.signOut()}>Odjavi se</button>}
 
