@@ -10369,8 +10369,8 @@ text-shadow: 0 0 16px rgba(0, 206, 255, .24) !important;}
 .dm-germany .dm-germany-banner-copy h2 {margin:12px 0!important;font-size:clamp(27px,7.2vw,36px)!important;line-height:1.03!important;letter-spacing:-.025em!important;font-weight:900!important;color:#f5f9ff!important}
 .dm-germany .dm-germany-banner-copy h2 span {color:#35eaff!important;text-shadow:0 0 13px #00ceff40!important}
 .dm-germany .dm-germany-banner-copy p {font-size:13px!important;line-height:1.45!important;color:#c7dcf5!important;max-width:300px!important}
-.shell:not(.dm-session-fullscreen) .dm-germany > .dm-germany-section-title {display:flex!important;align-items:center!important;box-sizing:border-box!important;height:36px!important;min-height:36px!important;margin:-58px 0 0!important;padding:0!important;font-size:20px!important;line-height:1.2!important;font-weight:800!important;color:#f5f9ff!important}
-.shell:not(.dm-session-fullscreen) .dm-germany > .dm-germany-topics {box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important;width:100%!important;min-width:0!important;margin:-20px 0 0!important;padding:0!important}
+.shell:not(.dm-session-fullscreen) .dm-germany > .dm-germany-section-title {display:flex!important;align-items:center!important;box-sizing:border-box!important;height:36px!important;min-height:36px!important;margin:0!important;padding:0!important;font-size:20px!important;line-height:1.2!important;font-weight:800!important;color:#f5f9ff!important}
+.shell:not(.dm-session-fullscreen) .dm-germany > .dm-germany-topics {box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topics > .dm-germany-topic {
  box-sizing:border-box!important;position:relative!important;display:flex!important;flex-direction:column!important;
  align-items:center!important;justify-content:center!important;gap:7px!important;
@@ -11793,3 +11793,23 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
     background-image: none !important;
   }
 }
+
+/* Germany progress card: scoped only to this page */
+.shell:not(.dm-session-fullscreen) .dm-germany > .dm-germany-progress-card {
+  display:flex !important;align-items:center !important;gap:12px !important;
+  box-sizing:border-box !important;width:100% !important;
+  height:auto !important;min-height:78px !important;
+  margin:-83px 0 68px !important;padding:7px 11px !important;
+  border:1px solid rgba(75,207,255,.7) !important;border-radius:22px !important;
+  background:linear-gradient(145deg,rgba(20,64,115,.94),rgba(5,22,54,.96)) !important;
+  box-shadow:inset 0 1px 0 rgba(210,245,255,.25),0 10px 26px rgba(0,7,27,.35),0 0 16px rgba(0,190,255,.16) !important;
+  position:relative;z-index:2;
+}
+.dm-germany .dm-germany-progress-card .dm-vocab-premium-trophy{flex:0 0 46px;width:46px;line-height:1}
+.dm-germany .dm-germany-progress-card .dm-vocab-premium-trophy img{display:block;width:46px;height:46px;object-fit:contain}
+.dm-germany .dm-germany-progress-card .dm-vocab-premium-stats{flex:1;min-width:0}
+.dm-germany .dm-germany-progress-card .dm-vocab-premium-stats-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#f4fbff;font-size:13px;font-weight:700;line-height:1.1}
+.dm-germany .dm-germany-progress-card .dm-vocab-premium-stats-top strong{color:#59e7ff;font-size:20px;font-weight:900;line-height:1}
+.dm-germany .dm-germany-progress-card .dm-vocab-premium-track{height:7px;overflow:hidden;margin:5px 0 4px;border-radius:999px;background:rgba(1,12,36,.75);border:1px solid rgba(100,212,255,.35)}
+.dm-germany .dm-germany-progress-card .dm-vocab-premium-fill{height:100%;max-width:100%;border-radius:inherit;background:linear-gradient(90deg,#008cdd,#38edff)}
+.dm-germany .dm-germany-progress-card .dm-vocab-premium-stats p{margin:0;color:#c7e7f6;font-size:11px;line-height:1.2}
