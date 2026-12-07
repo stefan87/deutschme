@@ -102,3 +102,15 @@
 /* Celina u toku: narandzasta samo kada je zatvorena */
 .lm-unit-card.lm-unit-progress.lm-unit-collapsed{border-color:#ffad36;background:linear-gradient(135deg,#674017,#302414);box-shadow:0 0 9px #ffad363d}
 .lm-unit-card.lm-unit-progress.lm-unit-collapsed > button > span:first-child{background:transparent!important;color:inherit!important}
+
+/* A1 moduli: dve kompaktne kartice, centralna 3D ikonica */
+.lm-two-modules{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lm-two-modules .lm-module{min-height:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:18px 10px 16px;text-align:center}
+.lm-two-modules .lm-module-icon-wrap{width:88px;height:88px;flex:0 0 88px}
+.lm-two-modules .lm-module-icon-img{width:88px;height:88px;object-fit:contain}
+.lm-two-modules .lm-module-text{display:flex;flex-direction:column;align-items:center}
+.lm-two-modules .lm-module-text strong{font-size:27px;line-height:1.1}
+.lm-two-modules .lm-module-text small,.lm-two-modules .lm-mini-track{display:none}
+.lm-two-modules .lm-module.lm-active{border-color:#50eaff;box-shadow:0 0 10px #00dfff77,inset 0 0 10px #00dfff20}
+.lm-two-modules .lm-module.lm-locked{filter:grayscale(1);opacity:.6;cursor:not-allowed}
+@media(max-width:360px){.lm-two-modules .lm-module{min-height:155px}.lm-two-modules .lm-module-icon-wrap,.lm-two-modules .lm-module-icon-img{width:72px;height:72px}.lm-two-modules .lm-module-icon-wrap{flex-basis:72px}}
