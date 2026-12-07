@@ -77,3 +77,13 @@
 .lm-sublesson-list small{color:#b9d9ed}
 .lm-sublesson-go{color:#ffdc6e;font-size:26px}
 .lm-sublesson-empty{padding:18px;border:1px solid #3fbfe8;border-radius:18px;background:#102d55;color:#c4e4f4;line-height:1.6}
+
+/* A1 module icons: image-only, no blue progress ring */
+.lm-module .lm-module-icon-wrap{width:62px;height:62px;flex:0 0 62px;padding:0;background:none;box-shadow:none;border:0;border-radius:0}
+.lm-module .lm-module-icon-img{display:block;width:62px;height:62px;object-fit:contain;background:transparent;border:0;border-radius:0;filter:none}
+.lm-module.lm-locked .lm-module-icon-img{filter:grayscale(1);opacity:.65}
+.lm-module.lm-active .lm-module-icon-wrap{background:none;box-shadow:none;border:0}
+@media(max-width:360px){.lm-module .lm-module-icon-wrap,.lm-module .lm-module-icon-img{width:52px;height:52px}.lm-module .lm-module-icon-wrap{flex-basis:52px}}
+
+/* A1 has exactly two modules. Lessons appear inside A1.1, not as A1.3-A1.6. */
+.lm-two-modules{grid-template-columns:repeat(2,minmax(0,1fr))}
