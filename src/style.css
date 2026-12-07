@@ -11632,6 +11632,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 /* DEUTSCHLY - SETTINGS NEXT TO LOGOUT */
 .top-right .dm-top-settings-circle {
   display: inline-flex !important;
+  margin-right: 10px !important;
   align-items: center !important;
   justify-content: center !important;
   flex: 0 0 36px !important;
