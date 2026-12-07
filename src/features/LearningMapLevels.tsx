@@ -70,9 +70,20 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack}:P
       <div><span>DEUTSCHME • MAPA UČENJA</span><h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1><p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p></div>
     </header>
     {openedModule!==null && level ? <div className="lm-progress" role="status"><span aria-hidden="true">📘</span><div><strong>{level}.{openedModule+1} · {modules[level][openedModule].title}</strong><p>Ovo je stranica modula. Lekcije ćemo povezati direktno ovde, bez stare avanturističke mape.</p></div></div> : !level ? <div className="lm-levels">
-      {levels.map((l,i)=><button type="button" className="lm-level" key={l} onClick={()=>{setLevel(l);setNotice("");setBlocked(null)}}>
-        <span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span><strong>{l}</strong><span>{["Početnik","Osnove","Samostalni nivo","Napredni nivo"][i]}</span><b aria-hidden="true">➜</b>
-      </button>)}
+      {levels.map((l,i)=>{
+        const active=i===0;
+        const known=completed.A1 !== undefined;
+        const percent=known?Math.round(Math.max(0,Math.min(6,completed.A1!))/6*100):null;
+        return <button type="button" className={`lm-level ${active?"lm-level-active":"lm-level-locked"}`} key={l}
+          onClick={()=>{if(active){setLevel(l);setNotice("");setBlocked(null)}else{setNotice(`Prvo završi ${levels[i-1]} da otključaš ${l}.`)}}}
+          aria-label={`${l}${active?", u toku":", zaključano"}`}>
+          <span className="lm-level-arrow" aria-hidden="true">➜</span>
+          <span className="lm-level-icon-ring"><span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span></span>
+          <strong>{l}</strong>
+          {active?<span className="lm-level-status">{percent===null?"U toku":`${percent}% završeno`}</span>
+            :<><span className="lm-level-lock">🔒 Zaključano</span><small>Dovrši {levels[i-1]} da otključaš</small></>}
+        </button>
+      })}
     </div> : <>
       <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{progressKnown ? `${done} / 6 lekcija` : "Napredak još nije povezan"}</small></div><div className="lm-progress-row"><strong>{progressKnown ? `${Math.round(done/6*100)}%` : "—"}</strong><div className="lm-track"><div style={{width:progressKnown?`${done/6*100}%`:"0%"}} /></div></div></div></div>
       <div className="lm-modules">
@@ -85,5 +96,6 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack}:P
       </div>
       {notice&&<p className="lm-notice" role="status">{notice}</p>}
     </>}
+    {!level && notice && <p className="lm-notice" role="status">{notice}</p>}
   </section>;
 }
