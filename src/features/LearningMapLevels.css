@@ -90,3 +90,10 @@
 
 /* A1.1 i A1.2: duplo veci nazivi, bez podnaslova */
 .lm-two-modules .lm-module-text strong{font-size:30px;line-height:1.15}
+
+/* A1.1: status celine prema zavrsenim aktivnostima */
+.lm-unit-card{margin-bottom:12px;border:1px solid rgba(57,210,238,.3);border-radius:18px;background:rgba(8,29,62,.65);overflow:hidden}
+.lm-unit-card.lm-unit-complete{border-color:#4ce6a1;background:linear-gradient(135deg,#124f40,#0b302d);box-shadow:inset 0 0 14px #28c97830,0 0 9px #28c97833}
+.lm-unit-card.lm-unit-progress{border-color:#ffb34e;background:linear-gradient(135deg,#694019,#302414);box-shadow:inset 0 0 14px #ff9e2630,0 0 9px #ff9e2633}
+.lm-unit-card.lm-unit-complete > button > span:first-child{background:#1c7256!important;color:#b7ffdb!important}
+.lm-unit-card.lm-unit-progress > button > span:first-child{background:#92551f!important;color:#ffe2b2!important}
