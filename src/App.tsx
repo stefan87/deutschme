@@ -303,7 +303,7 @@ useEffect(() => {
     showCertificate(false);
   }
   function open(item: Session) {
-    if (!unlocked(live.current, item.id) && item.type !== "practice") return;
+    if (!forestSessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
     if (live.current.cursor?.id !== item.id && live.current.results[item.id]) {
       const confirmed = window.confirm(
         t(
@@ -944,9 +944,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
     title: item.title[k],
     subtitle: s.results[item.id]
       ? `${s.results[item.id].score}% · Završeno`
-      : unlocked(s, item.id)
-        ? `${item.items.length} zadataka · Dostupno`
-        : "🔒 Zaključano",
+      : `${item.items.length} zadataka · Dostupno`,
   }))}
   onOpenSublesson={(id) => {
     const item = forestSessions.find(
@@ -954,7 +952,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
     );
 
     if (!item) return;
-    if (!unlocked(live.current, item.id)) return;
+    // Sve A1.1 aktivnosti su dostupne bez redosleda otkljucavanja.
 
     open(item);
   }}
