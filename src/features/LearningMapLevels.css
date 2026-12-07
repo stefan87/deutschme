@@ -87,3 +87,6 @@
 
 /* A1 has exactly two modules. Lessons appear inside A1.1, not as A1.3-A1.6. */
 .lm-two-modules{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* A1.1 i A1.2: duplo veci nazivi, bez podnaslova */
+.lm-two-modules .lm-module-text strong{font-size:30px;line-height:1.15}
