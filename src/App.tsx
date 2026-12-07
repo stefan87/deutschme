@@ -93,6 +93,13 @@ const nav = [
   ],
 ] as const;
 type Page = (typeof nav)[number][0];
+const a11IconForSession = (id: string): string => {
+  if (id === "A1.1-exam") return `${import.meta.env.BASE_URL}deutschly-a11-03-numbers.webp`;
+  const unitNumber = Number(id.match(/^u(\d+)(?:-|$)/)?.[1]);
+  const index = Number.isInteger(unitNumber) && unitNumber >= 1 && unitNumber <= 10 ? unitNumber : 1;
+  const iconNames = ["alphabet", "greetings", "numbers", "countries", "identity", "family", "home", "daily-routine", "weather", "food"];
+  return `${import.meta.env.BASE_URL}deutschly-a11-${String(index).padStart(2, "0")}-${iconNames[index - 1]}.webp`;
+};
 const brand = (
   <div className="brand">
   <span className="brandmark">
