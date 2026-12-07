@@ -48,6 +48,7 @@ type Props = {
 export default function LearningMapLevels({completed = {},onOpenModule,onBack}:Props) {
   const [level,setLevel] = useState<Level|null>(null);
   const [blocked,setBlocked] = useState<number|null>(null);
+  const [openedModule,setOpenedModule] = useState<number|null>(null);
   const [notice,setNotice] = useState("");
   const progressKnown = completed[level ?? "A1"] !== undefined;
   const done = Math.max(0,Math.min(6,Math.floor(completed[level ?? "A1"] ?? 0)));
@@ -59,15 +60,16 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack}:P
       return;
     }
     setBlocked(null);setNotice("");
+    setOpenedModule(index);
     onOpenModule?.(level!,index);
-    if(!onOpenModule) setNotice(`Modul ${level}.${index+1} je izabran. Povezivanje sa postojećim lekcijama je sledeći korak.`);
+
   };
   return <section className="lm-page">
     <header className="lm-header">
-      {<button type="button" onClick={()=>{if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
-      <div><span>DEUTSCHME • MAPA UČENJA</span><h1>{level ? `Nivo ${level}` : "Mapa učenja"}</h1><p>{level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p></div>
+      {<button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
+      <div><span>DEUTSCHME • MAPA UČENJA</span><h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1><p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p></div>
     </header>
-    {!level ? <div className="lm-levels">
+    {openedModule!==null && level ? <div className="lm-progress" role="status"><span aria-hidden="true">📘</span><div><strong>{level}.{openedModule+1} · {modules[level][openedModule].title}</strong><p>Ovo je stranica modula. Lekcije ćemo povezati direktno ovde, bez stare avanturističke mape.</p></div></div> : !level ? <div className="lm-levels">
       {levels.map((l,i)=><button type="button" className="lm-level" key={l} onClick={()=>{setLevel(l);setNotice("");setBlocked(null)}}>
         <span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span><strong>{l}</strong><span>{["Početnik","Osnove","Samostalni nivo","Napredni nivo"][i]}</span><b aria-hidden="true">➜</b>
       </button>)}
