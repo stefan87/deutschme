@@ -49,7 +49,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   const [blocked,setBlocked] = useState<number|null>(null);
   const [openedModule,setOpenedModule] = useState<number|null>(null);
   const [notice,setNotice] = useState("");
-  const [expandedUnit,setExpandedUnit] = useState(0);
+  const [expandedUnit,setExpandedUnit] = useState(-1);
   const progressKnown = completed[level ?? "A1"] !== undefined;
   const moduleCount = modules[level ?? "A1"].length;
   const done = Math.max(0,Math.min(moduleCount,Math.floor(completed[level ?? "A1"] ?? 0)));
@@ -86,7 +86,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         const known=completed.A1 !== undefined;
         const percent=known?Math.round(Math.max(0,Math.min(6,completed.A1!))/6*100):null;
         return <button type="button" className={`lm-level ${active?"lm-level-active":"lm-level-locked"}`} key={l}
-          onClick={()=>{if(active){setLevel(l);setNotice("");setBlocked(null)}else{setNotice(`Prvo završi ${levels[i-1]} da otključaš ${l}.`)}}}
+          onClick={()=>{if(active){setLevel(l);setExpandedUnit(-1);setNotice("");setBlocked(null)}else{setNotice(`Prvo završi ${levels[i-1]} da otključaš ${l}.`)}}}
           aria-label={`${l}${active?", u toku":", zaključano"}`}>
           <span className="lm-level-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></span>
           <span className="lm-level-icon-ring"><span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span></span>
