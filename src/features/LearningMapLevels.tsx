@@ -6,12 +6,8 @@ type Module = { title: string; icon: string; subtitle: string };
 const levels: Level[] = ["A1", "A2", "B1", "B2"];
 const modules: Record<Level, Module[]> = {
   A1: [
-    {title:"Početni modul",icon:"📘",subtitle:"Prvi koraci"},
-    {title:"Nastavak učenja",icon:"🎧",subtitle:"Slušanje i govor"},
-    {title:"Ljudi i porodica",icon:"🌍",subtitle:"Porodica i prijatelji"},
-    {title:"Dom i svakodnevica",icon:"🏠",subtitle:"Svakodnevne situacije"},
-    {title:"Slobodno vreme",icon:"🧩",subtitle:"Hobiji i interesovanja"},
-    {title:"Provera znanja",icon:"⭐",subtitle:"Završni test"},
+    {title:"Prvi modul",icon:"deutschme-map-a11-seedling.webp",subtitle:"Početak učenja"},
+    {title:"Drugi modul",icon:"deutschme-map-a12-plant.webp",subtitle:"Nastavak učenja"},
   ],
   A2: [
     {title:"Obnavljanje osnova",icon:"📘",subtitle:"Utvrđivanje A1"},
@@ -54,8 +50,9 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   const [openedModule,setOpenedModule] = useState<number|null>(null);
   const [notice,setNotice] = useState("");
   const progressKnown = completed[level ?? "A1"] !== undefined;
-  const done = Math.max(0,Math.min(6,Math.floor(completed[level ?? "A1"] ?? 0)));
-  const current = Math.min(done,5);
+  const moduleCount = modules[level ?? "A1"].length;
+  const done = Math.max(0,Math.min(moduleCount,Math.floor(completed[level ?? "A1"] ?? 0)));
+  const current = Math.min(done,moduleCount-1);
   const selectModule = (index:number) => {
     if(index>current) {
       setBlocked(index);
@@ -95,13 +92,13 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         </button>
       })}
     </div> : <>
-      <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{progressKnown ? `${done} / 6 lekcija` : "Napredak još nije povezan"}</small></div><div className="lm-progress-row"><strong>{progressKnown ? `${Math.round(done/6*100)}%` : "—"}</strong><div className="lm-track"><div style={{width:progressKnown?`${done/6*100}%`:"0%"}} /></div></div></div></div>
-      <div className="lm-modules">
+      <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{progressKnown ? `${done} / ${moduleCount} modula` : "Napredak još nije povezan"}</small></div><div className="lm-progress-row"><strong>{progressKnown ? `${Math.round(done/moduleCount*100)}%` : "—"}</strong><div className="lm-track"><div style={{width:progressKnown?`${done/moduleCount*100}%`:"0%"}} /></div></div></div></div>
+      <div className={`lm-modules ${level === "A1" ? "lm-two-modules" : ""}`}>
         {modules[level].map((m,i)=>{
           const locked=i>current;const active=i===current;const pct=i<done?100:0;
           return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} aria-label={`${level}.${i+1} ${m.title}${locked?", zaključano":""}`}>
-            <span className={`lm-module-icon-wrap ${active?"lm-module-icon-progress":""}`} style={active ? {"--lm-percent": `${Math.max(0,Math.min(100,activeModulePercent ?? 0))}%`} as React.CSSProperties : undefined}>
-              <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>
+            <span className="lm-module-icon-wrap">
+              {m.icon.endsWith(".webp") ? <img className="lm-module-icon-img" src={`${import.meta.env.BASE_URL}${m.icon}`} alt="" aria-hidden="true" /> : <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>}
             </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong><small>{active && activeModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,activeModulePercent)))}% završeno` : i<2 ? m.title : locked ? "Zaključano" : "Modul"}</small>{i<2&&<span className="lm-mini-track"><i style={{width:`${pct}%`}} /></span>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
           </button>
         })}
