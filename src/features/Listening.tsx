@@ -9,14 +9,20 @@ export default function Listening({
   lang,
   sessions,
   onOpen,
+  results,
 }: {
   lang: Lang;
   sessions: Session[];
   onOpen: (session: Session) => void;
+  results: Record<string, unknown>;
 }) {
   const t = (sr: string, de: string) => choose(lang, sr, de);
   const [showExample, setShowExample] = useState(false);
   const [showAllListening, setShowAllListening] = useState(false);
+  const total = sessions.length;
+  const completed = sessions.filter(session => Object.prototype.hasOwnProperty.call(results, session.id)).length;
+  const percent = total ? Math.round(completed * 100 / total) : 0;
+
 
 
   // Same 3D PNG icon names used by Grammar.
@@ -49,6 +55,19 @@ src={`${import.meta.env.BASE_URL}deutschly-listening-rabbit-compact-v2.webp`}
   <br />
   <span>{t("slušanje", "Hören")}</span>
 </h2>         
+        </div>
+      </div>
+
+      <div className="dm-vocab-progress dm-vocab-progress-premium dm-listening-progress-card">
+        <div className="dm-vocab-premium-trophy" aria-hidden="true">
+          <img src={`${import.meta.env.BASE_URL}deutschly-vocabulary-trophy-D.webp`} alt="" />
+        </div>
+        <div className="dm-vocab-premium-stats">
+          <div className="dm-vocab-premium-stats-top"><span>{t("Tvoj napredak", "Dein Fortschritt")}</span><strong>{percent}%</strong></div>
+          <div className="dm-vocab-premium-track" role="progressbar" aria-label={t("Završene teme slušanja", "Abgeschlossene Hörthemen")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+            <div className="dm-vocab-premium-fill" style={{ width: `${percent}%` }} />
+          </div>
+          <p>{t("Završio si", "Abgeschlossen:")} {completed} {t("od", "von")} {total} {t("tema", "Themen")}</p>
         </div>
       </div>
 
