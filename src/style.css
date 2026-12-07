@@ -11112,78 +11112,43 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   }
 }
 /* DEUTSCHLY VOCABULARY PREMIUM PROGRESS - KORAK 1 */
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-progress-premium {
-  display: flex !important;
-  align-items: center !important;
-  gap: 16px !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  min-height: 104px !important;
-  margin: -35px 0 24px !important;
-  padding: 16px !important;
-  border: 1px solid rgba(75, 207, 255, .7) !important;
-  border-radius: 22px !important;
-  background: linear-gradient(145deg, rgba(20, 64, 115, .94), rgba(5, 22, 54, .96)) !important;
-  box-shadow: inset 0 1px 0 rgba(210, 245, 255, .25), 0 10px 26px rgba(0, 7, 27, .35), 0 0 16px rgba(0, 190, 255, .16) !important;
-  transform: none !important;
-}
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-trophy {
-  flex: 0 0 66px;
-  font-size: 55px;
-  line-height: 1;
-  text-align: center;
-  filter: drop-shadow(0 5px 7px rgba(0,0,0,.35));
-}
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-stats {
-  flex: 1;
-  min-width: 0;
-}
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-stats-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  color: #f4fbff;
-  font-size: 14px;
-  font-weight: 700;
-}
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-stats-top strong {
-  color: #59e7ff;
-  font-size: 25px;
-  font-weight: 900;
-}
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-track {
-  height: 10px;
-  overflow: hidden;
-  margin: 9px 0 8px;
-  border-radius: 999px;
-  background: rgba(1, 12, 36, .75);
-  border: 1px solid rgba(100, 212, 255, .35);
-}
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-fill {
-  height: 100%;
-  max-width: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, #008cdd, #38edff);
-  box-shadow: 0 0 12px rgba(38, 219, 255, .65);
-}
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-stats p {
-  margin: 0;
-  color: #c7e7f6;
-  font-size: 12px;
-  line-height: 1.35;
-}
 @media (max-width: 600px) {
   .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-progress-premium {
-    gap: 8px !important;
-    padding: 8px 12px !important;
-    min-height: 64px !important;
+    gap: 10px !important;
+    min-height: 78px !important;
+    padding: 7px 11px !important;
   }
   .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-trophy {
-    flex-basis: 42px;
-    font-size: 37px;
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    font-size: 38px !important;
+    line-height: 1 !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-trophy img {
+    display: block !important;
+    width: 46px !important;
+    height: 46px !important;
+    object-fit: contain !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-stats-top {
+    align-items: center !important;
+    font-size: 13px !important;
+    line-height: 1.1 !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-stats-top strong {
+    font-size: 20px !important;
+    line-height: 1 !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-track {
+    height: 7px !important;
+    margin: 5px 0 4px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-stats p {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
   }
 }
+
 
 /* DEUTSCHLY - FAVORITES FULLSCREEN PAGE */
 .dm-vocab-favorites-page {
