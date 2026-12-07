@@ -43,11 +43,13 @@ type Props = {
   /** Index završenih modula po nivou, 0-6; povezati sa stvarnim napretkom. */
   completed?: Partial<Record<Level, number>>;
   onOpenModule?: (level: Level, index: number) => void;
+  onBack?: () => void;
 };
-export default function LearningMapLevels({completed = {},onOpenModule}:Props) {
+export default function LearningMapLevels({completed = {},onOpenModule,onBack}:Props) {
   const [level,setLevel] = useState<Level|null>(null);
   const [blocked,setBlocked] = useState<number|null>(null);
   const [notice,setNotice] = useState("");
+  const progressKnown = completed[level ?? "A1"] !== undefined;
   const done = Math.max(0,Math.min(6,Math.floor(completed[level ?? "A1"] ?? 0)));
   const current = Math.min(done,5);
   const selectModule = (index:number) => {
@@ -62,7 +64,7 @@ export default function LearningMapLevels({completed = {},onOpenModule}:Props) {
   };
   return <section className="lm-page">
     <header className="lm-header">
-      {level && <button type="button" onClick={()=>{setLevel(null);setNotice("");setBlocked(null)}} aria-label="Nazad na nivoe">←</button>}
+      {<button type="button" onClick={()=>{if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
       <div><span>DEUTSCHME • MAPA UČENJA</span><h1>{level ? `Nivo ${level}` : "Mapa učenja"}</h1><p>{level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p></div>
     </header>
     {!level ? <div className="lm-levels">
@@ -70,7 +72,7 @@ export default function LearningMapLevels({completed = {},onOpenModule}:Props) {
         <span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span><strong>{l}</strong><span>{["Početnik","Osnove","Samostalni nivo","Napredni nivo"][i]}</span><b aria-hidden="true">➜</b>
       </button>)}
     </div> : <>
-      <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{done} / 6 lekcija</small></div><div className="lm-progress-row"><strong>{Math.round(done/6*100)}%</strong><div className="lm-track"><div style={{width:`${done/6*100}%`}} /></div></div></div></div>
+      <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{progressKnown ? `${done} / 6 lekcija` : "Napredak još nije povezan"}</small></div><div className="lm-progress-row"><strong>{progressKnown ? `${Math.round(done/6*100)}%` : "—"}</strong><div className="lm-track"><div style={{width:progressKnown?`${done/6*100}%`:"0%"}} /></div></div></div></div>
       <div className="lm-modules">
         {modules[level].map((m,i)=>{
           const locked=i>current;const active=i===current;const pct=i<done?100:0;
