@@ -11669,3 +11669,19 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
     background-image: none !important;
   }
 }
+/* DEUTSCHLY - KELN POZADINA SAMO ZA POCETNU GRAMATIKU */
+@media (max-width: 740px) {
+  body:has(.dm-grammar .dm-grammar-hero) {
+    background-color: #03132f !important;
+    background-image: url('/deutschly-grammar-cologne-bg.webp') !important;
+    background-repeat: no-repeat !important;
+    background-position: center top !important;
+    background-size: 100% auto !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-grammar .dm-grammar-hero),
+  .shell:not(.dm-session-fullscreen) .dm-grammar:has(.dm-grammar-hero),
+  .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-hero {
+    background: transparent !important;
+    background-image: none !important;
+  }
+}
