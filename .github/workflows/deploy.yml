@@ -36,7 +36,12 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
-
+      - name: Check Listening image
+        run: |
+          echo "Checking public folder:"
+          ls -lh public/deutschly-listening-standing-rabbit.webp
+          echo "Checking dist folder:"
+          ls -lh dist/deutschly-listening-standing-rabbit.webp
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
 
