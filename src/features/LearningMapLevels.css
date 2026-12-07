@@ -5,12 +5,6 @@
 .lm-header span{font-size:11px;letter-spacing:.1em;color:#55eaff;font-weight:800}
 .lm-header h1{font-size:clamp(27px,7vw,35px);margin:4px 0;color:white}
 .lm-header p{margin:0;color:#b8d7ea;font-size:14px}
-.lm-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.lm-level{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:8px;min-height:200px;padding:17px 8px 15px;border:1px solid #43dfff;border-radius:23px;background:linear-gradient(140deg,#155184,#061c43);color:#fff;box-shadow:inset 0 0 14px #00cfff29,0 0 8px #00cfff20}
-.lm-level-icon{font-size:60px;line-height:1.1}
-.lm-level strong{font-size:37px;line-height:1;color:#83edff}
-.lm-level>span:nth-of-type(2){font-weight:800;color:#ffd568;font-size:14px;text-align:center}
-.lm-level b{position:absolute;right:9px;top:9px;color:#ffda6a;background:#0c4682;border:1px solid #f8c95a;border-radius:10px;padding:4px 7px}
 .lm-progress{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid #45cfff;border-radius:22px;background:linear-gradient(130deg,#17467c,#081d47);box-shadow:inset 0 0 12px #12cfff30;margin-bottom:20px}
 .lm-progress>span{font-size:55px}
 .lm-progress>div{flex:1;min-width:0}
@@ -37,3 +31,22 @@
 .lm-notice{padding:12px 14px;border:1px solid #f5c95d;border-radius:14px;background:#1b3557;color:#ffe3a0;font-size:13px}
 .lm-page button:focus-visible{outline:2px solid white;outline-offset:3px}
 @media(max-width:360px){.lm-level{min-height:170px}.lm-level-icon{font-size:48px}.lm-module{padding:9px;gap:6px}.lm-module-icon{font-size:31px}}
+
+/* MAPA NIVOA - kartice kao DeutschMe kategorije */
+.lm-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lm-level{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:218px;padding:20px 9px 17px;border:1px solid rgba(75,206,255,.76);border-radius:24px;color:#f3fbff;background:radial-gradient(circle 30px at 0 0,#27e4ff40,transparent 80%),radial-gradient(circle 30px at 100% 0,#27e4ff40,transparent 80%),radial-gradient(circle 30px at 0 100%,#27e4ff40,transparent 80%),radial-gradient(circle 30px at 100% 100%,#27e4ff40,transparent 80%),linear-gradient(145deg,#143d72,#0b2a55 50%,#061d45);box-shadow:inset 0 0 10px #00cfff18;transition:filter .15s ease}
+.lm-level-icon-ring{width:93px;height:93px;border-radius:50%;display:grid;place-items:center;border:3px solid #4fe8ff;box-shadow:0 0 9px #00dfff77,inset 0 0 9px #00dfff50}
+.lm-level-icon{font-size:55px;line-height:1}
+.lm-level strong{font-size:38px;line-height:1.1;color:#b2f6ff;text-shadow:0 0 8px #00dfff66}
+.lm-level-arrow{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:32px;height:32px;border:1px solid #f4c65c;border-radius:10px;background:linear-gradient(145deg,#1f8ff0,#0a56ad 55%,#082e70);color:#ffdc6e;font-size:20px;font-weight:800}
+.lm-level-active{border:2px solid #5af3ff;box-shadow:0 0 8px #00e4ff,0 0 20px #00d4ff8a,inset 0 0 14px #00cfff40}
+.lm-level-status{border:1px solid #55e8ff;border-radius:999px;padding:6px 13px;color:#71f4ff;font-weight:800;font-size:13px;background:#0a4a6d;box-shadow:0 0 9px #00dfff66}
+.lm-level-locked{filter:saturate(.25);border-color:#6c8ba8;color:#a7bed2;box-shadow:inset 0 0 8px #6386ad1a}
+.lm-level-locked .lm-level-icon-ring{border-color:#7794ab;box-shadow:none}
+.lm-level-locked .lm-level-icon{filter:grayscale(1);opacity:.68}
+.lm-level-locked strong{color:#9ab2ca;text-shadow:none}
+.lm-level-locked .lm-level-arrow{border-color:#7592ae;background:#183553;color:#a5b5c8}
+.lm-level-lock{font-size:13px;color:#c3d0df}
+.lm-level-locked small{font-size:11px;color:#9eb4ca;text-align:center}
+.lm-level:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:360px){.lm-level{min-height:195px}.lm-level-icon-ring{width:76px;height:76px}.lm-level-icon{font-size:45px}.lm-level strong{font-size:32px}}
