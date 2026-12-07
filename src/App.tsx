@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import LearningAdventureMap, { type WorldId, type MapLesson } from "./features/LearningAdventureMap";
+import LearningMapLevels from "./features/LearningMapLevels";
 import { createPortal } from "react-dom";
 import {
   ArrowRight,
@@ -159,6 +160,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   );
   const [sidebar, setSidebar] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
+  const [mapLevelsOpen, setMapLevelsOpen] = useState(true);
   const [mapWorld, setMapWorld] = useState<WorldId | null>(null);
   const [exerciseMenu, setExerciseMenu] = useState(false);
   const [navCompact, setNavCompact] = useState(false);
@@ -286,6 +288,7 @@ useEffect(() => {
     setPage(p);
     setGrammarTopicIndex(null);
     setMapOpen(false);
+    setMapLevelsOpen(p === "learn");
     setSidebar(false);
     setExerciseMenu(false);
     setActive(false);
@@ -913,6 +916,18 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
 
           ) : page === "learn" ? (
             <>
+              {mapLevelsOpen && !mapOpen ? (
+                <LearningMapLevels
+                  onBack={() => setMapLevelsOpen(false)}
+                  onOpenModule={(selectedLevel, index) => {
+                    if (selectedLevel !== "A1" || index !== 0) return;
+                    setMapWorld("A1.1");
+                    setMapOpen(true);
+                    setMapLevelsOpen(false);
+                  }}
+                />
+              ) : (
+                <>
 
 
 
@@ -1145,6 +1160,8 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                 <span><strong>{t("Tvoj napredak", "Dein Fortschritt")}</strong><small>{t("Ti si na dobrom putu!", "Du bist auf dem richtigen Weg!")}</small></span>
                 <ChevronRight size={22}/>
               </button>
+                </>
+              )}
                 {mapOpen && createPortal(
   <LearningAdventureMap
     world={mapWorld}
@@ -1152,7 +1169,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
     lessonsByWorld={{ "A1.1": mapLessons(forestSessions), "A1.2": mapLessons(a12Sessions) }}
     activeLessonId={s.cursor?.id}
     german={de}
-    onClose={() => setMapOpen(false)}
+    onClose={() => { setMapOpen(false); setMapLevelsOpen(true); }}
     onOpenLesson={(id) => {
       if (!mapWorld) return;
       const item = sessionsByWorld[mapWorld]?.find(session => session.id === id);
@@ -1675,7 +1692,7 @@ className={exerciseMenu || ["grammar", "speak", "listen", "germany"].includes(pa
   </div>
 
   <button type="button" className={`dm-bottom-map ${page === "learn" ? "selected" : ""}`}
-    onClick={() => go("learn")} aria-label={t("Mapa učenja", "Lernkarte")}>
+    onClick={() => { go("learn"); setMapLevelsOpen(true); }} aria-label={t("Mapa učenja", "Lernkarte")}>
     <img src={`${import.meta.env.BASE_URL}deutschly-map-rabbit.png?v=2`} alt="" />
     <span>{t("Mapa", "Karte")}</span>
   </button>
