@@ -11850,5 +11850,23 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   filter: none !important;
 }
 
+/* DEUTSCHME - ISTE STRELICE KAO VOCABULARY */
+@media (max-width: 600px) {
+  .dm-speak .dm-speak-topic .dm-speak-topic-arrow,
+  .dm-germany .dm-germany-topic .dm-germany-topic-arrow {
+    top: 6px !important;
+    right: 6px !important;
+    width: 23px !important;
+    height: 23px !important;
+    min-width: 23px !important;
+    min-height: 23px !important;
+    border-radius: 8px !important;
+  }
 
+  .dm-speak .dm-speak-topic .dm-speak-topic-arrow svg,
+  .dm-germany .dm-germany-topic .dm-germany-topic-arrow svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+}
 
