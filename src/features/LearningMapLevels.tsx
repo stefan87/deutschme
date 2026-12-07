@@ -49,10 +49,13 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   const [blocked,setBlocked] = useState<number|null>(null);
   const [openedModule,setOpenedModule] = useState<number|null>(null);
   const [notice,setNotice] = useState("");
+  const [expandedUnit,setExpandedUnit] = useState(0);
   const progressKnown = completed[level ?? "A1"] !== undefined;
   const moduleCount = modules[level ?? "A1"].length;
   const done = Math.max(0,Math.min(moduleCount,Math.floor(completed[level ?? "A1"] ?? 0)));
   const current = Math.min(done,moduleCount-1);
+  const a11Finished = sublessons.filter(item=>item.subtitle?.includes("Završeno")).length;
+  const a11Percent = sublessons.length ? Math.round(a11Finished/sublessons.length*100) : 0;
   const selectModule = (index:number) => {
     if(index>current) {
       setBlocked(index);
@@ -93,7 +96,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         </button>
       })}
     </div> : <>
-      <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{progressKnown ? `${done} / ${moduleCount} modula` : "Napredak još nije povezan"}</small></div><div className="lm-progress-row"><strong>{progressKnown ? `${Math.round(done/moduleCount*100)}%` : "—"}</strong><div className="lm-track"><div style={{width:progressKnown?`${done/moduleCount*100}%`:"0%"}} /></div></div></div></div>
+      <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{progressKnown ? level === "A1" ? `${a11Finished} / ${sublessons.length} aktivnosti` : `${done} / ${moduleCount} modula` : "Napredak još nije povezan"}</small></div><div className="lm-progress-row"><strong>{progressKnown ? level === "A1" ? `${a11Percent}%` : `${Math.round(done/moduleCount*100)}%` : "—"}</strong><div className="lm-track"><div style={{width:progressKnown?level === "A1" ? `${a11Percent}%` : `${done/moduleCount*100}%`:"0%"}} /></div></div></div></div>
       <div className={`lm-modules ${level === "A1" ? "lm-two-modules" : ""}`}>
         {modules[level].map((m,i)=>{
           const locked=i>current;const active=i===current;const pct=i<done?100:0;
@@ -105,19 +108,44 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         })}
       </div>
       {level === "A1" && (
-        <div className="lm-sublesson-screen">
-          <h2>Podlekcije · A1.1</h2>
-          <div className="lm-sublesson-list">
-            {sublessons.map((item) => (
-              <button type="button" key={item.id} onClick={() => onOpenSublesson?.(item.id)} disabled={!onOpenSublesson}>
-                {item.image ? <img src={item.image} alt="" /> : <span className="lm-sublesson-fallback" aria-hidden="true">📘</span>}
-                <span><strong>{item.title}</strong><small>{item.subtitle ?? "Podlekcija"}</small></span>
-                <span className="lm-sublesson-go" aria-hidden="true">›</span>
-              </button>
-            ))}
+          <div className="lm-sublesson-screen" style={{paddingBottom:96}}>
+            <h2>A1.1 · Lekcije po celinama</h2>
+            <p style={{opacity:.75,marginBottom:18}}>Otvori celinu da vidiš njenih pet lekcija i test.</p>
+            {Array.from({length:10},(_,unitIndex)=>{
+              const items = sublessons.slice(unitIndex*6,unitIndex*6+6);
+              const completedCount = items.filter(item=>item.subtitle?.includes("Završeno")).length;
+              const titles = ["Slova i izgovor","Pozdravi i upoznavanje","Brojevi","Zemlje i jezici","Lični podaci","Porodica","Osnovni glagoli","Dani i vreme","Hrana i piće","Osnovna gramatika"];
+              const expanded = expandedUnit === unitIndex;
+              return <div key={unitIndex} style={{marginBottom:12,border:"1px solid rgba(57,210,238,.3)",borderRadius:18,background:"rgba(8,29,62,.65)",overflow:"hidden"}}>
+                <button type="button" onClick={()=>setExpandedUnit(expanded?-1:unitIndex)} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
+                  <span style={{display:"grid",placeItems:"center",minWidth:42,height:42,borderRadius:12,background:"rgba(35,190,230,.15)",color:"#6be9ff",fontWeight:800}}>{String(unitIndex+1).padStart(2,"0")}</span>
+                  <span style={{flex:1,minWidth:0}}><strong style={{display:"block",fontSize:16}}>Celina {unitIndex+1}: {titles[unitIndex]}</strong><small style={{display:"block",marginTop:4,opacity:.7}}>{completedCount} / {items.length} završeno</small></span>
+                  <span aria-hidden="true" style={{fontSize:20,color:"#6be9ff"}}>{expanded?"⌃":"⌄"}</span>
+                </button>
+                {expanded && <div className="lm-sublesson-list" style={{padding:"0 12px 14px"}}>
+                  {items.map((item,itemIndex)=>{
+                    const locked = item.subtitle?.includes("Zaključano") ?? false;
+                    const finished = item.subtitle?.includes("Završeno") ?? false;
+                    const isTest = itemIndex===5;
+                    return <button type="button" key={item.id} onClick={()=>{if(!locked)onOpenSublesson?.(item.id)}} disabled={locked||!onOpenSublesson} style={{opacity:locked?.55:1}}>
+                      <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:24}}>{isTest?"🏆":finished?"✅":locked?"🔒":"✦"}</span>
+                      <span><strong>{item.title}</strong><small>{item.subtitle ?? "Lekcija"}</small></span>
+                      <span className="lm-sublesson-go" aria-hidden="true">{locked?"🔒":"›"}</span>
+                    </button>;
+                  })}
+                </div>}
+              </div>;
+            })}
+            {sublessons.length>60 && <div className="lm-sublesson-list" style={{marginTop:18}}>
+              {sublessons.slice(60).map(item=>{
+                const locked = item.subtitle?.includes("Zaključano") ?? false;
+                return <button type="button" key={item.id} disabled={locked||!onOpenSublesson} onClick={()=>onOpenSublesson?.(item.id)}>
+                  <span className="lm-sublesson-fallback" aria-hidden="true">🏆</span><span><strong>{item.title}</strong><small>{item.subtitle}</small></span><span className="lm-sublesson-go">{locked?"🔒":"›"}</span>
+                </button>;
+              })}
+            </div>}
           </div>
-        </div>
-      )}
+        )}
       {notice&&<p className="lm-notice" role="status">{notice}</p>}
     </>}
     {!level && notice && <p className="lm-notice" role="status">{notice}</p>}
