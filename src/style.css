@@ -9801,7 +9801,7 @@ background:
   min-width: 0 !important;
   margin: 0 !important;
   padding: 0 14px 130px !important;
-  background: #03132f !important;
+  background: transparent !important;
 }
 .shell:not(.dm-session-fullscreen):has(.dm-grammar) .dm-grammar > .dm-grammar-hero {
   position: relative !important;
@@ -9817,7 +9817,7 @@ background:
   border: 0 !important;
   border-radius: 0 !important;
   overflow: hidden !important;
-  background: #03132f !important;
+  background: transparent !important;
   box-shadow: none !important;
 }
 .shell:not(.dm-session-fullscreen):has(.dm-grammar) .dm-grammar > .dm-grammar-hero > img.dm-grammar-hero-icon {
@@ -10058,7 +10058,7 @@ background:
   inset: 0 !important;
   z-index: 1 !important;
   pointer-events: none !important;
-  background: linear-gradient(90deg,rgba(3,19,47,.62) 0%,rgba(3,19,47,.20) 45%,transparent 75%) !important;
+  background: none !important;
 }
 .shell:not(.dm-session-fullscreen):has(.dm-grammar) .dm-grammar > .dm-grammar-hero > img.dm-grammar-hero-icon {
   object-position: 63% 42% !important;
