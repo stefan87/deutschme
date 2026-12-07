@@ -1,0 +1,24 @@
+DEUTSCHLY A1.1 - 3D IKONICE (10 IKONICA, PO JEDNA ZA SVAKU CELINU)
+
+1. Raspakuj ZIP. Uploaduj svih 10 .webp fajlova direktno u GitHub folder public/ (NE u src/).
+2. U src/App.tsx, pre glavne App komponente (van JSX), dodaj pomocnu funkciju:
+
+const a11IconForSession = (id: string): string => {
+  if (id === "A1.1-exam") return `${import.meta.env.BASE_URL}deutschly-a11-03-numbers.webp`;
+  const unitNumber = Number(id.match(/^u(\d+)(?:-|$)/)?.[1]);
+  const index = Number.isInteger(unitNumber) && unitNumber >= 1 && unitNumber <= 10 ? unitNumber : 1;
+  const iconNames = ["alphabet", "greetings", "numbers", "countries", "identity", "family", "home", "daily-routine", "weather", "food"];
+  return `${import.meta.env.BASE_URL}deutschly-a11-${String(index).padStart(2, "0")}-${iconNames[index - 1]}.webp`;
+};
+
+3. U App.tsx pronadji deo gde se pripremaju sublessons za <LearningMapLevels>, tj. map((item) => ({ ... })).
+   ODMAH IZA reda:
+      id: item.id,
+   dodaj red:
+      image: a11IconForSession(item.id),
+
+4. Sacuvaj App.tsx preko Commit changes.
+5. Otvori Mapa ucenja > A1. Knjige treba da zamene 3D ikonice. A1.2 ostaje siva.
+
+VAZNO: U ovoj verziji svaka od 10 celina ima jednu tematsku ikonicu koju dele njenih 5 lekcija i test. To NISU 61 razlicite ikonice.
+Ukoliko tvoji ID-jevi lekcija ne pocinju sa u1-, u2- itd., prvo proveri ID-jeve; fallback je ikonica prve celine. Nema izmene u LearningMapLevels.tsx ili CSS-u jer komponenta vec koristi item.image.
