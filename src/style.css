@@ -11837,8 +11837,8 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .dm-germany .dm-germany-topic .dm-germany-topic-arrow {
   border-color: #f6c85c !important;
   color: #ffd76a !important;
-  background: linear-gradient(145deg, #6d4a14, #34240d) !important;
-  box-shadow: inset 0 1px 1px rgba(255,235,160,.25), 0 0 5px rgba(235,174,45,.22) !important;
+  background: linear-gradient(145deg, #1f8ff0 0%, #0a56ad 55%, #082e70 100%) !important;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 0 5px rgba(235,174,45,.22) !important;
 }
 .dm-vocab .dm-vocab-category .dm-vocab-category-arrow svg,
 .dm-listening .dm-listening-topic .dm-listening-topic-arrow svg,
@@ -11849,7 +11849,6 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   stroke: #ffd76a !important;
   filter: none !important;
 }
-
 
 
 
