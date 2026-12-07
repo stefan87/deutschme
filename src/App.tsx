@@ -1334,7 +1334,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                <div className="dm-germany-hero dm-germany-banner dm-germany-vocab-match">
   <img
     className="dm-germany-banner-image"
-src={`${import.meta.env.BASE_URL}deutschly-germany-premium-92-aligned.webp`}
+src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-larger.webp`}
     alt=""
     aria-hidden="true"
   />
@@ -1347,6 +1347,26 @@ src={`${import.meta.env.BASE_URL}deutschly-germany-premium-92-aligned.webp`}
     </h2>
   </div>
 </div>
+                {(() => {
+                  const total = practiceScenes.length;
+                  const completed = practiceScenes.filter(session => Boolean(s.results[session.id])).length;
+                  const percent = total ? Math.round((completed / total) * 100) : 0;
+                  return (
+                    <div className="dm-germany-progress-card" aria-label={t("Napredak u Nemačkoj", "Fortschritt in Deutschland")}>
+                      <div className="dm-vocab-premium-trophy" aria-hidden="true">
+                        <img src={`${import.meta.env.BASE_URL}deutschly-vocabulary-trophy-D.webp`} alt="" />
+                      </div>
+                      <div className="dm-vocab-premium-stats">
+                        <div className="dm-vocab-premium-stats-top"><span>{t("Tvoj napredak", "Dein Fortschritt")}</span><strong>{percent}%</strong></div>
+                        <div className="dm-vocab-premium-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label={t("Završene situacije", "Abgeschlossene Situationen")}>
+                          <div className="dm-vocab-premium-fill" style={{ width: `${percent}%` }} />
+                        </div>
+                        <p>{t("Završio si", "Abgeschlossen:")} {completed} {t("od", "von")} {total} {t("situacija", "Situationen")}</p>
+                      </div>
+                    </div>
+                  );
+                })()}
+
                 <h2 className="dm-germany-section-title">{t("Izaberi situaciju", "Situation auswählen")}</h2>
                 <div className="dm-germany-topics">
 {practiceScenes.slice(0, showAllGermany ? 10 : 6).map((session, i) => (
