@@ -349,6 +349,8 @@ useEffect(() => {
       return true;
     }).map(item => ({
       id: item.id,
+      image: a11IconForSession(item.id),
+
       title: item.title[k],
       description: item.intro?.[k] || (item.type === "exam"
         ? t(`Završni ispit · ${item.items.length} zadataka`, `Abschlussprüfung · ${item.items.length} Aufgaben`)
