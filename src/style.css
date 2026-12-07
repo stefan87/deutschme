@@ -11813,7 +11813,6 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .dm-germany .dm-germany-progress-card .dm-vocab-premium-track{height:7px;overflow:hidden;margin:5px 0 4px;border-radius:999px;background:rgba(1,12,36,.75);border:1px solid rgba(100,212,255,.35)}
 .dm-germany .dm-germany-progress-card .dm-vocab-premium-fill{height:100%;max-width:100%;border-radius:inherit;background:linear-gradient(90deg,#008cdd,#38edff)}
 .dm-germany .dm-germany-progress-card .dm-vocab-premium-stats p{margin:0;color:#c7e7f6;font-size:11px;line-height:1.2}
-
 /* DEUTSCHME - CORNER NEON FIX: original dark-blue base preserved */
 /* Exact high-specificity selectors for the five landing-page card types. */
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category,
@@ -11822,11 +11821,15 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic,
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topics > .dm-germany-topic {
   background:
-    radial-gradient(circle 42px at 0% 0%, rgba(52,233,255,.48), transparent 85%),
-    radial-gradient(circle 42px at 100% 0%, rgba(52,233,255,.48), transparent 85%),
-    radial-gradient(circle 42px at 0% 100%, rgba(52,233,255,.48), transparent 85%),
-    radial-gradient(circle 42px at 100% 100%, rgba(52,233,255,.48), transparent 85%),
+    radial-gradient(circle 30px at 0% 0%, rgba(52,233,255,.30), transparent 78%),
+    radial-gradient(circle 30px at 100% 0%, rgba(52,233,255,.30), transparent 78%),
+    radial-gradient(circle 30px at 0% 100%, rgba(52,233,255,.30), transparent 78%),
+    radial-gradient(circle 30px at 100% 100%, rgba(52,233,255,.30), transparent 78%),
     linear-gradient(145deg, #143d72 0%, #0b2a55 45%, #061d45 100%) !important;
   background-repeat: no-repeat !important;
   border-color: rgba(65,205,255,.68) !important;
 }
+
+
+
+
