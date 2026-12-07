@@ -50,3 +50,30 @@
 .lm-level-locked small{font-size:11px;color:#9eb4ca;text-align:center}
 .lm-level:focus-visible{outline:2px solid white;outline-offset:3px}
 @media(max-width:360px){.lm-level{min-height:195px}.lm-level-icon-ring{width:76px;height:76px}.lm-level-icon{font-size:45px}.lm-level strong{font-size:32px}}
+
+/* MODULI A1.1-A1.6 - isti DeutschMe stil kao kategorije */
+.lm-module{border-color:rgba(68,207,255,.7);background:radial-gradient(circle 30px at 0 0,#27e4ff40,transparent 80%),radial-gradient(circle 30px at 100% 0,#27e4ff40,transparent 80%),radial-gradient(circle 30px at 0 100%,#27e4ff40,transparent 80%),radial-gradient(circle 30px at 100% 100%,#27e4ff40,transparent 80%),linear-gradient(145deg,#143d72,#0b2a55 50%,#061d45);box-shadow:inset 0 0 10px #00cfff18}
+.lm-module-arrow{border:1px solid #f4c65c;border-radius:9px;background:linear-gradient(145deg,#1f8ff0,#0a56ad 55%,#082e70);color:#ffdc6e}
+.lm-module-arrow svg{width:16px;height:16px;stroke:#ffdc6e}
+.lm-level-arrow svg{width:19px;height:19px;stroke:#ffdc6e}
+.lm-locked{filter:saturate(.3);opacity:.68}
+.lm-locked .lm-module-arrow{border-color:#7993aa;background:#183553;color:#a7b8cb}
+.lm-active{border:2px solid #5af3ff;box-shadow:0 0 9px #00e4ff88,inset 0 0 14px #00cfff40}
+
+/* A1.1 aktivni sjaj, procentualni prsten i gornja desna strelica */
+.lm-module.lm-active{border:2px solid #61efff;box-shadow:0 0 10px rgba(0,228,255,.85),0 0 22px rgba(0,207,255,.52),inset 0 0 12px rgba(0,207,255,.25)}
+.lm-module-icon-wrap{display:grid;place-items:center;flex:0 0 auto;width:54px;height:54px;border-radius:50%}
+.lm-module-icon-progress{background:conic-gradient(#51efff var(--lm-percent,0%),#16446d 0);padding:4px;box-sizing:border-box;box-shadow:0 0 9px #00cfff60}
+.lm-module-icon-progress .lm-module-icon{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#0b2851}
+.lm-featured .lm-module-arrow{top:9px;right:9px;bottom:auto}
+.lm-module-arrow{border-radius:10px;background:linear-gradient(145deg,#1f8ff0,#0a56ad 55%,#082e70);color:#ffd66c}
+.lm-module-padlock,.lm-featured .lm-module-padlock{width:32px;height:32px;border-radius:50%;border:1px solid #91a5bb;background:#193650;box-shadow:inset 0 0 4px #8da8bd44;color:#b7c8d6;font-size:16px}
+.lm-module.lm-locked{filter:saturate(.25);opacity:.68}
+.lm-sublesson-screen h2{font-size:21px;margin:0 0 15px;color:#eafaff}
+.lm-sublesson-list{display:grid;gap:11px}
+.lm-sublesson-list button{display:flex;align-items:center;gap:14px;text-align:left;min-height:82px;width:100%;padding:10px 14px;border-radius:18px;border:1px solid #3fbfe8;background:linear-gradient(135deg,#143d72,#061d45);color:#fff}
+.lm-sublesson-list img,.lm-sublesson-fallback{width:58px;height:58px;flex:0 0 58px;object-fit:contain;display:grid;place-items:center;font-size:35px}
+.lm-sublesson-list button>span:nth-child(2){display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.lm-sublesson-list small{color:#b9d9ed}
+.lm-sublesson-go{color:#ffdc6e;font-size:26px}
+.lm-sublesson-empty{padding:18px;border:1px solid #3fbfe8;border-radius:18px;background:#102d55;color:#c4e4f4;line-height:1.6}
