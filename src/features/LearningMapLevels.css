@@ -96,9 +96,9 @@
 /* Zavrsena celina: WhatsApp zelena SAMO kada je zatvorena */
 .lm-unit-card{margin-bottom:14px;border:1px solid rgba(57,210,238,.3);border-radius:18px;background:rgba(8,29,62,.65);overflow:hidden}
 .lm-unit-card.lm-unit-complete.lm-unit-collapsed{border-color:#25d366;background:linear-gradient(135deg,#167b45,#0e5836);box-shadow:0 0 12px #25d36666,inset 0 0 12px #25d36630}
-.lm-unit-card.lm-unit-complete.lm-unit-collapsed > button > span:first-child{background:#25d366!important;color:#073a20!important}
+.lm-unit-card.lm-unit-complete.lm-unit-collapsed > button > span:first-child{background:transparent!important;color:inherit!important}
 /* Otvorena celina uvek ima standardnu tamnoplavu pozadinu */
 .lm-unit-card.lm-unit-expanded{border-color:rgba(57,210,238,.3);background:rgba(8,29,62,.65);box-shadow:none}
 /* Celina u toku: narandzasta samo kada je zatvorena */
 .lm-unit-card.lm-unit-progress.lm-unit-collapsed{border-color:#ffad36;background:linear-gradient(135deg,#674017,#302414);box-shadow:0 0 9px #ffad363d}
-.lm-unit-card.lm-unit-progress.lm-unit-collapsed > button > span:first-child{background:#b97022!important;color:#fff1d5!important}
+.lm-unit-card.lm-unit-progress.lm-unit-collapsed > button > span:first-child{background:transparent!important;color:inherit!important}
