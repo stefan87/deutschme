@@ -11775,3 +11775,21 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .dm-grammar .dm-grammar-progress-card .dm-vocab-premium-track{height:7px;overflow:hidden;margin:5px 0 4px;border-radius:999px;background:rgba(1,12,36,.75);border:1px solid rgba(100,212,255,.35)}
 .dm-grammar .dm-grammar-progress-card .dm-vocab-premium-fill{height:100%;max-width:100%;border-radius:inherit;background:linear-gradient(90deg,#008cdd,#38edff);box-shadow:0 0 12px rgba(38,219,255,.65)}
 .dm-grammar .dm-grammar-progress-card .dm-vocab-premium-stats p{margin:0;color:#c7e7f6;font-size:11px;line-height:1.2}
+/* Hamburg: samo pocetna German in Germany stranica, mobilni prikaz */
+@media (max-width: 740px) {
+  body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
+    background-color: #03132f !important;
+    background-image: url('/deutschme/deutschme-germany-hamburg-soft.webp') !important;
+    background-repeat: no-repeat !important;
+    background-position: center top !important;
+    background-size: 100% auto !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-germany > .dm-germany-hero.dm-germany-banner),
+  .shell:not(.dm-session-fullscreen):has(.dm-germany > .dm-germany-hero.dm-germany-banner) > .main-shell,
+  .shell:not(.dm-session-fullscreen):has(.dm-germany > .dm-germany-hero.dm-germany-banner) > .main-shell > .main,
+  .shell:not(.dm-session-fullscreen) .dm-germany:has(> .dm-germany-hero.dm-germany-banner),
+  .shell:not(.dm-session-fullscreen) .dm-germany > .dm-germany-hero.dm-germany-banner {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+}
