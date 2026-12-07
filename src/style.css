@@ -9217,33 +9217,106 @@ max-height: var(--dm-category-icon-size) !important;
 .dm-listening .dm-listening-example .dm-quick-audio-transcript {
   margin: 12px 0 0; color: #bceeff; font-size: 13px; line-height: 1.5;
 }
-/* KORAK 67 - MAPA UCENJA: NO HERO, PREMIUM HEADER, INTERACTIVE MAP */
-/* Header on Learn: same layout as Listening / Vocabulary. */
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell { position: relative !important; }
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top {
-  display: flex !important; position: absolute !important; z-index: 30 !important;
-  top: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important;
-  box-sizing: border-box !important; align-items: center !important;
-  justify-content: space-between !important; padding: 8px 10px !important;
-  background: transparent !important; border: 0 !important; box-shadow: none !important;
-  pointer-events: none;
+/* KORAK 67 - MAPA UCENJA: stabilan header, bez blura i zelene trake */
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell,
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell {
+  position: relative !important;
 }
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-left,
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right { display: flex !important; align-items: center !important; pointer-events: auto; }
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right { margin-left: auto !important; }
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .avatar,
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > button[aria-label="Promeni temu"],
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > button[aria-label="Farbschema wechseln"] { display: none !important; }
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .secondary {
-  height: 40px !important; min-height: 40px !important; padding: 7px 12px !important;
-  border: 1px solid rgba(75,220,255,.65) !important; border-radius: 24px !important;
-  background: rgba(5,29,64,.72) !important; color: #e8f9ff !important;
-  box-shadow: 0 0 13px rgba(0,200,255,.2) !important;
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 64px !important;
+  margin: 0 !important;
+  padding: 10px clamp(12px, 3vw, 36px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: #03132f !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  pointer-events: auto !important;
+  z-index: 30 !important;
+}
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-left,
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right {
+  display: flex !important;
+  align-items: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+  pointer-events: auto !important;
+}
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  gap: 10px !important;
+}
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .menu,
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > .avatar,
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top button[aria-label="Promeni temu"],
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top button[aria-label="Farbschema wechseln"] {
+  display: none !important;
+}
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .dm-top-profile,
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.secondary,
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.dm-top-settings-circle {
+  box-sizing: border-box !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  margin: 0 !important;
+  align-self: center !important;
+}
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.dm-top-settings-circle {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  padding: 0 !important;
+}
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px 15px !important;
+  border: 1px solid rgba(75,220,255,.65) !important;
+  border-radius: 24px !important;
+  background: rgba(5,29,64,.72) !important;
+  color: #e8f9ff !important;
+  font-size: 13px !important;
+}
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top {
+    min-height: 56px !important;
+    padding: 8px 10px !important;
+  }
+  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .dm-top-profile,
+  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.secondary,
+  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.dm-top-settings-circle {
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+  }
+  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.dm-top-settings-circle {
+    flex-basis: 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+  }
+  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.secondary {
+    padding: 7px 12px !important;
+    font-size: 12px !important;
+  }
 }
 /* Hide old map banner only. */
 .dm-map-integrated-hero { display: none !important; }
-/* Leave room for floating top profile without the old banner. */
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .main { padding-top: 68px !important; }
+/* Header is in document flow, so no extra 68px reservation. */
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .main { padding-top: 0 !important; }
 .dm-map-stats { margin-top: 0 !important; }
 .dm-map-adventure-trigger-row { display: flex; justify-content: center; padding: 8px 14px 10px; }
 .dm-map-adventure-trigger {
@@ -9272,62 +9345,6 @@ max-height: var(--dm-category-icon-size) !important;
 @keyframes dm-adventure-pulse { 50% { box-shadow: 0 0 30px 9px #00dfff; transform: scale(1.07); } }
 @media (prefers-reduced-motion: reduce) { .dm-adventure-stop.current .dm-adventure-badge { animation: none; } }
 @media (max-width:600px) { .dm-adventure-scene { height: 1500px; min-height: 1500px; } .dm-map-adventure-trigger { min-height: 40px; font-size: 13px; } }
-/* KORAK 71 - MAPA UCENJA: ISTI HEADER KAO VOCABULARY */
-/* Menja samo profil i Odjavi se u gornjem headeru Mape ucenja. */
-@media (max-width: 600px) {
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top {
-    box-sizing: border-box !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    min-height: 56px !important;
-    margin: 0 !important;
-    padding: 8px 10px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8px !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-left,
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-    padding: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-top-profile {
-    box-sizing: border-box !important;
-    height: 40px !important;
-    min-height: 40px !important;
-    padding: 3px 8px 3px 4px !important;
-    margin: 0 !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-top-profile img {
-    width: 33px !important;
-    height: 33px !important;
-    flex: 0 0 33px !important;
-    object-fit: contain !important;
-    transform: scale(.82) !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right {
-    margin-left: auto !important;
-    margin-right: 0 !important;
-    justify-content: flex-end !important;
-    gap: 0 !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .secondary {
-    box-sizing: border-box !important;
-    height: 40px !important;
-    min-height: 40px !important;
-    margin: 0 !important;
-    padding: 7px 12px !important;
-    border-radius: 24px !important;
-    font-size: 12px !important;
-  }
-}
-
 /* KORAK 74 - ZAMENA ZA CEO KORAK 72 I CEO KORAK 73 */
 /* Samo mobilna statistika. Ne menjamo sirinu ni poziciju lekcija ili Nastavi ucenje. */
 @media (max-width: 600px) {
