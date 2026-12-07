@@ -10049,7 +10049,7 @@ background:
 }
 .shell:not(.dm-session-fullscreen):has(.dm-grammar) .dm-grammar > .dm-grammar-hero {
   isolation: isolate !important;
-  background: #03132f !important;
+  background: transparent !important;
 }
 .shell:not(.dm-session-fullscreen):has(.dm-grammar) .dm-grammar > .dm-grammar-hero::after {
   content: "" !important;
