@@ -9822,18 +9822,22 @@ background:
 }
 .shell:not(.dm-session-fullscreen):has(.dm-grammar) .dm-grammar > .dm-grammar-hero > img.dm-grammar-hero-icon {
   position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
+  inset: auto !important;
+  top: 40px !important;
+  right: 5px !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: 45% !important;
+  height: 200px !important;
   max-width: none !important;
   max-height: none !important;
-  object-fit: cover !important;
-  object-position: 63% 42% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
   opacity: 1 !important;
   filter: none !important;
   transform: none !important;
-  -webkit-mask-image: linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%) !important;
-  mask-image: linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%) !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 .shell:not(.dm-session-fullscreen):has(.dm-grammar) .dm-grammar-hero > div {
   position: absolute !important;
