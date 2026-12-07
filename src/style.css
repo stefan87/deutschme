@@ -11672,7 +11672,28 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-vocab:not(.dm-vocab-fullscreen) .dm-vocab-integrated-hero) {
     background-color: #03132f !important;
-    background-image: url("/deutschly-vocabulary-munich-soft.webp") !important;
+    background-image: repeating-radial-gradient(
+      ellipse 110px 65px at 15% 35%,
+      transparent 0px,
+      transparent 13px,
+      rgba(40, 195, 255, 0.15) 14px,
+      transparent 15px,
+      transparent 25px
+    ),
+    repeating-radial-gradient(
+      ellipse 135px 90px at 85% 75%,
+      transparent 0px,
+      transparent 17px,
+      rgba(40, 195, 255, 0.12) 18px,
+      transparent 19px,
+      transparent 31px
+    ),
+    linear-gradient(
+      180deg,
+      #0a2444 0%,
+      #06152e 48%,
+      #041126 100%
+    ) !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11691,7 +11712,28 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-speak .dm-speak-hero.dm-speak-banner) {
     background-color: #03132f !important;
-    background-image: url('/deutschly-speaking-berlin-soft.webp') !important;
+    background-image: repeating-radial-gradient(
+      ellipse 110px 65px at 15% 35%,
+      transparent 0px,
+      transparent 13px,
+      rgba(40, 195, 255, 0.15) 14px,
+      transparent 15px,
+      transparent 25px
+    ),
+    repeating-radial-gradient(
+      ellipse 135px 90px at 85% 75%,
+      transparent 0px,
+      transparent 17px,
+      rgba(40, 195, 255, 0.12) 18px,
+      transparent 19px,
+      transparent 31px
+    ),
+    linear-gradient(
+      180deg,
+      #0a2444 0%,
+      #06152e 48%,
+      #041126 100%
+    ) !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11707,7 +11749,28 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-listening .dm-listening-banner) {
     background-color: #03132f !important;
-    background-image: url('/deutschly-listening-frankfurt-soft.webp') !important;
+    background-image: repeating-radial-gradient(
+      ellipse 110px 65px at 15% 35%,
+      transparent 0px,
+      transparent 13px,
+      rgba(40, 195, 255, 0.15) 14px,
+      transparent 15px,
+      transparent 25px
+    ),
+    repeating-radial-gradient(
+      ellipse 135px 90px at 85% 75%,
+      transparent 0px,
+      transparent 17px,
+      rgba(40, 195, 255, 0.12) 18px,
+      transparent 19px,
+      transparent 31px
+    ),
+    linear-gradient(
+      180deg,
+      #0a2444 0%,
+      #06152e 48%,
+      #041126 100%
+    ) !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11723,7 +11786,28 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-grammar .dm-grammar-hero) {
     background-color: #03132f !important;
-    background-image: url('/deutschly-grammar-cologne-soft.webp') !important;
+    background-image: repeating-radial-gradient(
+      ellipse 110px 65px at 15% 35%,
+      transparent 0px,
+      transparent 13px,
+      rgba(40, 195, 255, 0.15) 14px,
+      transparent 15px,
+      transparent 25px
+    ),
+    repeating-radial-gradient(
+      ellipse 135px 90px at 85% 75%,
+      transparent 0px,
+      transparent 17px,
+      rgba(40, 195, 255, 0.12) 18px,
+      transparent 19px,
+      transparent 31px
+    ),
+    linear-gradient(
+      180deg,
+      #0a2444 0%,
+      #06152e 48%,
+      #041126 100%
+    ) !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11797,7 +11881,28 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
     background-color: #03132f !important;
-    background-image: url('/deutschme/deutschme-germany-hamburg-soft.webp') !important;
+    background-image: repeating-radial-gradient(
+      ellipse 110px 65px at 15% 35%,
+      transparent 0px,
+      transparent 13px,
+      rgba(40, 195, 255, 0.15) 14px,
+      transparent 15px,
+      transparent 25px
+    ),
+    repeating-radial-gradient(
+      ellipse 135px 90px at 85% 75%,
+      transparent 0px,
+      transparent 17px,
+      rgba(40, 195, 255, 0.12) 18px,
+      transparent 19px,
+      transparent 31px
+    ),
+    linear-gradient(
+      180deg,
+      #0a2444 0%,
+      #06152e 48%,
+      #041126 100%
+    ) !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11906,3 +12011,17 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .top-right{display:flex;align-items:center;gap:10px}
 .top-right > button.secondary{border:1px solid #35d7ff;border-radius:999px;background:#071b3d;color:#fff;padding:10px 14px;font-size:13px;white-space:nowrap}
 @media(max-width:380px){.top-right{gap:7px}.top-right > button.secondary{padding:9px 11px;font-size:12px}}
+
+/* ZAJEDNICKI TOPOGRAFSKI PATTERN: samo pozadine stranica, ne kartice i ikonice */
+@media (max-width: 740px) {
+  body:has(.dm-vocab:not(.dm-vocab-fullscreen) .dm-vocab-integrated-hero),
+  body:has(.dm-speak .dm-speak-hero.dm-speak-banner),
+  body:has(.dm-listening .dm-listening-banner),
+  body:has(.dm-grammar .dm-grammar-hero),
+  body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
+    background-repeat: repeat !important;
+    background-position: center center !important;
+    background-size: auto !important;
+    background-attachment: fixed !important;
+  }
+}
