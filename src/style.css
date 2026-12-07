@@ -7372,10 +7372,10 @@ background: transparent !important;}
 }
 @media (max-width: 600px) {
   .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-image {
-    top: 40px !important;
+    top: 80px !important;
     right: 5px !important;
     width: 45% !important;
-    height: 200px !important;
+    height: 180px !important;
   }
 }
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner-fade { display: none !important; }
