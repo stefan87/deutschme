@@ -919,12 +919,6 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
               {mapLevelsOpen && !mapOpen ? (
                 <LearningMapLevels
                   onBack={() => setMapLevelsOpen(false)}
-                  onOpenModule={(selectedLevel, index) => {
-                    if (selectedLevel !== "A1" || index !== 0) return;
-                    setMapWorld("A1.1");
-                    setMapOpen(true);
-                    setMapLevelsOpen(false);
-                  }}
                 />
               ) : (
                 <>
