@@ -114,3 +114,19 @@
 .lm-two-modules .lm-module.lm-active{border-color:#50eaff;box-shadow:0 0 10px #00dfff77,inset 0 0 10px #00dfff20}
 .lm-two-modules .lm-module.lm-locked{filter:grayscale(1);opacity:.6;cursor:not-allowed}
 @media(max-width:360px){.lm-two-modules .lm-module{min-height:155px}.lm-two-modules .lm-module-icon-wrap,.lm-two-modules .lm-module-icon-img{width:72px;height:72px}.lm-two-modules .lm-module-icon-wrap{flex-basis:72px}}
+
+/* A1: napredak na krugu biljke, ostatak kruga tamnoplav */
+.lm-level-active .lm-level-icon-ring.lm-level-icon-progress {
+  border: 0;
+  padding: 4px;
+  background: conic-gradient(#51efff 0 var(--lm-level-percent, 0%), #16446d var(--lm-level-percent, 0%) 100%);
+  box-shadow: 0 0 9px #00dfff77;
+}
+.lm-level-active .lm-level-icon-ring.lm-level-icon-progress .lm-level-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0b2851;
+}
