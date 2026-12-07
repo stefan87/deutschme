@@ -11715,7 +11715,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speaking-progress-card {
   display:flex !important;align-items:center !important;gap:12px !important;
   box-sizing:border-box !important;width:100% !important;
-  min-height:78px !important;margin:-90px 0 0 !important;padding:8px 12px !important;
+  height:80px !important;min-height:80px !important;max-height:80px !important;margin:-90px 0 0 !important;padding:7px 12px !important;
   border:1px solid rgba(75,207,255,.7) !important;border-radius:22px !important;
   background:linear-gradient(145deg,rgba(20,64,115,.94),rgba(5,22,54,.96)) !important;
   box-shadow:inset 0 1px 0 rgba(210,245,255,.25),0 10px 26px rgba(0,7,27,.35),0 0 16px rgba(0,190,255,.16) !important;
