@@ -11825,16 +11825,15 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
               inset 0 0 5px rgba(0, 210, 255, .08) !important;
 }
 
-/* DEUTSCHME - VIDLJIVIJI CYAN NEON OKO KATEGORIJA */
+/* DEUTSCHME - CYAN NEON KA UNUTRA NA KARTICAMA KATEGORIJA */
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category,
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic,
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic,
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic,
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic {
-  border: 1px solid #4fe8ff !important;
-  box-shadow: 0 0 6px rgba(35, 225, 255, .65),
-              0 0 15px rgba(0, 190, 255, .38),
-              inset 0 0 8px rgba(35, 225, 255, .12) !important;
+  border: 1px solid rgba(75, 225, 255, .85) !important;
+  box-shadow: inset 0 0 7px rgba(0, 215, 255, .48),
+              inset 0 0 18px rgba(0, 160, 255, .18) !important;
 }
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category:is(:hover,:focus-visible),
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic:is(:hover,:focus-visible),
@@ -11842,8 +11841,6 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic:is(:hover,:focus-visible),
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic:is(:hover,:focus-visible) {
   border-color: #a0f8ff !important;
-  box-shadow: 0 0 9px rgba(70, 235, 255, .8),
-              0 0 20px rgba(0, 200, 255, .5),
-              inset 0 0 10px rgba(35, 225, 255, .17) !important;
+  box-shadow: inset 0 0 10px rgba(0, 225, 255, .65),
+              inset 0 0 22px rgba(0, 170, 255, .25) !important;
 }
-
