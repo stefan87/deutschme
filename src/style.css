@@ -11825,22 +11825,18 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
               inset 0 0 5px rgba(0, 210, 255, .08) !important;
 }
 
-/* DEUTSCHME - CYAN NEON KA UNUTRA NA KARTICAMA KATEGORIJA */
+/* DEUTSCHME - CYAN NEON SAMO U CETIRI COSKA KATEGORIJA */
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category,
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic,
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic,
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic,
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic {
-  border: 1px solid rgba(75, 225, 255, .85) !important;
-  box-shadow: inset 0 0 7px rgba(0, 215, 255, .48),
-              inset 0 0 18px rgba(0, 160, 255, .18) !important;
-}
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category:is(:hover,:focus-visible),
-.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic:is(:hover,:focus-visible),
-.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic:is(:hover,:focus-visible),
-.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic:is(:hover,:focus-visible),
-.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic:is(:hover,:focus-visible) {
-  border-color: #a0f8ff !important;
-  box-shadow: inset 0 0 10px rgba(0, 225, 255, .65),
-              inset 0 0 22px rgba(0, 170, 255, .25) !important;
+  border: 1px solid rgba(57, 177, 215, .55) !important;
+  box-shadow: none !important;
+  background-image:
+    radial-gradient(circle at top left, rgba(45, 235, 255, .40), transparent 27%),
+    radial-gradient(circle at top right, rgba(45, 235, 255, .40), transparent 27%),
+    radial-gradient(circle at bottom left, rgba(45, 235, 255, .40), transparent 27%),
+    radial-gradient(circle at bottom right, rgba(45, 235, 255, .40), transparent 27%) !important;
+  background-repeat: no-repeat !important;
 }
