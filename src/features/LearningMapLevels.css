@@ -91,9 +91,14 @@
 /* A1.1 i A1.2: duplo veci nazivi, bez podnaslova */
 .lm-two-modules .lm-module-text strong{font-size:30px;line-height:1.15}
 
-/* A1.1: status celine prema zavrsenim aktivnostima */
-.lm-unit-card{margin-bottom:12px;border:1px solid rgba(57,210,238,.3);border-radius:18px;background:rgba(8,29,62,.65);overflow:hidden}
-.lm-unit-card.lm-unit-complete{border-color:#4ce6a1;background:linear-gradient(135deg,#124f40,#0b302d);box-shadow:inset 0 0 14px #28c97830,0 0 9px #28c97833}
-.lm-unit-card.lm-unit-progress{border-color:#ffb34e;background:linear-gradient(135deg,#694019,#302414);box-shadow:inset 0 0 14px #ff9e2630,0 0 9px #ff9e2633}
-.lm-unit-card.lm-unit-complete > button > span:first-child{background:#1c7256!important;color:#b7ffdb!important}
-.lm-unit-card.lm-unit-progress > button > span:first-child{background:#92551f!important;color:#ffe2b2!important}
+/* A1.1: razmak izmedju modula i celina */
+.lm-a11-units{margin-top:30px}
+/* Zavrsena celina: WhatsApp zelena SAMO kada je zatvorena */
+.lm-unit-card{margin-bottom:14px;border:1px solid rgba(57,210,238,.3);border-radius:18px;background:rgba(8,29,62,.65);overflow:hidden}
+.lm-unit-card.lm-unit-complete.lm-unit-collapsed{border-color:#25d366;background:linear-gradient(135deg,#167b45,#0e5836);box-shadow:0 0 12px #25d36666,inset 0 0 12px #25d36630}
+.lm-unit-card.lm-unit-complete.lm-unit-collapsed > button > span:first-child{background:#25d366!important;color:#073a20!important}
+/* Otvorena celina uvek ima standardnu tamnoplavu pozadinu */
+.lm-unit-card.lm-unit-expanded{border-color:rgba(57,210,238,.3);background:rgba(8,29,62,.65);box-shadow:none}
+/* Celina u toku: narandzasta samo kada je zatvorena */
+.lm-unit-card.lm-unit-progress.lm-unit-collapsed{border-color:#ffad36;background:linear-gradient(135deg,#674017,#302414);box-shadow:0 0 9px #ffad363d}
+.lm-unit-card.lm-unit-progress.lm-unit-collapsed > button > span:first-child{background:#b97022!important;color:#fff1d5!important}
