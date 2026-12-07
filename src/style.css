@@ -11175,15 +11175,16 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 }
 @media (max-width: 600px) {
   .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-progress-premium {
-    gap: 10px !important;
-    padding: 12px !important;
-    min-height: 92px !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+    min-height: 64px !important;
   }
   .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-trophy {
-    flex-basis: 54px;
-    font-size: 46px;
+    flex-basis: 42px;
+    font-size: 37px;
   }
 }
+
 /* DEUTSCHLY - FAVORITES FULLSCREEN PAGE */
 .dm-vocab-favorites-page {
   position: fixed !important;
