@@ -9237,7 +9237,8 @@ max-height: var(--dm-category-icon-size) !important;
   padding: 10px clamp(12px, 3vw, 36px) !important;
   border: 0 !important;
   box-shadow: none !important;
-  background: #03132f !important;
+  /* Same topographic background continues behind the header. */
+  background: transparent !important;
   background-image: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
