@@ -8759,7 +8759,8 @@ max-height: var(--dm-category-icon-size) !important;
    ===================================================== */
 
 /* Jedan zajednicki polozaj headera za obe stranice. */
-.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page) > .main-shell > .top {  position: absolute !important;
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page) > .main-shell > .top {
+  position: absolute !important;
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
@@ -9216,8 +9217,7 @@ max-height: var(--dm-category-icon-size) !important;
 .dm-listening .dm-listening-example .dm-quick-audio-transcript {
   margin: 12px 0 0; color: #bceeff; font-size: 13px; line-height: 1.5;
 }
-/* KORAK 67 - MAPA UCENJA: NO HERO, PREMIUM HEADER, INTERACTIVE MAP */
-
+/* KORAK 67 - MAPA UCENJA: uklonjene neispravne deklaracije headera. */
 /* Hide old map banner only. */
 .dm-map-integrated-hero { display: none !important; }
 /* Leave room for floating top profile without the old banner. */
@@ -11810,3 +11810,101 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .top-right{display:flex;align-items:center;gap:10px}
 .top-right > button.secondary{border:1px solid #35d7ff;border-radius:999px;background:#071b3d;color:#fff;padding:10px 14px;font-size:13px;white-space:nowrap}
 @media(max-width:380px){.top-right{gap:7px}.top-right > button.secondary{padding:9px 11px;font-size:12px}}
+
+/* MAPA UCENJA - POPRAVKA HEADERA BEZ PREKLAPANJA I BLURA
+   Ograniceno na LearningMapLevels (.lm-page), Vocabulary ostaje netaknut. */
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell {
+  position: relative !important;
+  min-height: 100vh;
+  overflow: visible !important;
+}
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  z-index: 30 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 64px !important;
+  margin: 0 !important;
+  padding: 10px clamp(12px, 3vw, 36px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: #03132f !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  pointer-events: auto !important;
+}
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .top-left,
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .top-right {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .top-right {
+  margin-left: auto !important;
+  gap: 10px !important;
+}
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .menu,
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .top-right > .avatar {
+  display: none !important;
+}
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .dm-top-profile,
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .top-right > .secondary {
+  box-sizing: border-box !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+}
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .top-right > button.dm-top-settings-circle {
+  box-sizing: border-box !important;
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .top-right > .secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px 15px !important;
+  border-radius: 24px !important;
+}
+.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .main {
+  position: relative !important;
+  overflow: visible !important;
+}
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top {
+    min-height: 56px !important;
+    padding: 8px 10px !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .top-right {
+    gap: 10px !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .dm-top-profile,
+  .shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .top-right > .secondary {
+    height: 40px !important;
+    min-height: 40px !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .top-right > button.dm-top-settings-circle {
+    flex-basis: 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell > .top .top-right > .secondary {
+    padding: 7px 12px !important;
+    font-size: 12px !important;
+  }
+}
