@@ -11641,7 +11641,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-speak .dm-speak-hero.dm-speak-banner) {
     background-color: #03132f !important;
-    background-image: url('/deutschly-speaking-berlin-bg.webp') !important;
+    background-image: url('/deutschly-speaking-berlin-soft.webp') !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11657,7 +11657,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-listening .dm-listening-banner) {
     background-color: #03132f !important;
-    background-image: url('/deutschly-listening-frankfurt-bg.webp') !important;
+    background-image: url('/deutschly-listening-frankfurt-soft.webp') !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11673,7 +11673,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-grammar .dm-grammar-hero) {
     background-color: #03132f !important;
-    background-image: url('/deutschly-grammar-cologne-bg.webp') !important;
+    background-image: url('/deutschly-grammar-cologne-soft.webp') !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
