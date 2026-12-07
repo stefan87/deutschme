@@ -940,6 +940,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
     exam,
   ].map((item) => ({
     id: item.id,
+    image: a11IconForSession(item.id),
     title: item.title[k],
     subtitle: s.results[item.id]
       ? `${s.results[item.id].score}% · Završeno`
