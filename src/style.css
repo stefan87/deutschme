@@ -8759,8 +8759,7 @@ max-height: var(--dm-category-icon-size) !important;
    ===================================================== */
 
 /* Jedan zajednicki polozaj headera za obe stranice. */
-.shell:not(.dm-session-fullscreen)::is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page)) > .main-shell > .top {
-  position: absolute !important;
+.shell:not(.dm-session-fullscreen):is(:has(.dm-listening), :has(.dm-vocab-integrated-hero), .dm-learning-page) > .main-shell > .top {  position: absolute !important;
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
@@ -9218,20 +9217,7 @@ max-height: var(--dm-category-icon-size) !important;
   margin: 12px 0 0; color: #bceeff; font-size: 13px; line-height: 1.5;
 }
 /* KORAK 67 - MAPA UCENJA: NO HERO, PREMIUM HEADER, INTERACTIVE MAP */
-/* Header on Learn: same layout as Listening / Vocabulary. */
-  display: flex !important; position: absolute !important; z-index: 30 !important;
-  top: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important;
-  box-sizing: border-box !important; align-items: center !important;
-  justify-content: space-between !important; padding: 8px 10px !important;
-  background: transparent !important; border: 0 !important; box-shadow: none !important;
-  pointer-events: none;
-}
 
-  height: 40px !important; min-height: 40px !important; padding: 7px 12px !important;
-  border: 1px solid rgba(75,220,255,.65) !important; border-radius: 24px !important;
-  background: rgba(5,29,64,.72) !important; color: #e8f9ff !important;
-  box-shadow: 0 0 13px rgba(0,200,255,.2) !important;
-}
 /* Hide old map banner only. */
 .dm-map-integrated-hero { display: none !important; }
 /* Leave room for floating top profile without the old banner. */
