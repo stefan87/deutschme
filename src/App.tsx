@@ -1190,10 +1190,11 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
             <>
               
               <Listening
-                lang={lang}
-                sessions={drills.filter(x => x.id.endsWith("-listen"))}
-                onOpen={open}
-              />
+  lang={lang}
+  sessions={drills.filter(x => x.id.endsWith("-listen"))}
+  results={s.results}
+  onOpen={open}
+/>
             </>
          ) : page === "grammar" ? (
             <>
