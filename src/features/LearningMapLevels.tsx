@@ -60,6 +60,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
       return;
     }
     setBlocked(null);setNotice("");
+    if (level === "A1" && index === 0) return;
     setOpenedModule(index);
     onOpenModule?.(level!,index);
 
@@ -96,13 +97,27 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
       <div className={`lm-modules ${level === "A1" ? "lm-two-modules" : ""}`}>
         {modules[level].map((m,i)=>{
           const locked=i>current;const active=i===current;const pct=i<done?100:0;
-          return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} aria-label={`${level}.${i+1} ${m.title}${locked?", zaključano":""}`}>
+          return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} disabled={level === "A1" && i === 1} aria-label={`${level}.${i+1} ${m.title}${locked?", zaključano":""}`}>
             <span className="lm-module-icon-wrap">
               {m.icon.endsWith(".webp") ? <img className="lm-module-icon-img" src={`${import.meta.env.BASE_URL}${m.icon}`} alt="" aria-hidden="true" /> : <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>}
             </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong>{level !== "A1" && <small>{active && activeModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,activeModulePercent)))}% završeno` : i<2 ? m.title : locked ? "Zaključano" : "Modul"}</small>}{i<2&&<span className="lm-mini-track"><i style={{width:`${pct}%`}} /></span>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
           </button>
         })}
       </div>
+      {level === "A1" && (
+        <div className="lm-sublesson-screen">
+          <h2>Podlekcije · A1.1</h2>
+          <div className="lm-sublesson-list">
+            {sublessons.map((item) => (
+              <button type="button" key={item.id} onClick={() => onOpenSublesson?.(item.id)} disabled={!onOpenSublesson}>
+                {item.image ? <img src={item.image} alt="" /> : <span className="lm-sublesson-fallback" aria-hidden="true">📘</span>}
+                <span><strong>{item.title}</strong><small>{item.subtitle ?? "Podlekcija"}</small></span>
+                <span className="lm-sublesson-go" aria-hidden="true">›</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       {notice&&<p className="lm-notice" role="status">{notice}</p>}
     </>}
     {!level && notice && <p className="lm-notice" role="status">{notice}</p>}
