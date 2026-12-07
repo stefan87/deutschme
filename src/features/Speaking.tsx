@@ -46,7 +46,7 @@ const topics: SpeakingTopic[] = topicGroups.map(group => {
   };
 });
 
-export default function Speaking({ lang }: { lang: Lang }) {
+export default function Speaking({ lang, userId }: { lang: Lang; userId?: string }) {
   const t = (sr: string, de: string) => choose(lang, sr, de);
   const rec = useRef<MediaRecorder | null>(null);
   const stream = useRef<MediaStream | null>(null);
@@ -63,6 +63,32 @@ export default function Speaking({ lang }: { lang: Lang }) {
   const [phraseIndex, setPhraseIndex] = useState(0);
   const topic = topicIndex === null ? null : topics[topicIndex];
   const phrase = topic?.prompts[phraseIndex] || "";
+  // Stable per-user keys. Local to this browser, not a cloud sync.
+  const storageKey = `deutschme-speaking-mastered-v1:${userId || "guest"}`;
+  const [mastered, setMastered] = useState<string[]>([]);
+  const [progressError, setProgressError] = useState(false);
+  const totalPhrases = new Set(topics.flatMap(item => item.prompts)).size;
+  const allPhrases = new Set(topics.flatMap(item => item.prompts));
+  const masteredCount = mastered.filter(item => allPhrases.has(item)).length;
+  const percent = totalPhrases ? Math.round(masteredCount * 100 / totalPhrases) : 0;
+  const masteredCurrent = Boolean(phrase && mastered.includes(phrase));
+  useEffect(() => {
+    try {
+      const parsed: unknown = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      setMastered(Array.isArray(parsed) ? [...new Set(parsed.filter((item): item is string => typeof item === "string"))] : []);
+      setProgressError(false);
+    } catch { setMastered([]); setProgressError(true); }
+  }, [storageKey]);
+  function markMastered() {
+    if (!phrase || masteredCurrent) return;
+    const next = [...mastered, phrase];
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      setMastered(next);
+      setProgressError(false);
+    } catch { setProgressError(true); }
+  }
+
 
   useEffect(() => {
     alive.current = true;
@@ -208,6 +234,10 @@ export default function Speaking({ lang }: { lang: Lang }) {
               {mode === "recording" && <p className="dm-speak-recording" role="status">● {t("Snimanje je u toku (najviše 30 sekundi)", "Aufnahme läuft (maximal 30 Sekunden)")}</p>}
               {error && <p role="alert" className="callout">{t("Mikrofon nije dostupan. Proveri dozvolu i koristi HTTPS ili localhost.", "Mikrofon nicht verfügbar. Prüfe die Freigabe und verwende HTTPS oder localhost.")}</p>}
               {audio && <div className="dm-speak-playback"><strong>{t("Poslušaj svoj snimak", "Deine Aufnahme anhören")}</strong><audio controls src={audio} aria-label={t("Tvoj snimak", "Deine Aufnahme")}/></div>}
+              <button type="button" className="dm-speaking-mastered-button" disabled={masteredCurrent || mode !== "idle"} onClick={markMastered}>
+                {masteredCurrent ? t("✓ Savladano", "✓ Gelernt") : t("✓ Savladao sam", "✓ Habe ich gelernt")}
+              </button>
+              {progressError && <small role="alert">{t("Napredak nije moguće sačuvati u ovom browseru.", "Fortschritt kann in diesem Browser nicht gespeichert werden.")}</small>}
               <small className="dm-speaking-privacy">{t("Snimak ostaje samo u ovom tabu. Nema automatskog ocenjivanja.", "Die Aufnahme bleibt nur in diesem Tab. Keine automatische Bewertung.")}</small>
             </div>
           </div>
@@ -232,6 +262,18 @@ src={`${import.meta.env.BASE_URL}deutschly-speaking-aligned.webp`}
 </h2>    
   </div>
 </div>
+      <div className="dm-vocab-progress dm-vocab-progress-premium dm-speaking-progress-card">
+        <div className="dm-vocab-premium-trophy" aria-hidden="true">
+          <img src={`${import.meta.env.BASE_URL}deutschly-vocabulary-trophy-D.webp`} alt="" />
+        </div>
+        <div className="dm-vocab-premium-stats">
+          <div className="dm-vocab-premium-stats-top"><span>{t("Tvoj napredak", "Dein Fortschritt")}</span><strong>{percent}%</strong></div>
+          <div className="dm-vocab-premium-track" role="progressbar" aria-label={t("Savladane rečenice", "Gelernte Sätze")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+            <div className="dm-vocab-premium-fill" style={{ width: `${percent}%` }} />
+          </div>
+          <p>{t("Savladao si", "Du hast")} {masteredCount} {t("od", "von")} {totalPhrases} {t("rečenica", "Sätzen")}</p>
+        </div>
+      </div>
       <div className="dm-speak-section-head"><h2>{t("Izaberi situaciju", "Situation auswählen")}</h2></div>
       <div className="dm-speak-topics">
         {(showAllSpeaking ? topics : topics.slice(0, 6)).map((item, index) =>
