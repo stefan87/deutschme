@@ -918,8 +918,38 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
             <>
               {mapLevelsOpen && !mapOpen ? (
                 <LearningMapLevels
-                  onBack={() => setMapLevelsOpen(false)}
-                />
+  onBack={() => setMapLevelsOpen(false)}
+  completed={{
+    A1: 0,
+  }}
+  activeModulePercent={progress(s, "A1.1")}
+  sublessons={[
+    ...curriculum.flatMap((unit) => [
+      ...unit.lessons,
+      unit.test,
+    ]),
+    exam,
+  ].map((item) => ({
+    id: item.id,
+    title: item.title[k],
+    subtitle: s.results[item.id]
+      ? `${s.results[item.id].score}% · Završeno`
+      : unlocked(s, item.id)
+        ? `${item.items.length} zadataka · Dostupno`
+        : "🔒 Zaključano",
+  }))}
+  onOpenSublesson={(id) => {
+    const item = forestSessions.find(
+      (session) => session.id === id
+    );
+
+    if (!item) return;
+    if (!unlocked(live.current, item.id)) return;
+
+    open(item);
+  }}
+/>
+
               ) : (
                 <>
 
