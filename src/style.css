@@ -11883,3 +11883,8 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
     0 0 8px rgba(0, 207, 255, .34),
     0 7px 20px rgba(0, 7, 27, .30) !important;
 }
+
+/* Gornja traka: profil, podesavanja, odjava */
+.top-right{display:flex;align-items:center;gap:10px}
+.top-right > button.secondary{border:1px solid #35d7ff;border-radius:999px;background:#071b3d;color:#fff;padding:10px 14px;font-size:13px;white-space:nowrap}
+@media(max-width:380px){.top-right{gap:7px}.top-right > button.secondary{padding:9px 11px;font-size:12px}}
