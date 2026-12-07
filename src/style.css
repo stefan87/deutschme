@@ -11653,3 +11653,19 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
     background-image: none !important;
   }
 }
+/* DEUTSCHLY - FRANKFURT POZADINA SAMO ZA POCETNO SLUSANJE */
+@media (max-width: 740px) {
+  body:has(.dm-listening .dm-listening-banner) {
+    background-color: #03132f !important;
+    background-image: url('/deutschly-listening-frankfurt-bg.webp') !important;
+    background-repeat: no-repeat !important;
+    background-position: center top !important;
+    background-size: 100% auto !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-listening .dm-listening-banner),
+  .shell:not(.dm-session-fullscreen) .dm-listening:has(.dm-listening-banner),
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-banner {
+    background: transparent !important;
+    background-image: none !important;
+  }
+}
