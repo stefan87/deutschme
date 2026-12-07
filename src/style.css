@@ -11813,30 +11813,20 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .dm-germany .dm-germany-progress-card .dm-vocab-premium-track{height:7px;overflow:hidden;margin:5px 0 4px;border-radius:999px;background:rgba(1,12,36,.75);border:1px solid rgba(100,212,255,.35)}
 .dm-germany .dm-germany-progress-card .dm-vocab-premium-fill{height:100%;max-width:100%;border-radius:inherit;background:linear-gradient(90deg,#008cdd,#38edff)}
 .dm-germany .dm-germany-progress-card .dm-vocab-premium-stats p{margin:0;color:#c7e7f6;font-size:11px;line-height:1.2}
-/* DEUTSCHME - BLAGI CYAN NEON OKO SVIH KARTICA KATEGORIJA */
-/* Ne menja dimenzije, raspored, pozadinu, tekst ili ikonice. */
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category,
-.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic,
-.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic,
-.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic,
-.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic {
-  border-color: rgba(61, 216, 255, .68) !important;
-  box-shadow: 0 0 7px rgba(0, 210, 255, .24),
-              inset 0 0 5px rgba(0, 210, 255, .08) !important;
-}
 
-/* DEUTSCHME - CYAN NEON SAMO U CETIRI COSKA KATEGORIJA */
+/* DEUTSCHME - CORNER NEON FIX: original dark-blue base preserved */
+/* Exact high-specificity selectors for the five landing-page card types. */
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category,
-.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic,
-.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic,
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topics > .dm-listening-topic,
+.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topics > .dm-speak-topic,
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic,
-.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic {
-  border: 1px solid rgba(57, 177, 215, .55) !important;
-  box-shadow: none !important;
-  background-image:
-    radial-gradient(circle at top left, rgba(45, 235, 255, .40), transparent 27%),
-    radial-gradient(circle at top right, rgba(45, 235, 255, .40), transparent 27%),
-    radial-gradient(circle at bottom left, rgba(45, 235, 255, .40), transparent 27%),
-    radial-gradient(circle at bottom right, rgba(45, 235, 255, .40), transparent 27%) !important;
+.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topics > .dm-germany-topic {
+  background:
+    radial-gradient(circle 42px at 0% 0%, rgba(52,233,255,.48), transparent 85%),
+    radial-gradient(circle 42px at 100% 0%, rgba(52,233,255,.48), transparent 85%),
+    radial-gradient(circle 42px at 0% 100%, rgba(52,233,255,.48), transparent 85%),
+    radial-gradient(circle 42px at 100% 100%, rgba(52,233,255,.48), transparent 85%),
+    linear-gradient(145deg, #143d72 0%, #0b2a55 45%, #061d45 100%) !important;
   background-repeat: no-repeat !important;
+  border-color: rgba(65,205,255,.68) !important;
 }
