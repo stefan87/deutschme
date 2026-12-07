@@ -119,7 +119,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
               const statusClass = items.length === 6 && completedCount === 6 ? "lm-unit-complete" : completedCount > 0 ? "lm-unit-progress" : "lm-unit-idle";
               return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
                 <button type="button" onClick={()=>setExpandedUnit(expanded?-1:unitIndex)} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
-                  <span style={{display:"grid",placeItems:"center",minWidth:42,height:42,borderRadius:12,background:"rgba(35,190,230,.15)",color:"#6be9ff",fontWeight:800}}>{completedCount === 6 ? "✅" : completedCount > 0 ? "🕜" : "⌛"}</span>
+                  <span style={{display:"grid",placeItems:"center",minWidth:42,height:42,background:"transparent",border:"none",boxShadow:"none",fontSize:30,lineHeight:1}}>{completedCount === 6 ? "✅" : completedCount > 0 ? "🕜" : "⌛"}</span>
                   <span style={{flex:1,minWidth:0}}><strong style={{display:"block",fontSize:16}}>Celina {unitIndex+1}: {titles[unitIndex]}</strong><small style={{display:"block",marginTop:4,opacity:.7}}>{completedCount} / {items.length} završeno</small></span>
                   <span aria-hidden="true" style={{fontSize:20,color:"#6be9ff"}}>{expanded?"⌃":"⌄"}</span>
                 </button>
@@ -129,7 +129,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
                     const finished = item.subtitle?.includes("Završeno") ?? false;
                     const isTest = itemIndex===5;
                     return <button type="button" key={item.id} onClick={()=>{if(!locked)onOpenSublesson?.(item.id)}} disabled={locked||!onOpenSublesson} style={{opacity:locked?.55:1}}>
-                      <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:24}}>{finished ? "✅" : locked ? "⌛" : "🕜"}</span>
+                      <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{finished ? "✅" : locked ? "⌛" : "🕜"}</span>
                       <span><strong>{item.title}</strong><small>{item.subtitle ?? "Lekcija"}</small></span>
                       <span className="lm-sublesson-go" aria-hidden="true">{locked?"🔒":"›"}</span>
                     </button>;
@@ -141,7 +141,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
               {sublessons.slice(60).map(item=>{
                 const locked = item.subtitle?.includes("Zaključano") ?? false;
                 return <button type="button" key={item.id} disabled={locked||!onOpenSublesson} onClick={()=>onOpenSublesson?.(item.id)}>
-                  <span className="lm-sublesson-fallback" aria-hidden="true">{item.subtitle?.includes("Završeno") ? "✅" : locked ? "⌛" : "🕜"}</span><span><strong>{item.title}</strong><small>{item.subtitle}</small></span><span className="lm-sublesson-go">{locked?"🔒":"›"}</span>
+                  <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{item.subtitle?.includes("Završeno") ? "✅" : locked ? "⌛" : "🕜"}</span><span><strong>{item.title}</strong><small>{item.subtitle}</small></span><span className="lm-sublesson-go">{locked?"🔒":"›"}</span>
                 </button>;
               })}
             </div>}
