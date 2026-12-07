@@ -11813,3 +11813,25 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .dm-germany .dm-germany-progress-card .dm-vocab-premium-track{height:7px;overflow:hidden;margin:5px 0 4px;border-radius:999px;background:rgba(1,12,36,.75);border:1px solid rgba(100,212,255,.35)}
 .dm-germany .dm-germany-progress-card .dm-vocab-premium-fill{height:100%;max-width:100%;border-radius:inherit;background:linear-gradient(90deg,#008cdd,#38edff)}
 .dm-germany .dm-germany-progress-card .dm-vocab-premium-stats p{margin:0;color:#c7e7f6;font-size:11px;line-height:1.2}
+/* DEUTSCHME - BLAGI CYAN NEON OKO SVIH KARTICA KATEGORIJA */
+/* Ne menja dimenzije, raspored, pozadinu, tekst ili ikonice. */
+.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category,
+.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic,
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic,
+.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic,
+.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic {
+  border-color: rgba(61, 216, 255, .68) !important;
+  box-shadow: 0 0 7px rgba(0, 210, 255, .24),
+              inset 0 0 5px rgba(0, 210, 255, .08) !important;
+}
+
+/* Malo izrazeniji sjaj kada korisnik dodirne ili fokusira karticu. */
+.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category:is(:hover, :focus-visible),
+.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic:is(:hover, :focus-visible),
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic:is(:hover, :focus-visible),
+.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic:is(:hover, :focus-visible),
+.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic:is(:hover, :focus-visible) {
+  border-color: rgba(107, 239, 255, .95) !important;
+  box-shadow: 0 0 12px rgba(0, 218, 255, .38),
+              inset 0 0 7px rgba(0, 210, 255, .12) !important;
+}
