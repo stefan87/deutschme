@@ -71,7 +71,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   return <section className="lm-page">
     <header className="lm-header">
       {<button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
-      <div><span>DEUTSCHME • MAPA UČENJA</span><h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1><p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p></div>
+      <div>{level !== "A1" && <span>DEUTSCHME • MAPA UČENJA</span>}<h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1>{level !== "A1" && <p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p>}</div>
     </header>
     {openedModule!==null && level ? <div className="lm-sublesson-screen">
       <h2>Podlekcije · {level}.{openedModule+1}</h2>
@@ -109,14 +109,15 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
       </div>
       {level === "A1" && (
           <div className="lm-sublesson-screen" style={{paddingBottom:96}}>
-            <h2>A1.1 · Lekcije po celinama</h2>
-            <p style={{opacity:.75,marginBottom:18}}>Otvori celinu da vidiš njenih pet lekcija i test.</p>
+            
+            
             {Array.from({length:10},(_,unitIndex)=>{
               const items = sublessons.slice(unitIndex*6,unitIndex*6+6);
               const completedCount = items.filter(item=>item.subtitle?.includes("Završeno")).length;
               const titles = ["Slova i izgovor","Pozdravi i upoznavanje","Brojevi","Zemlje i jezici","Lični podaci","Porodica","Osnovni glagoli","Dani i vreme","Hrana i piće","Osnovna gramatika"];
               const expanded = expandedUnit === unitIndex;
-              return <div key={unitIndex} style={{marginBottom:12,border:"1px solid rgba(57,210,238,.3)",borderRadius:18,background:"rgba(8,29,62,.65)",overflow:"hidden"}}>
+              const statusClass = items.length === 6 && completedCount === 6 ? "lm-unit-complete" : completedCount > 0 ? "lm-unit-progress" : "lm-unit-idle";
+              return <div key={unitIndex} className={`lm-unit-card ${statusClass}`}>
                 <button type="button" onClick={()=>setExpandedUnit(expanded?-1:unitIndex)} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
                   <span style={{display:"grid",placeItems:"center",minWidth:42,height:42,borderRadius:12,background:"rgba(35,190,230,.15)",color:"#6be9ff",fontWeight:800}}>{String(unitIndex+1).padStart(2,"0")}</span>
                   <span style={{flex:1,minWidth:0}}><strong style={{display:"block",fontSize:16}}>Celina {unitIndex+1}: {titles[unitIndex]}</strong><small style={{display:"block",marginTop:4,opacity:.7}}>{completedCount} / {items.length} završeno</small></span>
