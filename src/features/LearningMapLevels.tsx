@@ -44,8 +44,11 @@ type Props = {
   completed?: Partial<Record<Level, number>>;
   onOpenModule?: (level: Level, index: number) => void;
   onBack?: () => void;
+  activeModulePercent?: number;
+  sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
+  onOpenSublesson?: (id: string) => void;
 };
-export default function LearningMapLevels({completed = {},onOpenModule,onBack}:Props) {
+export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],onOpenSublesson,activeModulePercent}:Props) {
   const [level,setLevel] = useState<Level|null>(null);
   const [blocked,setBlocked] = useState<number|null>(null);
   const [openedModule,setOpenedModule] = useState<number|null>(null);
@@ -69,7 +72,14 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack}:P
       {<button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
       <div><span>DEUTSCHME • MAPA UČENJA</span><h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1><p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p></div>
     </header>
-    {openedModule!==null && level ? <div className="lm-progress" role="status"><span aria-hidden="true">📘</span><div><strong>{level}.{openedModule+1} · {modules[level][openedModule].title}</strong><p>Ovo je stranica modula. Lekcije ćemo povezati direktno ovde, bez stare avanturističke mape.</p></div></div> : !level ? <div className="lm-levels">
+    {openedModule!==null && level ? <div className="lm-sublesson-screen">
+      <h2>Podlekcije · {level}.{openedModule+1}</h2>
+      {sublessons.length ? <div className="lm-sublesson-list">{sublessons.map(item => <button type="button" key={item.id} onClick={() => onOpenSublesson?.(item.id)} disabled={!onOpenSublesson}>
+        {item.image ? <img src={item.image} alt="" /> : <span className="lm-sublesson-fallback" aria-hidden="true">📘</span>}
+        <span><strong>{item.title}</strong><small>{item.subtitle ?? "Podlekcija"}</small></span>
+        <span className="lm-sublesson-go" aria-hidden="true">›</span>
+      </button>)}</div> : <p className="lm-sublesson-empty">Postojeće podlekcije A1.1 još nisu povezane. Kada ih povežemo, automatski će se prikazati ovde sa svojim slikama levo.</p>}
+    </div> : !level ? <div className="lm-levels">
       {levels.map((l,i)=>{
         const active=i===0;
         const known=completed.A1 !== undefined;
@@ -77,7 +87,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack}:P
         return <button type="button" className={`lm-level ${active?"lm-level-active":"lm-level-locked"}`} key={l}
           onClick={()=>{if(active){setLevel(l);setNotice("");setBlocked(null)}else{setNotice(`Prvo završi ${levels[i-1]} da otključaš ${l}.`)}}}
           aria-label={`${l}${active?", u toku":", zaključano"}`}>
-          <span className="lm-level-arrow" aria-hidden="true">➜</span>
+          <span className="lm-level-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></span>
           <span className="lm-level-icon-ring"><span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span></span>
           <strong>{l}</strong>
           {active?<span className="lm-level-status">{percent===null?"U toku":`${percent}% završeno`}</span>
@@ -90,7 +100,9 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack}:P
         {modules[level].map((m,i)=>{
           const locked=i>current;const active=i===current;const pct=i<done?100:0;
           return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} aria-label={`${level}.${i+1} ${m.title}${locked?", zaključano":""}`}>
-            <span className="lm-module-icon" aria-hidden="true">{m.icon}</span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong><small>{i<2?m.title:`${pct}% završeno`}</small>{i<2&&<span className="lm-mini-track"><i style={{width:`${pct}%`}} /></span>}</span><span className="lm-module-arrow" aria-hidden="true">{locked?"🔒":"›"}</span>
+            <span className={`lm-module-icon-wrap ${active?"lm-module-icon-progress":""}`} style={active ? {"--lm-percent": `${Math.max(0,Math.min(100,activeModulePercent ?? 0))}%`} as React.CSSProperties : undefined}>
+              <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>
+            </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong><small>{active && activeModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,activeModulePercent)))}% završeno` : i<2 ? m.title : locked ? "Zaključano" : "Modul"}</small>{i<2&&<span className="lm-mini-track"><i style={{width:`${pct}%`}} /></span>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
           </button>
         })}
       </div>
