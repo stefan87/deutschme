@@ -1207,6 +1207,26 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                    
                   </div>
                 </div>
+                {(() => {
+                  const tasks = curriculum.flatMap(unit => [...unit.lessons, unit.test]);
+                  const total = tasks.length;
+                  const done = tasks.filter(task => Boolean(s.results[task.id])).length;
+                  const percent = total ? Math.round((done / total) * 100) : 0;
+                  return (
+                    <div className="dm-vocab-progress dm-vocab-progress-premium dm-grammar-progress-card">
+                      <div className="dm-vocab-premium-trophy" aria-hidden="true">
+                        <img src={`${import.meta.env.BASE_URL}deutschly-vocabulary-trophy-D.webp`} alt="" />
+                      </div>
+                      <div className="dm-vocab-premium-stats">
+                        <div className="dm-vocab-premium-stats-top"><span>{t("Tvoj napredak", "Dein Fortschritt")}</span><strong>{percent}%</strong></div>
+                        <div className="dm-vocab-premium-track" role="progressbar" aria-label={t("Napredak gramatike", "Grammatikfortschritt")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+                          <div className="dm-vocab-premium-fill" style={{ width: `${percent}%` }} />
+                        </div>
+                        <p>{t("Završio si", "Abgeschlossen:")} {done} {t("od", "von")} {total} {t("zadataka", "Aufgaben")}</p>
+                      </div>
+                    </div>
+                  );
+                })()}
                 <h2 className="dm-grammar-section-title">{t("Izaberi temu", "Thema auswählen")}</h2>
              <div className="dm-grammar-topics">
 {(showAllGrammar ? curriculum : curriculum.slice(0, 6)).map((u, i) => (
