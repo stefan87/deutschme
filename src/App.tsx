@@ -720,37 +720,6 @@ const levelCards = (
 </button>
             {cloud&&account&&<button className="secondary" type="button" onClick={()=>void cloud?.auth.signOut()}>Odjavi se</button>}
 
-            <button
-              className="icon-btn"
-              aria-label={t("Promeni temu", "Farbschema wechseln")}
-              onClick={() =>
-                change((old) => ({
-                  ...old,
-                  profile: {
-                    ...old.profile!,
-                    theme:
-                      document.documentElement.dataset.theme === "dark" ||
-                      (old.profile!.theme === "system" &&
-                        matchMedia("(prefers-color-scheme:dark)").matches)
-                        ? "light"
-                        : "dark",
-                  },
-                }))
-              }
-            >
-              {s.profile.theme === "dark" ? (
-                <Sun size={20} />
-              ) : (
-                <Moon size={20} />
-              )}
-            </button>
-            <button
-              className="avatar"
-              aria-label={t("Profil", "Profil")}
-              onClick={() => go("profile")}
-            >
-              {Array.from(s.profile.name)[0]?.toUpperCase()}
-            </button>
           </div>
         </header>
         <main
