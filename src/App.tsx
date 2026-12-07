@@ -1295,7 +1295,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
           ) : page === "speak" ? (
             <>
               
-              <Speaking lang={lang} />
+              <Speaking lang={lang} userId={account?.id} />
             </>
 
           ) : page === "teacher" ? (
