@@ -1,4 +1,5 @@
 import { a11SpeechAdditions } from "./a11-speech-additions";
+import { a11AdditionalSpeech } from "./a11-all-speech-additions";
 export const speechTexts:Record<string,string>={"l0": 
 
   "Ich sage A.", "w0-0": "der Name", "w0-1": "das Auto", "l1": "Der Tee ist warm.", "w1-0": "der Tee", "w1-1": "die Tasse", "l2": "Der Apfel ist rot.", "w2-0": "der Apfel", "w2-1": "die Birne", "l3": "Das Ei ist frisch.", "w3-0": "das Ei", "w3-1": "der Reis", "l4": "Hier ist die Straße.", 
@@ -69,3 +70,4 @@ export const speechTexts:Record<string,string>={"l0":
   "a11-m01-l10-audio-04": "Bis morgen!"
 };
 Object.assign(speechTexts, a11SpeechAdditions);
+Object.assign(speechTexts, a11AdditionalSpeech);
