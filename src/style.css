@@ -12098,3 +12098,20 @@ body:has(.dm-progress-summary) {
   background-repeat: repeat, no-repeat !important;
   background-position: left top, center top !important;
 }
+/* Samo pet info boxova: isti vizuelni stil kao "Tvoj napredak" */
+.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-favorites,
+.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-note,
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-note,
+.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-note,
+.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-note {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 13px 16px !important;
+  border: 1px solid rgba(75,207,255,.7) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg,rgba(20,64,115,.94),rgba(5,22,54,.96)) !important;
+  box-shadow: inset 0 1px 0 rgba(210,245,255,.25),0 10px 26px rgba(0,7,27,.35),0 0 16px rgba(0,190,255,.16) !important;
+  color: #eaf8ff !important;
+}
