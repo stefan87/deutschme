@@ -252,3 +252,7 @@
  width:8px;height:8px;border-radius:50%;background:#b8ffff;
  box-shadow:0 0 7px 2px #00eaff;pointer-events:none;
 }
+
+/* Natural height follows all current and future lesson cards. */
+.lm-page .lm-a11-units{height:auto!important;min-height:0!important;padding-bottom:4px!important}
+.lm-page .lm-a11-units::after{bottom:46px}
