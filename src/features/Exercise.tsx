@@ -175,8 +175,7 @@ const tokens = typeMode && isAssistedTranslation
         <p>Formuliere diesen Satz auf Deutsch. Die Vorlage ist auf Serbisch.</p>
       )}
 {prompt && !(q.kind === "listen" && prompt.trim() === "Was hörst du?") && (
-(checkMode || (premium && (["translate", "order", "image", "correct", "conversation", "dialog", "grammar", "fill"].includes(q.kind) || /_{3,}/.test(prompt)))) ? (    <div className="dm-rabbit-question">
-      <img
+(checkMode || premium) ? (      <img
         className="dm-rabbit-question-image"
         src={`${import.meta.env.BASE_URL}${!checkMode ? "deutschly-rabbit.png" : !cursor.graded ? "deutschly-rabbit-question.png" : cursor.graded.ok ? "deutschly-tacan-palac-zastavica.webp" : "deutschly-no-no-uskladjen.webp"}`}
         alt=""
@@ -184,9 +183,8 @@ const tokens = typeMode && isAssistedTranslation
       />
       <div
         className="dm-rabbit-question-bubble"
-        lang={q.kind === "translate" ? "sr" : "de"}
-      >
-        {prompt}
+lang={de ? "de" : "sr"}      >
+        <button type="button" onClick={speakRabbitInstruction} aria-label={t("Poslušaj instrukciju", "Anweisung anhören")} style={{all:"unset",cursor:"pointer",display:"block",width:"100%"}}>{prompt}</button>
       </div>
     </div>
   ) : (
