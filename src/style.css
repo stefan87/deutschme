@@ -11207,7 +11207,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
     margin: 5px 0 4px !important;
   }
   .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-premium-stats p {
-    font-size: 11px !important;
+    font-size: 13px !important;
     line-height: 1.2 !important;
   }
 }
