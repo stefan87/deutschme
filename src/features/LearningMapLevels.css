@@ -267,3 +267,19 @@
  filter:drop-shadow(0 0 4px #00eaff);
  pointer-events:none;z-index:2;
 }
+
+/* Only when a unit is expanded: remove branch decorations and compact sublessons. */
+.lm-page .lm-a11-units.lm-detail-open::after,
+.lm-page .lm-a11-units.lm-detail-open .lm-unit-card::before,
+.lm-page .lm-a11-units.lm-detail-open .lm-unit-card::after{
+ content:none!important;display:none!important;
+}
+.lm-page .lm-a11-units.lm-detail-open{padding-left:12px}
+.lm-page .lm-a11-units.lm-detail-open .lm-unit-expanded .lm-sublesson-list{gap:8px}
+.lm-page .lm-a11-units.lm-detail-open .lm-unit-expanded .lm-sublesson-list > button{
+ min-height:58px;height:auto;padding:7px 10px;gap:10px;border-radius:15px;
+}
+.lm-page .lm-a11-units.lm-detail-open .lm-unit-expanded .lm-sublesson-list > button .lm-sublesson-fallback{
+ width:36px;height:36px;flex:0 0 36px;font-size:25px!important;
+}
+.lm-page .lm-a11-units.lm-detail-open .lm-unit-expanded .lm-sublesson-list > button > span:nth-child(2){gap:2px}
