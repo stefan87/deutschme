@@ -12125,11 +12125,15 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   background-repeat: repeat, no-repeat !important;
   background-position: left top, center top !important;
 }
-/* DeutschMe: napredak - hexagon i u gornjoj traci */
+/* DeutschMe: Napredak - gornja traka bez zasebnog sloja */
 .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) > .main-shell > .top {
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2284%22%20viewBox%3D%220%200%2096%2084%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2328c3ff%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221%22%3E%3Cpath%20d%3D%22M24%201%20L48%2014%20L48%2042%20L24%2055%20L0%2042%20L0%2014%20Z%20M72%201%20L96%2014%20L96%2042%20L72%2055%20L48%2042%20L48%2014%20Z%20M48%2042%20L72%2055%20L72%2083%20L48%2096%20L24%2083%20L24%2055%20Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),linear-gradient(180deg,#0a2444,#06152e) !important;
-  background-size:48px 42px,auto !important;
-  background-repeat:repeat,no-repeat !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
 }
 /* Kartice napretka: isti premium sivo-plavi 3D izgled kao Tvoj napredak */
 .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-tile,
