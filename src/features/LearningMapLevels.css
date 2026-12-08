@@ -200,3 +200,34 @@
 /* Compact A1 lesson headers: overrides inline padding in TSX without changing behavior. */
 .lm-page .lm-a11-units .lm-unit-card > button{padding:10px 14px !important;min-height:68px;box-sizing:border-box}
 .lm-page .lm-a11-units .lm-unit-card > button > span:first-child{min-width:36px !important;height:36px !important;font-size:27px !important}
+
+/* A1.1 neon lesson branch - decorative only */
+.lm-page .lm-two-modules .lm-module.lm-active:first-child::after{
+ content:"";position:absolute;left:50%;bottom:-23px;width:3px;height:23px;
+ transform:translateX(-50%);background:#4bf5ff;box-shadow:0 0 8px #00eaff,0 0 16px #00dfff;
+ pointer-events:none;z-index:2;
+}
+.lm-page .lm-a11-units{
+ position:relative;margin-top:22px;padding:15px 12px 2px 22px;
+ border:1px solid #4befff;border-radius:22px;
+ background:linear-gradient(145deg,#092c51,#071e3e);
+ box-shadow:0 0 12px #00eaff77,inset 0 0 12px #00dfff25;
+}
+.lm-page .lm-a11-units::before{
+ content:"";position:absolute;top:-1px;left:25%;width:25%;height:3px;
+ background:#4bf5ff;box-shadow:0 0 9px #00eaff;pointer-events:none;
+}
+.lm-page .lm-a11-units::after{
+ content:"";position:absolute;top:35px;bottom:38px;left:11px;width:2px;
+ background:#4bf5ff;box-shadow:0 0 8px #00eaff;pointer-events:none;
+}
+.lm-page .lm-a11-units .lm-unit-card{position:relative;overflow:visible}
+.lm-page .lm-a11-units .lm-unit-card::before{
+ content:"";position:absolute;left:-17px;top:50%;width:17px;height:2px;
+ background:#4bf5ff;box-shadow:0 0 8px #00eaff;pointer-events:none;
+}
+.lm-page .lm-a11-units .lm-unit-card::after{
+ content:"";position:absolute;left:-21px;top:calc(50% - 4px);width:8px;height:8px;
+ border-radius:50%;background:#a8ffff;box-shadow:0 0 8px #00eaff;pointer-events:none;
+}
+.lm-page .lm-a11-units .lm-unit-card > button{border-radius:18px}
