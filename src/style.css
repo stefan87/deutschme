@@ -9217,107 +9217,33 @@ max-height: var(--dm-category-icon-size) !important;
 .dm-listening .dm-listening-example .dm-quick-audio-transcript {
   margin: 12px 0 0; color: #bceeff; font-size: 13px; line-height: 1.5;
 }
-/* KORAK 67 - MAPA UCENJA: stabilan header, bez blura i zelene trake */
-.shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell,
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell {
-  position: relative !important;
+/* KORAK 67 - MAPA UCENJA: NO HERO, PREMIUM HEADER, INTERACTIVE MAP */
+/* Header on Learn: same layout as Listening / Vocabulary. */
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell { position: relative !important; }
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top {
+  display: flex !important; position: absolute !important; z-index: 30 !important;
+  top: 0 !important; left: 0 !important; right: 0 !important; width: 100% !important;
+  box-sizing: border-box !important; align-items: center !important;
+  justify-content: space-between !important; padding: 8px 10px !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  pointer-events: none;
 }
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top {
-  position: relative !important;
-  top: auto !important;
-  left: auto !important;
-  right: auto !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  min-height: 64px !important;
-  margin: 0 !important;
-  padding: 10px clamp(12px, 3vw, 36px) !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  /* Same topographic background continues behind the header. */
-  background: transparent !important;
-  background-image: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  pointer-events: auto !important;
-  z-index: 30 !important;
-}
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-left,
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right {
-  display: flex !important;
-  align-items: center !important;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  padding: 0 !important;
-  pointer-events: auto !important;
-}
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right {
-  margin-left: auto !important;
-  margin-right: 0 !important;
-  gap: 10px !important;
-}
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .menu,
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > .avatar,
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top button[aria-label="Promeni temu"],
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top button[aria-label="Farbschema wechseln"] {
-  display: none !important;
-}
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .dm-top-profile,
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.secondary,
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.dm-top-settings-circle {
-  box-sizing: border-box !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  max-height: 44px !important;
-  margin: 0 !important;
-  align-self: center !important;
-}
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.dm-top-settings-circle {
-  flex: 0 0 44px !important;
-  width: 44px !important;
-  min-width: 44px !important;
-  padding: 0 !important;
-}
-.shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.secondary {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 8px 15px !important;
-  border: 1px solid rgba(75,220,255,.65) !important;
-  border-radius: 24px !important;
-  background: rgba(5,29,64,.72) !important;
-  color: #e8f9ff !important;
-  font-size: 13px !important;
-}
-@media (max-width: 600px) {
-  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top {
-    min-height: 56px !important;
-    padding: 8px 10px !important;
-  }
-  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .dm-top-profile,
-  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.secondary,
-  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.dm-top-settings-circle {
-    height: 40px !important;
-    min-height: 40px !important;
-    max-height: 40px !important;
-  }
-  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.dm-top-settings-circle {
-    flex-basis: 40px !important;
-    width: 40px !important;
-    min-width: 40px !important;
-  }
-  .shell:not(.dm-session-fullscreen):is(:has(.lm-page), :has(.dm-map-stats)) > .main-shell > .top .top-right > button.secondary {
-    padding: 7px 12px !important;
-    font-size: 12px !important;
-  }
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-left,
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right { display: flex !important; align-items: center !important; pointer-events: auto; }
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right { margin-left: auto !important; }
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .avatar,
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > button[aria-label="Promeni temu"],
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > button[aria-label="Farbschema wechseln"] { display: none !important; }
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .secondary {
+  height: 40px !important; min-height: 40px !important; padding: 7px 12px !important;
+  border: 1px solid rgba(75,220,255,.65) !important; border-radius: 24px !important;
+  background: rgba(5,29,64,.72) !important; color: #e8f9ff !important;
+  box-shadow: 0 0 13px rgba(0,200,255,.2) !important;
 }
 /* Hide old map banner only. */
 .dm-map-integrated-hero { display: none !important; }
-/* Header is in document flow, so no extra 68px reservation. */
-.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .main { padding-top: 0 !important; }
+/* Leave room for floating top profile without the old banner. */
+.shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .main { padding-top: 68px !important; }
 .dm-map-stats { margin-top: 0 !important; }
 .dm-map-adventure-trigger-row { display: flex; justify-content: center; padding: 8px 14px 10px; }
 .dm-map-adventure-trigger {
@@ -9346,6 +9272,62 @@ max-height: var(--dm-category-icon-size) !important;
 @keyframes dm-adventure-pulse { 50% { box-shadow: 0 0 30px 9px #00dfff; transform: scale(1.07); } }
 @media (prefers-reduced-motion: reduce) { .dm-adventure-stop.current .dm-adventure-badge { animation: none; } }
 @media (max-width:600px) { .dm-adventure-scene { height: 1500px; min-height: 1500px; } .dm-map-adventure-trigger { min-height: 40px; font-size: 13px; } }
+/* KORAK 71 - MAPA UCENJA: ISTI HEADER KAO VOCABULARY */
+/* Menja samo profil i Odjavi se u gornjem headeru Mape ucenja. */
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top {
+    box-sizing: border-box !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-height: 56px !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-left,
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-top-profile {
+    box-sizing: border-box !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 3px 8px 3px 4px !important;
+    margin: 0 !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) .dm-top-profile img {
+    width: 33px !important;
+    height: 33px !important;
+    flex: 0 0 33px !important;
+    object-fit: contain !important;
+    transform: scale(.82) !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    justify-content: flex-end !important;
+    gap: 0 !important;
+  }
+  .shell:not(.dm-session-fullscreen):has(.dm-map-stats) > .main-shell > .top .top-right > .secondary {
+    box-sizing: border-box !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 7px 12px !important;
+    border-radius: 24px !important;
+    font-size: 12px !important;
+  }
+}
+
 /* KORAK 74 - ZAMENA ZA CEO KORAK 72 I CEO KORAK 73 */
 /* Samo mobilna statistika. Ne menjamo sirinu ni poziciju lekcija ili Nastavi ucenje. */
 @media (max-width: 600px) {
@@ -11672,28 +11654,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-vocab:not(.dm-vocab-fullscreen) .dm-vocab-integrated-hero) {
     background-color: #03132f !important;
-    background-image: repeating-radial-gradient(
-      ellipse 110px 65px at 15% 35%,
-      transparent 0px,
-      transparent 13px,
-      rgba(40, 195, 255, 0.15) 14px,
-      transparent 15px,
-      transparent 25px
-    ),
-    repeating-radial-gradient(
-      ellipse 135px 90px at 85% 75%,
-      transparent 0px,
-      transparent 17px,
-      rgba(40, 195, 255, 0.12) 18px,
-      transparent 19px,
-      transparent 31px
-    ),
-    linear-gradient(
-      180deg,
-      #0a2444 0%,
-      #06152e 48%,
-      #041126 100%
-    ) !important;
+    background-image: url("/deutschly-vocabulary-munich-soft.webp") !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11712,28 +11673,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-speak .dm-speak-hero.dm-speak-banner) {
     background-color: #03132f !important;
-    background-image: repeating-radial-gradient(
-      ellipse 110px 65px at 15% 35%,
-      transparent 0px,
-      transparent 13px,
-      rgba(40, 195, 255, 0.15) 14px,
-      transparent 15px,
-      transparent 25px
-    ),
-    repeating-radial-gradient(
-      ellipse 135px 90px at 85% 75%,
-      transparent 0px,
-      transparent 17px,
-      rgba(40, 195, 255, 0.12) 18px,
-      transparent 19px,
-      transparent 31px
-    ),
-    linear-gradient(
-      180deg,
-      #0a2444 0%,
-      #06152e 48%,
-      #041126 100%
-    ) !important;
+    background-image: url('/deutschly-speaking-berlin-soft.webp') !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11749,28 +11689,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-listening .dm-listening-banner) {
     background-color: #03132f !important;
-    background-image: repeating-radial-gradient(
-      ellipse 110px 65px at 15% 35%,
-      transparent 0px,
-      transparent 13px,
-      rgba(40, 195, 255, 0.15) 14px,
-      transparent 15px,
-      transparent 25px
-    ),
-    repeating-radial-gradient(
-      ellipse 135px 90px at 85% 75%,
-      transparent 0px,
-      transparent 17px,
-      rgba(40, 195, 255, 0.12) 18px,
-      transparent 19px,
-      transparent 31px
-    ),
-    linear-gradient(
-      180deg,
-      #0a2444 0%,
-      #06152e 48%,
-      #041126 100%
-    ) !important;
+    background-image: url('/deutschly-listening-frankfurt-soft.webp') !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11786,28 +11705,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-grammar .dm-grammar-hero) {
     background-color: #03132f !important;
-    background-image: repeating-radial-gradient(
-      ellipse 110px 65px at 15% 35%,
-      transparent 0px,
-      transparent 13px,
-      rgba(40, 195, 255, 0.15) 14px,
-      transparent 15px,
-      transparent 25px
-    ),
-    repeating-radial-gradient(
-      ellipse 135px 90px at 85% 75%,
-      transparent 0px,
-      transparent 17px,
-      rgba(40, 195, 255, 0.12) 18px,
-      transparent 19px,
-      transparent 31px
-    ),
-    linear-gradient(
-      180deg,
-      #0a2444 0%,
-      #06152e 48%,
-      #041126 100%
-    ) !important;
+    background-image: url('/deutschly-grammar-cologne-soft.webp') !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11881,28 +11779,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 @media (max-width: 740px) {
   body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
     background-color: #03132f !important;
-    background-image: repeating-radial-gradient(
-      ellipse 110px 65px at 15% 35%,
-      transparent 0px,
-      transparent 13px,
-      rgba(40, 195, 255, 0.15) 14px,
-      transparent 15px,
-      transparent 25px
-    ),
-    repeating-radial-gradient(
-      ellipse 135px 90px at 85% 75%,
-      transparent 0px,
-      transparent 17px,
-      rgba(40, 195, 255, 0.12) 18px,
-      transparent 19px,
-      transparent 31px
-    ),
-    linear-gradient(
-      180deg,
-      #0a2444 0%,
-      #06152e 48%,
-      #041126 100%
-    ) !important;
+    background-image: url('/deutschme/deutschme-germany-hamburg-soft.webp') !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: 100% auto !important;
@@ -11952,98 +11829,58 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   background-repeat: no-repeat !important;
   border-color: rgba(65,205,255,.68) !important;
 }
-/* DEUTSCHME - ZLATNI OKVIR I ZLATNA STRELICA NA KARTICAMA KATEGORIJA */
+/* Jedinstvene strelice po uzoru na Vocabulary */
 .dm-vocab .dm-vocab-category .dm-vocab-category-arrow,
 .dm-listening .dm-listening-topic .dm-listening-topic-arrow,
 .dm-speak .dm-speak-topic .dm-speak-topic-arrow,
 .dm-grammar .dm-grammar-topic > .dm-grammar-topic-arrow,
 .dm-germany .dm-germany-topic .dm-germany-topic-arrow {
-  border-color: #f6c85c !important;
-  color: #ffd76a !important;
-  background: linear-gradient(145deg, #1f8ff0 0%, #0a56ad 55%, #082e70 100%) !important;
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 0 5px rgba(235,174,45,.22) !important;
+  position:absolute !important;
+  top:8px !important;
+  right:8px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:24px !important;
+  height:24px !important;
+  min-width:24px !important;
+  min-height:24px !important;
+  padding:0 !important;
+  border:1px solid rgba(127,231,255,.75) !important;
+  border-radius:50% !important;
+  background:linear-gradient(145deg,#25496e,#102e53) !important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.15),0 0 5px rgba(0,194,255,.18) !important;
+  color:#ffd76a !important;
+  pointer-events:none;
 }
 .dm-vocab .dm-vocab-category .dm-vocab-category-arrow svg,
 .dm-listening .dm-listening-topic .dm-listening-topic-arrow svg,
 .dm-speak .dm-speak-topic .dm-speak-topic-arrow svg,
 .dm-grammar .dm-grammar-topic > .dm-grammar-topic-arrow svg,
 .dm-germany .dm-germany-topic .dm-germany-topic-arrow svg {
-  color: #ffd76a !important;
-  stroke: #ffd76a !important;
-  filter: none !important;
+  width:14px !important;
+  height:14px !important;
+  color:#ffd76a !important;
+  stroke:#ffd76a !important;
+  stroke-width:2.5 !important;
+  filter:none !important;
 }
-
-/* DEUTSCHME - ISTE STRELICE KAO VOCABULARY */
-@media (max-width: 600px) {
-  .dm-speak .dm-speak-topic .dm-speak-topic-arrow,
-  .dm-germany .dm-germany-topic .dm-germany-topic-arrow {
-    top: 6px !important;
-    right: 6px !important;
-    width: 23px !important;
-    height: 23px !important;
-    min-width: 23px !important;
-    min-height: 23px !important;
-    border-radius: 8px !important;
-  }
-
-  .dm-speak .dm-speak-topic .dm-speak-topic-arrow svg,
-  .dm-germany .dm-germany-topic .dm-germany-topic-arrow svg {
-    width: 14px !important;
-    height: 14px !important;
-  }
-}
-/* DEUTSCHME - PREMIUM 3D KARTICE PRATI NAPREDAK (PET SEKCIJA) */
+/* DEUTSCHME - CYAN NEON ZA SVE KARTICE TVOJ NAPREDAK */
+/* Samo okvir i sjaj: bez menjanja pozadine, dimenzija ili rasporeda. */
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-progress-premium,
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speaking-progress-card,
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-progress-card,
 .shell:not(.dm-session-fullscreen) .dm-grammar > .dm-grammar-progress-card,
 .shell:not(.dm-session-fullscreen) .dm-germany > .dm-germany-progress-card {
-  background: linear-gradient(155deg,#2b3c57 0%,#1b2b43 55%,#0e2547 100%) !important;
-  border: 1px solid rgba(169,197,232,.24) !important;
-  border-radius: 22px !important;
-  box-shadow: 0 15px 27px rgba(0,0,0,.48), inset 0 2px 2px rgba(255,255,255,.13) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(95, 232, 255, .90) !important;
+  box-shadow:
+    inset 0 0 5px rgba(58, 226, 255, .42),
+    inset 0 0 13px rgba(0, 175, 255, .15),
+    0 0 8px rgba(0, 207, 255, .34),
+    0 7px 20px rgba(0, 7, 27, .30) !important;
 }
 
 /* Gornja traka: profil, podesavanja, odjava */
 .top-right{display:flex;align-items:center;gap:10px}
 .top-right > button.secondary{border:1px solid #35d7ff;border-radius:999px;background:#071b3d;color:#fff;padding:10px 14px;font-size:13px;white-space:nowrap}
 @media(max-width:380px){.top-right{gap:7px}.top-right > button.secondary{padding:9px 11px;font-size:12px}}
-
-/* ZAJEDNICKI TOPOGRAFSKI PATTERN: samo pozadine stranica, ne kartice i ikonice */
-@media (max-width: 740px) {
-  body:has(.dm-vocab:not(.dm-vocab-fullscreen) .dm-vocab-integrated-hero),
-  body:has(.dm-speak .dm-speak-hero.dm-speak-banner),
-  body:has(.dm-listening .dm-listening-banner),
-  body:has(.dm-grammar .dm-grammar-hero),
-  body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
-    background-repeat: repeat !important;
-    background-position: center center !important;
-    background-size: auto !important;
-    background-attachment: fixed !important;
-  }
-}
-
-/* PREMIUM 3D KARTICE: Vocabulary, Speaking, Listening ONLY.
-   Match Learning Map cards without changing layout, icons or progress. */
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category,
-.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topics > .dm-speak-topic,
-.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topics > .dm-listening-topic,
-.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic,
-.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topics > .dm-germany-topic {
-  background: linear-gradient(155deg,#2b3c57 0%,#1b2b43 55%,#0e2547 100%) !important;
-  border: 1px solid rgba(169,197,232,.24) !important;
-  border-radius: 22px !important;
-  box-shadow: 0 15px 27px rgba(0,0,0,.48), inset 0 2px 2px rgba(255,255,255,.13) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-/* Preserve category content and interaction; only style arrow controls. */
-.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow {
-  background: linear-gradient(145deg,#31577d,#102b52) !important;
-  border: 1px solid rgba(174,209,244,.32) !important;
-  border-radius: 50% !important;
-  color: #eef7ff !important;
-  box-shadow: 0 5px 9px rgba(0,0,0,.27) !important;
-}
