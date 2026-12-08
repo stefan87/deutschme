@@ -35,7 +35,7 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q02",
       "kind": "fill",
-      "prompt": "Šta znači „Mein Name ist Marko.”?",
+      "prompt": "Šta znači „Mein Name ist Marko Petrović.”?",
       "accept": [
         "Moje ime je Marko."
       ],
@@ -96,7 +96,7 @@ export const a11M01L02: Session = {
       ],
       "options": [
         "Ich heiße Ana.",
-        "Mein Name ist Marko.",
+        "Mein Name ist Marko Petrović.",
         "Ich bin Lena."
       ],
       "audio": "a11-m01-l02-audio-01"
@@ -106,14 +106,14 @@ export const a11M01L02: Session = {
       "kind": "listen",
       "prompt": "Poslušaj i izaberi izraz koji čuješ.",
       "accept": [
-        "Mein Name ist Marko."
+        "Mein Name ist Marko Petrović."
       ],
       "explain": [
-        "Tačno: Mein Name ist Marko.",
-        "Richtige Antwort: Mein Name ist Marko."
+        "Tačno: Mein Name ist Marko Petrović.",
+        "Richtige Antwort: Mein Name ist Marko Petrović."
       ],
       "options": [
-        "Mein Name ist Marko.",
+        "Mein Name ist Marko Petrović.",
         "Ich bin Lena.",
         "Freut mich!"
       ],
@@ -141,11 +141,11 @@ export const a11M01L02: Session = {
       "kind": "order",
       "prompt": "Složi nemački izraz za: Moje ime je Marko.",
       "accept": [
-        "Mein Name ist Marko."
+        "Mein Name ist Marko Petrović."
       ],
       "explain": [
-        "Tačno: Mein Name ist Marko.",
-        "Richtige Antwort: Mein Name ist Marko."
+        "Tačno: Mein Name ist Marko Petrović.",
+        "Richtige Antwort: Mein Name ist Marko Petrović."
       ],
       "tokens": [
         "Marko.",
@@ -185,7 +185,7 @@ export const a11M01L02: Session = {
       "options": [
         "Freut mich!",
         "Ich heiße Ana.",
-        "Mein Name ist Marko."
+        "Mein Name ist Marko Petrović."
       ]
     }
   ]
