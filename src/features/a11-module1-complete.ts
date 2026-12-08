@@ -10,55 +10,55 @@ export const a11M01L02: Session = {
   "type": "lesson",
   "level": "A1.1",
   "intro": [
-    "Za predstavljanje koristi Ich heiße ... ili Mein Name ist ... . Ich bin ... je takođe prirodno u razgovoru.",
-    "Sich mit Namen vorstellen: Za predstavljanje koristi Ich heiße ... ili Mein Name ist ... . Ich bin ... je takođe prirodno u razgovoru."
+    "Ich heiße ... i Mein Name ist ... su dva pravilna načina predstavljanja. U izrazu Ich heiße glagol heißen stoji u prvom licu jednine. U Mein Name ist ... glagol ist dolazi od sein. Ne mešaj ich heiße sa du heißt.",
+    "Übe diese Ausdrücke in einer passenden Alltagssituation."
   ],
   "example": "Ich heiße Ana.",
   "items": [
     {
       "id": "A1.1-M01-L02:q01",
       "kind": "fill",
-      "prompt": "Šta znači „Ich heiße Ana.”?",
+      "prompt": "Na prvom času kažeš svoje ime. Koja je pravilna rečenica?",
       "accept": [
-        "Zovem se Ana."
+        "Ich heiße Ana."
       ],
       "explain": [
-        "Tačno: Zovem se Ana.",
-        "Richtige Antwort: Zovem se Ana."
+        "Uz ich ide heiße, a ne heißt ili heißen.",
+        "Richtig: Ich heiße Ana."
       ],
       "options": [
-        "Zovem se Ana.",
-        "Moje ime je Marko.",
-        "Ja sam Lena."
+        "Ich heiße Ana.",
+        "Ich heißt Ana.",
+        "Ich heißen Ana."
       ]
     },
     {
       "id": "A1.1-M01-L02:q02",
       "kind": "fill",
-      "prompt": "Šta znači „Mein Name ist Marko Petrović.”?",
+      "prompt": "Na recepciji želiš formalno da se predstaviš. Šta kažeš?",
       "accept": [
-        "Moje ime je Marko."
+        "Mein Name ist Marko Petrović."
       ],
       "explain": [
-        "Tačno: Moje ime je Marko.",
-        "Richtige Antwort: Moje ime je Marko."
+        "Name je muškog roda (der Name), zato mein Name; glagol je ist.",
+        "Richtig: Mein Name ist Marko Petrović."
       ],
       "options": [
-        "Moje ime je Marko.",
-        "Ja sam Lena.",
-        "Drago mi je."
+        "Mein Name ist Marko Petrović.",
+        "Mein Name bin Marko Petrović.",
+        "Meine Name ist Marko Petrović."
       ]
     },
     {
       "id": "A1.1-M01-L02:q03",
       "kind": "fill",
-      "prompt": "Šta znači „Ich bin Lena.”?",
+      "prompt": "Lena se predstavlja rečima „Ich bin Lena.” Šta je rekla?",
       "accept": [
         "Ja sam Lena."
       ],
       "explain": [
-        "Tačno: Ja sam Lena.",
-        "Richtige Antwort: Ja sam Lena."
+        "Ich bin znači „ja sam”; uz ich ide bin.",
+        "Die richtige Antwort lautet: Ja sam Lena."
       ],
       "options": [
         "Ja sam Lena.",
@@ -69,13 +69,13 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q04",
       "kind": "fill",
-      "prompt": "Šta znači „Freut mich!”?",
+      "prompt": "Pri prvom susretu čuješ „Freut mich!”. Šta to znači?",
       "accept": [
         "Drago mi je."
       ],
       "explain": [
-        "Tačno: Drago mi je.",
-        "Richtige Antwort: Drago mi je."
+        "Freut mich je skraćeni, uobičajeni izraz pri upoznavanju.",
+        "Die richtige Antwort lautet: Drago mi je."
       ],
       "options": [
         "Drago mi je.",
@@ -86,13 +86,13 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q05",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Predstavljanje imena”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich heiße Ana."
       ],
       "explain": [
-        "Tačno: Ich heiße Ana.",
-        "Richtige Antwort: Ich heiße Ana."
+        "Na snimku se čuje „Ich heiße Ana.”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Ich heiße Ana.”."
       ],
       "options": [
         "Ich heiße Ana.",
@@ -104,13 +104,13 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q06",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Predstavljanje imena”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Mein Name ist Marko Petrović."
       ],
       "explain": [
-        "Tačno: Mein Name ist Marko Petrović.",
-        "Richtige Antwort: Mein Name ist Marko Petrović."
+        "Na snimku se čuje „Mein Name ist Marko Petrović.”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Mein Name ist Marko Petrović.”."
       ],
       "options": [
         "Mein Name ist Marko Petrović.",
@@ -122,13 +122,13 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q07",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Zovem se Ana.",
+      "prompt": "Vežba iz teme „Predstavljanje imena”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich heiße Ana."
       ],
       "explain": [
-        "Tačno: Ich heiße Ana.",
-        "Richtige Antwort: Ich heiße Ana."
+        "Pravilno je „Ich heiße Ana.”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Ich heiße Ana.”."
       ],
       "tokens": [
         "Ana.",
@@ -139,16 +139,17 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q08",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Moje ime je Marko.",
+      "prompt": "Vežba iz teme „Predstavljanje imena”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Mein Name ist Marko Petrović."
       ],
       "explain": [
-        "Tačno: Mein Name ist Marko Petrović.",
-        "Richtige Antwort: Mein Name ist Marko Petrović."
+        "Pravilno je „Mein Name ist Marko Petrović.”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Mein Name ist Marko Petrović.”."
       ],
       "tokens": [
-        "Marko.",
+        "Petrović.",
+        "Marko",
         "ist",
         "Name",
         "Mein"
@@ -157,13 +158,13 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q09",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Ja sam Lena.”.",
+      "prompt": "Lena želi kratko da se predstavi bez glagola heißen. Koji izraz koristi?",
       "accept": [
         "Ich bin Lena."
       ],
       "explain": [
-        "Tačno: Ich bin Lena.",
-        "Richtige Antwort: Ich bin Lena."
+        "Uz ich koristimo bin: Ich bin Lena.",
+        "Die richtige Antwort lautet: Ich bin Lena."
       ],
       "options": [
         "Ich bin Lena.",
@@ -174,13 +175,13 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q10",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Drago mi je.”.",
+      "prompt": "Posle predstavljanja želiš da kažeš „Drago mi je!”. Šta odgovara?",
       "accept": [
         "Freut mich!"
       ],
       "explain": [
-        "Tačno: Freut mich!",
-        "Richtige Antwort: Freut mich!"
+        "Freut mich je prirodan odgovor nakon predstavljanja.",
+        "Die richtige Antwort lautet: Freut mich!"
       ],
       "options": [
         "Freut mich!",
@@ -200,55 +201,55 @@ export const a11M01L03: Session = {
   "type": "lesson",
   "level": "A1.1",
   "intro": [
-    "Wie heißt du? koristi se neformalno. Wie heißen Sie? koristi se formalno; Sie se piše velikim slovom.",
-    "Nach dem Namen fragen: Wie heißt du? koristi se neformalno. Wie heißen Sie? koristi se formalno; Sie se piše velikim slovom."
+    "Za prijatelja koristi Wie heißt du?, a za formalno obraćanje Wie heißen Sie? Du i Sie zahtevaju različite oblike glagola heißen. Formalno Sie se piše velikim slovom.",
+    "Übe diese Ausdrücke in einer passenden Alltagssituation."
   ],
   "example": "Wie heißt du?",
   "items": [
     {
       "id": "A1.1-M01-L03:q01",
       "kind": "fill",
-      "prompt": "Šta znači „Wie heißt du?”?",
+      "prompt": "Pitaš novog vršnjaka kako se zove. Šta kažeš?",
       "accept": [
-        "Kako se zoveš?"
+        "Wie heißt du?"
       ],
       "explain": [
-        "Tačno: Kako se zoveš?",
-        "Richtige Antwort: Kako se zoveš?"
+        "Du se kombinuje sa heißt.",
+        "Richtig: Wie heißt du?"
       ],
       "options": [
-        "Kako se zoveš?",
-        "Kako se zovete?",
-        "Zovem se Lea."
+        "Wie heißt du?",
+        "Wie heißen du?",
+        "Wie heißt Sie?"
       ]
     },
     {
       "id": "A1.1-M01-L03:q02",
       "kind": "fill",
-      "prompt": "Šta znači „Wie heißen Sie?”?",
+      "prompt": "Na šalteru pitaš službenika za ime. Koje je formalno pitanje?",
       "accept": [
-        "Kako se zovete?"
+        "Wie heißen Sie?"
       ],
       "explain": [
-        "Tačno: Kako se zovete?",
-        "Richtige Antwort: Kako se zovete?"
+        "Uz formalno Sie ide heißen, sa velikim S.",
+        "Richtig: Wie heißen Sie?"
       ],
       "options": [
-        "Kako se zovete?",
-        "Zovem se Lea.",
-        "A ti?"
+        "Wie heißen Sie?",
+        "Wie heißt Sie?",
+        "Wie heißen du?"
       ]
     },
     {
       "id": "A1.1-M01-L03:q03",
       "kind": "fill",
-      "prompt": "Šta znači „Ich heiße Lea.”?",
+      "prompt": "Lea odgovara na pitanje o imenu. Šta znači „Ich heiße Lea.”?",
       "accept": [
         "Zovem se Lea."
       ],
       "explain": [
-        "Tačno: Zovem se Lea.",
-        "Richtige Antwort: Zovem se Lea."
+        "Ich heiße je prvo lice jednine glagola heißen.",
+        "Die richtige Antwort lautet: Zovem se Lea."
       ],
       "options": [
         "Zovem se Lea.",
@@ -259,13 +260,13 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q04",
       "kind": "fill",
-      "prompt": "Šta znači „Und du?”?",
+      "prompt": "Sagovornik pita „Und du?”. Šta želi da sazna?",
       "accept": [
         "A ti?"
       ],
       "explain": [
-        "Tačno: A ti?",
-        "Richtige Antwort: A ti?"
+        "Und du? uzvraća pitanje sagovorniku u neformalnom obraćanju.",
+        "Die richtige Antwort lautet: A ti?"
       ],
       "options": [
         "A ti?",
@@ -276,13 +277,13 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q05",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Pitanje o imenu druge osobe”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Wie heißt du?"
       ],
       "explain": [
-        "Tačno: Wie heißt du?",
-        "Richtige Antwort: Wie heißt du?"
+        "Na snimku se čuje „Wie heißt du?”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Wie heißt du?”."
       ],
       "options": [
         "Wie heißt du?",
@@ -294,13 +295,13 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q06",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Pitanje o imenu druge osobe”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Wie heißen Sie?"
       ],
       "explain": [
-        "Tačno: Wie heißen Sie?",
-        "Richtige Antwort: Wie heißen Sie?"
+        "Na snimku se čuje „Wie heißen Sie?”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Wie heißen Sie?”."
       ],
       "options": [
         "Wie heißen Sie?",
@@ -312,13 +313,13 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q07",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Kako se zoveš?",
+      "prompt": "Vežba iz teme „Pitanje o imenu druge osobe”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Wie heißt du?"
       ],
       "explain": [
-        "Tačno: Wie heißt du?",
-        "Richtige Antwort: Wie heißt du?"
+        "Pravilno je „Wie heißt du?”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Wie heißt du?”."
       ],
       "tokens": [
         "du?",
@@ -329,13 +330,13 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q08",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Kako se zovete?",
+      "prompt": "Vežba iz teme „Pitanje o imenu druge osobe”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Wie heißen Sie?"
       ],
       "explain": [
-        "Tačno: Wie heißen Sie?",
-        "Richtige Antwort: Wie heißen Sie?"
+        "Pravilno je „Wie heißen Sie?”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Wie heißen Sie?”."
       ],
       "tokens": [
         "Sie?",
@@ -346,13 +347,13 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q09",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Zovem se Lea.”.",
+      "prompt": "Lea kaže svoje ime. Koja je ispravna rečenica?",
       "accept": [
         "Ich heiße Lea."
       ],
       "explain": [
-        "Tačno: Ich heiße Lea.",
-        "Richtige Antwort: Ich heiße Lea."
+        "Uz ich ide heiße, ne heißt.",
+        "Die richtige Antwort lautet: Ich heiße Lea."
       ],
       "options": [
         "Ich heiße Lea.",
@@ -363,13 +364,13 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q10",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „A ti?”.",
+      "prompt": "Posle predstavljanja želiš da uzvratiš pitanje „A ti?”. Šta kažeš?",
       "accept": [
         "Und du?"
       ],
       "explain": [
-        "Tačno: Und du?",
-        "Richtige Antwort: Und du?"
+        "Und du? je kratko neformalno uzvraćanje pitanja.",
+        "Die richtige Antwort lautet: Und du?"
       ],
       "options": [
         "Und du?",
@@ -389,55 +390,55 @@ export const a11M01L04: Session = {
   "type": "lesson",
   "level": "A1.1",
   "intro": [
-    "Za poreklo kažemo Ich komme aus ... . Većina država nema član, ali Švajcarska ga ima: aus der Schweiz.",
-    "Herkunft: Za poreklo kažemo Ich komme aus ... . Većina država nema član, ali Švajcarska ga ima: aus der Schweiz."
+    "Poreklo pitamo sa Woher kommst du? i odgovaramo Ich komme aus ... . Većina država je bez člana: aus Serbien, aus Deutschland. Uz Schweiz se koristi aus der Schweiz.",
+    "Übe diese Ausdrücke in einer passenden Alltagssituation."
   ],
   "example": "Woher kommst du?",
   "items": [
     {
       "id": "A1.1-M01-L04:q01",
       "kind": "fill",
-      "prompt": "Šta znači „Woher kommst du?”?",
+      "prompt": "Neko te pita: Woher kommst du? Odgovori da dolaziš iz Srbije.",
       "accept": [
-        "Odakle dolaziš?"
+        "Ich komme aus Serbien."
       ],
       "explain": [
-        "Tačno: Odakle dolaziš?",
-        "Richtige Antwort: Odakle dolaziš?"
+        "Aus označava poreklo, dok nach često označava pravac.",
+        "Richtig: Ich komme aus Serbien."
       ],
       "options": [
-        "Odakle dolaziš?",
-        "Dolazim iz Srbije.",
-        "Dolazim iz Nemačke."
+        "Ich komme aus Serbien.",
+        "Ich komme in Serbien.",
+        "Ich komme nach Serbien."
       ]
     },
     {
       "id": "A1.1-M01-L04:q02",
       "kind": "fill",
-      "prompt": "Šta znači „Ich komme aus Serbien.”?",
+      "prompt": "Predstavljaš poreklo iz Švajcarske. Koja rečenica je pravilna?",
       "accept": [
-        "Dolazim iz Srbije."
+        "Ich komme aus der Schweiz."
       ],
       "explain": [
-        "Tačno: Dolazim iz Srbije.",
-        "Richtige Antwort: Dolazim iz Srbije."
+        "Schweiz se koristi sa članom: aus der Schweiz.",
+        "Richtig: Ich komme aus der Schweiz."
       ],
       "options": [
-        "Dolazim iz Srbije.",
-        "Dolazim iz Nemačke.",
-        "Dolazim iz Švajcarske."
+        "Ich komme aus der Schweiz.",
+        "Ich komme aus Schweiz.",
+        "Ich komme nach der Schweiz."
       ]
     },
     {
       "id": "A1.1-M01-L04:q03",
       "kind": "fill",
-      "prompt": "Šta znači „Ich komme aus Deutschland.”?",
+      "prompt": "Na kursu neko kaže „Ich komme aus Deutschland.” Iz koje zemlje dolazi?",
       "accept": [
         "Dolazim iz Nemačke."
       ],
       "explain": [
-        "Tačno: Dolazim iz Nemačke.",
-        "Richtige Antwort: Dolazim iz Nemačke."
+        "Deutschland znači Nemačka; aus označava poreklo.",
+        "Die richtige Antwort lautet: Dolazim iz Nemačke."
       ],
       "options": [
         "Dolazim iz Nemačke.",
@@ -448,13 +449,13 @@ export const a11M01L04: Session = {
     {
       "id": "A1.1-M01-L04:q04",
       "kind": "fill",
-      "prompt": "Šta znači „Ich komme aus der Schweiz.”?",
+      "prompt": "Neko kaže „Ich komme aus der Schweiz.” Šta je rekao?",
       "accept": [
         "Dolazim iz Švajcarske."
       ],
       "explain": [
-        "Tačno: Dolazim iz Švajcarske.",
-        "Richtige Antwort: Dolazim iz Švajcarske."
+        "Schweiz je imenica sa članom, zato aus der Schweiz.",
+        "Die richtige Antwort lautet: Dolazim iz Švajcarske."
       ],
       "options": [
         "Dolazim iz Švajcarske.",
@@ -465,13 +466,13 @@ export const a11M01L04: Session = {
     {
       "id": "A1.1-M01-L04:q05",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Poreklo i nacionalnost”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Woher kommst du?"
       ],
       "explain": [
-        "Tačno: Woher kommst du?",
-        "Richtige Antwort: Woher kommst du?"
+        "Na snimku se čuje „Woher kommst du?”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Woher kommst du?”."
       ],
       "options": [
         "Woher kommst du?",
@@ -483,13 +484,13 @@ export const a11M01L04: Session = {
     {
       "id": "A1.1-M01-L04:q06",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Poreklo i nacionalnost”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich komme aus Serbien."
       ],
       "explain": [
-        "Tačno: Ich komme aus Serbien.",
-        "Richtige Antwort: Ich komme aus Serbien."
+        "Na snimku se čuje „Ich komme aus Serbien.”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Ich komme aus Serbien.”."
       ],
       "options": [
         "Ich komme aus Serbien.",
@@ -501,13 +502,13 @@ export const a11M01L04: Session = {
     {
       "id": "A1.1-M01-L04:q07",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Odakle dolaziš?",
+      "prompt": "Vežba iz teme „Poreklo i nacionalnost”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Woher kommst du?"
       ],
       "explain": [
-        "Tačno: Woher kommst du?",
-        "Richtige Antwort: Woher kommst du?"
+        "Pravilno je „Woher kommst du?”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Woher kommst du?”."
       ],
       "tokens": [
         "du?",
@@ -518,13 +519,13 @@ export const a11M01L04: Session = {
     {
       "id": "A1.1-M01-L04:q08",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Dolazim iz Srbije.",
+      "prompt": "Vežba iz teme „Poreklo i nacionalnost”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich komme aus Serbien."
       ],
       "explain": [
-        "Tačno: Ich komme aus Serbien.",
-        "Richtige Antwort: Ich komme aus Serbien."
+        "Pravilno je „Ich komme aus Serbien.”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Ich komme aus Serbien.”."
       ],
       "tokens": [
         "Serbien.",
@@ -536,13 +537,13 @@ export const a11M01L04: Session = {
     {
       "id": "A1.1-M01-L04:q09",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Dolazim iz Nemačke.”.",
+      "prompt": "Predstavljaš poreklo iz Nemačke. Koju rečenicu biraš?",
       "accept": [
         "Ich komme aus Deutschland."
       ],
       "explain": [
-        "Tačno: Ich komme aus Deutschland.",
-        "Richtige Antwort: Ich komme aus Deutschland."
+        "Za poreklo kažemo komme aus, ne komme nach.",
+        "Die richtige Antwort lautet: Ich komme aus Deutschland."
       ],
       "options": [
         "Ich komme aus Deutschland.",
@@ -553,13 +554,13 @@ export const a11M01L04: Session = {
     {
       "id": "A1.1-M01-L04:q10",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Dolazim iz Švajcarske.”.",
+      "prompt": "Predstavljaš poreklo iz Švajcarske. Koju rečenicu biraš?",
       "accept": [
         "Ich komme aus der Schweiz."
       ],
       "explain": [
-        "Tačno: Ich komme aus der Schweiz.",
-        "Richtige Antwort: Ich komme aus der Schweiz."
+        "Uz Schweiz koristimo aus der Schweiz.",
+        "Die richtige Antwort lautet: Ich komme aus der Schweiz."
       ],
       "options": [
         "Ich komme aus der Schweiz.",
@@ -579,55 +580,55 @@ export const a11M01L05: Session = {
   "type": "lesson",
   "level": "A1.1",
   "intro": [
-    "Ich spreche Deutsch znači Govorim nemački. Nazivi jezika pišu se velikim slovom; sprichst du je oblik za ti.",
-    "Sprachen: Ich spreche Deutsch znači Govorim nemački. Nazivi jezika pišu se velikim slovom; sprichst du je oblik za ti."
+    "Za jezik koji govoriš kažeš Ich spreche Deutsch. Uz du je sprichst: Sprichst du Englisch? Imena jezika u nemačkom pišu se velikim slovom.",
+    "Übe diese Ausdrücke in einer passenden Alltagssituation."
   ],
   "example": "Ich spreche Deutsch.",
   "items": [
     {
       "id": "A1.1-M01-L05:q01",
       "kind": "fill",
-      "prompt": "Šta znači „Ich spreche Deutsch.”?",
+      "prompt": "Na kursu želiš da kažeš da govoriš nemački.",
       "accept": [
-        "Govorim nemački."
+        "Ich spreche Deutsch."
       ],
       "explain": [
-        "Tačno: Govorim nemački.",
-        "Richtige Antwort: Govorim nemački."
+        "Uz ich ide spreche, a ime jezika Deutsch piše se velikim slovom.",
+        "Richtig: Ich spreche Deutsch."
       ],
       "options": [
-        "Govorim nemački.",
-        "Govorim srpski.",
-        "Govoriš li engleski?"
+        "Ich spreche Deutsch.",
+        "Ich sprichst Deutsch.",
+        "Ich spreche deutsch."
       ]
     },
     {
       "id": "A1.1-M01-L05:q02",
       "kind": "fill",
-      "prompt": "Šta znači „Ich spreche Serbisch.”?",
+      "prompt": "Pitaš prijatelja da li govori engleski.",
       "accept": [
-        "Govorim srpski."
+        "Sprichst du Englisch?"
       ],
       "explain": [
-        "Tačno: Govorim srpski.",
-        "Richtige Antwort: Govorim srpski."
+        "Glagol sprechen menja osnovu u drugom licu: du sprichst.",
+        "Richtig: Sprichst du Englisch?"
       ],
       "options": [
-        "Govorim srpski.",
-        "Govoriš li engleski?",
-        "Da, pomalo."
+        "Sprichst du Englisch?",
+        "Spreche du Englisch?",
+        "Spricht du Englisch?"
       ]
     },
     {
       "id": "A1.1-M01-L05:q03",
       "kind": "fill",
-      "prompt": "Šta znači „Sprichst du Englisch?”?",
+      "prompt": "Prijatelj pita „Sprichst du Englisch?”. Šta te pita?",
       "accept": [
         "Govoriš li engleski?"
       ],
       "explain": [
-        "Tačno: Govoriš li engleski?",
-        "Richtige Antwort: Govoriš li engleski?"
+        "Sprichst du je pitanje za drugo lice jednine.",
+        "Die richtige Antwort lautet: Govoriš li engleski?"
       ],
       "options": [
         "Govoriš li engleski?",
@@ -638,13 +639,13 @@ export const a11M01L05: Session = {
     {
       "id": "A1.1-M01-L05:q04",
       "kind": "fill",
-      "prompt": "Šta znači „Ja, ein bisschen.”?",
+      "prompt": "Na pitanje o znanju jezika čuješ „Ja, ein bisschen.” Šta to znači?",
       "accept": [
         "Da, pomalo."
       ],
       "explain": [
-        "Tačno: Da, pomalo.",
-        "Richtige Antwort: Da, pomalo."
+        "Ein bisschen znači pomalo; odgovor se odnosi na poznavanje jezika.",
+        "Die richtige Antwort lautet: Da, pomalo."
       ],
       "options": [
         "Da, pomalo.",
@@ -655,13 +656,13 @@ export const a11M01L05: Session = {
     {
       "id": "A1.1-M01-L05:q05",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Jezici koje govorimo”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich spreche Deutsch."
       ],
       "explain": [
-        "Tačno: Ich spreche Deutsch.",
-        "Richtige Antwort: Ich spreche Deutsch."
+        "Na snimku se čuje „Ich spreche Deutsch.”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Ich spreche Deutsch.”."
       ],
       "options": [
         "Ich spreche Deutsch.",
@@ -673,13 +674,13 @@ export const a11M01L05: Session = {
     {
       "id": "A1.1-M01-L05:q06",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Jezici koje govorimo”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich spreche Serbisch."
       ],
       "explain": [
-        "Tačno: Ich spreche Serbisch.",
-        "Richtige Antwort: Ich spreche Serbisch."
+        "Na snimku se čuje „Ich spreche Serbisch.”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Ich spreche Serbisch.”."
       ],
       "options": [
         "Ich spreche Serbisch.",
@@ -691,13 +692,13 @@ export const a11M01L05: Session = {
     {
       "id": "A1.1-M01-L05:q07",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Govorim nemački.",
+      "prompt": "Vežba iz teme „Jezici koje govorimo”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich spreche Deutsch."
       ],
       "explain": [
-        "Tačno: Ich spreche Deutsch.",
-        "Richtige Antwort: Ich spreche Deutsch."
+        "Pravilno je „Ich spreche Deutsch.”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Ich spreche Deutsch.”."
       ],
       "tokens": [
         "Deutsch.",
@@ -708,13 +709,13 @@ export const a11M01L05: Session = {
     {
       "id": "A1.1-M01-L05:q08",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Govorim srpski.",
+      "prompt": "Vežba iz teme „Jezici koje govorimo”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich spreche Serbisch."
       ],
       "explain": [
-        "Tačno: Ich spreche Serbisch.",
-        "Richtige Antwort: Ich spreche Serbisch."
+        "Pravilno je „Ich spreche Serbisch.”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Ich spreche Serbisch.”."
       ],
       "tokens": [
         "Serbisch.",
@@ -725,13 +726,13 @@ export const a11M01L05: Session = {
     {
       "id": "A1.1-M01-L05:q09",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Govoriš li engleski?”.",
+      "prompt": "Pitaš prijatelja govori li engleski. Koje je ispravno pitanje?",
       "accept": [
         "Sprichst du Englisch?"
       ],
       "explain": [
-        "Tačno: Sprichst du Englisch?",
-        "Richtige Antwort: Sprichst du Englisch?"
+        "Uz du glagol sprechen menja osnovu: sprichst.",
+        "Die richtige Antwort lautet: Sprichst du Englisch?"
       ],
       "options": [
         "Sprichst du Englisch?",
@@ -742,13 +743,13 @@ export const a11M01L05: Session = {
     {
       "id": "A1.1-M01-L05:q10",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Da, pomalo.”.",
+      "prompt": "Želiš da kažeš da govoriš samo pomalo. Koji je prirodan odgovor?",
       "accept": [
         "Ja, ein bisschen."
       ],
       "explain": [
-        "Tačno: Ja, ein bisschen.",
-        "Richtige Antwort: Ja, ein bisschen."
+        "Ja, ein bisschen je kratak prirodan odgovor na pitanje o znanju jezika.",
+        "Die richtige Antwort lautet: Ja, ein bisschen."
       ],
       "options": [
         "Ja, ein bisschen.",
@@ -768,55 +769,55 @@ export const a11M01L06: Session = {
   "type": "lesson",
   "level": "A1.1",
   "intro": [
-    "Brojeve od nula do dvanaest učimo posebno. Od trinaest do devetnaest uglavnom se dodaje -zehn, uz izuzetke sechzehn i siebzehn.",
-    "Zahlen von null bis zwanzig: Brojeve od nula do dvanaest učimo posebno. Od trinaest do devetnaest uglavnom se dodaje -zehn, uz izuzetke sechzehn i siebzehn."
+    "Brojevi 0–12 uče se kao osnovne reči. Brojevi 13–19 obično se završavaju na -zehn, uz skraćene oblike sechzehn i siebzehn. Zwanzig znači dvadeset.",
+    "Übe diese Ausdrücke in einer passenden Alltagssituation."
   ],
   "example": "eins",
   "items": [
     {
       "id": "A1.1-M01-L06:q01",
       "kind": "fill",
-      "prompt": "Šta znači „eins”?",
+      "prompt": "Na karti piše broj 12. Koja je nemačka reč?",
       "accept": [
-        "jedan"
+        "zwölf"
       ],
       "explain": [
-        "Tačno: jedan",
-        "Richtige Antwort: jedan"
+        "Zwölf je dvanaest; zwanzig je dvadeset.",
+        "Richtig: zwölf"
       ],
       "options": [
-        "jedan",
-        "dva",
-        "dvanaest"
+        "zwölf",
+        "zwanzig",
+        "zwei"
       ]
     },
     {
       "id": "A1.1-M01-L06:q02",
       "kind": "fill",
-      "prompt": "Šta znači „zwei”?",
+      "prompt": "Kupuješ dve karte. Koji broj izgovaraš?",
       "accept": [
-        "dva"
+        "zwei"
       ],
       "explain": [
-        "Tačno: dva",
-        "Richtige Antwort: dva"
+        "Zwei je dva, a zwölf dvanaest.",
+        "Richtig: zwei"
       ],
       "options": [
-        "dva",
-        "dvanaest",
-        "dvadeset"
+        "zwei",
+        "zwölf",
+        "zwanzig"
       ]
     },
     {
       "id": "A1.1-M01-L06:q03",
       "kind": "fill",
-      "prompt": "Šta znači „zwölf”?",
+      "prompt": "Na brojčaniku vidiš 12. Koja nemačka reč odgovara broju dvanaest?",
       "accept": [
         "dvanaest"
       ],
       "explain": [
-        "Tačno: dvanaest",
-        "Richtige Antwort: dvanaest"
+        "Zwölf znači dvanaest; razlikuj od zwei (dva).",
+        "Die richtige Antwort lautet: dvanaest"
       ],
       "options": [
         "dvanaest",
@@ -827,13 +828,13 @@ export const a11M01L06: Session = {
     {
       "id": "A1.1-M01-L06:q04",
       "kind": "fill",
-      "prompt": "Šta znači „zwanzig”?",
+      "prompt": "U zadatku čuješ broj 20. Kako se taj broj kaže na nemačkom?",
       "accept": [
         "dvadeset"
       ],
       "explain": [
-        "Tačno: dvadeset",
-        "Richtige Antwort: dvadeset"
+        "Zwanzig znači dvadeset, ne dvanaest.",
+        "Die richtige Antwort lautet: dvadeset"
       ],
       "options": [
         "dvadeset",
@@ -844,49 +845,49 @@ export const a11M01L06: Session = {
     {
       "id": "A1.1-M01-L06:q05",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Brojevi od 0 do 20”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "eins"
       ],
       "explain": [
-        "Tačno: eins",
-        "Richtige Antwort: eins"
+        "Na snimku se čuje „eins”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „eins”."
       ],
       "options": [
         "eins",
         "zwei",
         "zwölf"
       ],
-      "audio": "a11-m01-l06-audio-01"
+      "audio": "a11-m01-l06-audio-02"
     },
     {
       "id": "A1.1-M01-L06:q06",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Brojevi od 0 do 20”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "zwei"
       ],
       "explain": [
-        "Tačno: zwei",
-        "Richtige Antwort: zwei"
+        "Na snimku se čuje „zwei”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „zwei”."
       ],
       "options": [
         "zwei",
         "zwölf",
         "zwanzig"
       ],
-      "audio": "a11-m01-l06-audio-02"
+      "audio": "a11-m01-l06-audio-03"
     },
     {
       "id": "A1.1-M01-L06:q07",
       "kind": "fill",
-      "prompt": "Koja nemačka reč znači „jedan”?",
+      "prompt": "Sastavi gramatički ispravnu nemačku rečenicu za situaciju iz ove lekcije.",
       "accept": [
         "eins"
       ],
       "explain": [
-        "Tačno: eins",
-        "Richtige Antwort: eins"
+        "Tačan redosled je „eins”. U izjavi konjugovani glagol obično stoji na drugom mestu, a u W-pitanju posle upitne reči.",
+        "Richtige Wortfolge: eins"
       ],
       "options": [
         "eins",
@@ -897,13 +898,13 @@ export const a11M01L06: Session = {
     {
       "id": "A1.1-M01-L06:q08",
       "kind": "fill",
-      "prompt": "Koja nemačka reč znači „dva”?",
+      "prompt": "Sastavi gramatički ispravnu nemačku rečenicu za situaciju iz ove lekcije.",
       "accept": [
         "zwei"
       ],
       "explain": [
-        "Tačno: zwei",
-        "Richtige Antwort: zwei"
+        "Tačan redosled je „zwei”. U izjavi konjugovani glagol obično stoji na drugom mestu, a u W-pitanju posle upitne reči.",
+        "Richtige Wortfolge: zwei"
       ],
       "options": [
         "zwei",
@@ -914,13 +915,13 @@ export const a11M01L06: Session = {
     {
       "id": "A1.1-M01-L06:q09",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „dvanaest”.",
+      "prompt": "Na karti piše broj 12. Koju nemačku reč biraš?",
       "accept": [
         "zwölf"
       ],
       "explain": [
-        "Tačno: zwölf",
-        "Richtige Antwort: zwölf"
+        "Zwölf je 12; zwanzig je 20.",
+        "Die richtige Antwort lautet: zwölf"
       ],
       "options": [
         "zwölf",
@@ -931,13 +932,13 @@ export const a11M01L06: Session = {
     {
       "id": "A1.1-M01-L06:q10",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „dvadeset”.",
+      "prompt": "Cena je 20 evra. Koja nemačka reč znači dvadeset?",
       "accept": [
         "zwanzig"
       ],
       "explain": [
-        "Tačno: zwanzig",
-        "Richtige Antwort: zwanzig"
+        "Zwanzig je 20, a zwölf je 12.",
+        "Die richtige Antwort lautet: zwanzig"
       ],
       "options": [
         "zwanzig",
@@ -957,55 +958,55 @@ export const a11M01L07: Session = {
   "type": "lesson",
   "level": "A1.1",
   "intro": [
-    "Za pitanje kako se nešto piše kažemo Wie schreibt man das? Za spelovanje kažemo Kannst du das buchstabieren?",
-    "Alphabet und Buchstabieren: Za pitanje kako se nešto piše kažemo Wie schreibt man das? Za spelovanje kažemo Kannst du das buchstabieren?"
+    "Za pitanje o pisanju imena kažeš Wie schreibt man das? Kada želiš da neko speluje, koristi Kannst du das buchstabieren? Nemački alfabet sadrži i ä, ö, ü i ß.",
+    "Übe diese Ausdrücke in einer passenden Alltagssituation."
   ],
   "example": "Wie schreibt man das?",
   "items": [
     {
       "id": "A1.1-M01-L07:q01",
       "kind": "fill",
-      "prompt": "Šta znači „Wie schreibt man das?”?",
+      "prompt": "Ne razumeš kako se piše prezime. Šta pitaš?",
       "accept": [
-        "Kako se to piše?"
+        "Wie schreibt man das?"
       ],
       "explain": [
-        "Tačno: Kako se to piše?",
-        "Richtige Antwort: Kako se to piše?"
+        "Wie fragt nach der Art: kako se nešto piše.",
+        "Richtig: Wie schreibt man das?"
       ],
       "options": [
-        "Kako se to piše?",
-        "Možeš li to da speluješ?",
-        "Moje ime je Mia."
+        "Wie schreibt man das?",
+        "Wo schreibt man das?",
+        "Was schreibt das?"
       ]
     },
     {
       "id": "A1.1-M01-L07:q02",
       "kind": "fill",
-      "prompt": "Šta znači „Kannst du das buchstabieren?”?",
+      "prompt": "Zamoliš druga da speluje ime.",
       "accept": [
-        "Možeš li to da speluješ?"
+        "Kannst du das buchstabieren?"
       ],
       "explain": [
-        "Tačno: Možeš li to da speluješ?",
-        "Richtige Antwort: Možeš li to da speluješ?"
+        "Buchstabieren znači spelovati slovo po slovo.",
+        "Richtig: Kannst du das buchstabieren?"
       ],
       "options": [
-        "Možeš li to da speluješ?",
-        "Moje ime je Mia.",
-        "Hvala!"
+        "Kannst du das buchstabieren?",
+        "Kannst du das sprechen?",
+        "Kannst du das hören?"
       ]
     },
     {
       "id": "A1.1-M01-L07:q03",
       "kind": "fill",
-      "prompt": "Šta znači „Mein Name ist Mia.”?",
+      "prompt": "Ne razumeš pisanje prezimena. Šta znači „Mein Name ist Mia.” u razgovoru?",
       "accept": [
         "Moje ime je Mia."
       ],
       "explain": [
-        "Tačno: Moje ime je Mia.",
-        "Richtige Antwort: Moje ime je Mia."
+        "Mein Name ist ... znači Moje ime je ...; ime je Mia.",
+        "Die richtige Antwort lautet: Moje ime je Mia."
       ],
       "options": [
         "Moje ime je Mia.",
@@ -1016,13 +1017,13 @@ export const a11M01L07: Session = {
     {
       "id": "A1.1-M01-L07:q04",
       "kind": "fill",
-      "prompt": "Šta znači „Danke!”?",
+      "prompt": "Neko ti je pomogao da speluješ ime. Šta znači „Danke!”?",
       "accept": [
         "Hvala!"
       ],
       "explain": [
-        "Tačno: Hvala!",
-        "Richtige Antwort: Hvala!"
+        "Danke je uobičajena zahvalnica.",
+        "Die richtige Antwort lautet: Hvala!"
       ],
       "options": [
         "Hvala!",
@@ -1033,13 +1034,13 @@ export const a11M01L07: Session = {
     {
       "id": "A1.1-M01-L07:q05",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Abeceda i spelovanje”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Wie schreibt man das?"
       ],
       "explain": [
-        "Tačno: Wie schreibt man das?",
-        "Richtige Antwort: Wie schreibt man das?"
+        "Na snimku se čuje „Wie schreibt man das?”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Wie schreibt man das?”."
       ],
       "options": [
         "Wie schreibt man das?",
@@ -1051,13 +1052,13 @@ export const a11M01L07: Session = {
     {
       "id": "A1.1-M01-L07:q06",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Abeceda i spelovanje”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Kannst du das buchstabieren?"
       ],
       "explain": [
-        "Tačno: Kannst du das buchstabieren?",
-        "Richtige Antwort: Kannst du das buchstabieren?"
+        "Na snimku se čuje „Kannst du das buchstabieren?”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Kannst du das buchstabieren?”."
       ],
       "options": [
         "Kannst du das buchstabieren?",
@@ -1069,13 +1070,13 @@ export const a11M01L07: Session = {
     {
       "id": "A1.1-M01-L07:q07",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Kako se to piše?",
+      "prompt": "Vežba iz teme „Abeceda i spelovanje”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Wie schreibt man das?"
       ],
       "explain": [
-        "Tačno: Wie schreibt man das?",
-        "Richtige Antwort: Wie schreibt man das?"
+        "Pravilno je „Wie schreibt man das?”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Wie schreibt man das?”."
       ],
       "tokens": [
         "das?",
@@ -1087,13 +1088,13 @@ export const a11M01L07: Session = {
     {
       "id": "A1.1-M01-L07:q08",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Možeš li to da speluješ?",
+      "prompt": "Vežba iz teme „Abeceda i spelovanje”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Kannst du das buchstabieren?"
       ],
       "explain": [
-        "Tačno: Kannst du das buchstabieren?",
-        "Richtige Antwort: Kannst du das buchstabieren?"
+        "Pravilno je „Kannst du das buchstabieren?”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Kannst du das buchstabieren?”."
       ],
       "tokens": [
         "buchstabieren?",
@@ -1105,13 +1106,13 @@ export const a11M01L07: Session = {
     {
       "id": "A1.1-M01-L07:q09",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Moje ime je Mia.”.",
+      "prompt": "Na formularu Mia kaže svoje ime. Koju rečenicu koristi?",
       "accept": [
         "Mein Name ist Mia."
       ],
       "explain": [
-        "Tačno: Mein Name ist Mia.",
-        "Richtige Antwort: Mein Name ist Mia."
+        "Mein Name ist koristi glagol ist, ne bin.",
+        "Die richtige Antwort lautet: Mein Name ist Mia."
       ],
       "options": [
         "Mein Name ist Mia.",
@@ -1122,13 +1123,13 @@ export const a11M01L07: Session = {
     {
       "id": "A1.1-M01-L07:q10",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Hvala!”.",
+      "prompt": "Nakon pomoći želiš da se zahvališ. Šta kažeš?",
       "accept": [
         "Danke!"
       ],
       "explain": [
-        "Tačno: Danke!",
-        "Richtige Antwort: Danke!"
+        "Danke je prikladan odgovor nakon pomoći.",
+        "Die richtige Antwort lautet: Danke!"
       ],
       "options": [
         "Danke!",
@@ -1148,55 +1149,55 @@ export const a11M01L08: Session = {
   "type": "lesson",
   "level": "A1.1",
   "intro": [
-    "Vorname je ime, Nachname prezime, Adresse adresa. Za mesto stanovanja kažemo Ich wohne in ... .",
-    "Persönliche Angaben: Vorname je ime, Nachname prezime, Adresse adresa. Za mesto stanovanja kažemo Ich wohne in ... ."
+    "Na formularu Vorname znači ime, Nachname prezime, a Adresse adresa. Mesto stanovanja izražavamo sa Ich wohne in ... . Ne upisuj stvarne privatne podatke u vežbu.",
+    "Übe diese Ausdrücke in einer passenden Alltagssituation."
   ],
   "example": "Ich wohne in München.",
   "items": [
     {
       "id": "A1.1-M01-L08:q01",
       "kind": "fill",
-      "prompt": "Šta znači „Ich wohne in München.”?",
+      "prompt": "Na formularu traže Vorname. Šta unosiš?",
       "accept": [
-        "Živim u Minhenu."
+        "ime"
       ],
       "explain": [
-        "Tačno: Živim u Minhenu.",
-        "Richtige Antwort: Živim u Minhenu."
+        "Vorname je lično ime, Nachname je prezime.",
+        "Richtig: ime"
       ],
       "options": [
-        "Živim u Minhenu.",
-        "Moje ime je Sara.",
-        "Moje prezime je Novak."
+        "ime",
+        "prezime",
+        "adresu"
       ]
     },
     {
       "id": "A1.1-M01-L08:q02",
       "kind": "fill",
-      "prompt": "Šta znači „Mein Vorname ist Sara.”?",
+      "prompt": "Želiš da kažeš da živiš u Minhenu.",
       "accept": [
-        "Moje ime je Sara."
+        "Ich wohne in München."
       ],
       "explain": [
-        "Tačno: Moje ime je Sara.",
-        "Richtige Antwort: Moje ime je Sara."
+        "Wohnen in opisuje mesto stanovanja, kommen aus poreklo.",
+        "Richtig: Ich wohne in München."
       ],
       "options": [
-        "Moje ime je Sara.",
-        "Moje prezime je Novak.",
-        "Kako se zoveš?"
+        "Ich wohne in München.",
+        "Ich wohne aus München.",
+        "Ich komme in München."
       ]
     },
     {
       "id": "A1.1-M01-L08:q03",
       "kind": "fill",
-      "prompt": "Šta znači „Mein Nachname ist Novak.”?",
+      "prompt": "Na obrascu vidiš „Mein Nachname ist Novak.” Koji podatak osoba navodi?",
       "accept": [
         "Moje prezime je Novak."
       ],
       "explain": [
-        "Tačno: Moje prezime je Novak.",
-        "Richtige Antwort: Moje prezime je Novak."
+        "Nachname je prezime, a Vorname ime.",
+        "Die richtige Antwort lautet: Moje prezime je Novak."
       ],
       "options": [
         "Moje prezime je Novak.",
@@ -1207,13 +1208,13 @@ export const a11M01L08: Session = {
     {
       "id": "A1.1-M01-L08:q04",
       "kind": "fill",
-      "prompt": "Šta znači „Wie heißt du?”?",
+      "prompt": "Upoznaješ vršnjaka i čuješ „Wie heißt du?”. Šta te pita?",
       "accept": [
         "Kako se zoveš?"
       ],
       "explain": [
-        "Tačno: Kako se zoveš?",
-        "Richtige Antwort: Kako se zoveš?"
+        "Wie heißt du? je neformalno pitanje za ime.",
+        "Die richtige Antwort lautet: Kako se zoveš?"
       ],
       "options": [
         "Kako se zoveš?",
@@ -1224,13 +1225,13 @@ export const a11M01L08: Session = {
     {
       "id": "A1.1-M01-L08:q05",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Lični podaci”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich wohne in München."
       ],
       "explain": [
-        "Tačno: Ich wohne in München.",
-        "Richtige Antwort: Ich wohne in München."
+        "Na snimku se čuje „Ich wohne in München.”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Ich wohne in München.”."
       ],
       "options": [
         "Ich wohne in München.",
@@ -1242,13 +1243,13 @@ export const a11M01L08: Session = {
     {
       "id": "A1.1-M01-L08:q06",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Lični podaci”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Mein Vorname ist Sara."
       ],
       "explain": [
-        "Tačno: Mein Vorname ist Sara.",
-        "Richtige Antwort: Mein Vorname ist Sara."
+        "Na snimku se čuje „Mein Vorname ist Sara.”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Mein Vorname ist Sara.”."
       ],
       "options": [
         "Mein Vorname ist Sara.",
@@ -1260,13 +1261,13 @@ export const a11M01L08: Session = {
     {
       "id": "A1.1-M01-L08:q07",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Živim u Minhenu.",
+      "prompt": "Vežba iz teme „Lični podaci”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich wohne in München."
       ],
       "explain": [
-        "Tačno: Ich wohne in München.",
-        "Richtige Antwort: Ich wohne in München."
+        "Pravilno je „Ich wohne in München.”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Ich wohne in München.”."
       ],
       "tokens": [
         "München.",
@@ -1278,13 +1279,13 @@ export const a11M01L08: Session = {
     {
       "id": "A1.1-M01-L08:q08",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Moje ime je Sara.",
+      "prompt": "Vežba iz teme „Lični podaci”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Mein Vorname ist Sara."
       ],
       "explain": [
-        "Tačno: Mein Vorname ist Sara.",
-        "Richtige Antwort: Mein Vorname ist Sara."
+        "Pravilno je „Mein Vorname ist Sara.”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Mein Vorname ist Sara.”."
       ],
       "tokens": [
         "Sara.",
@@ -1296,13 +1297,13 @@ export const a11M01L08: Session = {
     {
       "id": "A1.1-M01-L08:q09",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Moje prezime je Novak.”.",
+      "prompt": "U obrascu treba da kažeš da ti je prezime Novak. Koju rečenicu biraš?",
       "accept": [
         "Mein Nachname ist Novak."
       ],
       "explain": [
-        "Tačno: Mein Nachname ist Novak.",
-        "Richtige Antwort: Mein Nachname ist Novak."
+        "Nachname je prezime; koristi se Mein Nachname ist ... .",
+        "Die richtige Antwort lautet: Mein Nachname ist Novak."
       ],
       "options": [
         "Mein Nachname ist Novak.",
@@ -1313,13 +1314,13 @@ export const a11M01L08: Session = {
     {
       "id": "A1.1-M01-L08:q10",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Kako se zoveš?”.",
+      "prompt": "Na kursu želiš da pitaš drugu osobu za ime. Koje je pitanje?",
       "accept": [
         "Wie heißt du?"
       ],
       "explain": [
-        "Tačno: Wie heißt du?",
-        "Richtige Antwort: Wie heißt du?"
+        "Uz du u pitanju ide heißt.",
+        "Die richtige Antwort lautet: Wie heißt du?"
       ],
       "options": [
         "Wie heißt du?",
@@ -1339,55 +1340,55 @@ export const a11M01L09: Session = {
   "type": "lesson",
   "level": "A1.1",
   "intro": [
-    "Na kursu možemo reći Ich bin neu hier i Ich lerne Deutsch. Posle predstavljanja prirodno je Freut mich!",
-    "Kennenlernen im Kurs: Na kursu možemo reći Ich bin neu hier i Ich lerne Deutsch. Posle predstavljanja prirodno je Freut mich!"
+    "Kada dođeš prvi put na kurs, možeš reći Ich bin neu hier. Za učenje jezika koristi Ich lerne Deutsch. Pri upoznavanju odgovor Freut mich znači Drago mi je.",
+    "Übe diese Ausdrücke in einer passenden Alltagssituation."
   ],
   "example": "Hallo, ich bin neu hier.",
   "items": [
     {
       "id": "A1.1-M01-L09:q01",
       "kind": "fill",
-      "prompt": "Šta znači „Hallo, ich bin neu hier.”?",
+      "prompt": "Ulaziš prvi put na kurs. Šta kažeš?",
       "accept": [
-        "Zdravo, nov/a sam ovde."
+        "Hallo, ich bin neu hier."
       ],
       "explain": [
-        "Tačno: Zdravo, nov/a sam ovde.",
-        "Richtige Antwort: Zdravo, nov/a sam ovde."
+        "Uz ich ide bin, a neu hier znači nov/a sam ovde.",
+        "Richtig: Hallo, ich bin neu hier."
       ],
       "options": [
-        "Zdravo, nov/a sam ovde.",
-        "Učim nemački.",
-        "Zovem se Lina."
+        "Hallo, ich bin neu hier.",
+        "Hallo, ich habe neu hier.",
+        "Hallo, ich bist neu hier."
       ]
     },
     {
       "id": "A1.1-M01-L09:q02",
       "kind": "fill",
-      "prompt": "Šta znači „Ich lerne Deutsch.”?",
+      "prompt": "Kažeš da učiš nemački.",
       "accept": [
-        "Učim nemački."
+        "Ich lerne Deutsch."
       ],
       "explain": [
-        "Tačno: Učim nemački.",
-        "Richtige Antwort: Učim nemački."
+        "Uz ich glagol lernen dobija oblik lerne.",
+        "Richtig: Ich lerne Deutsch."
       ],
       "options": [
-        "Učim nemački.",
-        "Zovem se Lina.",
-        "Drago mi je!"
+        "Ich lerne Deutsch.",
+        "Ich lernen Deutsch.",
+        "Ich lernt Deutsch."
       ]
     },
     {
       "id": "A1.1-M01-L09:q03",
       "kind": "fill",
-      "prompt": "Šta znači „Ich heiße Lina.”?",
+      "prompt": "Lina se predstavlja na kursu. Šta znači „Ich heiße Lina.”?",
       "accept": [
         "Zovem se Lina."
       ],
       "explain": [
-        "Tačno: Zovem se Lina.",
-        "Richtige Antwort: Zovem se Lina."
+        "Ich heiße je pravilan oblik za „zovem se”.",
+        "Die richtige Antwort lautet: Zovem se Lina."
       ],
       "options": [
         "Zovem se Lina.",
@@ -1398,13 +1399,13 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q04",
       "kind": "fill",
-      "prompt": "Šta znači „Freut mich!”?",
+      "prompt": "Pri upoznavanju čuješ „Freut mich!”. Šta znači?",
       "accept": [
         "Drago mi je!"
       ],
       "explain": [
-        "Tačno: Drago mi je!",
-        "Richtige Antwort: Drago mi je!"
+        "Freut mich znači „drago mi je” u upoznavanju.",
+        "Die richtige Antwort lautet: Drago mi je!"
       ],
       "options": [
         "Drago mi je!",
@@ -1415,13 +1416,13 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q05",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Upoznavanje na kursu”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Hallo, ich bin neu hier."
       ],
       "explain": [
-        "Tačno: Hallo, ich bin neu hier.",
-        "Richtige Antwort: Hallo, ich bin neu hier."
+        "Na snimku se čuje „Hallo, ich bin neu hier.”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Hallo, ich bin neu hier.”."
       ],
       "options": [
         "Hallo, ich bin neu hier.",
@@ -1433,13 +1434,13 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q06",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Upoznavanje na kursu”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich lerne Deutsch."
       ],
       "explain": [
-        "Tačno: Ich lerne Deutsch.",
-        "Richtige Antwort: Ich lerne Deutsch."
+        "Na snimku se čuje „Ich lerne Deutsch.”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Ich lerne Deutsch.”."
       ],
       "options": [
         "Ich lerne Deutsch.",
@@ -1451,13 +1452,13 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q07",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Zdravo, nov/a sam ovde.",
+      "prompt": "Vežba iz teme „Upoznavanje na kursu”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Hallo, ich bin neu hier."
       ],
       "explain": [
-        "Tačno: Hallo, ich bin neu hier.",
-        "Richtige Antwort: Hallo, ich bin neu hier."
+        "Pravilno je „Hallo, ich bin neu hier.”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Hallo, ich bin neu hier.”."
       ],
       "tokens": [
         "hier.",
@@ -1470,13 +1471,13 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q08",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Učim nemački.",
+      "prompt": "Vežba iz teme „Upoznavanje na kursu”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich lerne Deutsch."
       ],
       "explain": [
-        "Tačno: Ich lerne Deutsch.",
-        "Richtige Antwort: Ich lerne Deutsch."
+        "Pravilno je „Ich lerne Deutsch.”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Ich lerne Deutsch.”."
       ],
       "tokens": [
         "Deutsch.",
@@ -1487,13 +1488,13 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q09",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Zovem se Lina.”.",
+      "prompt": "Nova polaznica se predstavlja kao Lina. Šta kaže?",
       "accept": [
         "Ich heiße Lina."
       ],
       "explain": [
-        "Tačno: Ich heiße Lina.",
-        "Richtige Antwort: Ich heiße Lina."
+        "Uz ich koristimo heiße.",
+        "Die richtige Antwort lautet: Ich heiße Lina."
       ],
       "options": [
         "Ich heiße Lina.",
@@ -1504,13 +1505,13 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q10",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Drago mi je!”.",
+      "prompt": "Posle predstavljanja želiš da kažeš „Drago mi je!”. Šta odgovara?",
       "accept": [
         "Freut mich!"
       ],
       "explain": [
-        "Tačno: Freut mich!",
-        "Richtige Antwort: Freut mich!"
+        "Freut mich je kratak izraz koji se koristi pri upoznavanju.",
+        "Die richtige Antwort lautet: Freut mich!"
       ],
       "options": [
         "Freut mich!",
@@ -1530,55 +1531,55 @@ export const a11M01L10: Session = {
   "type": "lesson",
   "level": "A1.1",
   "intro": [
-    "Kratak razgovor spaja pozdrav, ime, poreklo i rastanak. Und du? omogućava da uzvratiš pitanje.",
-    "Ein kurzes Kennenlerngespräch: Kratak razgovor spaja pozdrav, ime, poreklo i rastanak. Und du? omogućava da uzvratiš pitanje."
+    "Kratak razgovor počinje pozdravom i pitanjem za ime, nastavlja se poreklom ili jezikom, a završava rastankom. Und du? omogućava da uzvratiš pitanje bez ponavljanja cele rečenice.",
+    "Übe diese Ausdrücke in einer passenden Alltagssituation."
   ],
   "example": "Hallo! Wie heißt du?",
   "items": [
     {
       "id": "A1.1-M01-L10:q01",
       "kind": "fill",
-      "prompt": "Šta znači „Hallo! Wie heißt du?”?",
+      "prompt": "Novi poznanik pita: Wie heißt du? Kako odgovaraš?",
       "accept": [
-        "Zdravo! Kako se zoveš?"
+        "Ich heiße Tom. Und du?"
       ],
       "explain": [
-        "Tačno: Zdravo! Kako se zoveš?",
-        "Richtige Antwort: Zdravo! Kako se zoveš?"
+        "Ich heiße ... je pravilno predstavljanje, a Und du? uzvraća pitanje.",
+        "Richtig: Ich heiße Tom. Und du?"
       ],
       "options": [
-        "Zdravo! Kako se zoveš?",
-        "Zovem se Tom. A ti?",
-        "Odakle dolaziš?"
+        "Ich heiße Tom. Und du?",
+        "Du heiße Tom.",
+        "Ich heißen Tom."
       ]
     },
     {
       "id": "A1.1-M01-L10:q02",
       "kind": "fill",
-      "prompt": "Šta znači „Ich heiße Tom. Und du?”?",
+      "prompt": "Posle kursa želiš da kažeš Vidimo se sutra.",
       "accept": [
-        "Zovem se Tom. A ti?"
+        "Bis morgen!"
       ],
       "explain": [
-        "Tačno: Zovem se Tom. A ti?",
-        "Richtige Antwort: Zovem se Tom. A ti?"
+        "Bis morgen je rastanak, a Guten Morgen je jutarnji pozdrav.",
+        "Richtig: Bis morgen!"
       ],
       "options": [
-        "Zovem se Tom. A ti?",
-        "Odakle dolaziš?",
-        "Vidimo se sutra!"
+        "Bis morgen!",
+        "Guten Morgen!",
+        "Gute Nacht!"
       ]
     },
     {
       "id": "A1.1-M01-L10:q03",
       "kind": "fill",
-      "prompt": "Šta znači „Woher kommst du?”?",
+      "prompt": "Posle predstavljanja sagovornik pita „Woher kommst du?”. Šta pita?",
       "accept": [
         "Odakle dolaziš?"
       ],
       "explain": [
-        "Tačno: Odakle dolaziš?",
-        "Richtige Antwort: Odakle dolaziš?"
+        "Woher znači odakle, a kommst du znači dolaziš.",
+        "Die richtige Antwort lautet: Odakle dolaziš?"
       ],
       "options": [
         "Odakle dolaziš?",
@@ -1589,13 +1590,13 @@ export const a11M01L10: Session = {
     {
       "id": "A1.1-M01-L10:q04",
       "kind": "fill",
-      "prompt": "Šta znači „Bis morgen!”?",
+      "prompt": "Na rastanku čuješ „Bis morgen!”. Šta to znači?",
       "accept": [
         "Vidimo se sutra!"
       ],
       "explain": [
-        "Tačno: Vidimo se sutra!",
-        "Richtige Antwort: Vidimo se sutra!"
+        "Bis morgen znači „vidimo se sutra”, za rastanak.",
+        "Die richtige Antwort lautet: Vidimo se sutra!"
       ],
       "options": [
         "Vidimo se sutra!",
@@ -1606,13 +1607,13 @@ export const a11M01L10: Session = {
     {
       "id": "A1.1-M01-L10:q05",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Kratak razgovor pri upoznavanju”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Hallo! Wie heißt du?"
       ],
       "explain": [
-        "Tačno: Hallo! Wie heißt du?",
-        "Richtige Antwort: Hallo! Wie heißt du?"
+        "Na snimku se čuje „Hallo! Wie heißt du?”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Hallo! Wie heißt du?”."
       ],
       "options": [
         "Hallo! Wie heißt du?",
@@ -1624,13 +1625,13 @@ export const a11M01L10: Session = {
     {
       "id": "A1.1-M01-L10:q06",
       "kind": "listen",
-      "prompt": "Poslušaj i izaberi izraz koji čuješ.",
+      "prompt": "Zamisli razgovor na temu „Kratak razgovor pri upoznavanju”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich heiße Tom. Und du?"
       ],
       "explain": [
-        "Tačno: Ich heiße Tom. Und du?",
-        "Richtige Antwort: Ich heiße Tom. Und du?"
+        "Na snimku se čuje „Ich heiße Tom. Und du?”. Obrati pažnju na izgovor i razlikuj slične izraze.",
+        "Du hörst: „Ich heiße Tom. Und du?”."
       ],
       "options": [
         "Ich heiße Tom. Und du?",
@@ -1642,13 +1643,13 @@ export const a11M01L10: Session = {
     {
       "id": "A1.1-M01-L10:q07",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Zdravo! Kako se zoveš?",
+      "prompt": "Vežba iz teme „Kratak razgovor pri upoznavanju”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Hallo! Wie heißt du?"
       ],
       "explain": [
-        "Tačno: Hallo! Wie heißt du?",
-        "Richtige Antwort: Hallo! Wie heißt du?"
+        "Pravilno je „Hallo! Wie heißt du?”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Hallo! Wie heißt du?”."
       ],
       "tokens": [
         "du?",
@@ -1660,13 +1661,13 @@ export const a11M01L10: Session = {
     {
       "id": "A1.1-M01-L10:q08",
       "kind": "order",
-      "prompt": "Složi nemački izraz za: Zovem se Tom. A ti?",
+      "prompt": "Vežba iz teme „Kratak razgovor pri upoznavanju”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich heiße Tom. Und du?"
       ],
       "explain": [
-        "Tačno: Ich heiße Tom. Und du?",
-        "Richtige Antwort: Ich heiße Tom. Und du?"
+        "Pravilno je „Ich heiße Tom. Und du?”. Proveri redosled reči i položaj glagola ili upitne reči.",
+        "Die richtige Reihenfolge ist: „Ich heiße Tom. Und du?”."
       ],
       "tokens": [
         "du?",
@@ -1679,13 +1680,13 @@ export const a11M01L10: Session = {
     {
       "id": "A1.1-M01-L10:q09",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Odakle dolaziš?”.",
+      "prompt": "Želiš da pitaš odakle neko dolazi. Koje pitanje biraš?",
       "accept": [
         "Woher kommst du?"
       ],
       "explain": [
-        "Tačno: Woher kommst du?",
-        "Richtige Antwort: Woher kommst du?"
+        "Woher kommst du? pita za poreklo, ne za stanovanje.",
+        "Die richtige Antwort lautet: Woher kommst du?"
       ],
       "options": [
         "Woher kommst du?",
@@ -1696,13 +1697,13 @@ export const a11M01L10: Session = {
     {
       "id": "A1.1-M01-L10:q10",
       "kind": "fill",
-      "prompt": "Izaberi ispravan nemački izraz za „Vidimo se sutra!”.",
+      "prompt": "Posle kursa dogovorili ste se za sutra. Kako se opraštaš?",
       "accept": [
         "Bis morgen!"
       ],
       "explain": [
-        "Tačno: Bis morgen!",
-        "Richtige Antwort: Bis morgen!"
+        "Bis morgen je rastanak, za razliku od Guten Morgen (jutarnji pozdrav).",
+        "Die richtige Antwort lautet: Bis morgen!"
       ],
       "options": [
         "Bis morgen!",
