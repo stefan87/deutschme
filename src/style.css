@@ -12047,3 +12047,37 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   color: #eef7ff !important;
   box-shadow: 0 5px 9px rgba(0,0,0,.27) !important;
 }
+/* Strelice drugih kategorija identicne postojecoj Vocabulary strelici */
+.dm-listening .dm-listening-topic .dm-listening-topic-arrow,
+.dm-speak .dm-speak-topic .dm-speak-topic-arrow,
+.dm-grammar .dm-grammar-topic > .dm-grammar-topic-arrow,
+.dm-germany .dm-germany-topic .dm-germany-topic-arrow {
+  position: absolute !important;
+  top: 9px !important;
+  right: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(127, 231, 255, .75) !important;
+  border-radius: 10px !important;
+  color: #ffd76a !important;
+  background: linear-gradient(145deg, #1f8ff0 0%, #0a56ad 55%, #082e70 100%) !important;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.35), inset 0 -2px 5px rgba(0,20,70,.25), 0 0 8px rgba(0,194,255,.5), 0 3px 9px rgba(0,0,0,.25) !important;
+  pointer-events: none;
+}
+.dm-listening .dm-listening-topic .dm-listening-topic-arrow svg,
+.dm-speak .dm-speak-topic .dm-speak-topic-arrow svg,
+.dm-grammar .dm-grammar-topic > .dm-grammar-topic-arrow svg,
+.dm-germany .dm-germany-topic .dm-germany-topic-arrow svg {
+  width: 16px !important;
+  height: 16px !important;
+  stroke: #ffd76a !important;
+  color: #ffd76a !important;
+  stroke-width: 2.5 !important;
+  filter: drop-shadow(0 0 3px rgba(255,255,255,.35)) !important;
+}
