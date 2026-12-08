@@ -1,3 +1,4 @@
+import { a11NewSessions } from "./features/a11-all-modules";
 import { useEffect, useRef, useState } from "react";
 import LearningAdventureMap, { type WorldId, type MapLesson } from "./features/LearningAdventureMap";
 import LearningMapLevels from "./features/LearningMapLevels";
@@ -190,7 +191,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const t = (a: string, b: string) => choose(lang, a, b);
   const current = allSessions.find((x) => x.id === s.cursor?.id);
   const next = nextSession(s);
-  const finished = lessons.filter((x) => s.results[x.id]).length;
+  const finished = a11NewSessions.filter((x) => s.results[x.id]).length;
   const pct = progress(s, "A1.1");
   const daily = s.days[localDay()] || 0;
   const run = streak(s);
@@ -336,7 +337,7 @@ useEffect(() => {
     setActive(true);
     setSidebar(false);
   }
-  const forestSessions = [...curriculum.flatMap(unit => [...unit.lessons, unit.test]), exam];
+  const forestSessions = a11NewSessions;
   const sessionsByWorld: Partial<Record<WorldId, readonly Session[]>> = {
     "A1.1": forestSessions,
     "A1.2": a12Sessions,
@@ -510,7 +511,7 @@ useEffect(() => {
     [Flame, `${run}`, t("Dani u nizu", "Tage in Folge"), "orange"],
     [
       BookOpen,
-      `${finished} / 50`,
+      `${finished} / ${a11NewSessions.length}`,
       t("Završene lekcije", "Lektionen abgeschlossen"),
       "blue",
     ],
@@ -901,11 +902,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
   }}
   activeModulePercent={progress(s, "A1.1")}
   sublessons={[
-    ...curriculum.flatMap((unit) => [
-      ...unit.lessons,
-      unit.test,
-    ]),
-    exam,
+    ...a11NewSessions,
   ].map((item) => ({
     id: item.id,
     image: a11IconForSession(item.id),
