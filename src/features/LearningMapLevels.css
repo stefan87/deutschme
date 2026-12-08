@@ -223,3 +223,32 @@
 .lm-page .lm-a11-units .lm-unit-card > button > span:first-child{
  min-width:32px!important;height:32px!important;font-size:25px!important;
 }
+
+/* A1.1 connected lesson tree: uniform 2px neon strokes */
+.lm-page .lm-two-modules .lm-module.lm-active:first-child{position:relative}
+.lm-page .lm-two-modules .lm-module.lm-active:first-child::after{
+ content:""!important;display:block!important;position:absolute;left:50%;bottom:-20px;
+ transform:translateX(-50%);width:2px;height:20px;background:#48eaff;
+ box-shadow:0 0 6px #00eaff;pointer-events:none;z-index:2;
+}
+.lm-page .lm-a11-units{
+ margin-top:20px;padding:12px 12px 4px 24px;overflow:visible;
+}
+/* Main vertical branch is INSIDE the frame; its dots align exactly on its center */
+.lm-page .lm-a11-units::after{
+ content:""!important;display:block!important;position:absolute;left:11px;top:46px;bottom:46px;
+ width:2px;background:#48eaff;box-shadow:0 0 6px #00eaff;pointer-events:none;
+}
+/* A single top connector meets the frame; no thick overlapping border segment */
+.lm-page .lm-a11-units::before{content:none!important;display:none!important}
+.lm-page .lm-a11-units .lm-unit-card{position:relative;overflow:visible}
+.lm-page .lm-a11-units .lm-unit-card::before{
+ content:""!important;display:block!important;position:absolute;left:-13px;top:50%;
+ width:13px;height:2px;transform:translateY(-50%);background:#48eaff;
+ box-shadow:0 0 6px #00eaff;pointer-events:none;
+}
+.lm-page .lm-a11-units .lm-unit-card::after{
+ content:""!important;display:block!important;position:absolute;left:-17px;top:calc(50% - 4px);
+ width:8px;height:8px;border-radius:50%;background:#b8ffff;
+ box-shadow:0 0 7px 2px #00eaff;pointer-events:none;
+}
