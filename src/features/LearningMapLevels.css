@@ -283,3 +283,12 @@
  width:36px;height:36px;flex:0 0 36px;font-size:25px!important;
 }
 .lm-page .lm-a11-units.lm-detail-open .lm-unit-expanded .lm-sublesson-list > button > span:nth-child(2){gap:2px}
+
+/* Expanded unit: exactly one node at its heading, next node at next unit heading. */
+.lm-page .lm-a11-units.lm-detail-open{padding-left:24px}
+.lm-page .lm-a11-units.lm-detail-open::after{content:""!important;display:block!important}
+.lm-page .lm-a11-units.lm-detail-open .lm-unit-card::before,
+.lm-page .lm-a11-units.lm-detail-open .lm-unit-card::after{content:""!important;display:block!important}
+.lm-page .lm-a11-units .lm-unit-card.lm-unit-expanded::before{top:29px!important}
+.lm-page .lm-a11-units .lm-unit-card.lm-unit-expanded::after{top:25px!important}
+/* Main line is continuous, no additional nodes along expanded sublessons. */
