@@ -10662,7 +10662,7 @@ body {
     linear-gradient(180deg, #0a2444 0%, #06152e 48%, #041126 100%) !important;
   background-size: 96px 84px, auto !important;
   background-repeat: repeat, no-repeat !important;
-
+}
 /* DEUTSCHLY - GREEN BACKGROUND VISIBLE THROUGH PAGE LAYERS */
 .shell:not(.dm-session-fullscreen),
 .shell:not(.dm-session-fullscreen) > .main-shell,
