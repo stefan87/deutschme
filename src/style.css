@@ -12146,3 +12146,20 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   box-shadow:0 15px 27px rgba(0,0,0,.48),inset 0 2px 2px rgba(255,255,255,.13) !important;
   color:#eaf8ff !important;
 }
+/* DeutschMe - jedinstven font kao naslov "Obogati svoj vokabular" */
+:root {
+  --dm-font: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--dm-font) !important;
+}
+html, body, button, input, select, textarea, summary, label, dialog,
+h1, h2, h3, h4, h5, h6, p, small, strong, b, a, li {
+  font-family: var(--dm-font) !important;
+}
+/* Naslovi koriste isti puniji rez kao Vocabulary hero naslov. */
+h1, h2, h3, .page-head h1, .dm-vocab-hero-copy h2 {
+  font-weight: 900 !important;
+}
+/* Ikonice i emoji zadrzavaju sopstvene fontove. */
+.visual, .dm-vocab-illustration {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
