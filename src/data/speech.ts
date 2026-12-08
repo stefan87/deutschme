@@ -1,5 +1,6 @@
-export const speechTexts:Record<string,string>={"l0": 
 import { a11SpeechAdditions } from "./a11-speech-additions";
+export const speechTexts:Record<string,string>={"l0": 
+
   "Ich sage A.", "w0-0": "der Name", "w0-1": "das Auto", "l1": "Der Tee ist warm.", "w1-0": "der Tee", "w1-1": "die Tasse", "l2": "Der Apfel ist rot.", "w2-0": "der Apfel", "w2-1": "die Birne", "l3": "Das Ei ist frisch.", "w3-0": "das Ei", "w3-1": "der Reis", "l4": "Hier ist die Straße.", 
   "w4-0": "die Straße", "w4-1": "der Buchstabe", "l5": "Es ist noch früh.", "w5-0": "die Sonne", "w5-1": "die Uhr", "l6": "Das ist meine Freundin.", "w6-0": "die Freundin", "w6-1": "der Ausweis", "l7":
 "Danke, und dir?", "w7-0": "das Herz", "w7-1": "das Geschenk", "l8": "Herzlich willkommen!", "w8-0": "der Koffer", "w8-1": "die Tür", "l9": "Ich gehe jetzt nach Hause.", "w9-0": "das Haus", "w9-1": "der Schlüssel", "l10": "Hier sind drei Stühle.", "w10-0": 
