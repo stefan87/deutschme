@@ -108,7 +108,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         })}
       </div>
       {level === "A1" && (
-          <div className="lm-sublesson-screen lm-a11-units">
+          <div className={`lm-sublesson-screen lm-a11-units ${expandedUnit >= 0 ? "lm-detail-open" : ""}`}>
             
             
             {Array.from({length:10},(_,unitIndex)=>{
