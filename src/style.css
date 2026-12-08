@@ -3169,7 +3169,8 @@ background: transparent;}
   transform: translateY(-13px);
 }
 .exercise.dm-neon-learning .dm-rabbit-question-bubble::before {
-  bottom: 14px;
+  top: 28px;
+  bottom: auto;
   left: -10px;
   width: 15px;
   height: 15px;
