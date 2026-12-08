@@ -12160,3 +12160,22 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
     line-height: 1.2 !important;
   }
 }
+DEUTSCHME - SAMO DVA TEKSTA NA 13 PX
+
+U src/style.css, na SAM KRAJ dodaj:
+
+/* Vocabulary: tekst Tvoj napredak */
+.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-progress-premium .dm-vocab-premium-stats-top {
+  font-size: 13px !important;
+}
+
+/* German in Germany: Zavrsio si 0 od 14 situacija */
+.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-progress-card .dm-vocab-premium-stats p {
+  font-size: 13px !important;
+}
+
+1. Otvori trenutni src/style.css u GitHub-u.
+2. Dodaj OVA dva pravila na kraj, bez zamene celog fajla.
+3. Commit changes, osvezi i proveri Vocabulary i German in Germany.
+
+NE MENJA SE: procenat 0%, progress bar, druge brojke, velicina boxova, boje, ikonice, hexagon, navigacija.
