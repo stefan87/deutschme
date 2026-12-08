@@ -125,6 +125,15 @@ const tokens = typeMode && isAssistedTranslation
       )
     : t("Pročitaj pitanje još jednom. Obrati pažnju na glagol i ključne reči.", "Lies die Frage noch einmal. Achte auf das Verb und die Schlüsselwörter.");
 
+  function speakRabbitInstruction() {
+    if (typeof window === "undefined" || !window.speechSynthesis || !prompt.trim()) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(prompt);
+    utterance.lang = de ? "de-DE" : "sr-RS";
+    utterance.rate = 0.92;
+    window.speechSynthesis.speak(utterance);
+  }
+
   function playSuccessTone() {
     try {
       const AudioContextClass = window.AudioContext;
@@ -175,7 +184,7 @@ const tokens = typeMode && isAssistedTranslation
         <p>Formuliere diesen Satz auf Deutsch. Die Vorlage ist auf Serbisch.</p>
       )}
 {prompt && !(q.kind === "listen" && prompt.trim() === "Was hörst du?") && (
-(checkMode || (premium && (["translate", "order", "image", "correct", "conversation", "dialog", "grammar", "fill"].includes(q.kind) || /_{3,}/.test(prompt)))) ? (    <div className="dm-rabbit-question">
+(q.kind === "listen" || checkMode || (premium && (["translate", "order", "image", "correct", "conversation", "dialog", "grammar", "fill"].includes(q.kind) || /_{3,}/.test(prompt)))) ? (    <div className="dm-rabbit-question">
       <img
         className="dm-rabbit-question-image"
         src={`${import.meta.env.BASE_URL}${!checkMode ? "deutschly-rabbit.png" : !cursor.graded ? "deutschly-rabbit-question.png" : cursor.graded.ok ? "deutschly-tacan-palac-zastavica.webp" : "deutschly-no-no-uskladjen.webp"}`}
@@ -184,9 +193,13 @@ const tokens = typeMode && isAssistedTranslation
       />
       <div
         className="dm-rabbit-question-bubble"
-        lang={q.kind === "translate" ? "sr" : "de"}
+        lang={de ? "de" : "sr"}
       >
-        {prompt}
+        {q.kind === "listen" ? (
+            <button type="button" onClick={speakRabbitInstruction} aria-label={t("Poslušaj instrukciju", "Anweisung anhören")} style={{ all: "unset", cursor: "pointer", display: "block", width: "100%" }}>
+              {prompt}
+            </button>
+        ) : prompt}
       </div>
     </div>
   ) : (
