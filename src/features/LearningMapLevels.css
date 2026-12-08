@@ -189,7 +189,7 @@
   color: #eef7ff;
   box-shadow: 0 5px 9px rgba(0,0,0,.27);
 }
-.lm-page .lm-level-arrow svg { stroke: #eef7ff; }
+.lm-page .lm-level-arrow svg { stroke: #ffd76a; }
 .lm-page .lm-level-lock { color: #c2cddd; }
 .lm-page .lm-level-locked small { color: #aab9ce; }
 @media(max-width:360px) {
