@@ -1057,43 +1057,33 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
   </div>
 )}
 
-                {level === "A1.1" && curriculum.map((u, i) => {
-                  const completed = u.lessons.filter(x => !!s.results[x.id]).length;
-                  const firstAvailable = u.lessons.find(x => unlocked(s, x.id) && !s.results[x.id]);
-                  const isActive = !!firstAvailable || u.lessons.some(x => x.id === current?.id);
-                  const target = firstAvailable || u.lessons[0];
-                  return (
-                    <div className="dm-map-stop" key={u.id}>
-                      <div className={`dm-map-node ${completed === u.lessons.length ? "done" : isActive ? "active" : "locked"}`} aria-hidden="true">
-                        {completed === u.lessons.length ? "✓" : isActive ? "▶" : "🔒"}
+                {level === "A1.1" && Array.from({length:10}, (_, i) => {
+                    const unitLessons = a11NewSessions.slice(i * 10, i * 10 + 10);
+                    const completed = unitLessons.filter(x => !!s.results[x.id]).length;
+                    const target = unitLessons.find(x => !s.results[x.id]) ?? unitLessons[0];
+                    const isActive = completed < unitLessons.length;
+                    const unitTitles = ["Upoznavanje i predstavljanje", "Porodica i ljudi", "Zanimanja i posao", "Brojevi, vreme i datumi", "Svakodnevni život", "Hrana i piće", "Stanovanje i prostorije", "Slobodno vreme i hobiji", "Grad i osnovna mesta", "Osnovna komunikacija i ponavljanje"];
+                    return (
+                      <div className="dm-map-stop" key={`a11-${i}`}>
+                        <div className={`dm-map-node ${completed === 10 ? "done" : "active"}`} aria-hidden="true">{completed === 10 ? "✓" : "▶"}</div>
+                        <details className="dm-map-unit dm-map-unit-active">
+                          <summary>
+                            <span className="dm-map-book" aria-hidden="true">📖</span>
+                            <span className="dm-map-unit-info">
+                              <small>A1.1 · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
+                              <strong>{unitTitles[i]}</strong>
+                              <span className="dm-map-progress"><span style={{width:`${completed * 10}%`}} /></span>
+                              <small>{completed}/10 {t("završeno", "abgeschlossen")}</small>
+                            </span>
+                            <span className="dm-map-status">{completed === 10 ? "✓" : t("U toku", "Aktiv")}</span>
+                          </summary>
+                          <div className="dm-map-unit-body">{unitLessons.map(renderObj)}</div>
+                        </details>
+                        {isActive && target && <button type="button" className="dm-map-continue" onClick={() => open(target)}>{t("Nastavi učenje", "Weiterlernen")} <ArrowRight size={18}/></button>}
                       </div>
-                      <details className={`dm-map-unit ${isActive ? "dm-map-unit-active" : ""}`}>
-                        <summary>
-                          <span className="dm-map-book" aria-hidden="true">📖</span>
-                          <span className="dm-map-unit-info">
-                            <small>{level} · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
-                            <strong>{u.title[k]}</strong>
-                            <span className="dm-map-progress"><span style={{width:`${completed * 100 / u.lessons.length}%`}} /></span>
-                            <small>{Math.floor(completed * 100 / u.lessons.length)}% {t("završeno", "abgeschlossen")}</small>
-                          </span>
-                          <span className="dm-map-status">{completed === u.lessons.length ? "✓" : isActive ? t("U toku", "Aktiv") : "🔒"}</span>
-                        </summary>
-                        <div className="dm-map-unit-body">
-                          {u.lessons.map(renderObj)}
-                          {renderObj(u.test)}
-                        </div>
-                      </details>
-                      {isActive && (
-                        <button type="button" className="dm-map-continue"
-                          onClick={() => open(target)}>
-                          {t("Nastavi učenje", "Weiterlernen")} <ArrowRight size={18}/>
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
-
-                {level === "A1.2" && Array.from({length:10}, (_, i) => {
+                    );
+                  })}
+                  {level === "A1.2" && Array.from({length:10}, (_, i) => {
                   const group = a12Sessions.slice(i*6, i*6+6);
                   const completed = group.slice(0,5).filter(x => !!s.results[x.id]).length;
                   const firstAvailable = group.find(x => unlocked(s,x.id) && !s.results[x.id]);
@@ -1142,10 +1132,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                       </details>
                     </div>
                   ))}
-                {level === "A1.1" && <div className="dm-map-stop">
-                  <div className="dm-map-node locked" aria-hidden="true">🏅</div>
-                  <div className="dm-map-unit dm-map-unit-body">{renderObj(exam)}</div>
-                </div>}
+                
                 {level === "A1.2" && <div className="dm-map-stop">
                   <div className="dm-map-node locked" aria-hidden="true">🏅</div>
                   <div className="dm-map-unit dm-map-unit-body">{renderObj(a12Sessions[a12Sessions.length - 1])}</div>
