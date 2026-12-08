@@ -1,3 +1,4 @@
+import { a11NewSessions } from "../features/a11-all-modules";
 import source from "./lessons.txt?raw";
 import type {
   Kind,
@@ -393,53 +394,24 @@ export const a12Sessions = [
   ...a12Units2to10,
 ];
 export const sessions = [
-  ...curriculum.flatMap((x) => [...x.lessons, x.test]),
-  exam,
+  ...a11NewSessions,
   ...a12Sessions,
   ...practiceScenes,
 ];
 export function unlocked(s: Study, id: string) {
-const a12Index = a12Sessions.findIndex((x) => x.id === id);
-  if (a12Index >= 0) {
-    if (s.results[id]) return true;
-
-    if (a12Index === 0) return true;
-
-    return !!s.results[a12Sessions[a12Index - 1].id];
-  }
-
-  if (practiceScenes.some((x) => x.id === id) || s.results[id]) {
-    return true;
-  }
-
-  const path = sessions.slice(0, 61);
-  const i = path.findIndex((x) => x.id === id);
-
-  return i === 0 || (i > 0 && !!s.results[path[i - 1].id]);
+  if (a11NewSessions.some(x => x.id === id)) return true;
+  if (a12Sessions.some(x => x.id === id)) return false;
+  if (practiceScenes.some(x => x.id === id)) return true;
+  return false;
 }
-export const nextSession = (s: Study) => {
-  if (s.profile?.start === "A1.2") {
-    return a12Sessions.find(
-  (x) => !s.results[x.id] && unlocked(s, x.id)
-);
-  }
-
-  return sessions
-    .slice(0, 61)
-    .find((x) => !s.results[x.id] && unlocked(s, x.id));
-};
+export const nextSession = (s: Study) =>
+  a11NewSessions.find(x => !s.results[x.id]);
 export const progress = (s: Study, l: LevelId) => {
   if (l === "A1.1") {
-    const a11Sessions = sessions.slice(0, 61);
-    const completed = a11Sessions.filter((x) => !!s.results[x.id]).length;
-    return Math.floor((completed * 100) / a11Sessions.length);
+    const done = a11NewSessions.filter(x => !!s.results[x.id]).length;
+    return Math.floor(done * 100 / a11NewSessions.length);
   }
-
-  if (l === "A1.2") {
-    const completed = a12Sessions.filter((x) => !!s.results[x.id]).length;
-    return Math.floor((completed * 100) / a12Sessions.length);
-  }
-
+  if (l === "A1.2") return 0;
   return 0;
 };
 
