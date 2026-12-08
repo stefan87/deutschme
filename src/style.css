@@ -12068,7 +12068,7 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   border: 1px solid rgba(174,209,244,.32) !important;
   border-radius: 50% !important;
   background: linear-gradient(145deg,#31577d,#102b52) !important;
-  color: #eef7ff !important;
+  color: #ffd76a !important;
   box-shadow: 0 5px 9px rgba(0,0,0,.27) !important;
   pointer-events: none;
 }
@@ -12078,8 +12078,8 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic .dm-germany-topic-arrow svg {
   width: 16px !important;
   height: 16px !important;
-  stroke: #eef7ff !important;
-  color: #eef7ff !important;
+  stroke: #ffd76a !important;
+  color: #ffd76a !important;
   stroke-width: 2.5 !important;
   filter: none !important;
 }
