@@ -256,3 +256,14 @@
 /* Natural height follows all current and future lesson cards. */
 .lm-page .lm-a11-units{height:auto!important;min-height:0!important;padding-bottom:4px!important}
 .lm-page .lm-a11-units::after{bottom:46px}
+
+/* A1.1 funnel connector only; all lesson styles stay unchanged. */
+.lm-page .lm-two-modules .lm-module.lm-active:first-child::after{
+ content:""!important;display:block!important;position:absolute;
+ left:50%;bottom:-20px;transform:translateX(-50%);
+ width:44px;height:20px;
+ background:#48eaff;
+ clip-path:polygon(47% 0,53% 0,53% 48%,100% 100%,0 100%,47% 48%);
+ filter:drop-shadow(0 0 4px #00eaff);
+ pointer-events:none;z-index:2;
+}
