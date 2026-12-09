@@ -87,7 +87,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   const a11Finished = sublessons.filter(item=>item.subtitle?.includes("Završeno")).length;
   const a11Percent = sublessons.length ? Math.round(a11Finished/sublessons.length*100) : 0;
   const selectModule = (index:number) => {
-    if(index>current) {
+    if(index>current && !(level === "A1" && index === 1)) {
       setBlocked(index);
       setNotice(`Prvo završi ${level}.${current+1} da bi otključao ${level}.${index+1}.`);
       return;
@@ -115,7 +115,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
       </button>)}</div> : <p className="lm-sublesson-empty">Postojeće podlekcije A1.1 još nisu povezane. Kada ih povežemo, automatski će se prikazati ovde sa svojim slikama levo.</p>}
     </div> : !level ? <div className="lm-levels">
       {levels.map((l,i)=>{
-        const active=i===0 || i===1;
+        const active=i===0;
         const known=completed.A1 !== undefined;
         const percent=active ? Math.round(a11Percent * 0.5) : known ? Math.round(Math.max(0,Math.min(6,completed.A1!))/6*100) : null;
         return <button type="button" className={`lm-level ${active?"lm-level-active":"lm-level-locked"}`} key={l}
@@ -134,7 +134,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
       <div className={`lm-modules ${level === "A1" ? "lm-two-modules" : ""}`}>
         {modules[level].map((m,i)=>{
           const locked=i>current;const active=i===current;const pct=i<done?100:0;
-          return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} disabled={level === "A1" && i === 1} aria-label={`${level}.${i+1} ${m.title}${locked?", zaključano":""}`}>
+          return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} disabled={false} aria-label={`${level}.${i+1} ${m.title}${locked?", zaključano":""}`}>
             <span className="lm-module-icon-wrap">
               {m.icon.endsWith(".webp") ? <img className="lm-module-icon-img" src={`${import.meta.env.BASE_URL}${m.icon}`} alt="" aria-hidden="true" /> : <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>}
             </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong>{level !== "A1" && <small>{active && activeModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,activeModulePercent)))}% završeno` : i<2 ? m.title : locked ? "Zaključano" : "Modul"}</small>}{i<2&&<span className="lm-mini-track"><i style={{width:`${pct}%`}} /></span>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
