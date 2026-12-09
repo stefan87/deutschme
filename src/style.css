@@ -10474,28 +10474,28 @@ text-shadow: 0 0 16px rgba(0, 206, 255, .24) !important;}
 /* DEUTSCHLY FULL GREEN NEON NAVIGATION */
 
   .dm-bottom-nav {
-    border: 1px solid rgba(0,255,255,.75) !important;
+    border: 1px solid #36B9FF !important;
     background-color: #06152e !important;
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2242%22%20viewBox%3D%220%200%2048%2042%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2300FFFF%22%20stroke-opacity%3D%22.68%22%20stroke-width%3D%221.25%22%3E%3Cpath%20d%3D%22M12%201%20L36%201%20L48%2021%20L36%2041%20L12%2041%20L0%2021%20Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), linear-gradient(180deg,#102c52 0%,#071b38 55%,#041126 100%) !important;
-    background-size: 48px 42px, auto !important;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2214%22%20viewBox%3D%220%200%2016%2014%22%3E%3Cpath%20d%3D%22M4%201%20L12%201%20L15%207%20L12%2013%20L4%2013%20L1%207%20Z%22%20fill%3D%22none%22%20stroke%3D%22%2336B9FF%22%20stroke-opacity%3D%22.38%22%20stroke-width%3D%22.65%22%2F%3E%3C%2Fsvg%3E"), linear-gradient(135deg,#087BDA 0%,#0A579E 48%,#082B5A 100%) !important;
+    background-size: 16px 14px, auto !important;
     background-repeat: repeat, no-repeat !important;
     background-position: left top, center !important;
-    box-shadow: 0 0 12px rgba(0,255,255,.28), inset 0 1px 0 rgba(0,255,255,.15) !important;
+    box-shadow: 0 0 12px rgba(54,185,255,.25), inset 0 1px 0 rgba(255,255,255,.14) !important;
   }
 
 .dm-bottom-nav button.selected,
 .dm-bottom-nav button[aria-current="page"] {
   background: linear-gradient(
     145deg,
-    #168c50,
-    #075c39
+    #087BDA,
+    #07529B
   ) !important;
 
   color: #ffffff !important;
 
   box-shadow:
-    0 0 10px rgba(57,255,136,.8),
-    inset 0 0 15px rgba(57,255,136,.3) !important;
+    0 0 10px rgba(54,185,255,.65),
+    inset 0 0 15px rgba(54,185,255,.22) !important;
 }
 
 /* Hover samo za mis, ne za dodir na telefonu. */
@@ -10509,11 +10509,11 @@ text-shadow: 0 0 16px rgba(0, 206, 255, .24) !important;}
 
 .dm-bottom-nav {
   box-shadow:
-    0 0 8px rgba(57,255,136,.25),
-    0 0 16px rgba(57,255,136,.10),
-    inset 0 0 12px rgba(57,255,136,.10) !important;
+    0 0 8px rgba(54,185,255,.25),
+    0 0 16px rgba(54,185,255,.10),
+    inset 0 0 12px rgba(54,185,255,.10) !important;
 
-  border: 1px solid rgba(57,255,136,.65) !important;
+  border: 1px solid rgba(54,185,255,.65) !important;
 }
 /* KORAK 64 - DEUTSCHLY TOPOGRAPHIC NAV */
 .mobile-bottom-nav,
