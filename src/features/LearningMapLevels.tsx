@@ -115,7 +115,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
       </button>)}</div> : <p className="lm-sublesson-empty">Postojeće podlekcije A1.1 još nisu povezane. Kada ih povežemo, automatski će se prikazati ovde sa svojim slikama levo.</p>}
     </div> : !level ? <div className="lm-levels">
       {levels.map((l,i)=>{
-        const active=i===0;
+        const active=i===0 || i===1;
         const known=completed.A1 !== undefined;
         const percent=active ? Math.round(a11Percent * 0.5) : known ? Math.round(Math.max(0,Math.min(6,completed.A1!))/6*100) : null;
         return <button type="button" className={`lm-level ${active?"lm-level-active":"lm-level-locked"}`} key={l}
