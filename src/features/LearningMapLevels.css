@@ -314,3 +314,12 @@
 .lm-page .lm-levels .lm-level-active::before{content:"🍃";position:absolute;inset:auto 2px 10px auto;width:auto;height:auto;font-size:32px;opacity:.34;transform:rotate(-35deg);background:none;z-index:0;pointer-events:none}
 .lm-page .lm-levels .lm-level-active::after{content:"🍃";position:absolute;left:4px;bottom:25px;font-size:30px;opacity:.28;transform:rotate(25deg);pointer-events:none}
 .lm-page .lm-levels .lm-level-active .lm-level-icon-ring{box-shadow:0 0 12px #16eaff,0 0 23px #008aff99}
+
+/* Fine adjustment: lift overview and keep the entire A1 icon ring visible. */
+.lm-page .lm-header.lm-header-home{margin-bottom:10px}
+.lm-page .lm-map-stats{margin-bottom:9px;padding-top:6px;padding-bottom:6px}
+.lm-page .lm-levels{padding-top:2px;gap:16px}
+.lm-page .lm-level-corner{left:7px;top:7px;height:25px;min-width:25px}
+.lm-page .lm-level-corner-active{padding:0 5px;gap:4px;border-radius:13px;font-size:9px;line-height:1;white-space:nowrap}
+.lm-page .lm-level-corner-active i{width:6px;height:6px;flex:0 0 6px}
+.lm-page .lm-level-corner-locked{font-size:20px}
