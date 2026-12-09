@@ -156,7 +156,7 @@ export const a11Module08: Session[] = [
       {
         "id": "A1.1-M08-L01:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Volim da fotografišem.”?",
+        "prompt": "Kako na nemačkom kažeš „Volim da fotografišem.“?",
         "options": [
           "Ich fotografiere gern.",
           "Ich lese gern.",
@@ -166,25 +166,25 @@ export const a11Module08: Session[] = [
           "Ich fotografiere gern."
         ],
         "explain": [
-          "Tačno: Ich fotografiere gern.",
+          "Pravilno: Ich fotografiere gern. To znači „Volim da fotografišem.“.",
           "Richtig: Ich fotografiere gern."
         ]
       },
       {
         "id": "A1.1-M08-L01:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Volim da plešem.”?",
+        "prompt": "Kako na nemačkom kažeš „Volim da slikam.“?",
         "options": [
-          "Ich tanze gern.",
+          "Ich male gern.",
           "Ich lese gern.",
-          "Ich male gern."
+          "Volim da čitam."
         ],
         "accept": [
-          "Ich tanze gern."
+          "Ich male gern."
         ],
         "explain": [
-          "Tačno: Ich tanze gern.",
-          "Richtig: Ich tanze gern."
+          "Pravilno: Ich male gern. To znači „Volim da slikam.“.",
+          "Richtig: Ich male gern."
         ]
       }
     ]
@@ -344,24 +344,7 @@ export const a11Module08: Session[] = [
       {
         "id": "A1.1-M08-L02:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Vozim bicikl.”?",
-        "options": [
-          "Ich fahre Rad.",
-          "Ich spiele Fußball.",
-          "Ich gehe schwimmen."
-        ],
-        "accept": [
-          "Ich fahre Rad."
-        ],
-        "explain": [
-          "Tačno: Ich fahre Rad.",
-          "Richtig: Ich fahre Rad."
-        ]
-      },
-      {
-        "id": "A1.1-M08-L02:q10",
-        "kind": "fill",
-        "prompt": "Koji izraz znači „Igram tenis.”?",
+        "prompt": "Kako na nemačkom kažeš „Igram tenis.“?",
         "options": [
           "Ich spiele Tennis.",
           "Ich spiele Fußball.",
@@ -371,8 +354,25 @@ export const a11Module08: Session[] = [
           "Ich spiele Tennis."
         ],
         "explain": [
-          "Tačno: Ich spiele Tennis.",
+          "Pravilno: Ich spiele Tennis. To znači „Igram tenis.“.",
           "Richtig: Ich spiele Tennis."
+        ]
+      },
+      {
+        "id": "A1.1-M08-L02:q10",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Idemo da trčimo.“?",
+        "options": [
+          "Wir gehen joggen.",
+          "Ich spiele Fußball.",
+          "Ich gehe schwimmen."
+        ],
+        "accept": [
+          "Wir gehen joggen."
+        ],
+        "explain": [
+          "Pravilno: Wir gehen joggen. To znači „Idemo da trčimo.“.",
+          "Richtig: Wir gehen joggen."
         ]
       }
     ]
@@ -533,35 +533,35 @@ export const a11Module08: Session[] = [
       {
         "id": "A1.1-M08-L03:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Film je uzbudljiv.”?",
+        "prompt": "Kako na nemačkom kažeš „Slušam rok muziku.“?",
         "options": [
-          "Der Film ist spannend.",
+          "Ich höre Rockmusik.",
           "Ich höre Musik.",
           "Ich sehe einen Film."
         ],
         "accept": [
-          "Der Film ist spannend."
+          "Ich höre Rockmusik."
         ],
         "explain": [
-          "Tačno: Der Film ist spannend.",
-          "Richtig: Der Film ist spannend."
+          "Pravilno: Ich höre Rockmusik. To znači „Slušam rok muziku.“.",
+          "Richtig: Ich höre Rockmusik."
         ]
       },
       {
         "id": "A1.1-M08-L03:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Sviram gitaru.”?",
+        "prompt": "Kako na nemačkom kažeš „Film počinje u osam.“?",
         "options": [
-          "Ich spiele Gitarre.",
+          "Der Film beginnt um acht.",
           "Ich höre Musik.",
           "Ich sehe einen Film."
         ],
         "accept": [
-          "Ich spiele Gitarre."
+          "Der Film beginnt um acht."
         ],
         "explain": [
-          "Tačno: Ich spiele Gitarre.",
-          "Richtig: Ich spiele Gitarre."
+          "Pravilno: Der Film beginnt um acht. To znači „Film počinje u osam.“.",
+          "Richtig: Der Film beginnt um acht."
         ]
       }
     ]
@@ -725,35 +725,35 @@ export const a11Module08: Session[] = [
       {
         "id": "A1.1-M08-L04:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Dugo spavam.”?",
+        "prompt": "Kako na nemačkom kažeš „Subotom vozim bicikl.“?",
         "options": [
-          "Ich schlafe lange.",
+          "Am Samstag fahre ich Rad.",
           "Am Samstag gehe ich spazieren.",
           "Am Sonntag treffe ich Freunde."
         ],
         "accept": [
-          "Ich schlafe lange."
+          "Am Samstag fahre ich Rad."
         ],
         "explain": [
-          "Tačno: Ich schlafe lange.",
-          "Richtig: Ich schlafe lange."
+          "Pravilno: Am Samstag fahre ich Rad. To znači „Subotom vozim bicikl.“.",
+          "Richtig: Am Samstag fahre ich Rad."
         ]
       },
       {
         "id": "A1.1-M08-L04:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Idemo u bioskop.”?",
+        "prompt": "Kako na nemačkom kažeš „Nedeljom posećujem prijatelje.“?",
         "options": [
-          "Wir gehen ins Kino.",
+          "Sonntags besuche ich Freunde.",
           "Am Samstag gehe ich spazieren.",
           "Am Sonntag treffe ich Freunde."
         ],
         "accept": [
-          "Wir gehen ins Kino."
+          "Sonntags besuche ich Freunde."
         ],
         "explain": [
-          "Tačno: Wir gehen ins Kino.",
-          "Richtig: Wir gehen ins Kino."
+          "Pravilno: Sonntags besuche ich Freunde. To znači „Nedeljom posećujem prijatelje.“.",
+          "Richtig: Sonntags besuche ich Freunde."
         ]
       }
     ]
@@ -913,35 +913,35 @@ export const a11Module08: Session[] = [
       {
         "id": "A1.1-M08-L05:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Ne volim fudbal.”?",
+        "prompt": "Kako na nemačkom kažeš „Umem dobro da plivam.“?",
         "options": [
-          "Ich mag keinen Fußball.",
+          "Ich kann gut schwimmen.",
           "Ich mag Musik.",
           "Ich kann schwimmen."
         ],
         "accept": [
-          "Ich mag keinen Fußball."
+          "Ich kann gut schwimmen."
         ],
         "explain": [
-          "Tačno: Ich mag keinen Fußball.",
-          "Richtig: Ich mag keinen Fußball."
+          "Pravilno: Ich kann gut schwimmen. To znači „Umem dobro da plivam.“.",
+          "Richtig: Ich kann gut schwimmen."
         ]
       },
       {
         "id": "A1.1-M08-L05:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Umeš li da plešeš?”?",
+        "prompt": "Kako na nemačkom kažeš „Volim klasičnu muziku.“?",
         "options": [
-          "Kannst du tanzen?",
+          "Ich mag klassische Musik.",
           "Ich mag Musik.",
           "Ich kann schwimmen."
         ],
         "accept": [
-          "Kannst du tanzen?"
+          "Ich mag klassische Musik."
         ],
         "explain": [
-          "Tačno: Kannst du tanzen?",
-          "Richtig: Kannst du tanzen?"
+          "Pravilno: Ich mag klassische Musik. To znači „Volim klasičnu muziku.“.",
+          "Richtig: Ich mag klassische Musik."
         ]
       }
     ]
@@ -1103,35 +1103,35 @@ export const a11Module08: Session[] = [
       {
         "id": "A1.1-M08-L06:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Čitam u slobodno vreme.”?",
+        "prompt": "Kako na nemačkom kažeš „Šta radiš za vikend?“?",
         "options": [
-          "Ich lese in meiner Freizeit.",
+          "Was machst du am Wochenende?",
           "Was machst du gern?",
           "Was sind deine Hobbys?"
         ],
         "accept": [
-          "Ich lese in meiner Freizeit."
+          "Was machst du am Wochenende?"
         ],
         "explain": [
-          "Tačno: Ich lese in meiner Freizeit.",
-          "Richtig: Ich lese in meiner Freizeit."
+          "Pravilno: Was machst du am Wochenende? To znači „Šta radiš za vikend?“.",
+          "Richtig: Was machst du am Wochenende?"
         ]
       },
       {
         "id": "A1.1-M08-L06:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Volim da igram šah.”?",
+        "prompt": "Kako na nemačkom kažeš „Koji je tvoj hobi?“?",
         "options": [
-          "Ich spiele gern Schach.",
+          "Was ist dein Hobby?",
           "Was machst du gern?",
           "Was sind deine Hobbys?"
         ],
         "accept": [
-          "Ich spiele gern Schach."
+          "Was ist dein Hobby?"
         ],
         "explain": [
-          "Tačno: Ich spiele gern Schach.",
-          "Richtig: Ich spiele gern Schach."
+          "Pravilno: Was ist dein Hobby? To znači „Koji je tvoj hobi?“.",
+          "Richtig: Was ist dein Hobby?"
         ]
       }
     ]
@@ -1292,35 +1292,35 @@ export const a11Module08: Session[] = [
       {
         "id": "A1.1-M08-L07:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Retko gledam televiziju.”?",
+        "prompt": "Kako na nemačkom kažeš „Često čitam.“?",
         "options": [
-          "Ich sehe selten fern.",
           "Ich lese oft.",
-          "Ich gehe manchmal joggen."
+          "Ich gehe manchmal joggen.",
+          "Često čitam."
         ],
         "accept": [
-          "Ich sehe selten fern."
+          "Ich lese oft."
         ],
         "explain": [
-          "Tačno: Ich sehe selten fern.",
-          "Richtig: Ich sehe selten fern."
+          "Pravilno: Ich lese oft. To znači „Često čitam.“.",
+          "Richtig: Ich lese oft."
         ]
       },
       {
         "id": "A1.1-M08-L07:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Igram svakog dana.”?",
+        "prompt": "Kako na nemačkom kažeš „Retko idem u bioskop.“?",
         "options": [
-          "Ich spiele jeden Tag.",
+          "Ich gehe selten ins Kino.",
           "Ich lese oft.",
           "Ich gehe manchmal joggen."
         ],
         "accept": [
-          "Ich spiele jeden Tag."
+          "Ich gehe selten ins Kino."
         ],
         "explain": [
-          "Tačno: Ich spiele jeden Tag.",
-          "Richtig: Ich spiele jeden Tag."
+          "Pravilno: Ich gehe selten ins Kino. To znači „Retko idem u bioskop.“.",
+          "Richtig: Ich gehe selten ins Kino."
         ]
       }
     ]
@@ -1482,35 +1482,35 @@ export const a11Module08: Session[] = [
       {
         "id": "A1.1-M08-L08:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Hoćemo li u bioskop?”?",
+        "prompt": "Kako na nemačkom kažeš „Ideš li sa nama u bioskop?“?",
         "options": [
-          "Wollen wir ins Kino gehen?",
+          "Kommst du mit ins Kino?",
           "Hast du am Samstag Zeit?",
           "Kommst du mit?"
         ],
         "accept": [
-          "Wollen wir ins Kino gehen?"
+          "Kommst du mit ins Kino?"
         ],
         "explain": [
-          "Tačno: Wollen wir ins Kino gehen?",
-          "Richtig: Wollen wir ins Kino gehen?"
+          "Pravilno: Kommst du mit ins Kino? To znači „Ideš li sa nama u bioskop?“.",
+          "Richtig: Kommst du mit ins Kino?"
         ]
       },
       {
         "id": "A1.1-M08-L08:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Hoćemo li u šetnju?”?",
+        "prompt": "Kako na nemačkom kažeš „Hoćemo li u šetnju?“?",
         "options": [
-          "Gehen wir spazieren?",
+          "Wollen wir spazieren gehen?",
           "Hast du am Samstag Zeit?",
           "Kommst du mit?"
         ],
         "accept": [
-          "Gehen wir spazieren?"
+          "Wollen wir spazieren gehen?"
         ],
         "explain": [
-          "Tačno: Gehen wir spazieren?",
-          "Richtig: Gehen wir spazieren?"
+          "Pravilno: Wollen wir spazieren gehen? To znači „Hoćemo li u šetnju?“.",
+          "Richtig: Wollen wir spazieren gehen?"
         ]
       }
     ]
@@ -1669,7 +1669,24 @@ export const a11Module08: Session[] = [
       {
         "id": "A1.1-M08-L09:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Nažalost nemam vremena.”?",
+        "prompt": "Kako na nemačkom kažeš „Da, rado!“?",
+        "options": [
+          "Ja, gern!",
+          "Das klingt gut.",
+          "Da, rado!"
+        ],
+        "accept": [
+          "Ja, gern!"
+        ],
+        "explain": [
+          "Pravilno: Ja, gern! To znači „Da, rado!“.",
+          "Richtig: Ja, gern!"
+        ]
+      },
+      {
+        "id": "A1.1-M08-L09:q10",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Nažalost nemam vremena.“?",
         "options": [
           "Leider habe ich keine Zeit.",
           "Ja, gern!",
@@ -1679,25 +1696,8 @@ export const a11Module08: Session[] = [
           "Leider habe ich keine Zeit."
         ],
         "explain": [
-          "Tačno: Leider habe ich keine Zeit.",
+          "Pravilno: Leider habe ich keine Zeit. To znači „Nažalost nemam vremena.“.",
           "Richtig: Leider habe ich keine Zeit."
-        ]
-      },
-      {
-        "id": "A1.1-M08-L09:q10",
-        "kind": "fill",
-        "prompt": "Koji izraz znači „Možda sutra.”?",
-        "options": [
-          "Vielleicht morgen.",
-          "Ja, gern!",
-          "Das klingt gut."
-        ],
-        "accept": [
-          "Vielleicht morgen."
-        ],
-        "explain": [
-          "Tačno: Vielleicht morgen.",
-          "Richtig: Vielleicht morgen."
         ]
       }
     ]
@@ -1859,35 +1859,35 @@ export const a11Module08: Session[] = [
       {
         "id": "A1.1-M08-L10:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „A ti?”?",
+        "prompt": "Kako na nemačkom kažeš „Danas igramo karte.“?",
         "options": [
-          "Und du?",
+          "Wir spielen heute Karten.",
           "Was machst du am Wochenende?",
           "Ich treffe Freunde."
         ],
         "accept": [
-          "Und du?"
+          "Wir spielen heute Karten."
         ],
         "explain": [
-          "Tačno: Und du?",
-          "Richtig: Und du?"
+          "Pravilno: Wir spielen heute Karten. To znači „Danas igramo karte.“.",
+          "Richtig: Wir spielen heute Karten."
         ]
       },
       {
         "id": "A1.1-M08-L10:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Idemo zajedno na plivanje.”?",
+        "prompt": "Kako na nemačkom kažeš „Dunja voli da pleše.“?",
         "options": [
-          "Wir gehen zusammen schwimmen.",
+          "Dunja tanzt gern.",
           "Was machst du am Wochenende?",
           "Ich treffe Freunde."
         ],
         "accept": [
-          "Wir gehen zusammen schwimmen."
+          "Dunja tanzt gern."
         ],
         "explain": [
-          "Tačno: Wir gehen zusammen schwimmen.",
-          "Richtig: Wir gehen zusammen schwimmen."
+          "Pravilno: Dunja tanzt gern. To znači „Dunja voli da pleše.“.",
+          "Richtig: Dunja tanzt gern."
         ]
       }
     ]

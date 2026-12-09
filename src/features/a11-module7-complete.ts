@@ -154,35 +154,35 @@ export const a11Module07: Session[] = [
       {
         "id": "A1.1-M07-L01:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „soba”?",
+        "prompt": "Kako na nemačkom kažeš „kuća“?",
         "options": [
-          "das Zimmer",
+          "das Haus",
           "die Wohnung",
-          "das Haus"
-        ],
-        "accept": [
           "das Zimmer"
         ],
+        "accept": [
+          "das Haus"
+        ],
         "explain": [
-          "Tačno: das Zimmer",
-          "Richtig: das Zimmer"
+          "Pravilno: das Haus To znači „kuća“.",
+          "Richtig: das Haus"
         ]
       },
       {
         "id": "A1.1-M07-L01:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „apartman”?",
+        "prompt": "Kako na nemačkom kažeš „stan“?",
         "options": [
-          "das Apartment",
           "die Wohnung",
-          "das Haus"
-        ],
-        "accept": [
+          "das Haus",
           "das Apartment"
         ],
+        "accept": [
+          "die Wohnung"
+        ],
         "explain": [
-          "Tačno: das Apartment",
-          "Richtig: das Apartment"
+          "Pravilno: die Wohnung To znači „stan“.",
+          "Richtig: die Wohnung"
         ]
       }
     ]
@@ -340,7 +340,7 @@ export const a11Module07: Session[] = [
       {
         "id": "A1.1-M07-L02:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „spavaća soba”?",
+        "prompt": "Kako na nemačkom kažeš „spavaća soba“?",
         "options": [
           "das Schlafzimmer",
           "die Küche",
@@ -350,25 +350,25 @@ export const a11Module07: Session[] = [
           "das Schlafzimmer"
         ],
         "explain": [
-          "Tačno: das Schlafzimmer",
+          "Pravilno: das Schlafzimmer To znači „spavaća soba“.",
           "Richtig: das Schlafzimmer"
         ]
       },
       {
         "id": "A1.1-M07-L02:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „dnevna soba”?",
+        "prompt": "Kako na nemačkom kažeš „kupatilo“?",
         "options": [
-          "das Wohnzimmer",
+          "das Badezimmer",
           "die Küche",
           "das Bad"
         ],
         "accept": [
-          "das Wohnzimmer"
+          "das Badezimmer"
         ],
         "explain": [
-          "Tačno: das Wohnzimmer",
-          "Richtig: das Wohnzimmer"
+          "Pravilno: das Badezimmer To znači „kupatilo“.",
+          "Richtig: das Badezimmer"
         ]
       }
     ]
@@ -526,24 +526,7 @@ export const a11Module07: Session[] = [
       {
         "id": "A1.1-M07-L03:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „krevet”?",
-        "options": [
-          "das Bett",
-          "der Tisch",
-          "der Stuhl"
-        ],
-        "accept": [
-          "das Bett"
-        ],
-        "explain": [
-          "Tačno: das Bett",
-          "Richtig: das Bett"
-        ]
-      },
-      {
-        "id": "A1.1-M07-L03:q10",
-        "kind": "fill",
-        "prompt": "Koji izraz znači „ormar”?",
+        "prompt": "Kako na nemačkom kažeš „ormar“?",
         "options": [
           "der Schrank",
           "der Tisch",
@@ -553,8 +536,25 @@ export const a11Module07: Session[] = [
           "der Schrank"
         ],
         "explain": [
-          "Tačno: der Schrank",
+          "Pravilno: der Schrank To znači „ormar“.",
           "Richtig: der Schrank"
+        ]
+      },
+      {
+        "id": "A1.1-M07-L03:q10",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „tepih“?",
+        "options": [
+          "der Teppich",
+          "der Tisch",
+          "der Stuhl"
+        ],
+        "accept": [
+          "der Teppich"
+        ],
+        "explain": [
+          "Pravilno: der Teppich To znači „tepih“.",
+          "Richtig: der Teppich"
         ]
       }
     ]
@@ -712,35 +712,35 @@ export const a11Module07: Session[] = [
       {
         "id": "A1.1-M07-L04:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „vrata”?",
+        "prompt": "Kako na nemačkom kažeš „lampa“?",
         "options": [
-          "die Tür",
           "die Lampe",
-          "das Fenster"
-        ],
-        "accept": [
+          "das Fenster",
           "die Tür"
         ],
+        "accept": [
+          "die Lampe"
+        ],
         "explain": [
-          "Tačno: die Tür",
-          "Richtig: die Tür"
+          "Pravilno: die Lampe To znači „lampa“.",
+          "Richtig: die Lampe"
         ]
       },
       {
         "id": "A1.1-M07-L04:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „tepih”?",
+        "prompt": "Kako na nemačkom kažeš „prozor“?",
         "options": [
-          "der Teppich",
+          "das Fenster",
           "die Lampe",
-          "das Fenster"
-        ],
-        "accept": [
           "der Teppich"
         ],
+        "accept": [
+          "das Fenster"
+        ],
         "explain": [
-          "Tačno: der Teppich",
-          "Richtig: der Teppich"
+          "Pravilno: das Fenster To znači „prozor“.",
+          "Richtig: das Fenster"
         ]
       }
     ]
@@ -902,35 +902,35 @@ export const a11Module07: Session[] = [
       {
         "id": "A1.1-M07-L05:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Kuhinja je moderna.”?",
+        "prompt": "Kako na nemačkom kažeš „Moj stan je svetao.“?",
         "options": [
-          "Die Küche ist modern.",
+          "Meine Wohnung ist hell.",
           "Meine Wohnung ist klein.",
           "Das Wohnzimmer ist hell."
         ],
         "accept": [
-          "Die Küche ist modern."
+          "Meine Wohnung ist hell."
         ],
         "explain": [
-          "Tačno: Die Küche ist modern.",
-          "Richtig: Die Küche ist modern."
+          "Pravilno: Meine Wohnung ist hell. To znači „Moj stan je svetao.“.",
+          "Richtig: Meine Wohnung ist hell."
         ]
       },
       {
         "id": "A1.1-M07-L05:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Kupatilo je čisto.”?",
+        "prompt": "Kako na nemačkom kažeš „Soba je mala.“?",
         "options": [
-          "Das Bad ist sauber.",
+          "Das Zimmer ist klein.",
           "Meine Wohnung ist klein.",
           "Das Wohnzimmer ist hell."
         ],
         "accept": [
-          "Das Bad ist sauber."
+          "Das Zimmer ist klein."
         ],
         "explain": [
-          "Tačno: Das Bad ist sauber.",
-          "Richtig: Das Bad ist sauber."
+          "Pravilno: Das Zimmer ist klein. To znači „Soba je mala.“.",
+          "Richtig: Das Zimmer ist klein."
         ]
       }
     ]
@@ -1096,35 +1096,35 @@ export const a11Module07: Session[] = [
       {
         "id": "A1.1-M07-L06:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Stolica stoji kraj prozora.”?",
+        "prompt": "Kako na nemačkom kažeš „Knjiga leži na stolu.“?",
         "options": [
-          "Der Stuhl steht am Fenster.",
           "Das Buch liegt auf dem Tisch.",
-          "Die Lampe steht neben dem Bett."
+          "Die Lampe steht neben dem Bett.",
+          "Knjiga leži na stolu."
         ],
         "accept": [
-          "Der Stuhl steht am Fenster."
+          "Das Buch liegt auf dem Tisch."
         ],
         "explain": [
-          "Tačno: Der Stuhl steht am Fenster.",
-          "Richtig: Der Stuhl steht am Fenster."
+          "Pravilno: Das Buch liegt auf dem Tisch. To znači „Knjiga leži na stolu.“.",
+          "Richtig: Das Buch liegt auf dem Tisch."
         ]
       },
       {
         "id": "A1.1-M07-L06:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Torba je ispod stola.”?",
+        "prompt": "Kako na nemačkom kažeš „Stolica stoji pored kreveta.“?",
         "options": [
-          "Die Tasche liegt unter dem Tisch.",
+          "Der Stuhl steht neben dem Bett.",
           "Das Buch liegt auf dem Tisch.",
           "Die Lampe steht neben dem Bett."
         ],
         "accept": [
-          "Die Tasche liegt unter dem Tisch."
+          "Der Stuhl steht neben dem Bett."
         ],
         "explain": [
-          "Tačno: Die Tasche liegt unter dem Tisch.",
-          "Richtig: Die Tasche liegt unter dem Tisch."
+          "Pravilno: Der Stuhl steht neben dem Bett. To znači „Stolica stoji pored kreveta.“.",
+          "Richtig: Der Stuhl steht neben dem Bett."
         ]
       }
     ]
@@ -1282,35 +1282,35 @@ export const a11Module07: Session[] = [
       {
         "id": "A1.1-M07-L07:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „soba”?",
+        "prompt": "Kako na nemačkom kažeš „stolovi“?",
         "options": [
-          "das Zimmer",
+          "die Tische",
           "der Tisch",
-          "die Tische"
-        ],
-        "accept": [
           "das Zimmer"
         ],
+        "accept": [
+          "die Tische"
+        ],
         "explain": [
-          "Tačno: das Zimmer",
-          "Richtig: das Zimmer"
+          "Pravilno: die Tische To znači „stolovi“.",
+          "Richtig: die Tische"
         ]
       },
       {
         "id": "A1.1-M07-L07:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „sobe”?",
+        "prompt": "Kako na nemačkom kažeš „stolice“?",
         "options": [
-          "die Zimmer",
+          "die Stühle",
           "der Tisch",
           "die Tische"
         ],
         "accept": [
-          "die Zimmer"
+          "die Stühle"
         ],
         "explain": [
-          "Tačno: die Zimmer",
-          "Richtig: die Zimmer"
+          "Pravilno: die Stühle To znači „stolice“.",
+          "Richtig: die Stühle"
         ]
       }
     ]
@@ -1468,35 +1468,35 @@ export const a11Module07: Session[] = [
       {
         "id": "A1.1-M07-L08:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „ovaj krevet”?",
+        "prompt": "Kako na nemačkom kažeš „Ovaj sto je nov.“?",
         "options": [
-          "dieses Bett",
+          "Dieser Tisch ist neu.",
           "dieser Tisch",
           "diese Lampe"
         ],
         "accept": [
-          "dieses Bett"
+          "Dieser Tisch ist neu."
         ],
         "explain": [
-          "Tačno: dieses Bett",
-          "Richtig: dieses Bett"
+          "Pravilno: Dieser Tisch ist neu. To znači „Ovaj sto je nov.“.",
+          "Richtig: Dieser Tisch ist neu."
         ]
       },
       {
         "id": "A1.1-M07-L08:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „ove stolice”?",
+        "prompt": "Kako na nemačkom kažeš „Ova lampa je lepa.“?",
         "options": [
-          "diese Stühle",
+          "Diese Lampe ist schön.",
           "dieser Tisch",
           "diese Lampe"
         ],
         "accept": [
-          "diese Stühle"
+          "Diese Lampe ist schön."
         ],
         "explain": [
-          "Tačno: diese Stühle",
-          "Richtig: diese Stühle"
+          "Pravilno: Diese Lampe ist schön. To znači „Ova lampa je lepa.“.",
+          "Richtig: Diese Lampe ist schön."
         ]
       }
     ]
@@ -1658,35 +1658,35 @@ export const a11Module07: Session[] = [
       {
         "id": "A1.1-M07-L09:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Gde je moja knjiga?”?",
+        "prompt": "Kako na nemačkom kažeš „Gde je kuhinja?“?",
         "options": [
-          "Wo liegt mein Buch?",
           "Wo ist die Küche?",
-          "Wo steht der Tisch?"
+          "Wo steht der Tisch?",
+          "Gde je kuhinja?"
         ],
         "accept": [
-          "Wo liegt mein Buch?"
+          "Wo ist die Küche?"
         ],
         "explain": [
-          "Tačno: Wo liegt mein Buch?",
-          "Richtig: Wo liegt mein Buch?"
+          "Pravilno: Wo ist die Küche? To znači „Gde je kuhinja?“.",
+          "Richtig: Wo ist die Küche?"
         ]
       },
       {
         "id": "A1.1-M07-L09:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Gde živiš?”?",
+        "prompt": "Kako na nemačkom kažeš „Gde stoji sofa?“?",
         "options": [
-          "Wo wohnst du?",
+          "Wo steht das Sofa?",
           "Wo ist die Küche?",
           "Wo steht der Tisch?"
         ],
         "accept": [
-          "Wo wohnst du?"
+          "Wo steht das Sofa?"
         ],
         "explain": [
-          "Tačno: Wo wohnst du?",
-          "Richtig: Wo wohnst du?"
+          "Pravilno: Wo steht das Sofa? To znači „Gde stoji sofa?“.",
+          "Richtig: Wo steht das Sofa?"
         ]
       }
     ]
@@ -1848,35 +1848,35 @@ export const a11Module07: Session[] = [
       {
         "id": "A1.1-M07-L10:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Moja soba ima prozor.”?",
+        "prompt": "Kako na nemačkom kažeš „Živim na drugom spratu.“?",
         "options": [
-          "Mein Zimmer hat ein Fenster.",
+          "Ich wohne im zweiten Stock.",
           "Das ist mein Zimmer.",
           "Hier steht mein Bett."
         ],
         "accept": [
-          "Mein Zimmer hat ein Fenster."
+          "Ich wohne im zweiten Stock."
         ],
         "explain": [
-          "Tačno: Mein Zimmer hat ein Fenster.",
-          "Richtig: Mein Zimmer hat ein Fenster."
+          "Pravilno: Ich wohne im zweiten Stock. To znači „Živim na drugom spratu.“.",
+          "Richtig: Ich wohne im zweiten Stock."
         ]
       },
       {
         "id": "A1.1-M07-L10:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Živim u stanu.”?",
+        "prompt": "Kako na nemačkom kažeš „Moja soba ima dva prozora.“?",
         "options": [
-          "Ich wohne in einer Wohnung.",
+          "Mein Zimmer hat zwei Fenster.",
           "Das ist mein Zimmer.",
           "Hier steht mein Bett."
         ],
         "accept": [
-          "Ich wohne in einer Wohnung."
+          "Mein Zimmer hat zwei Fenster."
         ],
         "explain": [
-          "Tačno: Ich wohne in einer Wohnung.",
-          "Richtig: Ich wohne in einer Wohnung."
+          "Pravilno: Mein Zimmer hat zwei Fenster. To znači „Moja soba ima dva prozora.“.",
+          "Richtig: Mein Zimmer hat zwei Fenster."
         ]
       }
     ]

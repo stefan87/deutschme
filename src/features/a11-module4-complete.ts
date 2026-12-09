@@ -156,35 +156,35 @@ export const a11Module04: Session[] = [
       {
         "id": "A1.1-M04-L01:q09",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „četrdeset”.",
+        "prompt": "Kako na nemačkom kažeš „dvadeset jedan“?",
         "options": [
-          "vierzig",
           "einundzwanzig",
-          "dreißig"
+          "dreißig",
+          "Ich verstehe nicht."
         ],
         "accept": [
-          "vierzig"
+          "einundzwanzig"
         ],
         "explain": [
-          "Tačno: vierzig",
-          "Richtig: vierzig"
+          "Pravilno: einundzwanzig To znači „dvadeset jedan“.",
+          "Richtig: einundzwanzig"
         ]
       },
       {
         "id": "A1.1-M04-L01:q10",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „sto”.",
+        "prompt": "Kako na nemačkom kažeš „četrdeset pet“?",
         "options": [
-          "hundert",
+          "fünfundvierzig",
           "einundzwanzig",
           "dreißig"
         ],
         "accept": [
-          "hundert"
+          "fünfundvierzig"
         ],
         "explain": [
-          "Tačno: hundert",
-          "Richtig: hundert"
+          "Pravilno: fünfundvierzig To znači „četrdeset pet“.",
+          "Richtig: fünfundvierzig"
         ]
       }
     ]
@@ -346,35 +346,35 @@ export const a11Module04: Session[] = [
       {
         "id": "A1.1-M04-L02:q09",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „nula”.",
+        "prompt": "Kako na nemačkom kažeš „Moj broj je nula jedan sedam šest.“?",
         "options": [
-          "null",
+          "Meine Nummer ist null eins sieben sechs.",
           "Wie ist deine Telefonnummer?",
           "Meine Nummer ist ..."
         ],
         "accept": [
-          "null"
+          "Meine Nummer ist null eins sieben sechs."
         ],
         "explain": [
-          "Tačno: null",
-          "Richtig: null"
+          "Pravilno: Meine Nummer ist null eins sieben sechs. To znači „Moj broj je nula jedan sedam šest.“.",
+          "Richtig: Meine Nummer ist null eins sieben sechs."
         ]
       },
       {
         "id": "A1.1-M04-L02:q10",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „devet”.",
+        "prompt": "Kako na nemačkom kažeš „Koji je tvoj broj telefona?“?",
         "options": [
-          "neun",
           "Wie ist deine Telefonnummer?",
-          "Meine Nummer ist ..."
+          "Meine Nummer ist ...",
+          "Koji je tvoj broj telefona?"
         ],
         "accept": [
-          "neun"
+          "Wie ist deine Telefonnummer?"
         ],
         "explain": [
-          "Tačno: neun",
-          "Richtig: neun"
+          "Pravilno: Wie ist deine Telefonnummer? To znači „Koji je tvoj broj telefona?“.",
+          "Richtig: Wie ist deine Telefonnummer?"
         ]
       }
     ]
@@ -536,35 +536,35 @@ export const a11Module04: Session[] = [
       {
         "id": "A1.1-M04-L03:q09",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „Pola devet je.”.",
+        "prompt": "Kako na nemačkom kažeš „Tri i petnaest je.“?",
         "options": [
-          "Es ist halb neun.",
+          "Es ist Viertel nach drei.",
           "Wie spät ist es?",
           "Es ist acht Uhr."
         ],
         "accept": [
-          "Es ist halb neun."
+          "Es ist Viertel nach drei."
         ],
         "explain": [
-          "Tačno: Es ist halb neun.",
-          "Richtig: Es ist halb neun."
+          "Pravilno: Es ist Viertel nach drei. To znači „Tri i petnaest je.“.",
+          "Richtig: Es ist Viertel nach drei."
         ]
       },
       {
         "id": "A1.1-M04-L03:q10",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „Deset je sati.”.",
+        "prompt": "Kako na nemačkom kažeš „Sedam i trideset je.“?",
         "options": [
-          "Es ist zehn Uhr.",
+          "Es ist halb acht.",
           "Wie spät ist es?",
           "Es ist acht Uhr."
         ],
         "accept": [
-          "Es ist zehn Uhr."
+          "Es ist halb acht."
         ],
         "explain": [
-          "Tačno: Es ist zehn Uhr.",
-          "Richtig: Es ist zehn Uhr."
+          "Pravilno: Es ist halb acht. To znači „Sedam i trideset je.“.",
+          "Richtig: Es ist halb acht."
         ]
       }
     ]
@@ -724,35 +724,35 @@ export const a11Module04: Session[] = [
       {
         "id": "A1.1-M04-L04:q09",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „petak”.",
+        "prompt": "Kako na nemačkom kažeš „U sredu sam slobodan.“?",
         "options": [
-          "Freitag",
+          "Am Mittwoch habe ich frei.",
           "Montag",
           "Mittwoch"
         ],
         "accept": [
-          "Freitag"
+          "Am Mittwoch habe ich frei."
         ],
         "explain": [
-          "Tačno: Freitag",
-          "Richtig: Freitag"
+          "Pravilno: Am Mittwoch habe ich frei. To znači „U sredu sam slobodan.“.",
+          "Richtig: Am Mittwoch habe ich frei."
         ]
       },
       {
         "id": "A1.1-M04-L04:q10",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „nedelja”.",
+        "prompt": "Kako na nemačkom kažeš „Nedeljom dugo spavam.“?",
         "options": [
-          "Sonntag",
+          "Am Sonntag schlafe ich lange.",
           "Montag",
           "Mittwoch"
         ],
         "accept": [
-          "Sonntag"
+          "Am Sonntag schlafe ich lange."
         ],
         "explain": [
-          "Tačno: Sonntag",
-          "Richtig: Sonntag"
+          "Pravilno: Am Sonntag schlafe ich lange. To znači „Nedeljom dugo spavam.“.",
+          "Richtig: Am Sonntag schlafe ich lange."
         ]
       }
     ]
@@ -912,35 +912,35 @@ export const a11Module04: Session[] = [
       {
         "id": "A1.1-M04-L05:q09",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „jul”.",
+        "prompt": "Kako na nemačkom kažeš „U januaru je hladno.“?",
         "options": [
-          "Juli",
+          "Im Januar ist es kalt.",
           "Januar",
           "März"
         ],
         "accept": [
-          "Juli"
+          "Im Januar ist es kalt."
         ],
         "explain": [
-          "Tačno: Juli",
-          "Richtig: Juli"
+          "Pravilno: Im Januar ist es kalt. To znači „U januaru je hladno.“.",
+          "Richtig: Im Januar ist es kalt."
         ]
       },
       {
         "id": "A1.1-M04-L05:q10",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „decembar”.",
+        "prompt": "Kako na nemačkom kažeš „U avgustu imam odmor.“?",
         "options": [
-          "Dezember",
+          "Im August habe ich Urlaub.",
           "Januar",
           "März"
         ],
         "accept": [
-          "Dezember"
+          "Im August habe ich Urlaub."
         ],
         "explain": [
-          "Tačno: Dezember",
-          "Richtig: Dezember"
+          "Pravilno: Im August habe ich Urlaub. To znači „U avgustu imam odmor.“.",
+          "Richtig: Im August habe ich Urlaub."
         ]
       }
     ]
@@ -1103,7 +1103,24 @@ export const a11Module04: Session[] = [
       {
         "id": "A1.1-M04-L06:q09",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „Danas je prvi jun.”.",
+        "prompt": "Kako na nemačkom kažeš „Moj rođendan je trećeg maja.“?",
+        "options": [
+          "Mein Geburtstag ist am dritten Mai.",
+          "Wann hast du Geburtstag?",
+          "Ich habe im Mai Geburtstag."
+        ],
+        "accept": [
+          "Mein Geburtstag ist am dritten Mai."
+        ],
+        "explain": [
+          "Pravilno: Mein Geburtstag ist am dritten Mai. To znači „Moj rođendan je trećeg maja.“.",
+          "Richtig: Mein Geburtstag ist am dritten Mai."
+        ]
+      },
+      {
+        "id": "A1.1-M04-L06:q10",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Danas je prvi jun.“?",
         "options": [
           "Heute ist der erste Juni.",
           "Wann hast du Geburtstag?",
@@ -1113,25 +1130,8 @@ export const a11Module04: Session[] = [
           "Heute ist der erste Juni."
         ],
         "explain": [
-          "Tačno: Heute ist der erste Juni.",
+          "Pravilno: Heute ist der erste Juni. To znači „Danas je prvi jun.“.",
           "Richtig: Heute ist der erste Juni."
-        ]
-      },
-      {
-        "id": "A1.1-M04-L06:q10",
-        "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „Moj rođendan je u julu.”.",
-        "options": [
-          "Mein Geburtstag ist im Juli.",
-          "Wann hast du Geburtstag?",
-          "Ich habe im Mai Geburtstag."
-        ],
-        "accept": [
-          "Mein Geburtstag ist im Juli."
-        ],
-        "explain": [
-          "Tačno: Mein Geburtstag ist im Juli.",
-          "Richtig: Mein Geburtstag ist im Juli."
         ]
       }
     ]
@@ -1291,35 +1291,35 @@ export const a11Module04: Session[] = [
       {
         "id": "A1.1-M04-L07:q09",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „U ponedeljak.”.",
+        "prompt": "Kako na nemačkom kažeš „Kada počinje kurs?“?",
         "options": [
-          "Am Montag.",
+          "Wann beginnt der Kurs?",
           "Wann kommst du?",
           "Ich komme morgen."
         ],
         "accept": [
-          "Am Montag."
+          "Wann beginnt der Kurs?"
         ],
         "explain": [
-          "Tačno: Am Montag.",
-          "Richtig: Am Montag."
+          "Pravilno: Wann beginnt der Kurs? To znači „Kada počinje kurs?“.",
+          "Richtig: Wann beginnt der Kurs?"
         ]
       },
       {
         "id": "A1.1-M04-L07:q10",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „U osam sati.”.",
+        "prompt": "Kako na nemačkom kažeš „Kada se vraćaš?“?",
         "options": [
-          "Um acht Uhr.",
+          "Wann kommst du zurück?",
           "Wann kommst du?",
           "Ich komme morgen."
         ],
         "accept": [
-          "Um acht Uhr."
+          "Wann kommst du zurück?"
         ],
         "explain": [
-          "Tačno: Um acht Uhr.",
-          "Richtig: Um acht Uhr."
+          "Pravilno: Wann kommst du zurück? To znači „Kada se vraćaš?“.",
+          "Richtig: Wann kommst du zurück?"
         ]
       }
     ]
@@ -1482,35 +1482,35 @@ export const a11Module04: Session[] = [
       {
         "id": "A1.1-M04-L08:q09",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „Nažalost nemam vremena.”.",
+        "prompt": "Kako na nemačkom kažeš „Imaš li sutra vremena?“?",
         "options": [
-          "Leider habe ich keine Zeit.",
+          "Hast du morgen Zeit?",
           "Hast du am Dienstag Zeit?",
           "Ja, um zehn Uhr."
         ],
         "accept": [
-          "Leider habe ich keine Zeit."
+          "Hast du morgen Zeit?"
         ],
         "explain": [
-          "Tačno: Leider habe ich keine Zeit.",
-          "Richtig: Leider habe ich keine Zeit."
+          "Pravilno: Hast du morgen Zeit? To znači „Imaš li sutra vremena?“.",
+          "Richtig: Hast du morgen Zeit?"
         ]
       },
       {
         "id": "A1.1-M04-L08:q10",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „Da li ti odgovara sreda?”.",
+        "prompt": "Kako na nemačkom kažeš „Termin je u devet sati.“?",
         "options": [
-          "Passt dir Mittwoch?",
+          "Der Termin ist um neun Uhr.",
           "Hast du am Dienstag Zeit?",
           "Ja, um zehn Uhr."
         ],
         "accept": [
-          "Passt dir Mittwoch?"
+          "Der Termin ist um neun Uhr."
         ],
         "explain": [
-          "Tačno: Passt dir Mittwoch?",
-          "Richtig: Passt dir Mittwoch?"
+          "Pravilno: Der Termin ist um neun Uhr. To znači „Termin je u devet sati.“.",
+          "Richtig: Der Termin ist um neun Uhr."
         ]
       }
     ]
@@ -1673,35 +1673,35 @@ export const a11Module04: Session[] = [
       {
         "id": "A1.1-M04-L09:q09",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „U petak sam slobodan/slobodna.”.",
+        "prompt": "Kako na nemačkom kažeš „Petkom idem u kupovinu.“?",
         "options": [
-          "Am Freitag habe ich frei.",
+          "Am Freitag gehe ich einkaufen.",
           "Am Montag arbeite ich.",
           "Am Dienstag lerne ich Deutsch."
         ],
         "accept": [
-          "Am Freitag habe ich frei."
+          "Am Freitag gehe ich einkaufen."
         ],
         "explain": [
-          "Tačno: Am Freitag habe ich frei.",
-          "Richtig: Am Freitag habe ich frei."
+          "Pravilno: Am Freitag gehe ich einkaufen. To znači „Petkom idem u kupovinu.“.",
+          "Richtig: Am Freitag gehe ich einkaufen."
         ]
       },
       {
         "id": "A1.1-M04-L09:q10",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „U nedelju dugo spavam.”.",
+        "prompt": "Kako na nemačkom kažeš „Utorkom učim nemački.“?",
         "options": [
-          "Am Sonntag schlafe ich lange.",
+          "Am Dienstag lerne ich Deutsch.",
           "Am Montag arbeite ich.",
-          "Am Dienstag lerne ich Deutsch."
+          "U ponedeljak radim."
         ],
         "accept": [
-          "Am Sonntag schlafe ich lange."
+          "Am Dienstag lerne ich Deutsch."
         ],
         "explain": [
-          "Tačno: Am Sonntag schlafe ich lange.",
-          "Richtig: Am Sonntag schlafe ich lange."
+          "Pravilno: Am Dienstag lerne ich Deutsch. To znači „Utorkom učim nemački.“.",
+          "Richtig: Am Dienstag lerne ich Deutsch."
         ]
       }
     ]
@@ -1866,35 +1866,35 @@ export const a11Module04: Session[] = [
       {
         "id": "A1.1-M04-L10:q09",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „Danas je utorak.”.",
+        "prompt": "Kako na nemačkom kažeš „Kurs je u ponedeljak.“?",
         "options": [
-          "Heute ist Dienstag.",
+          "Der Kurs ist am Montag.",
           "Der Termin ist am Freitag.",
           "Der Kurs beginnt um neun Uhr."
         ],
         "accept": [
-          "Heute ist Dienstag."
+          "Der Kurs ist am Montag."
         ],
         "explain": [
-          "Tačno: Heute ist Dienstag.",
-          "Richtig: Heute ist Dienstag."
+          "Pravilno: Der Kurs ist am Montag. To znači „Kurs je u ponedeljak.“.",
+          "Richtig: Der Kurs ist am Montag."
         ]
       },
       {
         "id": "A1.1-M04-L10:q10",
         "kind": "fill",
-        "prompt": "Izaberi nemački izraz za „Sutra je sreda.”.",
+        "prompt": "Kako na nemačkom kažeš „Termin kod lekara je u četvrtak.“?",
         "options": [
-          "Morgen ist Mittwoch.",
+          "Der Arzttermin ist am Donnerstag.",
           "Der Termin ist am Freitag.",
           "Der Kurs beginnt um neun Uhr."
         ],
         "accept": [
-          "Morgen ist Mittwoch."
+          "Der Arzttermin ist am Donnerstag."
         ],
         "explain": [
-          "Tačno: Morgen ist Mittwoch.",
-          "Richtig: Morgen ist Mittwoch."
+          "Pravilno: Der Arzttermin ist am Donnerstag. To znači „Termin kod lekara je u četvrtak.“.",
+          "Richtig: Der Arzttermin ist am Donnerstag."
         ]
       }
     ]

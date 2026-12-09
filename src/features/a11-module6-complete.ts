@@ -154,24 +154,24 @@ export const a11Module06: Session[] = [
       {
         "id": "A1.1-M06-L01:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „sir”?",
+        "prompt": "Kako na nemačkom kažeš „pirinač“?",
         "options": [
-          "der Käse",
+          "der Reis",
           "das Brot",
           "die Milch"
         ],
         "accept": [
-          "der Käse"
+          "der Reis"
         ],
         "explain": [
-          "Tačno: der Käse",
-          "Richtig: der Käse"
+          "Pravilno: der Reis To znači „pirinač“.",
+          "Richtig: der Reis"
         ]
       },
       {
         "id": "A1.1-M06-L01:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „jaje”?",
+        "prompt": "Kako na nemačkom kažeš „jaje“?",
         "options": [
           "das Ei",
           "das Brot",
@@ -181,7 +181,7 @@ export const a11Module06: Session[] = [
           "das Ei"
         ],
         "explain": [
-          "Tačno: das Ei",
+          "Pravilno: das Ei To znači „jaje“.",
           "Richtig: das Ei"
         ]
       }
@@ -340,35 +340,35 @@ export const a11Module06: Session[] = [
       {
         "id": "A1.1-M06-L02:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „paradajz”?",
+        "prompt": "Kako na nemačkom kažeš „krastavac“?",
         "options": [
-          "die Tomate",
+          "die Gurke",
           "der Apfel",
           "die Banane"
         ],
         "accept": [
-          "die Tomate"
+          "die Gurke"
         ],
         "explain": [
-          "Tačno: die Tomate",
-          "Richtig: die Tomate"
+          "Pravilno: die Gurke To znači „krastavac“.",
+          "Richtig: die Gurke"
         ]
       },
       {
         "id": "A1.1-M06-L02:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „krompir”?",
+        "prompt": "Kako na nemačkom kažeš „kruška“?",
         "options": [
-          "die Kartoffel",
+          "die Birne",
           "der Apfel",
           "die Banane"
         ],
         "accept": [
-          "die Kartoffel"
+          "die Birne"
         ],
         "explain": [
-          "Tačno: die Kartoffel",
-          "Richtig: die Kartoffel"
+          "Pravilno: die Birne To znači „kruška“.",
+          "Richtig: die Birne"
         ]
       }
     ]
@@ -526,35 +526,35 @@ export const a11Module06: Session[] = [
       {
         "id": "A1.1-M06-L03:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „kafa”?",
+        "prompt": "Kako na nemačkom kažeš „sok od jabuke“?",
         "options": [
-          "der Kaffee",
+          "der Apfelsaft",
           "das Wasser",
           "der Tee"
         ],
         "accept": [
-          "der Kaffee"
+          "der Apfelsaft"
         ],
         "explain": [
-          "Tačno: der Kaffee",
-          "Richtig: der Kaffee"
+          "Pravilno: der Apfelsaft To znači „sok od jabuke“.",
+          "Richtig: der Apfelsaft"
         ]
       },
       {
         "id": "A1.1-M06-L03:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „sok”?",
+        "prompt": "Kako na nemačkom kažeš „mineralna voda“?",
         "options": [
-          "der Saft",
+          "das Mineralwasser",
           "das Wasser",
           "der Tee"
         ],
         "accept": [
-          "der Saft"
+          "das Mineralwasser"
         ],
         "explain": [
-          "Tačno: der Saft",
-          "Richtig: der Saft"
+          "Pravilno: das Mineralwasser To znači „mineralna voda“.",
+          "Richtig: das Mineralwasser"
         ]
       }
     ]
@@ -712,7 +712,24 @@ export const a11Module06: Session[] = [
       {
         "id": "A1.1-M06-L04:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „večera”?",
+        "prompt": "Kako na nemačkom kažeš „ručak“?",
+        "options": [
+          "das Mittagessen",
+          "das Frühstück",
+          "das Abendessen"
+        ],
+        "accept": [
+          "das Mittagessen"
+        ],
+        "explain": [
+          "Pravilno: das Mittagessen To znači „ručak“.",
+          "Richtig: das Mittagessen"
+        ]
+      },
+      {
+        "id": "A1.1-M06-L04:q10",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „večera“?",
         "options": [
           "das Abendessen",
           "das Frühstück",
@@ -722,25 +739,8 @@ export const a11Module06: Session[] = [
           "das Abendessen"
         ],
         "explain": [
-          "Tačno: das Abendessen",
+          "Pravilno: das Abendessen To znači „večera“.",
           "Richtig: das Abendessen"
-        ]
-      },
-      {
-        "id": "A1.1-M06-L04:q10",
-        "kind": "fill",
-        "prompt": "Koji izraz znači „obrok”?",
-        "options": [
-          "die Mahlzeit",
-          "das Frühstück",
-          "das Mittagessen"
-        ],
-        "accept": [
-          "die Mahlzeit"
-        ],
-        "explain": [
-          "Tačno: die Mahlzeit",
-          "Richtig: die Mahlzeit"
         ]
       }
     ]
@@ -901,35 +901,35 @@ export const a11Module06: Session[] = [
       {
         "id": "A1.1-M06-L05:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Ne volim da jedem ribu.”?",
+        "prompt": "Kako na nemačkom kažeš „Rado jedem testeninu.“?",
         "options": [
-          "Ich esse nicht gern Fisch.",
+          "Ich esse gern Nudeln.",
           "Ich esse gern Obst.",
           "Ich mag Pizza."
         ],
         "accept": [
-          "Ich esse nicht gern Fisch."
+          "Ich esse gern Nudeln."
         ],
         "explain": [
-          "Tačno: Ich esse nicht gern Fisch.",
-          "Richtig: Ich esse nicht gern Fisch."
+          "Pravilno: Ich esse gern Nudeln. To znači „Rado jedem testeninu.“.",
+          "Richtig: Ich esse gern Nudeln."
         ]
       },
       {
         "id": "A1.1-M06-L05:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Rado pijem čaj.”?",
+        "prompt": "Kako na nemačkom kažeš „Ne volim pečurke.“?",
         "options": [
-          "Ich trinke gern Tee.",
+          "Ich mag keine Pilze.",
           "Ich esse gern Obst.",
           "Ich mag Pizza."
         ],
         "accept": [
-          "Ich trinke gern Tee."
+          "Ich mag keine Pilze."
         ],
         "explain": [
-          "Tačno: Ich trinke gern Tee.",
-          "Richtig: Ich trinke gern Tee."
+          "Pravilno: Ich mag keine Pilze. To znači „Ne volim pečurke.“.",
+          "Richtig: Ich mag keine Pilze."
         ]
       }
     ]
@@ -1090,35 +1090,35 @@ export const a11Module06: Session[] = [
       {
         "id": "A1.1-M06-L06:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Račun, molim.”?",
+        "prompt": "Kako na nemačkom kažeš „Račun, molim!“?",
         "options": [
-          "Die Rechnung, bitte.",
+          "Die Rechnung, bitte!",
           "Ich möchte einen Kaffee.",
           "Was möchten Sie?"
         ],
         "accept": [
-          "Die Rechnung, bitte."
+          "Die Rechnung, bitte!"
         ],
         "explain": [
-          "Tačno: Die Rechnung, bitte.",
-          "Richtig: Die Rechnung, bitte."
+          "Pravilno: Die Rechnung, bitte! To znači „Račun, molim!“.",
+          "Richtig: Die Rechnung, bitte!"
         ]
       },
       {
         "id": "A1.1-M06-L06:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Uzeću čaj.”?",
+        "prompt": "Kako na nemačkom kažeš „Želeo bih čaj.“?",
         "options": [
-          "Ich nehme einen Tee.",
+          "Ich möchte einen Tee.",
           "Ich möchte einen Kaffee.",
           "Was möchten Sie?"
         ],
         "accept": [
-          "Ich nehme einen Tee."
+          "Ich möchte einen Tee."
         ],
         "explain": [
-          "Tačno: Ich nehme einen Tee.",
-          "Richtig: Ich nehme einen Tee."
+          "Pravilno: Ich möchte einen Tee. To znači „Želeo bih čaj.“.",
+          "Richtig: Ich möchte einen Tee."
         ]
       }
     ]
@@ -1280,35 +1280,35 @@ export const a11Module06: Session[] = [
       {
         "id": "A1.1-M06-L07:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Cena je visoka.”?",
+        "prompt": "Kako na nemačkom kažeš „To košta pet evra.“?",
         "options": [
-          "Der Preis ist hoch.",
+          "Das kostet fünf Euro.",
           "Wie viel kostet das?",
           "Das kostet drei Euro."
         ],
         "accept": [
-          "Der Preis ist hoch."
+          "Das kostet fünf Euro."
         ],
         "explain": [
-          "Tačno: Der Preis ist hoch.",
-          "Richtig: Der Preis ist hoch."
+          "Pravilno: Das kostet fünf Euro. To znači „To košta pet evra.“.",
+          "Richtig: Das kostet fünf Euro."
         ]
       },
       {
         "id": "A1.1-M06-L07:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „To je povoljno.”?",
+        "prompt": "Kako na nemačkom kažeš „Koliko košta supa?“?",
         "options": [
-          "Das ist günstig.",
+          "Wie viel kostet die Suppe?",
           "Wie viel kostet das?",
           "Das kostet drei Euro."
         ],
         "accept": [
-          "Das ist günstig."
+          "Wie viel kostet die Suppe?"
         ],
         "explain": [
-          "Tačno: Das ist günstig.",
-          "Richtig: Das ist günstig."
+          "Pravilno: Wie viel kostet die Suppe? To znači „Koliko košta supa?“.",
+          "Richtig: Wie viel kostet die Suppe?"
         ]
       }
     ]
@@ -1468,35 +1468,35 @@ export const a11Module06: Session[] = [
       {
         "id": "A1.1-M06-L08:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „čaša mleka”?",
+        "prompt": "Kako na nemačkom kažeš „kilogram krompira“?",
         "options": [
-          "ein Glas Milch",
+          "ein Kilo Kartoffeln",
           "ein Kilo Äpfel",
           "eine Flasche Wasser"
         ],
         "accept": [
-          "ein Glas Milch"
+          "ein Kilo Kartoffeln"
         ],
         "explain": [
-          "Tačno: ein Glas Milch",
-          "Richtig: ein Glas Milch"
+          "Pravilno: ein Kilo Kartoffeln To znači „kilogram krompira“.",
+          "Richtig: ein Kilo Kartoffeln"
         ]
       },
       {
         "id": "A1.1-M06-L08:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „pakovanje pirinča”?",
+        "prompt": "Kako na nemačkom kažeš „flaša vode“?",
         "options": [
-          "eine Packung Reis",
+          "eine Flasche Wasser",
           "ein Kilo Äpfel",
-          "eine Flasche Wasser"
+          "Ich verstehe nicht."
         ],
         "accept": [
-          "eine Packung Reis"
+          "eine Flasche Wasser"
         ],
         "explain": [
-          "Tačno: eine Packung Reis",
-          "Richtig: eine Packung Reis"
+          "Pravilno: eine Flasche Wasser To znači „flaša vode“.",
+          "Richtig: eine Flasche Wasser"
         ]
       }
     ]
@@ -1658,35 +1658,35 @@ export const a11Module06: Session[] = [
       {
         "id": "A1.1-M06-L09:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Nemam mleka.”?",
+        "prompt": "Kako na nemačkom kažeš „Nemam sir.“?",
         "options": [
-          "Ich habe keine Milch.",
+          "Ich habe keinen Käse.",
           "Ich habe keinen Hunger.",
           "Ich möchte keinen Kaffee."
         ],
         "accept": [
-          "Ich habe keine Milch."
+          "Ich habe keinen Käse."
         ],
         "explain": [
-          "Tačno: Ich habe keine Milch.",
-          "Richtig: Ich habe keine Milch."
+          "Pravilno: Ich habe keinen Käse. To znači „Nemam sir.“.",
+          "Richtig: Ich habe keinen Käse."
         ]
       },
       {
         "id": "A1.1-M06-L09:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Nemamo hleba.”?",
+        "prompt": "Kako na nemačkom kažeš „Nemamo mleko.“?",
         "options": [
-          "Wir haben kein Brot.",
+          "Wir haben keine Milch.",
           "Ich habe keinen Hunger.",
           "Ich möchte keinen Kaffee."
         ],
         "accept": [
-          "Wir haben kein Brot."
+          "Wir haben keine Milch."
         ],
         "explain": [
-          "Tačno: Wir haben kein Brot.",
-          "Richtig: Wir haben kein Brot."
+          "Pravilno: Wir haben keine Milch. To znači „Nemamo mleko.“.",
+          "Richtig: Wir haben keine Milch."
         ]
       }
     ]
@@ -1849,35 +1849,35 @@ export const a11Module06: Session[] = [
       {
         "id": "A1.1-M06-L10:q09",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Šta danas ima?”?",
+        "prompt": "Kako na nemačkom kažeš „Uzeću supu.“?",
         "options": [
-          "Was gibt es heute?",
+          "Ich nehme die Suppe.",
           "Die Suppe kostet fünf Euro.",
           "Ich nehme den Salat."
         ],
         "accept": [
-          "Was gibt es heute?"
+          "Ich nehme die Suppe."
         ],
         "explain": [
-          "Tačno: Was gibt es heute?",
-          "Richtig: Was gibt es heute?"
+          "Pravilno: Ich nehme die Suppe. To znači „Uzeću supu.“.",
+          "Richtig: Ich nehme die Suppe."
         ]
       },
       {
         "id": "A1.1-M06-L10:q10",
         "kind": "fill",
-        "prompt": "Koji izraz znači „Pića su ovde.”?",
+        "prompt": "Kako na nemačkom kažeš „Ima li vegetarijanskih jela?“?",
         "options": [
-          "Die Getränke stehen hier.",
+          "Gibt es vegetarische Gerichte?",
           "Die Suppe kostet fünf Euro.",
           "Ich nehme den Salat."
         ],
         "accept": [
-          "Die Getränke stehen hier."
+          "Gibt es vegetarische Gerichte?"
         ],
         "explain": [
-          "Tačno: Die Getränke stehen hier.",
-          "Richtig: Die Getränke stehen hier."
+          "Pravilno: Gibt es vegetarische Gerichte? To znači „Ima li vegetarijanskih jela?“.",
+          "Richtig: Gibt es vegetarische Gerichte?"
         ]
       }
     ]
