@@ -105,13 +105,13 @@
 
 /* A1 moduli: dve kompaktne kartice, centralna 3D ikonica */
 .lm-two-modules{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.lm-two-modules .lm-module{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:9px 10px 10px;text-align:center;background:linear-gradient(145deg,#1d456f,#0b274e);box-shadow:0 8px 18px rgba(0,0,0,.3),inset 0 1px 2px rgba(255,255,255,.1)}
+.lm-two-modules .lm-module{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:9px 10px 10px;text-align:center;border:1px solid rgba(164,196,233,.28);border-radius:22px;background:linear-gradient(145deg,#263b59,#132d50);box-shadow:0 9px 20px rgba(0,0,0,.32),inset 0 2px 2px rgba(255,255,255,.10)}
 .lm-two-modules .lm-module-icon-wrap{width:106px;height:106px;flex:0 0 106px}
 .lm-two-modules .lm-module-icon-img{width:106px;height:106px;object-fit:contain}
 .lm-two-modules .lm-module-text{display:flex;flex-direction:column;align-items:center}
 .lm-two-modules .lm-module-text strong{font-size:27px;line-height:1.1}
 .lm-two-modules .lm-module-text small,.lm-two-modules .lm-mini-track{display:none}
-.lm-two-modules .lm-module.lm-active{border-color:#50eaff;box-shadow:0 0 10px #00dfff77,inset 0 0 10px #00dfff20}
+.lm-two-modules .lm-module.lm-active{border:2px solid #50eaff;background:linear-gradient(145deg,#263b59,#132d50);box-shadow:0 0 10px #00dfff77,0 0 20px #00dfff44,inset 0 0 10px #00dfff20}
 .lm-two-modules .lm-module.lm-locked{filter:grayscale(1);opacity:.6;cursor:not-allowed}
 @media(max-width:360px){.lm-two-modules .lm-module{min-height:142px}.lm-two-modules .lm-module-icon-wrap,.lm-two-modules .lm-module-icon-img{width:94px;height:94px}.lm-two-modules .lm-module-icon-wrap{flex-basis:94px}}
 
@@ -344,3 +344,15 @@
 .lm-page .lm-level-corner-active i{background:#bdff76}
 .lm-page .lm-map-banner{transform:none!important}
 .lm-page .lm-map-banner img{transform:translateY(-15px)}
+
+/* A1.1 and A1.2: same solid surface as progress card; active neon retained. */
+.lm-page .lm-two-modules .lm-module-arrow:not(.lm-module-padlock){
+  width:32px;height:32px;min-width:32px;flex:0 0 32px;
+  top:10px;right:10px;bottom:auto;border-radius:50%;
+  background:linear-gradient(145deg,#31577d,#102b52);
+  border:1px solid rgba(174,209,244,.32);
+  color:#ffd76a;box-shadow:0 5px 9px rgba(0,0,0,.27);
+}
+.lm-page .lm-two-modules .lm-module-arrow:not(.lm-module-padlock) svg{
+  width:19px;height:19px;stroke:#ffd76a;
+}
