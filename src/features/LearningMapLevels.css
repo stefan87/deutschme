@@ -1,5 +1,5 @@
 /* Learning Map standalone styles, scoped */
-.lm-page{color:#f4fbff;padding:20px 14px 110px;min-height:100%;box-sizing:border-box}
+.lm-page{color:#f4fbff;padding:12px 14px 110px;min-height:100%;box-sizing:border-box}
 .lm-header{display:flex;align-items:center;gap:12px;margin:0 0 22px}
 .lm-header>button{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid #48dfff;background:#0a3761;color:#fff;font-size:23px}
 .lm-header span{font-size:11px;letter-spacing:.1em;color:#55eaff;font-weight:800}
@@ -316,10 +316,10 @@
 .lm-page .lm-levels .lm-level-active .lm-level-icon-ring{box-shadow:0 0 12px #16eaff,0 0 23px #008aff99}
 
 /* Fine adjustment: lift overview and keep the entire A1 icon ring visible. */
-.lm-page .lm-header.lm-header-home{margin-bottom:10px}
-.lm-page .lm-map-stats{margin-bottom:9px;padding-top:6px;padding-bottom:6px}
-.lm-page .lm-levels{padding-top:2px;gap:16px}
-.lm-page .lm-level-corner{left:7px;top:7px;height:25px;min-width:25px}
+.lm-page .lm-header.lm-header-home{margin-bottom:4px}
+.lm-page .lm-map-stats{margin-bottom:5px;padding-top:5px;padding-bottom:5px}
+.lm-page .lm-levels{padding-top:0;gap:14px}
+.lm-page .lm-level-corner{left:10px;top:10px;height:32px;min-width:32px}
 .lm-page .lm-level-corner-active{padding:0 5px;gap:4px;border-radius:13px;font-size:9px;line-height:1;white-space:nowrap}
 .lm-page .lm-level-corner-active i{width:6px;height:6px;flex:0 0 6px}
-.lm-page .lm-level-corner-locked{font-size:20px}
+.lm-page .lm-level-corner-locked{font-size:24px;line-height:32px}
