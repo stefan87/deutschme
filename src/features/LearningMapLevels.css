@@ -356,3 +356,28 @@
 .lm-page .lm-two-modules .lm-module-arrow:not(.lm-module-padlock) svg{
   width:19px;height:19px;stroke:#ffd76a;
 }
+
+/* Responsive A1.1 lesson tree: exact line endpoints from measured card centers. */
+.lm-page .lm-a11-units::after,
+.lm-page .lm-a11-units.lm-detail-open::after {
+  top:var(--lm-tree-line-top,41px)!important;
+  bottom:auto!important;
+  height:var(--lm-tree-line-height,0px)!important;
+}
+.lm-page .lm-a11-units .lm-unit-card > button {
+  min-width:0;
+  gap:clamp(6px,2vw,12px)!important;
+}
+.lm-page .lm-a11-units .lm-unit-card > button > span:nth-child(2) {
+  flex:1 1 auto;
+  min-width:0;
+}
+.lm-page .lm-a11-units .lm-unit-card > button > span:nth-child(2) > strong {
+  font-size:clamp(12px,3.4vw,16px)!important;
+  line-height:1.25;
+  overflow-wrap:normal;
+  text-wrap:balance;
+}
+.lm-page .lm-a11-units .lm-unit-card > button > span:last-child {
+  flex:0 0 auto;
+}
