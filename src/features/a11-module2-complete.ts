@@ -18,6 +18,40 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L01:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „baka“?",
+        "accept": [
+          "die Großmutter"
+        ],
+        "explain": [
+          "Pravilno je „die Großmutter“. To znači „baka“.",
+          "Richtig: die Großmutter"
+        ],
+        "options": [
+          "der Großvater",
+          "die Großmutter",
+          "die Mutter"
+        ]
+      },
+      {
+        "id": "A1.1-M02-L01:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „deda“?",
+        "accept": [
+          "der Großvater"
+        ],
+        "explain": [
+          "Pravilno je „der Großvater“. To znači „deda“.",
+          "Richtig: der Großvater"
+        ],
+        "options": [
+          "die Großmutter",
+          "der Großvater",
+          "die Mutter"
+        ]
+      },
+      {
+        "id": "A1.1-M02-L01:q03",
+        "kind": "fill",
         "prompt": "Šta znači „die Mutter”?",
         "accept": [
           "majka"
@@ -33,7 +67,7 @@ export const a11Module02: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M02-L01:q02",
+        "id": "A1.1-M02-L01:q04",
         "kind": "fill",
         "prompt": "Šta znači „der Vater”?",
         "accept": [
@@ -47,40 +81,6 @@ export const a11Module02: Session[] = [
           "otac",
           "majka",
           "sestra"
-        ]
-      },
-      {
-        "id": "A1.1-M02-L01:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „die Schwester”?",
-        "accept": [
-          "sestra"
-        ],
-        "explain": [
-          "Tačan odgovor: sestra",
-          "Richtig: sestra"
-        ],
-        "options": [
-          "sestra",
-          "majka",
-          "otac"
-        ]
-      },
-      {
-        "id": "A1.1-M02-L01:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „der Bruder”?",
-        "accept": [
-          "brat"
-        ],
-        "explain": [
-          "Tačan odgovor: brat",
-          "Richtig: brat"
-        ],
-        "options": [
-          "brat",
-          "majka",
-          "otac"
         ]
       },
       {
@@ -121,49 +121,59 @@ export const a11Module02: Session[] = [
       },
       {
         "id": "A1.1-M02-L01:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „majka”.",
+        "kind": "fill",
+        "prompt": "Šta znači „die Schwester”?",
         "accept": [
-          "die Mutter"
+          "sestra"
         ],
         "explain": [
-          "Tačan odgovor: die Mutter",
-          "Richtig: die Mutter"
+          "Tačan odgovor: sestra",
+          "Richtig: sestra"
         ],
         "tokens": [
           "Mutter",
           "die"
+        ],
+        "options": [
+          "sestra",
+          "majka",
+          "otac"
         ]
       },
       {
         "id": "A1.1-M02-L01:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „otac”.",
+        "kind": "fill",
+        "prompt": "Šta znači „der Bruder”?",
         "accept": [
-          "der Vater"
+          "brat"
         ],
         "explain": [
-          "Tačan odgovor: der Vater",
-          "Richtig: der Vater"
+          "Tačan odgovor: brat",
+          "Richtig: brat"
         ],
         "tokens": [
           "Vater",
           "der"
+        ],
+        "options": [
+          "brat",
+          "majka",
+          "otac"
         ]
       },
       {
         "id": "A1.1-M02-L01:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „baka“?",
+        "prompt": "Koji izraz znači „sestra”?",
         "accept": [
-          "die Großmutter"
+          "die Schwester"
         ],
         "explain": [
-          "Pravilno: die Großmutter To znači „baka“.",
-          "Richtig: die Großmutter"
+          "Tačan odgovor: die Schwester",
+          "Richtig: die Schwester"
         ],
         "options": [
-          "die Großmutter",
+          "die Schwester",
           "der Bruder",
           "die Mutter"
         ]
@@ -171,16 +181,16 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L01:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „deda“?",
+        "prompt": "Koji izraz znači „brat”?",
         "accept": [
-          "der Großvater"
+          "der Bruder"
         ],
         "explain": [
-          "Pravilno: der Großvater To znači „deda“.",
-          "Richtig: der Großvater"
+          "Tačan odgovor: der Bruder",
+          "Richtig: der Bruder"
         ],
         "options": [
-          "der Großvater",
+          "der Bruder",
           "die Mutter",
           "der Vater"
         ]
@@ -204,6 +214,40 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L02:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Moja porodica je velika.“?",
+        "accept": [
+          "Meine Familie ist groß."
+        ],
+        "explain": [
+          "Pravilno je „Meine Familie ist groß.“. To znači „Moja porodica je velika.“.",
+          "Richtig: Meine Familie ist groß."
+        ],
+        "options": [
+          "Ich habe zwei Geschwister.",
+          "Meine Familie ist groß.",
+          "Imam brata."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L02:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Imam dvoje braće i sestara.“?",
+        "accept": [
+          "Ich habe zwei Geschwister."
+        ],
+        "explain": [
+          "Geschwister znači braća i sestre zajedno; rečenica ne govori kog su pola.",
+          "Richtig: Ich habe zwei Geschwister."
+        ],
+        "options": [
+          "Ovo je moja porodica.",
+          "Meine Familie ist groß.",
+          "Ich habe zwei Geschwister."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L02:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Ich habe eine Schwester.”?",
         "accept": [
           "Imam sestru."
@@ -219,7 +263,7 @@ export const a11Module02: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M02-L02:q02",
+        "id": "A1.1-M02-L02:q04",
         "kind": "fill",
         "prompt": "Šta znači „Ich habe einen Bruder.”?",
         "accept": [
@@ -233,40 +277,6 @@ export const a11Module02: Session[] = [
           "Imam brata.",
           "Imam sestru.",
           "Ovo je moja porodica."
-        ]
-      },
-      {
-        "id": "A1.1-M02-L02:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Das ist meine Familie.”?",
-        "accept": [
-          "Ovo je moja porodica."
-        ],
-        "explain": [
-          "Tačan odgovor: Ovo je moja porodica.",
-          "Richtig: Ovo je moja porodica."
-        ],
-        "options": [
-          "Ovo je moja porodica.",
-          "Imam sestru.",
-          "Imam brata."
-        ]
-      },
-      {
-        "id": "A1.1-M02-L02:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Wir wohnen zusammen.”?",
-        "accept": [
-          "Živimo zajedno."
-        ],
-        "explain": [
-          "Tačan odgovor: Živimo zajedno.",
-          "Richtig: Živimo zajedno."
-        ],
-        "options": [
-          "Živimo zajedno.",
-          "Imam sestru.",
-          "Imam brata."
         ]
       },
       {
@@ -307,53 +317,63 @@ export const a11Module02: Session[] = [
       },
       {
         "id": "A1.1-M02-L02:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Imam sestru.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Das ist meine Familie.”?",
         "accept": [
-          "Ich habe eine Schwester."
+          "Ovo je moja porodica."
         ],
         "explain": [
-          "Tačan odgovor: Ich habe eine Schwester.",
-          "Richtig: Ich habe eine Schwester."
+          "Tačan odgovor: Ovo je moja porodica.",
+          "Richtig: Ovo je moja porodica."
         ],
         "tokens": [
           "Schwester.",
           "eine",
           "habe",
           "Ich"
+        ],
+        "options": [
+          "Ovo je moja porodica.",
+          "Imam sestru.",
+          "Imam brata."
         ]
       },
       {
         "id": "A1.1-M02-L02:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Imam brata.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Wir wohnen zusammen.”?",
         "accept": [
-          "Ich habe einen Bruder."
+          "Živimo zajedno."
         ],
         "explain": [
-          "Tačan odgovor: Ich habe einen Bruder.",
-          "Richtig: Ich habe einen Bruder."
+          "Tačan odgovor: Živimo zajedno.",
+          "Richtig: Živimo zajedno."
         ],
         "tokens": [
           "Bruder.",
           "einen",
           "habe",
           "Ich"
+        ],
+        "options": [
+          "Živimo zajedno.",
+          "Imam sestru.",
+          "Imam brata."
         ]
       },
       {
         "id": "A1.1-M02-L02:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Moja porodica je velika.“?",
+        "prompt": "Koji izraz znači „Ovo je moja porodica.”?",
         "accept": [
-          "Meine Familie ist groß."
+          "Das ist meine Familie."
         ],
         "explain": [
-          "Pravilno: Meine Familie ist groß. To znači „Moja porodica je velika.“.",
-          "Richtig: Meine Familie ist groß."
+          "Tačan odgovor: Das ist meine Familie.",
+          "Richtig: Das ist meine Familie."
         ],
         "options": [
-          "Meine Familie ist groß.",
+          "Das ist meine Familie.",
           "Wir wohnen zusammen.",
           "Ich habe eine Schwester."
         ]
@@ -361,16 +381,16 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L02:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Imam dvoje braće i sestara.“?",
+        "prompt": "Koji izraz znači „Živimo zajedno.”?",
         "accept": [
-          "Ich habe zwei Geschwister."
+          "Wir wohnen zusammen."
         ],
         "explain": [
-          "Pravilno: Ich habe zwei Geschwister. To znači „Imam dvoje braće i sestara.“.",
-          "Richtig: Ich habe zwei Geschwister."
+          "Tačan odgovor: Wir wohnen zusammen.",
+          "Richtig: Wir wohnen zusammen."
         ],
         "options": [
-          "Ich habe zwei Geschwister.",
+          "Wir wohnen zusammen.",
           "Ich habe eine Schwester.",
           "Ich habe einen Bruder."
         ]
@@ -394,6 +414,40 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L03:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Ovo je moj ujak ili stric.“?",
+        "accept": [
+          "Das ist mein Onkel."
+        ],
+        "explain": [
+          "„Das ist mein Onkel.“ znači „Ovo je moj ujak ili stric.“.",
+          "Richtig: Das ist mein Onkel."
+        ],
+        "options": [
+          "Das ist mein Onkel.",
+          "Das ist meine Tante.",
+          "Meine Oma heißt Dunja."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L03:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Moja baka se zove Dunja.“?",
+        "accept": [
+          "Meine Oma heißt Dunja."
+        ],
+        "explain": [
+          "„Meine Oma heißt Dunja.“ znači „Moja baka se zove Dunja.“.",
+          "Richtig: Meine Oma heißt Dunja."
+        ],
+        "options": [
+          "Meine Oma heißt Dunja.",
+          "Das ist meine Tante.",
+          "Das ist mein Onkel."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L03:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Ich bin ledig.”?",
         "accept": [
           "Nisam u braku."
@@ -409,7 +463,7 @@ export const a11Module02: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M02-L03:q02",
+        "id": "A1.1-M02-L03:q04",
         "kind": "fill",
         "prompt": "Šta znači „Ich bin verheiratet.”?",
         "accept": [
@@ -422,40 +476,6 @@ export const a11Module02: Session[] = [
         "options": [
           "U braku sam.",
           "Nisam u braku.",
-          "Razveden/a sam."
-        ]
-      },
-      {
-        "id": "A1.1-M02-L03:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich bin geschieden.”?",
-        "accept": [
-          "Razveden/a sam."
-        ],
-        "explain": [
-          "Tačan odgovor: Razveden/a sam.",
-          "Richtig: Razveden/a sam."
-        ],
-        "options": [
-          "Razveden/a sam.",
-          "Nisam u braku.",
-          "U braku sam."
-        ]
-      },
-      {
-        "id": "A1.1-M02-L03:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich bin nicht verheiratet.”?",
-        "accept": [
-          "Nisam u braku."
-        ],
-        "explain": [
-          "Tačan odgovor: Nisam u braku.",
-          "Richtig: Nisam u braku."
-        ],
-        "options": [
-          "Nisam u braku.",
-          "U braku sam.",
           "Razveden/a sam."
         ]
       },
@@ -497,70 +517,80 @@ export const a11Module02: Session[] = [
       },
       {
         "id": "A1.1-M02-L03:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Nisam u braku.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich bin geschieden.”?",
         "accept": [
-          "Ich bin ledig."
+          "Razveden/a sam."
         ],
         "explain": [
-          "Tačan odgovor: Ich bin ledig.",
-          "Richtig: Ich bin ledig."
+          "Tačan odgovor: Razveden/a sam.",
+          "Richtig: Razveden/a sam."
         ],
         "tokens": [
           "ledig.",
           "bin",
           "Ich"
+        ],
+        "options": [
+          "Razveden/a sam.",
+          "Nisam u braku.",
+          "U braku sam."
         ]
       },
       {
         "id": "A1.1-M02-L03:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „U braku sam.”.",
+        "kind": "fill",
+        "prompt": "Koji izraz znači „Razveden/a sam.”?",
         "accept": [
-          "Ich bin verheiratet."
+          "Ich bin geschieden."
         ],
         "explain": [
-          "Tačan odgovor: Ich bin verheiratet.",
-          "Richtig: Ich bin verheiratet."
+          "Tačan odgovor: Ich bin geschieden.",
+          "Richtig: Ich bin geschieden."
         ],
         "tokens": [
           "verheiratet.",
           "bin",
           "Ich"
+        ],
+        "options": [
+          "Ich bin geschieden.",
+          "Ich bin nicht verheiratet.",
+          "Ich bin ledig."
         ]
       },
       {
         "id": "A1.1-M02-L03:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Nisam u braku.“?",
+        "prompt": "Koji izraz znači „Nisam u braku.”?",
         "accept": [
-          "Ich bin ledig."
+          "Ich bin nicht verheiratet."
         ],
         "explain": [
-          "Pravilno: Ich bin ledig. To znači „Nisam u braku.“.",
-          "Richtig: Ich bin ledig."
+          "Tačan odgovor: Ich bin nicht verheiratet.",
+          "Richtig: Ich bin nicht verheiratet."
         ],
         "options": [
-          "Ich bin ledig.",
           "Ich bin nicht verheiratet.",
-          "Nisam u braku."
+          "Ich bin ledig.",
+          "Ich bin verheiratet."
         ]
       },
       {
         "id": "A1.1-M02-L03:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „U braku sam.“?",
+        "prompt": "Kako na nemačkom kažeš „Ovo je moja tetka.“?",
         "accept": [
-          "Ich bin verheiratet."
+          "Das ist meine Tante."
         ],
         "explain": [
-          "Pravilno: Ich bin verheiratet. To znači „U braku sam.“.",
-          "Richtig: Ich bin verheiratet."
+          "„Das ist meine Tante.“ znači „Ovo je moja tetka.“.",
+          "Richtig: Das ist meine Tante."
         ],
         "options": [
-          "Ich bin verheiratet.",
+          "Das ist meine Tante.",
           "Ich bin ledig.",
-          "Nisam u braku."
+          "Ich bin verheiratet."
         ]
       }
     ]
@@ -582,6 +612,40 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L04:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Ovo je moja tetka.“?",
+        "accept": [
+          "Das ist meine Tante."
+        ],
+        "explain": [
+          "„Das ist meine Tante.“ znači „Ovo je moja tetka.“.",
+          "Richtig: Das ist meine Tante."
+        ],
+        "options": [
+          "Das ist meine Tante.",
+          "Das ist mein Onkel.",
+          "Meine Oma heißt Dunja."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L04:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Ovo je moj ujak ili stric.“?",
+        "accept": [
+          "Das ist mein Onkel."
+        ],
+        "explain": [
+          "„Das ist mein Onkel.“ znači „Ovo je moj ujak ili stric.“.",
+          "Richtig: Das ist mein Onkel."
+        ],
+        "options": [
+          "Das ist mein Onkel.",
+          "Das ist meine Tante.",
+          "Meine Oma heißt Dunja."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L04:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Das ist mein Freund.”?",
         "accept": [
           "Ovo je moj prijatelj."
@@ -597,7 +661,7 @@ export const a11Module02: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M02-L04:q02",
+        "id": "A1.1-M02-L04:q04",
         "kind": "fill",
         "prompt": "Šta znači „Das ist meine Freundin.”?",
         "accept": [
@@ -611,40 +675,6 @@ export const a11Module02: Session[] = [
           "Ovo je moja prijateljica.",
           "Ovo je moj prijatelj.",
           "Mi smo prijatelji."
-        ]
-      },
-      {
-        "id": "A1.1-M02-L04:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Wir sind Freunde.”?",
-        "accept": [
-          "Mi smo prijatelji."
-        ],
-        "explain": [
-          "Tačan odgovor: Mi smo prijatelji.",
-          "Richtig: Mi smo prijatelji."
-        ],
-        "options": [
-          "Mi smo prijatelji.",
-          "Ovo je moj prijatelj.",
-          "Ovo je moja prijateljica."
-        ]
-      },
-      {
-        "id": "A1.1-M02-L04:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Wir kennen uns.”?",
-        "accept": [
-          "Poznajemo se."
-        ],
-        "explain": [
-          "Tačan odgovor: Poznajemo se.",
-          "Richtig: Poznajemo se."
-        ],
-        "options": [
-          "Poznajemo se.",
-          "Ovo je moj prijatelj.",
-          "Ovo je moja prijateljica."
         ]
       },
       {
@@ -685,72 +715,82 @@ export const a11Module02: Session[] = [
       },
       {
         "id": "A1.1-M02-L04:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Ovo je moj prijatelj.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Wir sind Freunde.”?",
         "accept": [
-          "Das ist mein Freund."
+          "Mi smo prijatelji."
         ],
         "explain": [
-          "Tačan odgovor: Das ist mein Freund.",
-          "Richtig: Das ist mein Freund."
+          "Tačan odgovor: Mi smo prijatelji.",
+          "Richtig: Mi smo prijatelji."
         ],
         "tokens": [
           "Freund.",
           "mein",
           "ist",
           "Das"
+        ],
+        "options": [
+          "Mi smo prijatelji.",
+          "Ovo je moj prijatelj.",
+          "Ovo je moja prijateljica."
         ]
       },
       {
         "id": "A1.1-M02-L04:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Ovo je moja prijateljica.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Wir kennen uns.”?",
         "accept": [
-          "Das ist meine Freundin."
+          "Poznajemo se."
         ],
         "explain": [
-          "Tačan odgovor: Das ist meine Freundin.",
-          "Richtig: Das ist meine Freundin."
+          "Tačan odgovor: Poznajemo se.",
+          "Richtig: Poznajemo se."
         ],
         "tokens": [
           "Freundin.",
           "meine",
           "ist",
           "Das"
+        ],
+        "options": [
+          "Poznajemo se.",
+          "Ovo je moj prijatelj.",
+          "Ovo je moja prijateljica."
         ]
       },
       {
         "id": "A1.1-M02-L04:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Ovo je moj prijatelj.“?",
+        "prompt": "Koji izraz znači „Mi smo prijatelji.”?",
         "accept": [
-          "Das ist mein Freund."
+          "Wir sind Freunde."
         ],
         "explain": [
-          "Pravilno: Das ist mein Freund. To znači „Ovo je moj prijatelj.“.",
-          "Richtig: Das ist mein Freund."
+          "Tačan odgovor: Wir sind Freunde.",
+          "Richtig: Wir sind Freunde."
         ],
         "options": [
-          "Das ist mein Freund.",
+          "Wir sind Freunde.",
           "Wir kennen uns.",
-          "Ovo je moj prijatelj."
+          "Das ist mein Freund."
         ]
       },
       {
         "id": "A1.1-M02-L04:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Ovo je moja prijateljica.“?",
+        "prompt": "Koji izraz znači „Poznajemo se.”?",
         "accept": [
-          "Das ist meine Freundin."
+          "Wir kennen uns."
         ],
         "explain": [
-          "Pravilno: Das ist meine Freundin. To znači „Ovo je moja prijateljica.“.",
-          "Richtig: Das ist meine Freundin."
+          "Tačan odgovor: Wir kennen uns.",
+          "Richtig: Wir kennen uns."
         ],
         "options": [
-          "Das ist meine Freundin.",
+          "Wir kennen uns.",
           "Das ist mein Freund.",
-          "Ovo je moj prijatelj."
+          "Das ist meine Freundin."
         ]
       }
     ]
@@ -772,6 +812,40 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L05:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „On ima plave oči.“?",
+        "accept": [
+          "Er hat blaue Augen."
+        ],
+        "explain": [
+          "Pravilno je „Er hat blaue Augen.“. To znači „On ima plave oči.“.",
+          "Richtig: Er hat blaue Augen."
+        ],
+        "options": [
+          "Ona je ljubazna.",
+          "Sie hat braune Haare.",
+          "Er hat blaue Augen."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L05:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Ona ima smeđu kosu.“?",
+        "accept": [
+          "Sie hat braune Haare."
+        ],
+        "explain": [
+          "Pravilno je „Sie hat braune Haare.“. To znači „Ona ima smeđu kosu.“.",
+          "Richtig: Sie hat braune Haare."
+        ],
+        "options": [
+          "On je mlad.",
+          "Sie hat braune Haare.",
+          "Er hat blaue Augen."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L05:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Er ist groß.”?",
         "accept": [
           "On je visok."
@@ -787,7 +861,7 @@ export const a11Module02: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M02-L05:q02",
+        "id": "A1.1-M02-L05:q04",
         "kind": "fill",
         "prompt": "Šta znači „Sie ist freundlich.”?",
         "accept": [
@@ -801,40 +875,6 @@ export const a11Module02: Session[] = [
           "Ona je ljubazna.",
           "On je visok.",
           "On je mlad."
-        ]
-      },
-      {
-        "id": "A1.1-M02-L05:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Er ist jung.”?",
-        "accept": [
-          "On je mlad."
-        ],
-        "explain": [
-          "Tačan odgovor: On je mlad.",
-          "Richtig: On je mlad."
-        ],
-        "options": [
-          "On je mlad.",
-          "On je visok.",
-          "Ona je ljubazna."
-        ]
-      },
-      {
-        "id": "A1.1-M02-L05:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Sie ist klein.”?",
-        "accept": [
-          "Ona je niska."
-        ],
-        "explain": [
-          "Tačan odgovor: Ona je niska.",
-          "Richtig: Ona je niska."
-        ],
-        "options": [
-          "Ona je niska.",
-          "On je visok.",
-          "Ona je ljubazna."
         ]
       },
       {
@@ -875,51 +915,61 @@ export const a11Module02: Session[] = [
       },
       {
         "id": "A1.1-M02-L05:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „On je visok.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Er ist jung.”?",
         "accept": [
-          "Er ist groß."
+          "On je mlad."
         ],
         "explain": [
-          "Tačan odgovor: Er ist groß.",
-          "Richtig: Er ist groß."
+          "Tačan odgovor: On je mlad.",
+          "Richtig: On je mlad."
         ],
         "tokens": [
           "groß.",
           "ist",
           "Er"
+        ],
+        "options": [
+          "On je mlad.",
+          "On je visok.",
+          "Ona je ljubazna."
         ]
       },
       {
         "id": "A1.1-M02-L05:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Ona je ljubazna.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Sie ist klein.”?",
         "accept": [
-          "Sie ist freundlich."
+          "Ona je niska."
         ],
         "explain": [
-          "Tačan odgovor: Sie ist freundlich.",
-          "Richtig: Sie ist freundlich."
+          "Tačan odgovor: Ona je niska.",
+          "Richtig: Ona je niska."
         ],
         "tokens": [
           "freundlich.",
           "ist",
           "Sie"
+        ],
+        "options": [
+          "Ona je niska.",
+          "On je visok.",
+          "Ona je ljubazna."
         ]
       },
       {
         "id": "A1.1-M02-L05:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „On ima plave oči.“?",
+        "prompt": "Koji izraz znači „On je mlad.”?",
         "accept": [
-          "Er hat blaue Augen."
+          "Er ist jung."
         ],
         "explain": [
-          "Pravilno: Er hat blaue Augen. To znači „On ima plave oči.“.",
-          "Richtig: Er hat blaue Augen."
+          "Tačan odgovor: Er ist jung.",
+          "Richtig: Er ist jung."
         ],
         "options": [
-          "Er hat blaue Augen.",
+          "Er ist jung.",
           "Sie ist klein.",
           "Er ist groß."
         ]
@@ -927,16 +977,16 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L05:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Ona ima smeđu kosu.“?",
+        "prompt": "Koji izraz znači „Ona je niska.”?",
         "accept": [
-          "Sie hat braune Haare."
+          "Sie ist klein."
         ],
         "explain": [
-          "Pravilno: Sie hat braune Haare. To znači „Ona ima smeđu kosu.“.",
-          "Richtig: Sie hat braune Haare."
+          "Tačan odgovor: Sie ist klein.",
+          "Richtig: Sie ist klein."
         ],
         "options": [
-          "Sie hat braune Haare.",
+          "Sie ist klein.",
           "Er ist groß.",
           "Sie ist freundlich."
         ]
@@ -960,6 +1010,40 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L06:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Kada ti je rođendan?“?",
+        "accept": [
+          "Wann hast du Geburtstag?"
+        ],
+        "explain": [
+          "Pravilno je „Wann hast du Geburtstag?“. To znači „Kada ti je rođendan?“.",
+          "Richtig: Wann hast du Geburtstag?"
+        ],
+        "options": [
+          "Imam dvadeset godina.",
+          "Ich habe im Mai Geburtstag.",
+          "Wann hast du Geburtstag?"
+        ]
+      },
+      {
+        "id": "A1.1-M02-L06:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Rođendan mi je u maju.“?",
+        "accept": [
+          "Ich habe im Mai Geburtstag."
+        ],
+        "explain": [
+          "Pravilno je „Ich habe im Mai Geburtstag.“. To znači „Rođendan mi je u maju.“.",
+          "Richtig: Ich habe im Mai Geburtstag."
+        ],
+        "options": [
+          "Ich habe im Mai Geburtstag.",
+          "Wann hast du Geburtstag?",
+          "Kada ti je rođendan?"
+        ]
+      },
+      {
+        "id": "A1.1-M02-L06:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Wie alt bist du?”?",
         "accept": [
           "Koliko imaš godina?"
@@ -975,7 +1059,7 @@ export const a11Module02: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M02-L06:q02",
+        "id": "A1.1-M02-L06:q04",
         "kind": "fill",
         "prompt": "Šta znači „Ich bin zwanzig Jahre alt.”?",
         "accept": [
@@ -989,40 +1073,6 @@ export const a11Module02: Session[] = [
           "Imam dvadeset godina.",
           "Koliko imaš godina?",
           "Kada ti je rođendan?"
-        ]
-      },
-      {
-        "id": "A1.1-M02-L06:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Wann hast du Geburtstag?”?",
-        "accept": [
-          "Kada ti je rođendan?"
-        ],
-        "explain": [
-          "Tačan odgovor: Kada ti je rođendan?",
-          "Richtig: Kada ti je rođendan?"
-        ],
-        "options": [
-          "Kada ti je rođendan?",
-          "Koliko imaš godina?",
-          "Imam dvadeset godina."
-        ]
-      },
-      {
-        "id": "A1.1-M02-L06:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Heute habe ich Geburtstag.”?",
-        "accept": [
-          "Danas mi je rođendan."
-        ],
-        "explain": [
-          "Tačan odgovor: Danas mi je rođendan.",
-          "Richtig: Danas mi je rođendan."
-        ],
-        "options": [
-          "Danas mi je rođendan.",
-          "Koliko imaš godina?",
-          "Imam dvadeset godina."
         ]
       },
       {
@@ -1063,32 +1113,37 @@ export const a11Module02: Session[] = [
       },
       {
         "id": "A1.1-M02-L06:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Koliko imaš godina?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Wann hast du Geburtstag?”?",
         "accept": [
-          "Wie alt bist du?"
+          "Kada ti je rođendan?"
         ],
         "explain": [
-          "Tačan odgovor: Wie alt bist du?",
-          "Richtig: Wie alt bist du?"
+          "Tačan odgovor: Kada ti je rođendan?",
+          "Richtig: Kada ti je rođendan?"
         ],
         "tokens": [
           "du?",
           "bist",
           "alt",
           "Wie"
+        ],
+        "options": [
+          "Kada ti je rođendan?",
+          "Koliko imaš godina?",
+          "Imam dvadeset godina."
         ]
       },
       {
         "id": "A1.1-M02-L06:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Imam dvadeset godina.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Heute habe ich Geburtstag.”?",
         "accept": [
-          "Ich bin zwanzig Jahre alt."
+          "Danas mi je rođendan."
         ],
         "explain": [
-          "Tačan odgovor: Ich bin zwanzig Jahre alt.",
-          "Richtig: Ich bin zwanzig Jahre alt."
+          "Tačan odgovor: Danas mi je rođendan.",
+          "Richtig: Danas mi je rođendan."
         ],
         "tokens": [
           "alt.",
@@ -1096,40 +1151,45 @@ export const a11Module02: Session[] = [
           "zwanzig",
           "bin",
           "Ich"
+        ],
+        "options": [
+          "Danas mi je rođendan.",
+          "Koliko imaš godina?",
+          "Imam dvadeset godina."
         ]
       },
       {
         "id": "A1.1-M02-L06:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Kada ti je rođendan?“?",
+        "prompt": "Koji izraz znači „Danas mi je rođendan.”?",
         "accept": [
-          "Wann hast du Geburtstag?"
+          "Heute habe ich Geburtstag."
         ],
         "explain": [
-          "Pravilno: Wann hast du Geburtstag? To znači „Kada ti je rođendan?“.",
-          "Richtig: Wann hast du Geburtstag?"
+          "Tačan odgovor: Heute habe ich Geburtstag.",
+          "Richtig: Heute habe ich Geburtstag."
         ],
         "options": [
-          "Wann hast du Geburtstag?",
           "Heute habe ich Geburtstag.",
-          "Wie alt bist du?"
+          "Wie alt bist du?",
+          "Ich bin zwanzig Jahre alt."
         ]
       },
       {
         "id": "A1.1-M02-L06:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Rođendan mi je u maju.“?",
+        "prompt": "Kako na nemačkom kažeš „Ovo je moja tetka.“?",
         "accept": [
-          "Ich habe im Mai Geburtstag."
+          "Das ist meine Tante."
         ],
         "explain": [
-          "Pravilno: Ich habe im Mai Geburtstag. To znači „Rođendan mi je u maju.“.",
-          "Richtig: Ich habe im Mai Geburtstag."
+          "„Das ist meine Tante.“ znači „Ovo je moja tetka.“.",
+          "Richtig: Das ist meine Tante."
         ],
         "options": [
-          "Ich habe im Mai Geburtstag.",
-          "Wie alt bist du?",
-          "Ich bin zwanzig Jahre alt."
+          "Das ist meine Tante.",
+          "Wann hast du Geburtstag?",
+          "Ich habe im Mai Geburtstag."
         ]
       }
     ]
@@ -1151,6 +1211,40 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L07:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Mi smo prijatelji.“?",
+        "accept": [
+          "Wir sind Freunde."
+        ],
+        "explain": [
+          "Pravilno je „Wir sind Freunde.“. To znači „Mi smo prijatelji.“.",
+          "Richtig: Wir sind Freunde."
+        ],
+        "options": [
+          "Ihr seid nett.",
+          "Wir sind Freunde.",
+          "ich"
+        ]
+      },
+      {
+        "id": "A1.1-M02-L07:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Vi ste ljubazni.“?",
+        "accept": [
+          "Ihr seid nett."
+        ],
+        "explain": [
+          "Pravilno je „Ihr seid nett.“. To znači „Vi ste ljubazni.“.",
+          "Richtig: Ihr seid nett."
+        ],
+        "options": [
+          "ich",
+          "Wir sind Freunde.",
+          "Ihr seid nett."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L07:q03",
+        "kind": "fill",
         "prompt": "Šta znači „ich”?",
         "accept": [
           "ja"
@@ -1166,7 +1260,7 @@ export const a11Module02: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M02-L07:q02",
+        "id": "A1.1-M02-L07:q04",
         "kind": "fill",
         "prompt": "Šta znači „du”?",
         "accept": [
@@ -1180,40 +1274,6 @@ export const a11Module02: Session[] = [
           "ti",
           "ja",
           "mi"
-        ]
-      },
-      {
-        "id": "A1.1-M02-L07:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „wir”?",
-        "accept": [
-          "mi"
-        ],
-        "explain": [
-          "Tačan odgovor: mi",
-          "Richtig: mi"
-        ],
-        "options": [
-          "mi",
-          "ja",
-          "ti"
-        ]
-      },
-      {
-        "id": "A1.1-M02-L07:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „ihr”?",
-        "accept": [
-          "vi (neformalno, množina)"
-        ],
-        "explain": [
-          "Tačan odgovor: vi (neformalno, množina)",
-          "Richtig: vi (neformalno, množina)"
-        ],
-        "options": [
-          "vi (neformalno, množina)",
-          "ja",
-          "ti"
         ]
       },
       {
@@ -1255,50 +1315,50 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L07:q07",
         "kind": "fill",
-        "prompt": "Izaberi nemačku reč za „ja”.",
+        "prompt": "Šta znači „wir”?",
         "accept": [
-          "ich"
+          "mi"
         ],
         "explain": [
-          "Tačan odgovor: ich",
-          "Richtig: ich"
+          "Tačan odgovor: mi",
+          "Richtig: mi"
         ],
         "options": [
-          "ich",
-          "du",
-          "wir"
+          "mi",
+          "ja",
+          "ti"
         ]
       },
       {
         "id": "A1.1-M02-L07:q08",
         "kind": "fill",
-        "prompt": "Izaberi nemačku reč za „ti”.",
+        "prompt": "Šta znači „ihr”?",
         "accept": [
-          "du"
+          "vi (neformalno, množina)"
         ],
         "explain": [
-          "Tačan odgovor: du",
-          "Richtig: du"
+          "Tačan odgovor: vi (neformalno, množina)",
+          "Richtig: vi (neformalno, množina)"
         ],
         "options": [
-          "du",
-          "wir",
-          "ihr"
+          "vi (neformalno, množina)",
+          "ja",
+          "ti"
         ]
       },
       {
         "id": "A1.1-M02-L07:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Mi smo prijatelji.“?",
+        "prompt": "Koji izraz znači „mi”?",
         "accept": [
-          "Wir sind Freunde."
+          "wir"
         ],
         "explain": [
-          "Pravilno: Wir sind Freunde. To znači „Mi smo prijatelji.“.",
-          "Richtig: Wir sind Freunde."
+          "Tačan odgovor: wir",
+          "Richtig: wir"
         ],
         "options": [
-          "Wir sind Freunde.",
+          "wir",
           "ihr",
           "ich"
         ]
@@ -1306,16 +1366,16 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L07:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Vi ste ljubazni.“?",
+        "prompt": "Koji izraz znači „vi (neformalno, množina)”?",
         "accept": [
-          "Ihr seid nett."
+          "ihr"
         ],
         "explain": [
-          "Pravilno: Ihr seid nett. To znači „Vi ste ljubazni.“.",
-          "Richtig: Ihr seid nett."
+          "Tačan odgovor: ihr",
+          "Richtig: ihr"
         ],
         "options": [
-          "Ihr seid nett.",
+          "ihr",
           "ich",
           "du"
         ]
@@ -1339,6 +1399,40 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L08:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Ovo je tvoja knjiga.“?",
+        "accept": [
+          "Das ist dein Buch."
+        ],
+        "explain": [
+          "Pravilno je „Das ist dein Buch.“. To znači „Ovo je tvoja knjiga.“.",
+          "Richtig: Das ist dein Buch."
+        ],
+        "options": [
+          "mein Vater",
+          "Das ist dein Buch.",
+          "Das ist meine Tasche."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L08:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Ovo je moja torba.“?",
+        "accept": [
+          "Das ist meine Tasche."
+        ],
+        "explain": [
+          "Pravilno je „Das ist meine Tasche.“. To znači „Ovo je moja torba.“.",
+          "Richtig: Das ist meine Tasche."
+        ],
+        "options": [
+          "mein Vater",
+          "Das ist dein Buch.",
+          "Das ist meine Tasche."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L08:q03",
+        "kind": "fill",
         "prompt": "Šta znači „mein Vater”?",
         "accept": [
           "moj otac"
@@ -1354,7 +1448,7 @@ export const a11Module02: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M02-L08:q02",
+        "id": "A1.1-M02-L08:q04",
         "kind": "fill",
         "prompt": "Šta znači „meine Mutter”?",
         "accept": [
@@ -1368,40 +1462,6 @@ export const a11Module02: Session[] = [
           "moja majka",
           "moj otac",
           "tvoj brat"
-        ]
-      },
-      {
-        "id": "A1.1-M02-L08:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „dein Bruder”?",
-        "accept": [
-          "tvoj brat"
-        ],
-        "explain": [
-          "Tačan odgovor: tvoj brat",
-          "Richtig: tvoj brat"
-        ],
-        "options": [
-          "tvoj brat",
-          "moj otac",
-          "moja majka"
-        ]
-      },
-      {
-        "id": "A1.1-M02-L08:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „deine Schwester”?",
-        "accept": [
-          "tvoja sestra"
-        ],
-        "explain": [
-          "Tačan odgovor: tvoja sestra",
-          "Richtig: tvoja sestra"
-        ],
-        "options": [
-          "tvoja sestra",
-          "moj otac",
-          "moja majka"
         ]
       },
       {
@@ -1442,49 +1502,59 @@ export const a11Module02: Session[] = [
       },
       {
         "id": "A1.1-M02-L08:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „moj otac”.",
+        "kind": "fill",
+        "prompt": "Šta znači „dein Bruder”?",
         "accept": [
-          "mein Vater"
+          "tvoj brat"
         ],
         "explain": [
-          "Tačan odgovor: mein Vater",
-          "Richtig: mein Vater"
+          "Tačan odgovor: tvoj brat",
+          "Richtig: tvoj brat"
         ],
         "tokens": [
           "Vater",
           "mein"
+        ],
+        "options": [
+          "tvoj brat",
+          "moj otac",
+          "moja majka"
         ]
       },
       {
         "id": "A1.1-M02-L08:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „moja majka”.",
+        "kind": "fill",
+        "prompt": "Šta znači „deine Schwester”?",
         "accept": [
-          "meine Mutter"
+          "tvoja sestra"
         ],
         "explain": [
-          "Tačan odgovor: meine Mutter",
-          "Richtig: meine Mutter"
+          "Tačan odgovor: tvoja sestra",
+          "Richtig: tvoja sestra"
         ],
         "tokens": [
           "Mutter",
           "meine"
+        ],
+        "options": [
+          "tvoja sestra",
+          "moj otac",
+          "moja majka"
         ]
       },
       {
         "id": "A1.1-M02-L08:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Ovo je tvoja knjiga.“?",
+        "prompt": "Koji izraz znači „tvoj brat”?",
         "accept": [
-          "Das ist dein Buch."
+          "dein Bruder"
         ],
         "explain": [
-          "Pravilno: Das ist dein Buch. To znači „Ovo je tvoja knjiga.“.",
-          "Richtig: Das ist dein Buch."
+          "Tačan odgovor: dein Bruder",
+          "Richtig: dein Bruder"
         ],
         "options": [
-          "Das ist dein Buch.",
+          "dein Bruder",
           "deine Schwester",
           "mein Vater"
         ]
@@ -1492,16 +1562,16 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L08:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Ovo je moja torba.“?",
+        "prompt": "Koji izraz znači „tvoja sestra”?",
         "accept": [
-          "Das ist meine Tasche."
+          "deine Schwester"
         ],
         "explain": [
-          "Pravilno: Das ist meine Tasche. To znači „Ovo je moja torba.“.",
-          "Richtig: Das ist meine Tasche."
+          "Tačan odgovor: deine Schwester",
+          "Richtig: deine Schwester"
         ],
         "options": [
-          "Das ist meine Tasche.",
+          "deine Schwester",
           "mein Vater",
           "meine Mutter"
         ]
@@ -1525,6 +1595,40 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L09:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Koliko godina ima tvoj brat?“?",
+        "accept": [
+          "Wie alt ist dein Bruder?"
+        ],
+        "explain": [
+          "„Wie alt ist dein Bruder?“ znači „Koliko godina ima tvoj brat?“.",
+          "Richtig: Wie alt ist dein Bruder?"
+        ],
+        "options": [
+          "Hast du Geschwister?",
+          "Wie alt ist dein Bruder?",
+          "Koliko braće i sestara imaš?"
+        ]
+      },
+      {
+        "id": "A1.1-M02-L09:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Ovo je moja tetka.“?",
+        "accept": [
+          "Das ist meine Tante."
+        ],
+        "explain": [
+          "„Das ist meine Tante.“ znači „Ovo je moja tetka.“.",
+          "Richtig: Das ist meine Tante."
+        ],
+        "options": [
+          "Das ist meine Tante.",
+          "Hast du Geschwister?",
+          "Wie viele Geschwister hast du?"
+        ]
+      },
+      {
+        "id": "A1.1-M02-L09:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Hast du Geschwister?”?",
         "accept": [
           "Imaš li braću ili sestre?"
@@ -1540,7 +1644,7 @@ export const a11Module02: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M02-L09:q02",
+        "id": "A1.1-M02-L09:q04",
         "kind": "fill",
         "prompt": "Šta znači „Wie viele Geschwister hast du?”?",
         "accept": [
@@ -1554,40 +1658,6 @@ export const a11Module02: Session[] = [
           "Koliko braće i sestara imaš?",
           "Imaš li braću ili sestre?",
           "Ko je to?"
-        ]
-      },
-      {
-        "id": "A1.1-M02-L09:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Wer ist das?”?",
-        "accept": [
-          "Ko je to?"
-        ],
-        "explain": [
-          "Tačan odgovor: Ko je to?",
-          "Richtig: Ko je to?"
-        ],
-        "options": [
-          "Ko je to?",
-          "Imaš li braću ili sestre?",
-          "Koliko braće i sestara imaš?"
-        ]
-      },
-      {
-        "id": "A1.1-M02-L09:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Das ist mein Bruder.”?",
-        "accept": [
-          "Ovo je moj brat."
-        ],
-        "explain": [
-          "Tačan odgovor: Ovo je moj brat.",
-          "Richtig: Ovo je moj brat."
-        ],
-        "options": [
-          "Ovo je moj brat.",
-          "Imaš li braću ili sestre?",
-          "Koliko braće i sestara imaš?"
         ]
       },
       {
@@ -1628,31 +1698,36 @@ export const a11Module02: Session[] = [
       },
       {
         "id": "A1.1-M02-L09:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Imaš li braću ili sestre?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Wer ist das?”?",
         "accept": [
-          "Hast du Geschwister?"
+          "Ko je to?"
         ],
         "explain": [
-          "Tačan odgovor: Hast du Geschwister?",
-          "Richtig: Hast du Geschwister?"
+          "Tačan odgovor: Ko je to?",
+          "Richtig: Ko je to?"
         ],
         "tokens": [
           "Geschwister?",
           "du",
           "Hast"
+        ],
+        "options": [
+          "Ko je to?",
+          "Imaš li braću ili sestre?",
+          "Koliko braće i sestara imaš?"
         ]
       },
       {
         "id": "A1.1-M02-L09:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Koliko braće i sestara imaš?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Das ist mein Bruder.”?",
         "accept": [
-          "Wie viele Geschwister hast du?"
+          "Ovo je moj brat."
         ],
         "explain": [
-          "Tačan odgovor: Wie viele Geschwister hast du?",
-          "Richtig: Wie viele Geschwister hast du?"
+          "Tačan odgovor: Ovo je moj brat.",
+          "Richtig: Ovo je moj brat."
         ],
         "tokens": [
           "du?",
@@ -1660,38 +1735,43 @@ export const a11Module02: Session[] = [
           "Geschwister",
           "viele",
           "Wie"
+        ],
+        "options": [
+          "Ovo je moj brat.",
+          "Imaš li braću ili sestre?",
+          "Koliko braće i sestara imaš?"
         ]
       },
       {
         "id": "A1.1-M02-L09:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Imaš li braću ili sestre?“?",
+        "prompt": "Koji izraz znači „Ko je to?”?",
         "accept": [
-          "Hast du Geschwister?"
+          "Wer ist das?"
         ],
         "explain": [
-          "Pravilno: Hast du Geschwister? To znači „Imaš li braću ili sestre?“.",
-          "Richtig: Hast du Geschwister?"
+          "Tačan odgovor: Wer ist das?",
+          "Richtig: Wer ist das?"
         ],
         "options": [
-          "Hast du Geschwister?",
+          "Wer ist das?",
           "Das ist mein Bruder.",
-          "Imaš li braću ili sestre?"
+          "Hast du Geschwister?"
         ]
       },
       {
         "id": "A1.1-M02-L09:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Koliko godina ima tvoj brat?“?",
+        "prompt": "Koji izraz znači „Ovo je moj brat.”?",
         "accept": [
-          "Wie alt ist dein Bruder?"
+          "Das ist mein Bruder."
         ],
         "explain": [
-          "Pravilno: Wie alt ist dein Bruder? To znači „Koliko godina ima tvoj brat?“.",
-          "Richtig: Wie alt ist dein Bruder?"
+          "Tačan odgovor: Das ist mein Bruder.",
+          "Richtig: Das ist mein Bruder."
         ],
         "options": [
-          "Wie alt ist dein Bruder?",
+          "Das ist mein Bruder.",
           "Hast du Geschwister?",
           "Wie viele Geschwister hast du?"
         ]
@@ -1715,6 +1795,40 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L10:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Moja sestra živi u Bonu.“?",
+        "accept": [
+          "Meine Schwester wohnt in Bonn."
+        ],
+        "explain": [
+          "Pravilno je „Meine Schwester wohnt in Bonn.“. To znači „Moja sestra živi u Bonu.“.",
+          "Richtig: Meine Schwester wohnt in Bonn."
+        ],
+        "options": [
+          "Meine Schwester wohnt in Bonn.",
+          "Zove se Lea.",
+          "Mein Vater arbeitet im Büro."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L10:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Moj otac radi u kancelariji.“?",
+        "accept": [
+          "Mein Vater arbeitet im Büro."
+        ],
+        "explain": [
+          "Pravilno je „Mein Vater arbeitet im Büro.“. To znači „Moj otac radi u kancelariji.“.",
+          "Richtig: Mein Vater arbeitet im Büro."
+        ],
+        "options": [
+          "Mein Vater arbeitet im Büro.",
+          "Meine Schwester wohnt in Bonn.",
+          "Ima dvadeset godina."
+        ]
+      },
+      {
+        "id": "A1.1-M02-L10:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Das ist meine Schwester.”?",
         "accept": [
           "Ovo je moja sestra."
@@ -1730,7 +1844,7 @@ export const a11Module02: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M02-L10:q02",
+        "id": "A1.1-M02-L10:q04",
         "kind": "fill",
         "prompt": "Šta znači „Sie heißt Lea.”?",
         "accept": [
@@ -1744,40 +1858,6 @@ export const a11Module02: Session[] = [
           "Zove se Lea.",
           "Ovo je moja sestra.",
           "Ima dvadeset godina."
-        ]
-      },
-      {
-        "id": "A1.1-M02-L10:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Sie ist zwanzig Jahre alt.”?",
-        "accept": [
-          "Ima dvadeset godina."
-        ],
-        "explain": [
-          "Tačan odgovor: Ima dvadeset godina.",
-          "Richtig: Ima dvadeset godina."
-        ],
-        "options": [
-          "Ima dvadeset godina.",
-          "Ovo je moja sestra.",
-          "Zove se Lea."
-        ]
-      },
-      {
-        "id": "A1.1-M02-L10:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Wir wohnen in Berlin.”?",
-        "accept": [
-          "Živimo u Berlinu."
-        ],
-        "explain": [
-          "Tačan odgovor: Živimo u Berlinu.",
-          "Richtig: Živimo u Berlinu."
-        ],
-        "options": [
-          "Živimo u Berlinu.",
-          "Ovo je moja sestra.",
-          "Zove se Lea."
         ]
       },
       {
@@ -1818,52 +1898,62 @@ export const a11Module02: Session[] = [
       },
       {
         "id": "A1.1-M02-L10:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Ovo je moja sestra.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Sie ist zwanzig Jahre alt.”?",
         "accept": [
-          "Das ist meine Schwester."
+          "Ima dvadeset godina."
         ],
         "explain": [
-          "Tačan odgovor: Das ist meine Schwester.",
-          "Richtig: Das ist meine Schwester."
+          "Tačan odgovor: Ima dvadeset godina.",
+          "Richtig: Ima dvadeset godina."
         ],
         "tokens": [
           "Schwester.",
           "meine",
           "ist",
           "Das"
+        ],
+        "options": [
+          "Ima dvadeset godina.",
+          "Ovo je moja sestra.",
+          "Zove se Lea."
         ]
       },
       {
         "id": "A1.1-M02-L10:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz za „Zove se Lea.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Wir wohnen in Berlin.”?",
         "accept": [
-          "Sie heißt Lea."
+          "Živimo u Berlinu."
         ],
         "explain": [
-          "Tačan odgovor: Sie heißt Lea.",
-          "Richtig: Sie heißt Lea."
+          "Tačan odgovor: Živimo u Berlinu.",
+          "Richtig: Živimo u Berlinu."
         ],
         "tokens": [
           "Lea.",
           "heißt",
           "Sie"
+        ],
+        "options": [
+          "Živimo u Berlinu.",
+          "Ovo je moja sestra.",
+          "Zove se Lea."
         ]
       },
       {
         "id": "A1.1-M02-L10:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Moja sestra živi u Bonu.“?",
+        "prompt": "Koji izraz znači „Ima dvadeset godina.”?",
         "accept": [
-          "Meine Schwester wohnt in Bonn."
+          "Sie ist zwanzig Jahre alt."
         ],
         "explain": [
-          "Pravilno: Meine Schwester wohnt in Bonn. To znači „Moja sestra živi u Bonu.“.",
-          "Richtig: Meine Schwester wohnt in Bonn."
+          "Tačan odgovor: Sie ist zwanzig Jahre alt.",
+          "Richtig: Sie ist zwanzig Jahre alt."
         ],
         "options": [
-          "Meine Schwester wohnt in Bonn.",
+          "Sie ist zwanzig Jahre alt.",
           "Wir wohnen in Berlin.",
           "Das ist meine Schwester."
         ]
@@ -1871,16 +1961,16 @@ export const a11Module02: Session[] = [
       {
         "id": "A1.1-M02-L10:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Moj otac radi u kancelariji.“?",
+        "prompt": "Koji izraz znači „Živimo u Berlinu.”?",
         "accept": [
-          "Mein Vater arbeitet im Büro."
+          "Wir wohnen in Berlin."
         ],
         "explain": [
-          "Pravilno: Mein Vater arbeitet im Büro. To znači „Moj otac radi u kancelariji.“.",
-          "Richtig: Mein Vater arbeitet im Büro."
+          "Tačan odgovor: Wir wohnen in Berlin.",
+          "Richtig: Wir wohnen in Berlin."
         ],
         "options": [
-          "Mein Vater arbeitet im Büro.",
+          "Wir wohnen in Berlin.",
           "Das ist meine Schwester.",
           "Sie heißt Lea."
         ]

@@ -18,6 +18,40 @@ export const a11Module03: Session[] = [
       {
         "id": "A1.1-M03-L01:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „kuvar“?",
+        "options": [
+          "der Koch",
+          "der Lehrer",
+          "die Ärztin"
+        ],
+        "accept": [
+          "der Koch"
+        ],
+        "explain": [
+          "Pravilno je „der Koch“. To znači „kuvar“.",
+          "Richtig: der Koch"
+        ]
+      },
+      {
+        "id": "A1.1-M03-L01:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „lekarka“?",
+        "options": [
+          "der Lehrer",
+          "der Koch",
+          "die Ärztin"
+        ],
+        "accept": [
+          "die Ärztin"
+        ],
+        "explain": [
+          "Pravilno je „die Ärztin“. To znači „lekarka“.",
+          "Richtig: die Ärztin"
+        ]
+      },
+      {
+        "id": "A1.1-M03-L01:q03",
+        "kind": "fill",
         "prompt": "Šta znači „der Lehrer”?",
         "options": [
           "nastavnik",
@@ -33,7 +67,7 @@ export const a11Module03: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M03-L01:q02",
+        "id": "A1.1-M03-L01:q04",
         "kind": "fill",
         "prompt": "Šta znači „die Lehrerin”?",
         "options": [
@@ -47,40 +81,6 @@ export const a11Module03: Session[] = [
         "explain": [
           "„die Lehrerin” znači „nastavnica”.",
           "Richtig: die Lehrerin = nastavnica."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L01:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „der Arzt”?",
-        "options": [
-          "lekar",
-          "nastavnik",
-          "nastavnica"
-        ],
-        "accept": [
-          "lekar"
-        ],
-        "explain": [
-          "„der Arzt” znači „lekar”.",
-          "Richtig: der Arzt = lekar."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L01:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „die Ärztin”?",
-        "options": [
-          "lekarka",
-          "nastavnik",
-          "nastavnica"
-        ],
-        "accept": [
-          "lekarka"
-        ],
-        "explain": [
-          "„die Ärztin” znači „lekarka”.",
-          "Richtig: die Ärztin = lekarka."
         ]
       },
       {
@@ -121,68 +121,78 @@ export const a11Module03: Session[] = [
       },
       {
         "id": "A1.1-M03-L01:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „nastavnik”.",
+        "kind": "fill",
+        "prompt": "Šta znači „der Arzt”?",
         "tokens": [
           "Lehrer",
           "der"
         ],
         "accept": [
-          "der Lehrer"
+          "lekar"
         ],
         "explain": [
-          "Tačan redosled: der Lehrer",
-          "Richtige Reihenfolge: der Lehrer"
+          "„der Arzt” znači „lekar”.",
+          "Richtig: der Arzt = lekar."
+        ],
+        "options": [
+          "lekar",
+          "nastavnik",
+          "nastavnica"
         ]
       },
       {
         "id": "A1.1-M03-L01:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „nastavnica”.",
+        "kind": "fill",
+        "prompt": "Šta znači „die Ärztin”?",
         "tokens": [
           "Lehrerin",
           "die"
         ],
         "accept": [
-          "die Lehrerin"
+          "lekarka"
         ],
         "explain": [
-          "Tačan redosled: die Lehrerin",
-          "Richtige Reihenfolge: die Lehrerin"
+          "„die Ärztin” znači „lekarka”.",
+          "Richtig: die Ärztin = lekarka."
+        ],
+        "options": [
+          "lekarka",
+          "nastavnik",
+          "nastavnica"
         ]
       },
       {
         "id": "A1.1-M03-L01:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „kuvar“?",
+        "prompt": "Izaberi nemački izraz za „lekar”.",
         "options": [
-          "der Koch",
+          "der Arzt",
           "der Lehrer",
           "die Lehrerin"
         ],
         "accept": [
-          "der Koch"
+          "der Arzt"
         ],
         "explain": [
-          "Pravilno: der Koch To znači „kuvar“.",
-          "Richtig: der Koch"
+          "Tačno: der Arzt",
+          "Richtig: der Arzt"
         ]
       },
       {
         "id": "A1.1-M03-L01:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „lekarka“?",
+        "prompt": "Kako na nemačkom kažeš „Radim u ponedeljak.“?",
         "options": [
+          "Ich arbeite am Montag.",
           "die Ärztin",
-          "der Lehrer",
-          "die Lehrerin"
+          "der Lehrer"
         ],
         "accept": [
-          "die Ärztin"
+          "Ich arbeite am Montag."
         ],
         "explain": [
-          "Pravilno: die Ärztin To znači „lekarka“.",
-          "Richtig: die Ärztin"
+          "„Ich arbeite am Montag.“ znači „Radim u ponedeljak.“.",
+          "Richtig: Ich arbeite am Montag."
         ]
       }
     ]
@@ -204,6 +214,40 @@ export const a11Module03: Session[] = [
       {
         "id": "A1.1-M03-L02:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Ona radi u bolnici.“?",
+        "options": [
+          "Ich arbeite im Büro.",
+          "Sie arbeitet im Krankenhaus.",
+          "Ona radi u školi."
+        ],
+        "accept": [
+          "Sie arbeitet im Krankenhaus."
+        ],
+        "explain": [
+          "„Sie arbeitet im Krankenhaus.“ znači „Ona radi u bolnici.“.",
+          "Richtig: Sie arbeitet im Krankenhaus."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L02:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Radim u ponedeljak.“?",
+        "options": [
+          "Ich arbeite am Montag.",
+          "Ich arbeite im Büro.",
+          "Sie arbeitet in der Schule."
+        ],
+        "accept": [
+          "Ich arbeite am Montag."
+        ],
+        "explain": [
+          "„Ich arbeite am Montag.“ znači „Radim u ponedeljak.“.",
+          "Richtig: Ich arbeite am Montag."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L02:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Ich arbeite im Büro.”?",
         "options": [
           "Radim u kancelariji.",
@@ -219,7 +263,7 @@ export const a11Module03: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M03-L02:q02",
+        "id": "A1.1-M03-L02:q04",
         "kind": "fill",
         "prompt": "Šta znači „Sie arbeitet in der Schule.”?",
         "options": [
@@ -233,40 +277,6 @@ export const a11Module03: Session[] = [
         "explain": [
           "„Sie arbeitet in der Schule.” znači „Ona radi u školi.”.",
           "Richtig: Sie arbeitet in der Schule. = Ona radi u školi.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L02:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Er arbeitet im Krankenhaus.”?",
-        "options": [
-          "On radi u bolnici.",
-          "Radim u kancelariji.",
-          "Ona radi u školi."
-        ],
-        "accept": [
-          "On radi u bolnici."
-        ],
-        "explain": [
-          "„Er arbeitet im Krankenhaus.” znači „On radi u bolnici.”.",
-          "Richtig: Er arbeitet im Krankenhaus. = On radi u bolnici.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L02:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich arbeite zu Hause.”?",
-        "options": [
-          "Radim od kuće.",
-          "Radim u kancelariji.",
-          "Ona radi u školi."
-        ],
-        "accept": [
-          "Radim od kuće."
-        ],
-        "explain": [
-          "„Ich arbeite zu Hause.” znači „Radim od kuće.”.",
-          "Richtig: Ich arbeite zu Hause. = Radim od kuće.."
         ]
       },
       {
@@ -307,8 +317,8 @@ export const a11Module03: Session[] = [
       },
       {
         "id": "A1.1-M03-L02:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Radim u kancelariji.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Er arbeitet im Krankenhaus.”?",
         "tokens": [
           "Büro.",
           "im",
@@ -316,17 +326,22 @@ export const a11Module03: Session[] = [
           "Ich"
         ],
         "accept": [
-          "Ich arbeite im Büro."
+          "On radi u bolnici."
         ],
         "explain": [
-          "Tačan redosled: Ich arbeite im Büro.",
-          "Richtige Reihenfolge: Ich arbeite im Büro."
+          "„Er arbeitet im Krankenhaus.” znači „On radi u bolnici.”.",
+          "Richtig: Er arbeitet im Krankenhaus. = On radi u bolnici.."
+        ],
+        "options": [
+          "On radi u bolnici.",
+          "Radim u kancelariji.",
+          "Ona radi u školi."
         ]
       },
       {
         "id": "A1.1-M03-L02:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Ona radi u školi.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich arbeite zu Hause.”?",
         "tokens": [
           "Schule.",
           "der",
@@ -335,45 +350,50 @@ export const a11Module03: Session[] = [
           "Sie"
         ],
         "accept": [
-          "Sie arbeitet in der Schule."
+          "Radim od kuće."
         ],
         "explain": [
-          "Tačan redosled: Sie arbeitet in der Schule.",
-          "Richtige Reihenfolge: Sie arbeitet in der Schule."
+          "„Ich arbeite zu Hause.” znači „Radim od kuće.”.",
+          "Richtig: Ich arbeite zu Hause. = Radim od kuće.."
+        ],
+        "options": [
+          "Radim od kuće.",
+          "Radim u kancelariji.",
+          "Ona radi u školi."
         ]
       },
       {
         "id": "A1.1-M03-L02:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Radim u kancelariji.“?",
+        "prompt": "Izaberi nemački izraz za „On radi u bolnici.”.",
         "options": [
+          "Er arbeitet im Krankenhaus.",
           "Ich arbeite im Büro.",
-          "Sie arbeitet in der Schule.",
-          "Radim u kancelariji."
+          "Sie arbeitet in der Schule."
         ],
         "accept": [
-          "Ich arbeite im Büro."
+          "Er arbeitet im Krankenhaus."
         ],
         "explain": [
-          "Pravilno: Ich arbeite im Büro. To znači „Radim u kancelariji.“.",
-          "Richtig: Ich arbeite im Büro."
+          "Tačno: Er arbeitet im Krankenhaus.",
+          "Richtig: Er arbeitet im Krankenhaus."
         ]
       },
       {
         "id": "A1.1-M03-L02:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Ona radi u bolnici.“?",
+        "prompt": "Izaberi nemački izraz za „Radim od kuće.”.",
         "options": [
-          "Sie arbeitet im Krankenhaus.",
+          "Ich arbeite zu Hause.",
           "Ich arbeite im Büro.",
           "Sie arbeitet in der Schule."
         ],
         "accept": [
-          "Sie arbeitet im Krankenhaus."
+          "Ich arbeite zu Hause."
         ],
         "explain": [
-          "Pravilno: Sie arbeitet im Krankenhaus. To znači „Ona radi u bolnici.“.",
-          "Richtig: Sie arbeitet im Krankenhaus."
+          "Tačno: Ich arbeite zu Hause.",
+          "Richtig: Ich arbeite zu Hause."
         ]
       }
     ]
@@ -395,6 +415,40 @@ export const a11Module03: Session[] = [
       {
         "id": "A1.1-M03-L03:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Šta si po zanimanju?“?",
+        "options": [
+          "Ich bin Verkäufer.",
+          "Was bist du von Beruf?",
+          "Čime se bavite?"
+        ],
+        "accept": [
+          "Was bist du von Beruf?"
+        ],
+        "explain": [
+          "Pravilno je „Was bist du von Beruf?“. To znači „Šta si po zanimanju?“.",
+          "Richtig: Was bist du von Beruf?"
+        ]
+      },
+      {
+        "id": "A1.1-M03-L03:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Ja sam prodavac.“?",
+        "options": [
+          "Ja sam kuvar.",
+          "Ich bin Verkäufer.",
+          "Was bist du von Beruf?"
+        ],
+        "accept": [
+          "Ich bin Verkäufer."
+        ],
+        "explain": [
+          "Pravilno je „Ich bin Verkäufer.“. To znači „Ja sam prodavac.“.",
+          "Richtig: Ich bin Verkäufer."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L03:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Was machst du beruflich?”?",
         "options": [
           "Čime se baviš?",
@@ -410,7 +464,7 @@ export const a11Module03: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M03-L03:q02",
+        "id": "A1.1-M03-L03:q04",
         "kind": "fill",
         "prompt": "Šta znači „Was machen Sie beruflich?”?",
         "options": [
@@ -424,40 +478,6 @@ export const a11Module03: Session[] = [
         "explain": [
           "„Was machen Sie beruflich?” znači „Čime se bavite?”.",
           "Richtig: Was machen Sie beruflich? = Čime se bavite?."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L03:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich bin Koch.”?",
-        "options": [
-          "Ja sam kuvar.",
-          "Čime se baviš?",
-          "Čime se bavite?"
-        ],
-        "accept": [
-          "Ja sam kuvar."
-        ],
-        "explain": [
-          "„Ich bin Koch.” znači „Ja sam kuvar.”.",
-          "Richtig: Ich bin Koch. = Ja sam kuvar.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L03:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich arbeite als Köchin.”?",
-        "options": [
-          "Radim kao kuvarica.",
-          "Čime se baviš?",
-          "Čime se bavite?"
-        ],
-        "accept": [
-          "Radim kao kuvarica."
-        ],
-        "explain": [
-          "„Ich arbeite als Köchin.” znači „Radim kao kuvarica.”.",
-          "Richtig: Ich arbeite als Köchin. = Radim kao kuvarica.."
         ]
       },
       {
@@ -498,8 +518,8 @@ export const a11Module03: Session[] = [
       },
       {
         "id": "A1.1-M03-L03:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Čime se baviš?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich bin Koch.”?",
         "tokens": [
           "beruflich?",
           "du",
@@ -507,17 +527,22 @@ export const a11Module03: Session[] = [
           "Was"
         ],
         "accept": [
-          "Was machst du beruflich?"
+          "Ja sam kuvar."
         ],
         "explain": [
-          "Tačan redosled: Was machst du beruflich?",
-          "Richtige Reihenfolge: Was machst du beruflich?"
+          "„Ich bin Koch.” znači „Ja sam kuvar.”.",
+          "Richtig: Ich bin Koch. = Ja sam kuvar.."
+        ],
+        "options": [
+          "Ja sam kuvar.",
+          "Čime se baviš?",
+          "Čime se bavite?"
         ]
       },
       {
         "id": "A1.1-M03-L03:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Čime se bavite?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich arbeite als Köchin.”?",
         "tokens": [
           "beruflich?",
           "Sie",
@@ -525,45 +550,50 @@ export const a11Module03: Session[] = [
           "Was"
         ],
         "accept": [
-          "Was machen Sie beruflich?"
+          "Radim kao kuvarica."
         ],
         "explain": [
-          "Tačan redosled: Was machen Sie beruflich?",
-          "Richtige Reihenfolge: Was machen Sie beruflich?"
+          "„Ich arbeite als Köchin.” znači „Radim kao kuvarica.”.",
+          "Richtig: Ich arbeite als Köchin. = Radim kao kuvarica.."
+        ],
+        "options": [
+          "Radim kao kuvarica.",
+          "Čime se baviš?",
+          "Čime se bavite?"
         ]
       },
       {
         "id": "A1.1-M03-L03:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Šta si po zanimanju?“?",
+        "prompt": "Izaberi nemački izraz za „Ja sam kuvar.”.",
         "options": [
-          "Was bist du von Beruf?",
+          "Ich bin Koch.",
           "Was machst du beruflich?",
           "Was machen Sie beruflich?"
         ],
         "accept": [
-          "Was bist du von Beruf?"
+          "Ich bin Koch."
         ],
         "explain": [
-          "Pravilno: Was bist du von Beruf? To znači „Šta si po zanimanju?“.",
-          "Richtig: Was bist du von Beruf?"
+          "Tačno: Ich bin Koch.",
+          "Richtig: Ich bin Koch."
         ]
       },
       {
         "id": "A1.1-M03-L03:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Ja sam prodavac.“?",
+        "prompt": "Izaberi nemački izraz za „Radim kao kuvarica.”.",
         "options": [
-          "Ich bin Verkäufer.",
+          "Ich arbeite als Köchin.",
           "Was machst du beruflich?",
           "Was machen Sie beruflich?"
         ],
         "accept": [
-          "Ich bin Verkäufer."
+          "Ich arbeite als Köchin."
         ],
         "explain": [
-          "Pravilno: Ich bin Verkäufer. To znači „Ja sam prodavac.“.",
-          "Richtig: Ich bin Verkäufer."
+          "Tačno: Ich arbeite als Köchin.",
+          "Richtig: Ich arbeite als Köchin."
         ]
       }
     ]
@@ -585,6 +615,40 @@ export const a11Module03: Session[] = [
       {
         "id": "A1.1-M03-L04:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Pravim pauzu u dvanaest.“?",
+        "options": [
+          "Ich beginne um acht Uhr.",
+          "Pravim pauzu.",
+          "Ich mache um zwölf Pause."
+        ],
+        "accept": [
+          "Ich mache um zwölf Pause."
+        ],
+        "explain": [
+          "„Ich mache um zwölf Pause.“ znači „Pravim pauzu u dvanaest.“.",
+          "Richtig: Ich mache um zwölf Pause."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L04:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Radim u ponedeljak.“?",
+        "options": [
+          "Ich arbeite am Montag.",
+          "Ich beginne um acht Uhr.",
+          "Ich mache eine Pause."
+        ],
+        "accept": [
+          "Ich arbeite am Montag."
+        ],
+        "explain": [
+          "„Ich arbeite am Montag.“ znači „Radim u ponedeljak.“.",
+          "Richtig: Ich arbeite am Montag."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L04:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Ich beginne um acht Uhr.”?",
         "options": [
           "Počinjem u osam sati.",
@@ -600,7 +664,7 @@ export const a11Module03: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M03-L04:q02",
+        "id": "A1.1-M03-L04:q04",
         "kind": "fill",
         "prompt": "Šta znači „Ich mache eine Pause.”?",
         "options": [
@@ -614,40 +678,6 @@ export const a11Module03: Session[] = [
         "explain": [
           "„Ich mache eine Pause.” znači „Pravim pauzu.”.",
           "Richtig: Ich mache eine Pause. = Pravim pauzu.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L04:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich arbeite bis fünf Uhr.”?",
-        "options": [
-          "Radim do pet sati.",
-          "Počinjem u osam sati.",
-          "Pravim pauzu."
-        ],
-        "accept": [
-          "Radim do pet sati."
-        ],
-        "explain": [
-          "„Ich arbeite bis fünf Uhr.” znači „Radim do pet sati.”.",
-          "Richtig: Ich arbeite bis fünf Uhr. = Radim do pet sati.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L04:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich gehe nach Hause.”?",
-        "options": [
-          "Idem kući.",
-          "Počinjem u osam sati.",
-          "Pravim pauzu."
-        ],
-        "accept": [
-          "Idem kući."
-        ],
-        "explain": [
-          "„Ich gehe nach Hause.” znači „Idem kući.”.",
-          "Richtig: Ich gehe nach Hause. = Idem kući.."
         ]
       },
       {
@@ -688,8 +718,8 @@ export const a11Module03: Session[] = [
       },
       {
         "id": "A1.1-M03-L04:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Počinjem u osam sati.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich arbeite bis fünf Uhr.”?",
         "tokens": [
           "Uhr.",
           "acht",
@@ -698,17 +728,22 @@ export const a11Module03: Session[] = [
           "Ich"
         ],
         "accept": [
-          "Ich beginne um acht Uhr."
+          "Radim do pet sati."
         ],
         "explain": [
-          "Tačan redosled: Ich beginne um acht Uhr.",
-          "Richtige Reihenfolge: Ich beginne um acht Uhr."
+          "„Ich arbeite bis fünf Uhr.” znači „Radim do pet sati.”.",
+          "Richtig: Ich arbeite bis fünf Uhr. = Radim do pet sati.."
+        ],
+        "options": [
+          "Radim do pet sati.",
+          "Počinjem u osam sati.",
+          "Pravim pauzu."
         ]
       },
       {
         "id": "A1.1-M03-L04:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Pravim pauzu.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich gehe nach Hause.”?",
         "tokens": [
           "Pause.",
           "eine",
@@ -716,45 +751,50 @@ export const a11Module03: Session[] = [
           "Ich"
         ],
         "accept": [
-          "Ich mache eine Pause."
+          "Idem kući."
         ],
         "explain": [
-          "Tačan redosled: Ich mache eine Pause.",
-          "Richtige Reihenfolge: Ich mache eine Pause."
+          "„Ich gehe nach Hause.” znači „Idem kući.”.",
+          "Richtig: Ich gehe nach Hause. = Idem kući.."
+        ],
+        "options": [
+          "Idem kući.",
+          "Počinjem u osam sati.",
+          "Pravim pauzu."
         ]
       },
       {
         "id": "A1.1-M03-L04:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Počinjem u osam sati.“?",
+        "prompt": "Izaberi nemački izraz za „Radim do pet sati.”.",
         "options": [
+          "Ich arbeite bis fünf Uhr.",
           "Ich beginne um acht Uhr.",
-          "Ich mache eine Pause.",
-          "Počinjem u osam sati."
+          "Ich mache eine Pause."
         ],
         "accept": [
-          "Ich beginne um acht Uhr."
+          "Ich arbeite bis fünf Uhr."
         ],
         "explain": [
-          "Pravilno: Ich beginne um acht Uhr. To znači „Počinjem u osam sati.“.",
-          "Richtig: Ich beginne um acht Uhr."
+          "Tačno: Ich arbeite bis fünf Uhr.",
+          "Richtig: Ich arbeite bis fünf Uhr."
         ]
       },
       {
         "id": "A1.1-M03-L04:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Pravim pauzu u dvanaest.“?",
+        "prompt": "Izaberi nemački izraz za „Idem kući.”.",
         "options": [
-          "Ich mache um zwölf Pause.",
+          "Ich gehe nach Hause.",
           "Ich beginne um acht Uhr.",
           "Ich mache eine Pause."
         ],
         "accept": [
-          "Ich mache um zwölf Pause."
+          "Ich gehe nach Hause."
         ],
         "explain": [
-          "Pravilno: Ich mache um zwölf Pause. To znači „Pravim pauzu u dvanaest.“.",
-          "Richtig: Ich mache um zwölf Pause."
+          "Tačno: Ich gehe nach Hause.",
+          "Richtig: Ich gehe nach Hause."
         ]
       }
     ]
@@ -776,6 +816,40 @@ export const a11Module03: Session[] = [
       {
         "id": "A1.1-M03-L05:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Moj kolega se zove Luka.“?",
+        "options": [
+          "Das ist meine Chefin.",
+          "Radimo zajedno.",
+          "Mein Kollege heißt Luka."
+        ],
+        "accept": [
+          "Mein Kollege heißt Luka."
+        ],
+        "explain": [
+          "Pravilno je „Mein Kollege heißt Luka.“. To znači „Moj kolega se zove Luka.“.",
+          "Richtig: Mein Kollege heißt Luka."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L05:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Ovo je moja šefica.“?",
+        "options": [
+          "Radimo zajedno.",
+          "Das ist meine Chefin.",
+          "Mein Kollege heißt Luka."
+        ],
+        "accept": [
+          "Das ist meine Chefin."
+        ],
+        "explain": [
+          "Pravilno je „Das ist meine Chefin.“. To znači „Ovo je moja šefica.“.",
+          "Richtig: Das ist meine Chefin."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L05:q03",
+        "kind": "fill",
         "prompt": "Šta znači „mein Kollege”?",
         "options": [
           "moj kolega",
@@ -791,7 +865,7 @@ export const a11Module03: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M03-L05:q02",
+        "id": "A1.1-M03-L05:q04",
         "kind": "fill",
         "prompt": "Šta znači „meine Kollegin”?",
         "options": [
@@ -805,40 +879,6 @@ export const a11Module03: Session[] = [
         "explain": [
           "„meine Kollegin” znači „moja koleginica”.",
           "Richtig: meine Kollegin = moja koleginica."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L05:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Wir arbeiten zusammen.”?",
-        "options": [
-          "Radimo zajedno.",
-          "moj kolega",
-          "moja koleginica"
-        ],
-        "accept": [
-          "Radimo zajedno."
-        ],
-        "explain": [
-          "„Wir arbeiten zusammen.” znači „Radimo zajedno.”.",
-          "Richtig: Wir arbeiten zusammen. = Radimo zajedno.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L05:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Das ist mein Arbeitsplatz.”?",
-        "options": [
-          "Ovo je moje radno mesto.",
-          "moj kolega",
-          "moja koleginica"
-        ],
-        "accept": [
-          "Ovo je moje radno mesto."
-        ],
-        "explain": [
-          "„Das ist mein Arbeitsplatz.” znači „Ovo je moje radno mesto.”.",
-          "Richtig: Das ist mein Arbeitsplatz. = Ovo je moje radno mesto.."
         ]
       },
       {
@@ -879,68 +919,78 @@ export const a11Module03: Session[] = [
       },
       {
         "id": "A1.1-M03-L05:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „moj kolega”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Wir arbeiten zusammen.”?",
         "tokens": [
           "Kollege",
           "mein"
         ],
         "accept": [
-          "mein Kollege"
+          "Radimo zajedno."
         ],
         "explain": [
-          "Tačan redosled: mein Kollege",
-          "Richtige Reihenfolge: mein Kollege"
+          "„Wir arbeiten zusammen.” znači „Radimo zajedno.”.",
+          "Richtig: Wir arbeiten zusammen. = Radimo zajedno.."
+        ],
+        "options": [
+          "Radimo zajedno.",
+          "moj kolega",
+          "moja koleginica"
         ]
       },
       {
         "id": "A1.1-M03-L05:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „moja koleginica”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Das ist mein Arbeitsplatz.”?",
         "tokens": [
           "Kollegin",
           "meine"
         ],
         "accept": [
-          "meine Kollegin"
+          "Ovo je moje radno mesto."
         ],
         "explain": [
-          "Tačan redosled: meine Kollegin",
-          "Richtige Reihenfolge: meine Kollegin"
+          "„Das ist mein Arbeitsplatz.” znači „Ovo je moje radno mesto.”.",
+          "Richtig: Das ist mein Arbeitsplatz. = Ovo je moje radno mesto.."
+        ],
+        "options": [
+          "Ovo je moje radno mesto.",
+          "moj kolega",
+          "moja koleginica"
         ]
       },
       {
         "id": "A1.1-M03-L05:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Moj kolega se zove Luka.“?",
+        "prompt": "Izaberi nemački izraz za „Radimo zajedno.”.",
         "options": [
-          "Mein Kollege heißt Luka.",
+          "Wir arbeiten zusammen.",
           "mein Kollege",
           "meine Kollegin"
         ],
         "accept": [
-          "Mein Kollege heißt Luka."
+          "Wir arbeiten zusammen."
         ],
         "explain": [
-          "Pravilno: Mein Kollege heißt Luka. To znači „Moj kolega se zove Luka.“.",
-          "Richtig: Mein Kollege heißt Luka."
+          "Tačno: Wir arbeiten zusammen.",
+          "Richtig: Wir arbeiten zusammen."
         ]
       },
       {
         "id": "A1.1-M03-L05:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Ovo je moja šefica.“?",
+        "prompt": "Izaberi nemački izraz za „Ovo je moje radno mesto.”.",
         "options": [
-          "Das ist meine Chefin.",
+          "Das ist mein Arbeitsplatz.",
           "mein Kollege",
           "meine Kollegin"
         ],
         "accept": [
-          "Das ist meine Chefin."
+          "Das ist mein Arbeitsplatz."
         ],
         "explain": [
-          "Pravilno: Das ist meine Chefin. To znači „Ovo je moja šefica.“.",
-          "Richtig: Das ist meine Chefin."
+          "Tačno: Das ist mein Arbeitsplatz.",
+          "Richtig: Das ist mein Arbeitsplatz."
         ]
       }
     ]
@@ -962,6 +1012,40 @@ export const a11Module03: Session[] = [
       {
         "id": "A1.1-M03-L06:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Pišem imejl.“?",
+        "options": [
+          "Wir telefonieren heute.",
+          "Ich schreibe eine E-Mail.",
+          "Učim nemački."
+        ],
+        "accept": [
+          "Ich schreibe eine E-Mail."
+        ],
+        "explain": [
+          "Pravilno je „Ich schreibe eine E-Mail.“. To znači „Pišem imejl.“.",
+          "Richtig: Ich schreibe eine E-Mail."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L06:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Danas telefoniramo.“?",
+        "options": [
+          "Ich schreibe eine E-Mail.",
+          "Pišem imejl.",
+          "Wir telefonieren heute."
+        ],
+        "accept": [
+          "Wir telefonieren heute."
+        ],
+        "explain": [
+          "Pravilno je „Wir telefonieren heute.“. To znači „Danas telefoniramo.“.",
+          "Richtig: Wir telefonieren heute."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L06:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Ich arbeite heute.”?",
         "options": [
           "Danas radim.",
@@ -977,7 +1061,7 @@ export const a11Module03: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M03-L06:q02",
+        "id": "A1.1-M03-L06:q04",
         "kind": "fill",
         "prompt": "Šta znači „Ich lerne Deutsch.”?",
         "options": [
@@ -991,40 +1075,6 @@ export const a11Module03: Session[] = [
         "explain": [
           "„Ich lerne Deutsch.” znači „Učim nemački.”.",
           "Richtig: Ich lerne Deutsch. = Učim nemački.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L06:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich schreibe eine E-Mail.”?",
-        "options": [
-          "Pišem imejl.",
-          "Danas radim.",
-          "Učim nemački."
-        ],
-        "accept": [
-          "Pišem imejl."
-        ],
-        "explain": [
-          "„Ich schreibe eine E-Mail.” znači „Pišem imejl.”.",
-          "Richtig: Ich schreibe eine E-Mail. = Pišem imejl.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L06:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich telefoniere mit Anna.”?",
-        "options": [
-          "Telefoniram sa Anom.",
-          "Danas radim.",
-          "Učim nemački."
-        ],
-        "accept": [
-          "Telefoniram sa Anom."
-        ],
-        "explain": [
-          "„Ich telefoniere mit Anna.” znači „Telefoniram sa Anom.”.",
-          "Richtig: Ich telefoniere mit Anna. = Telefoniram sa Anom.."
         ]
       },
       {
@@ -1065,70 +1115,80 @@ export const a11Module03: Session[] = [
       },
       {
         "id": "A1.1-M03-L06:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Danas radim.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich schreibe eine E-Mail.”?",
         "tokens": [
           "heute.",
           "arbeite",
           "Ich"
         ],
         "accept": [
-          "Ich arbeite heute."
+          "Pišem imejl."
         ],
         "explain": [
-          "Tačan redosled: Ich arbeite heute.",
-          "Richtige Reihenfolge: Ich arbeite heute."
+          "„Ich schreibe eine E-Mail.” znači „Pišem imejl.”.",
+          "Richtig: Ich schreibe eine E-Mail. = Pišem imejl.."
+        ],
+        "options": [
+          "Pišem imejl.",
+          "Danas radim.",
+          "Učim nemački."
         ]
       },
       {
         "id": "A1.1-M03-L06:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Učim nemački.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich telefoniere mit Anna.”?",
         "tokens": [
           "Deutsch.",
           "lerne",
           "Ich"
         ],
         "accept": [
-          "Ich lerne Deutsch."
+          "Telefoniram sa Anom."
         ],
         "explain": [
-          "Tačan redosled: Ich lerne Deutsch.",
-          "Richtige Reihenfolge: Ich lerne Deutsch."
+          "„Ich telefoniere mit Anna.” znači „Telefoniram sa Anom.”.",
+          "Richtig: Ich telefoniere mit Anna. = Telefoniram sa Anom.."
+        ],
+        "options": [
+          "Telefoniram sa Anom.",
+          "Danas radim.",
+          "Učim nemački."
         ]
       },
       {
         "id": "A1.1-M03-L06:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Pišem imejl.“?",
+        "prompt": "Izaberi nemački izraz za „Telefoniram sa Anom.”.",
         "options": [
-          "Ich schreibe eine E-Mail.",
+          "Ich telefoniere mit Anna.",
           "Ich arbeite heute.",
           "Ich lerne Deutsch."
         ],
         "accept": [
-          "Ich schreibe eine E-Mail."
+          "Ich telefoniere mit Anna."
         ],
         "explain": [
-          "Pravilno: Ich schreibe eine E-Mail. To znači „Pišem imejl.“.",
-          "Richtig: Ich schreibe eine E-Mail."
+          "Tačno: Ich telefoniere mit Anna.",
+          "Richtig: Ich telefoniere mit Anna."
         ]
       },
       {
         "id": "A1.1-M03-L06:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Danas telefoniramo.“?",
+        "prompt": "Kako na nemačkom kažeš „Radim u ponedeljak.“?",
         "options": [
-          "Wir telefonieren heute.",
-          "Ich arbeite heute.",
-          "Ich lerne Deutsch."
-        ],
-        "accept": [
+          "Ich arbeite am Montag.",
+          "Ich schreibe eine E-Mail.",
           "Wir telefonieren heute."
         ],
+        "accept": [
+          "Ich arbeite am Montag."
+        ],
         "explain": [
-          "Pravilno: Wir telefonieren heute. To znači „Danas telefoniramo.“.",
-          "Richtig: Wir telefonieren heute."
+          "„Ich arbeite am Montag.“ znači „Radim u ponedeljak.“.",
+          "Richtig: Ich arbeite am Montag."
         ]
       }
     ]
@@ -1150,6 +1210,40 @@ export const a11Module03: Session[] = [
       {
         "id": "A1.1-M03-L07:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „nastavnik“?",
+        "options": [
+          "die Verkäuferin",
+          "On je lekar.",
+          "der Lehrer"
+        ],
+        "accept": [
+          "der Lehrer"
+        ],
+        "explain": [
+          "Pravilno je „der Lehrer“. To znači „nastavnik“.",
+          "Richtig: der Lehrer"
+        ]
+      },
+      {
+        "id": "A1.1-M03-L07:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „prodavačica“?",
+        "options": [
+          "die Verkäuferin",
+          "der Lehrer",
+          "On je lekar."
+        ],
+        "accept": [
+          "die Verkäuferin"
+        ],
+        "explain": [
+          "Pravilno je „die Verkäuferin“. To znači „prodavačica“.",
+          "Richtig: die Verkäuferin"
+        ]
+      },
+      {
+        "id": "A1.1-M03-L07:q03",
+        "kind": "fill",
         "prompt": "Šta znači „der Arzt”?",
         "options": [
           "lekar",
@@ -1165,7 +1259,7 @@ export const a11Module03: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M03-L07:q02",
+        "id": "A1.1-M03-L07:q04",
         "kind": "fill",
         "prompt": "Šta znači „die Ärztin”?",
         "options": [
@@ -1179,40 +1273,6 @@ export const a11Module03: Session[] = [
         "explain": [
           "„die Ärztin” znači „lekarka”.",
           "Richtig: die Ärztin = lekarka."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L07:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Er ist Arzt.”?",
-        "options": [
-          "On je lekar.",
-          "lekar",
-          "lekarka"
-        ],
-        "accept": [
-          "On je lekar."
-        ],
-        "explain": [
-          "„Er ist Arzt.” znači „On je lekar.”.",
-          "Richtig: Er ist Arzt. = On je lekar.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L07:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Sie ist Ärztin.”?",
-        "options": [
-          "Ona je lekarka.",
-          "lekar",
-          "lekarka"
-        ],
-        "accept": [
-          "Ona je lekarka."
-        ],
-        "explain": [
-          "„Sie ist Ärztin.” znači „Ona je lekarka.”.",
-          "Richtig: Sie ist Ärztin. = Ona je lekarka.."
         ]
       },
       {
@@ -1253,68 +1313,78 @@ export const a11Module03: Session[] = [
       },
       {
         "id": "A1.1-M03-L07:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „lekar”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Er ist Arzt.”?",
         "tokens": [
           "Arzt",
           "der"
         ],
         "accept": [
-          "der Arzt"
+          "On je lekar."
         ],
         "explain": [
-          "Tačan redosled: der Arzt",
-          "Richtige Reihenfolge: der Arzt"
+          "„Er ist Arzt.” znači „On je lekar.”.",
+          "Richtig: Er ist Arzt. = On je lekar.."
+        ],
+        "options": [
+          "On je lekar.",
+          "lekar",
+          "lekarka"
         ]
       },
       {
         "id": "A1.1-M03-L07:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „lekarka”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Sie ist Ärztin.”?",
         "tokens": [
           "Ärztin",
           "die"
         ],
         "accept": [
-          "die Ärztin"
+          "Ona je lekarka."
         ],
         "explain": [
-          "Tačan redosled: die Ärztin",
-          "Richtige Reihenfolge: die Ärztin"
+          "„Sie ist Ärztin.” znači „Ona je lekarka.”.",
+          "Richtig: Sie ist Ärztin. = Ona je lekarka.."
+        ],
+        "options": [
+          "Ona je lekarka.",
+          "lekar",
+          "lekarka"
         ]
       },
       {
         "id": "A1.1-M03-L07:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „nastavnik“?",
+        "prompt": "Izaberi nemački izraz za „On je lekar.”.",
         "options": [
-          "der Lehrer",
+          "Er ist Arzt.",
           "der Arzt",
           "die Ärztin"
         ],
         "accept": [
-          "der Lehrer"
+          "Er ist Arzt."
         ],
         "explain": [
-          "Pravilno: der Lehrer To znači „nastavnik“.",
-          "Richtig: der Lehrer"
+          "Tačno: Er ist Arzt.",
+          "Richtig: Er ist Arzt."
         ]
       },
       {
         "id": "A1.1-M03-L07:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „prodavačica“?",
+        "prompt": "Izaberi nemački izraz za „Ona je lekarka.”.",
         "options": [
-          "die Verkäuferin",
+          "Sie ist Ärztin.",
           "der Arzt",
           "die Ärztin"
         ],
         "accept": [
-          "die Verkäuferin"
+          "Sie ist Ärztin."
         ],
         "explain": [
-          "Pravilno: die Verkäuferin To znači „prodavačica“.",
-          "Richtig: die Verkäuferin"
+          "Tačno: Sie ist Ärztin.",
+          "Richtig: Sie ist Ärztin."
         ]
       }
     ]
@@ -1336,6 +1406,40 @@ export const a11Module03: Session[] = [
       {
         "id": "A1.1-M03-L08:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Ona nije nastavnica.“?",
+        "options": [
+          "Ich bin kein Arzt.",
+          "Nisam lekarka.",
+          "Sie ist keine Lehrerin."
+        ],
+        "accept": [
+          "Sie ist keine Lehrerin."
+        ],
+        "explain": [
+          "„Sie ist keine Lehrerin.“ znači „Ona nije nastavnica.“.",
+          "Richtig: Sie ist keine Lehrerin."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L08:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Radim u ponedeljak.“?",
+        "options": [
+          "Ich arbeite am Montag.",
+          "Ich bin kein Arzt.",
+          "Ich bin keine Ärztin."
+        ],
+        "accept": [
+          "Ich arbeite am Montag."
+        ],
+        "explain": [
+          "„Ich arbeite am Montag.“ znači „Radim u ponedeljak.“.",
+          "Richtig: Ich arbeite am Montag."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L08:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Ich bin kein Arzt.”?",
         "options": [
           "Nisam lekar.",
@@ -1351,7 +1455,7 @@ export const a11Module03: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M03-L08:q02",
+        "id": "A1.1-M03-L08:q04",
         "kind": "fill",
         "prompt": "Šta znači „Ich bin keine Ärztin.”?",
         "options": [
@@ -1365,40 +1469,6 @@ export const a11Module03: Session[] = [
         "explain": [
           "„Ich bin keine Ärztin.” znači „Nisam lekarka.”.",
           "Richtig: Ich bin keine Ärztin. = Nisam lekarka.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L08:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Er ist kein Lehrer.”?",
-        "options": [
-          "On nije nastavnik.",
-          "Nisam lekar.",
-          "Nisam lekarka."
-        ],
-        "accept": [
-          "On nije nastavnik."
-        ],
-        "explain": [
-          "„Er ist kein Lehrer.” znači „On nije nastavnik.”.",
-          "Richtig: Er ist kein Lehrer. = On nije nastavnik.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L08:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Sie ist keine Lehrerin.”?",
-        "options": [
-          "Ona nije nastavnica.",
-          "Nisam lekar.",
-          "Nisam lekarka."
-        ],
-        "accept": [
-          "Ona nije nastavnica."
-        ],
-        "explain": [
-          "„Sie ist keine Lehrerin.” znači „Ona nije nastavnica.”.",
-          "Richtig: Sie ist keine Lehrerin. = Ona nije nastavnica.."
         ]
       },
       {
@@ -1439,8 +1509,8 @@ export const a11Module03: Session[] = [
       },
       {
         "id": "A1.1-M03-L08:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Nisam lekar.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Er ist kein Lehrer.”?",
         "tokens": [
           "Arzt.",
           "kein",
@@ -1448,17 +1518,22 @@ export const a11Module03: Session[] = [
           "Ich"
         ],
         "accept": [
-          "Ich bin kein Arzt."
+          "On nije nastavnik."
         ],
         "explain": [
-          "Tačan redosled: Ich bin kein Arzt.",
-          "Richtige Reihenfolge: Ich bin kein Arzt."
+          "„Er ist kein Lehrer.” znači „On nije nastavnik.”.",
+          "Richtig: Er ist kein Lehrer. = On nije nastavnik.."
+        ],
+        "options": [
+          "On nije nastavnik.",
+          "Nisam lekar.",
+          "Nisam lekarka."
         ]
       },
       {
         "id": "A1.1-M03-L08:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Nisam lekarka.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Sie ist keine Lehrerin.”?",
         "tokens": [
           "Ärztin.",
           "keine",
@@ -1466,45 +1541,50 @@ export const a11Module03: Session[] = [
           "Ich"
         ],
         "accept": [
-          "Ich bin keine Ärztin."
+          "Ona nije nastavnica."
         ],
         "explain": [
-          "Tačan redosled: Ich bin keine Ärztin.",
-          "Richtige Reihenfolge: Ich bin keine Ärztin."
+          "„Sie ist keine Lehrerin.” znači „Ona nije nastavnica.”.",
+          "Richtig: Sie ist keine Lehrerin. = Ona nije nastavnica.."
+        ],
+        "options": [
+          "Ona nije nastavnica.",
+          "Nisam lekar.",
+          "Nisam lekarka."
         ]
       },
       {
         "id": "A1.1-M03-L08:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Nisam lekar.“?",
+        "prompt": "Izaberi nemački izraz za „On nije nastavnik.”.",
         "options": [
+          "Er ist kein Lehrer.",
           "Ich bin kein Arzt.",
-          "Ich bin keine Ärztin.",
-          "Nisam lekar."
+          "Ich bin keine Ärztin."
         ],
         "accept": [
-          "Ich bin kein Arzt."
+          "Er ist kein Lehrer."
         ],
         "explain": [
-          "Pravilno: Ich bin kein Arzt. To znači „Nisam lekar.“.",
-          "Richtig: Ich bin kein Arzt."
+          "Tačno: Er ist kein Lehrer.",
+          "Richtig: Er ist kein Lehrer."
         ]
       },
       {
         "id": "A1.1-M03-L08:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Ona nije nastavnica.“?",
+        "prompt": "Kako na nemačkom kažeš „Danas sam slobodan/slobodna.“?",
         "options": [
+          "Ich habe heute frei.",
           "Sie ist keine Lehrerin.",
-          "Ich bin kein Arzt.",
-          "Ich bin keine Ärztin."
+          "Ich arbeite am Montag."
         ],
         "accept": [
-          "Sie ist keine Lehrerin."
+          "Ich habe heute frei."
         ],
         "explain": [
-          "Pravilno: Sie ist keine Lehrerin. To znači „Ona nije nastavnica.“.",
-          "Richtig: Sie ist keine Lehrerin."
+          "„Ich habe heute frei.“ znači „Danas sam slobodan/slobodna.“.",
+          "Richtig: Ich habe heute frei."
         ]
       }
     ]
@@ -1526,6 +1606,40 @@ export const a11Module03: Session[] = [
       {
         "id": "A1.1-M03-L09:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Gde radiš?“?",
+        "options": [
+          "Ja sam prodavac.",
+          "Arbeitest du am Samstag?",
+          "Wo arbeitest du?"
+        ],
+        "accept": [
+          "Wo arbeitest du?"
+        ],
+        "explain": [
+          "Pravilno je „Wo arbeitest du?“. To znači „Gde radiš?“.",
+          "Richtig: Wo arbeitest du?"
+        ]
+      },
+      {
+        "id": "A1.1-M03-L09:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Radiš li subotom?“?",
+        "options": [
+          "Wo arbeitest du?",
+          "Arbeitest du am Samstag?",
+          "Gde radiš?"
+        ],
+        "accept": [
+          "Arbeitest du am Samstag?"
+        ],
+        "explain": [
+          "Pravilno je „Arbeitest du am Samstag?“. To znači „Radiš li subotom?“.",
+          "Richtig: Arbeitest du am Samstag?"
+        ]
+      },
+      {
+        "id": "A1.1-M03-L09:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Was machst du beruflich?”?",
         "options": [
           "Čime se baviš?",
@@ -1541,7 +1655,7 @@ export const a11Module03: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M03-L09:q02",
+        "id": "A1.1-M03-L09:q04",
         "kind": "fill",
         "prompt": "Šta znači „Ich bin Verkäufer.”?",
         "options": [
@@ -1555,40 +1669,6 @@ export const a11Module03: Session[] = [
         "explain": [
           "„Ich bin Verkäufer.” znači „Ja sam prodavac.”.",
           "Richtig: Ich bin Verkäufer. = Ja sam prodavac.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L09:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Wo arbeitest du?”?",
-        "options": [
-          "Gde radiš?",
-          "Čime se baviš?",
-          "Ja sam prodavac."
-        ],
-        "accept": [
-          "Gde radiš?"
-        ],
-        "explain": [
-          "„Wo arbeitest du?” znači „Gde radiš?”.",
-          "Richtig: Wo arbeitest du? = Gde radiš?."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L09:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich arbeite im Supermarkt.”?",
-        "options": [
-          "Radim u supermarketu.",
-          "Čime se baviš?",
-          "Ja sam prodavac."
-        ],
-        "accept": [
-          "Radim u supermarketu."
-        ],
-        "explain": [
-          "„Ich arbeite im Supermarkt.” znači „Radim u supermarketu.”.",
-          "Richtig: Ich arbeite im Supermarkt. = Radim u supermarketu.."
         ]
       },
       {
@@ -1629,8 +1709,8 @@ export const a11Module03: Session[] = [
       },
       {
         "id": "A1.1-M03-L09:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Čime se baviš?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Wo arbeitest du?”?",
         "tokens": [
           "beruflich?",
           "du",
@@ -1638,62 +1718,72 @@ export const a11Module03: Session[] = [
           "Was"
         ],
         "accept": [
-          "Was machst du beruflich?"
+          "Gde radiš?"
         ],
         "explain": [
-          "Tačan redosled: Was machst du beruflich?",
-          "Richtige Reihenfolge: Was machst du beruflich?"
+          "„Wo arbeitest du?” znači „Gde radiš?”.",
+          "Richtig: Wo arbeitest du? = Gde radiš?."
+        ],
+        "options": [
+          "Gde radiš?",
+          "Čime se baviš?",
+          "Ja sam prodavac."
         ]
       },
       {
         "id": "A1.1-M03-L09:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Ja sam prodavac.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich arbeite im Supermarkt.”?",
         "tokens": [
           "Verkäufer.",
           "bin",
           "Ich"
         ],
         "accept": [
-          "Ich bin Verkäufer."
+          "Radim u supermarketu."
         ],
         "explain": [
-          "Tačan redosled: Ich bin Verkäufer.",
-          "Richtige Reihenfolge: Ich bin Verkäufer."
+          "„Ich arbeite im Supermarkt.” znači „Radim u supermarketu.”.",
+          "Richtig: Ich arbeite im Supermarkt. = Radim u supermarketu.."
+        ],
+        "options": [
+          "Radim u supermarketu.",
+          "Čime se baviš?",
+          "Ja sam prodavac."
         ]
       },
       {
         "id": "A1.1-M03-L09:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Gde radiš?“?",
+        "prompt": "Izaberi nemački izraz za „Radim u supermarketu.”.",
         "options": [
-          "Wo arbeitest du?",
+          "Ich arbeite im Supermarkt.",
           "Was machst du beruflich?",
           "Ich bin Verkäufer."
         ],
         "accept": [
-          "Wo arbeitest du?"
+          "Ich arbeite im Supermarkt."
         ],
         "explain": [
-          "Pravilno: Wo arbeitest du? To znači „Gde radiš?“.",
-          "Richtig: Wo arbeitest du?"
+          "Tačno: Ich arbeite im Supermarkt.",
+          "Richtig: Ich arbeite im Supermarkt."
         ]
       },
       {
         "id": "A1.1-M03-L09:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Radiš li subotom?“?",
+        "prompt": "Kako na nemačkom kažeš „Radim u ponedeljak.“?",
         "options": [
-          "Arbeitest du am Samstag?",
-          "Was machst du beruflich?",
-          "Ich bin Verkäufer."
-        ],
-        "accept": [
+          "Ich arbeite am Montag.",
+          "Wo arbeitest du?",
           "Arbeitest du am Samstag?"
         ],
+        "accept": [
+          "Ich arbeite am Montag."
+        ],
         "explain": [
-          "Pravilno: Arbeitest du am Samstag? To znači „Radiš li subotom?“.",
-          "Richtig: Arbeitest du am Samstag?"
+          "„Ich arbeite am Montag.“ znači „Radim u ponedeljak.“.",
+          "Richtig: Ich arbeite am Montag."
         ]
       }
     ]
@@ -1715,6 +1805,40 @@ export const a11Module03: Session[] = [
       {
         "id": "A1.1-M03-L10:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Radim u Minhenu.“?",
+        "options": [
+          "Ich lerne für meinen Beruf.",
+          "Radim u restoranu.",
+          "Ich arbeite in München."
+        ],
+        "accept": [
+          "Ich arbeite in München."
+        ],
+        "explain": [
+          "Pravilno je „Ich arbeite in München.“. To znači „Radim u Minhenu.“.",
+          "Richtig: Ich arbeite in München."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L10:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Učim nemački za posao“?",
+        "options": [
+          "Ich lerne Deutsch für die Arbeit.",
+          "Ich arbeite in München.",
+          "Ich bin Koch."
+        ],
+        "accept": [
+          "Ich lerne Deutsch für die Arbeit."
+        ],
+        "explain": [
+          "Für die Arbeit znači za posao. Deutsch je jezik koji osoba uči.",
+          "Richtig: Ich lerne Deutsch für die Arbeit."
+        ]
+      },
+      {
+        "id": "A1.1-M03-L10:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Ich bin Koch.”?",
         "options": [
           "Ja sam kuvar.",
@@ -1730,7 +1854,7 @@ export const a11Module03: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M03-L10:q02",
+        "id": "A1.1-M03-L10:q04",
         "kind": "fill",
         "prompt": "Šta znači „Ich arbeite im Restaurant.”?",
         "options": [
@@ -1744,40 +1868,6 @@ export const a11Module03: Session[] = [
         "explain": [
           "„Ich arbeite im Restaurant.” znači „Radim u restoranu.”.",
           "Richtig: Ich arbeite im Restaurant. = Radim u restoranu.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L10:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich koche jeden Tag.”?",
-        "options": [
-          "Kuvam svakog dana.",
-          "Ja sam kuvar.",
-          "Radim u restoranu."
-        ],
-        "accept": [
-          "Kuvam svakog dana."
-        ],
-        "explain": [
-          "„Ich koche jeden Tag.” znači „Kuvam svakog dana.”.",
-          "Richtig: Ich koche jeden Tag. = Kuvam svakog dana.."
-        ]
-      },
-      {
-        "id": "A1.1-M03-L10:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Meine Arbeit macht Spaß.”?",
-        "options": [
-          "Moj posao je zabavan.",
-          "Ja sam kuvar.",
-          "Radim u restoranu."
-        ],
-        "accept": [
-          "Moj posao je zabavan."
-        ],
-        "explain": [
-          "„Meine Arbeit macht Spaß.” znači „Moj posao je zabavan.”.",
-          "Richtig: Meine Arbeit macht Spaß. = Moj posao je zabavan.."
         ]
       },
       {
@@ -1818,25 +1908,30 @@ export const a11Module03: Session[] = [
       },
       {
         "id": "A1.1-M03-L10:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Ja sam kuvar.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich koche jeden Tag.”?",
         "tokens": [
           "Koch.",
           "bin",
           "Ich"
         ],
         "accept": [
-          "Ich bin Koch."
+          "Kuvam svakog dana."
         ],
         "explain": [
-          "Tačan redosled: Ich bin Koch.",
-          "Richtige Reihenfolge: Ich bin Koch."
+          "„Ich koche jeden Tag.” znači „Kuvam svakog dana.”.",
+          "Richtig: Ich koche jeden Tag. = Kuvam svakog dana.."
+        ],
+        "options": [
+          "Kuvam svakog dana.",
+          "Ja sam kuvar.",
+          "Radim u restoranu."
         ]
       },
       {
         "id": "A1.1-M03-L10:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz koji znači „Radim u restoranu.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Meine Arbeit macht Spaß.”?",
         "tokens": [
           "Restaurant.",
           "im",
@@ -1844,45 +1939,50 @@ export const a11Module03: Session[] = [
           "Ich"
         ],
         "accept": [
-          "Ich arbeite im Restaurant."
+          "Moj posao je zabavan."
         ],
         "explain": [
-          "Tačan redosled: Ich arbeite im Restaurant.",
-          "Richtige Reihenfolge: Ich arbeite im Restaurant."
+          "„Meine Arbeit macht Spaß.” znači „Moj posao je zabavan.”.",
+          "Richtig: Meine Arbeit macht Spaß. = Moj posao je zabavan.."
+        ],
+        "options": [
+          "Moj posao je zabavan.",
+          "Ja sam kuvar.",
+          "Radim u restoranu."
         ]
       },
       {
         "id": "A1.1-M03-L10:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Radim u Minhenu.“?",
+        "prompt": "Izaberi nemački izraz za „Kuvam svakog dana.”.",
         "options": [
-          "Ich arbeite in München.",
+          "Ich koche jeden Tag.",
           "Ich bin Koch.",
           "Ich arbeite im Restaurant."
         ],
         "accept": [
-          "Ich arbeite in München."
+          "Ich koche jeden Tag."
         ],
         "explain": [
-          "Pravilno: Ich arbeite in München. To znači „Radim u Minhenu.“.",
-          "Richtig: Ich arbeite in München."
+          "Tačno: Ich koche jeden Tag.",
+          "Richtig: Ich koche jeden Tag."
         ]
       },
       {
         "id": "A1.1-M03-L10:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Učim za svoje zanimanje.“?",
+        "prompt": "Izaberi nemački izraz za „Moj posao je zabavan.”.",
         "options": [
-          "Ich lerne für meinen Beruf.",
+          "Meine Arbeit macht Spaß.",
           "Ich bin Koch.",
           "Ich arbeite im Restaurant."
         ],
         "accept": [
-          "Ich lerne für meinen Beruf."
+          "Meine Arbeit macht Spaß."
         ],
         "explain": [
-          "Pravilno: Ich lerne für meinen Beruf. To znači „Učim za svoje zanimanje.“.",
-          "Richtig: Ich lerne für meinen Beruf."
+          "Meine Arbeit macht Spaß znači da mi je posao zabavan ili da uživam u svom poslu.",
+          "Richtig: Meine Arbeit macht Spaß."
         ]
       }
     ]

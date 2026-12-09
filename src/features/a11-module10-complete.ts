@@ -18,6 +18,40 @@ export const a11Module10: Session[] = [
       {
         "id": "A1.1-M10-L01:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Možeš li to ponoviti?“?",
+        "options": [
+          "Kannst du das bitte wiederholen?",
+          "Was bedeutet dieses Wort?",
+          "Wie heißt du?"
+        ],
+        "accept": [
+          "Kannst du das bitte wiederholen?"
+        ],
+        "explain": [
+          "Pravilno je „Kannst du das bitte wiederholen?“. To znači „Možeš li to ponoviti?“.",
+          "Richtig: Kannst du das bitte wiederholen?"
+        ]
+      },
+      {
+        "id": "A1.1-M10-L01:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Šta znači ova reč?“?",
+        "options": [
+          "Was bedeutet dieses Wort?",
+          "Kannst du das bitte wiederholen?",
+          "Wie heißt du?"
+        ],
+        "accept": [
+          "Was bedeutet dieses Wort?"
+        ],
+        "explain": [
+          "Pravilno je „Was bedeutet dieses Wort?“. To znači „Šta znači ova reč?“.",
+          "Richtig: Was bedeutet dieses Wort?"
+        ]
+      },
+      {
+        "id": "A1.1-M10-L01:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Wie heißt du?”?",
         "options": [
           "Kako se zoveš?",
@@ -33,7 +67,7 @@ export const a11Module10: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M10-L01:q02",
+        "id": "A1.1-M10-L01:q04",
         "kind": "fill",
         "prompt": "Šta znači „Wo wohnst du?”?",
         "options": [
@@ -47,40 +81,6 @@ export const a11Module10: Session[] = [
         "explain": [
           "„Wo wohnst du?” znači „Gde živiš?”.",
           "Richtig: Wo wohnst du?."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L01:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Woher kommst du?”?",
-        "options": [
-          "Odakle dolaziš?",
-          "Kako se zoveš?",
-          "Gde živiš?"
-        ],
-        "accept": [
-          "Odakle dolaziš?"
-        ],
-        "explain": [
-          "„Woher kommst du?” znači „Odakle dolaziš?”.",
-          "Richtig: Woher kommst du?."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L01:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Was machst du?”?",
-        "options": [
-          "Šta radiš?",
-          "Kako se zoveš?",
-          "Gde živiš?"
-        ],
-        "accept": [
-          "Šta radiš?"
-        ],
-        "explain": [
-          "„Was machst du?” znači „Šta radiš?”.",
-          "Richtig: Was machst du?."
         ]
       },
       {
@@ -121,70 +121,80 @@ export const a11Module10: Session[] = [
       },
       {
         "id": "A1.1-M10-L01:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Kako se zoveš?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Woher kommst du?”?",
         "tokens": [
           "du?",
           "heißt",
           "Wie"
         ],
         "accept": [
-          "Wie heißt du?"
+          "Odakle dolaziš?"
         ],
         "explain": [
-          "Tačno: Wie heißt du?",
-          "Richtig: Wie heißt du?"
+          "„Woher kommst du?” znači „Odakle dolaziš?”.",
+          "Richtig: Woher kommst du?."
+        ],
+        "options": [
+          "Odakle dolaziš?",
+          "Kako se zoveš?",
+          "Gde živiš?"
         ]
       },
       {
         "id": "A1.1-M10-L01:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Gde živiš?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Was machst du?”?",
         "tokens": [
           "du?",
           "wohnst",
           "Wo"
         ],
         "accept": [
-          "Wo wohnst du?"
+          "Šta radiš?"
         ],
         "explain": [
-          "Tačno: Wo wohnst du?",
-          "Richtig: Wo wohnst du?"
+          "„Was machst du?” znači „Šta radiš?”.",
+          "Richtig: Was machst du?."
+        ],
+        "options": [
+          "Šta radiš?",
+          "Kako se zoveš?",
+          "Gde živiš?"
         ]
       },
       {
         "id": "A1.1-M10-L01:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Možeš li to ponoviti?“?",
+        "prompt": "Koji izraz znači „Odakle dolaziš?”?",
         "options": [
-          "Kannst du das bitte wiederholen?",
+          "Woher kommst du?",
           "Wie heißt du?",
           "Wo wohnst du?"
         ],
         "accept": [
-          "Kannst du das bitte wiederholen?"
+          "Woher kommst du?"
         ],
         "explain": [
-          "Pravilno: Kannst du das bitte wiederholen? To znači „Možeš li to ponoviti?“.",
-          "Richtig: Kannst du das bitte wiederholen?"
+          "Tačno: Woher kommst du?",
+          "Richtig: Woher kommst du?"
         ]
       },
       {
         "id": "A1.1-M10-L01:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Šta znači ova reč?“?",
+        "prompt": "Koji izraz znači „Šta radiš?”?",
         "options": [
-          "Was bedeutet dieses Wort?",
+          "Was machst du?",
           "Wie heißt du?",
           "Wo wohnst du?"
         ],
         "accept": [
-          "Was bedeutet dieses Wort?"
+          "Was machst du?"
         ],
         "explain": [
-          "Pravilno: Was bedeutet dieses Wort? To znači „Šta znači ova reč?“.",
-          "Richtig: Was bedeutet dieses Wort?"
+          "Tačno: Was machst du?",
+          "Richtig: Was machst du?"
         ]
       }
     ]
@@ -206,6 +216,40 @@ export const a11Module10: Session[] = [
       {
         "id": "A1.1-M10-L02:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Molim te govori sporije.“?",
+        "options": [
+          "Bitte sprich langsamer.",
+          "Ich habe das nicht verstanden.",
+          "Wie bitte?"
+        ],
+        "accept": [
+          "Bitte sprich langsamer."
+        ],
+        "explain": [
+          "Pravilno je „Bitte sprich langsamer.“. To znači „Molim te govori sporije.“.",
+          "Richtig: Bitte sprich langsamer."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L02:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Nisam to razumeo.“?",
+        "options": [
+          "Ich habe das nicht verstanden.",
+          "Bitte sprich langsamer.",
+          "Wie bitte?"
+        ],
+        "accept": [
+          "Ich habe das nicht verstanden."
+        ],
+        "explain": [
+          "Pravilno je „Ich habe das nicht verstanden.“. To znači „Nisam to razumeo.“.",
+          "Richtig: Ich habe das nicht verstanden."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L02:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Wie bitte?”?",
         "options": [
           "Molim?",
@@ -221,7 +265,7 @@ export const a11Module10: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M10-L02:q02",
+        "id": "A1.1-M10-L02:q04",
         "kind": "fill",
         "prompt": "Šta znači „Können Sie das wiederholen?”?",
         "options": [
@@ -235,40 +279,6 @@ export const a11Module10: Session[] = [
         "explain": [
           "„Können Sie das wiederholen?” znači „Možete li to ponoviti?”.",
           "Richtig: Können Sie das wiederholen?."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L02:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Noch einmal, bitte.”?",
-        "options": [
-          "Još jednom, molim.",
-          "Molim?",
-          "Možete li to ponoviti?"
-        ],
-        "accept": [
-          "Još jednom, molim."
-        ],
-        "explain": [
-          "„Noch einmal, bitte.” znači „Još jednom, molim.”.",
-          "Richtig: Noch einmal, bitte.."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L02:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich verstehe nicht.”?",
-        "options": [
-          "Ne razumem.",
-          "Molim?",
-          "Možete li to ponoviti?"
-        ],
-        "accept": [
-          "Ne razumem."
-        ],
-        "explain": [
-          "„Ich verstehe nicht.” znači „Ne razumem.”.",
-          "Richtig: Ich verstehe nicht.."
         ]
       },
       {
@@ -309,24 +319,29 @@ export const a11Module10: Session[] = [
       },
       {
         "id": "A1.1-M10-L02:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Molim?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Noch einmal, bitte.”?",
         "tokens": [
           "bitte?",
           "Wie"
         ],
         "accept": [
-          "Wie bitte?"
+          "Još jednom, molim."
         ],
         "explain": [
-          "Tačno: Wie bitte?",
-          "Richtig: Wie bitte?"
+          "„Noch einmal, bitte.” znači „Još jednom, molim.”.",
+          "Richtig: Noch einmal, bitte.."
+        ],
+        "options": [
+          "Još jednom, molim.",
+          "Molim?",
+          "Možete li to ponoviti?"
         ]
       },
       {
         "id": "A1.1-M10-L02:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Možete li to ponoviti?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich verstehe nicht.”?",
         "tokens": [
           "wiederholen?",
           "das",
@@ -334,45 +349,50 @@ export const a11Module10: Session[] = [
           "Können"
         ],
         "accept": [
-          "Können Sie das wiederholen?"
+          "Ne razumem."
         ],
         "explain": [
-          "Tačno: Können Sie das wiederholen?",
-          "Richtig: Können Sie das wiederholen?"
+          "„Ich verstehe nicht.” znači „Ne razumem.”.",
+          "Richtig: Ich verstehe nicht.."
+        ],
+        "options": [
+          "Ne razumem.",
+          "Molim?",
+          "Možete li to ponoviti?"
         ]
       },
       {
         "id": "A1.1-M10-L02:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Molim te govori sporije.“?",
+        "prompt": "Koji izraz znači „Još jednom, molim.”?",
         "options": [
-          "Bitte sprich langsamer.",
+          "Noch einmal, bitte.",
           "Wie bitte?",
           "Können Sie das wiederholen?"
         ],
         "accept": [
-          "Bitte sprich langsamer."
+          "Noch einmal, bitte."
         ],
         "explain": [
-          "Pravilno: Bitte sprich langsamer. To znači „Molim te govori sporije.“.",
-          "Richtig: Bitte sprich langsamer."
+          "Tačno: Noch einmal, bitte.",
+          "Richtig: Noch einmal, bitte."
         ]
       },
       {
         "id": "A1.1-M10-L02:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Nisam to razumeo.“?",
+        "prompt": "Koji izraz znači „Ne razumem.”?",
         "options": [
-          "Ich habe das nicht verstanden.",
-          "Wie bitte?",
-          "Können Sie das wiederholen?"
+          "Ich verstehe nicht.",
+          "Können Sie das wiederholen?",
+          "Wie bitte?"
         ],
         "accept": [
-          "Ich habe das nicht verstanden."
+          "Ich verstehe nicht."
         ],
         "explain": [
-          "Pravilno: Ich habe das nicht verstanden. To znači „Nisam to razumeo.“.",
-          "Richtig: Ich habe das nicht verstanden."
+          "Tačno: Ich verstehe nicht.",
+          "Richtig: Ich verstehe nicht."
         ]
       }
     ]
@@ -394,6 +414,40 @@ export const a11Module10: Session[] = [
       {
         "id": "A1.1-M10-L03:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Možeš li mi pomoći?“?",
+        "options": [
+          "Kannst du mir helfen?",
+          "Gib mir bitte den Stift.",
+          "Helfen Sie mir bitte."
+        ],
+        "accept": [
+          "Kannst du mir helfen?"
+        ],
+        "explain": [
+          "Pravilno je „Kannst du mir helfen?“. To znači „Možeš li mi pomoći?“.",
+          "Richtig: Kannst du mir helfen?"
+        ]
+      },
+      {
+        "id": "A1.1-M10-L03:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Dodaj mi olovku, molim te.“?",
+        "options": [
+          "Gib mir bitte den Stift.",
+          "Kannst du mir helfen?",
+          "Helfen Sie mir bitte."
+        ],
+        "accept": [
+          "Gib mir bitte den Stift."
+        ],
+        "explain": [
+          "Gib je neformalni imperativ za du. Bitte čini molbu ljubaznijom.",
+          "Richtig: Gib mir bitte den Stift."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L03:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Helfen Sie mir bitte.”?",
         "options": [
           "Pomozite mi, molim.",
@@ -409,7 +463,7 @@ export const a11Module10: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M10-L03:q02",
+        "id": "A1.1-M10-L03:q04",
         "kind": "fill",
         "prompt": "Šta znači „Sprechen Sie bitte langsam.”?",
         "options": [
@@ -423,40 +477,6 @@ export const a11Module10: Session[] = [
         "explain": [
           "„Sprechen Sie bitte langsam.” znači „Govorite polako, molim.”.",
           "Richtig: Sprechen Sie bitte langsam.."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L03:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Warten Sie bitte.”?",
-        "options": [
-          "Sačekajte, molim.",
-          "Pomozite mi, molim.",
-          "Govorite polako, molim."
-        ],
-        "accept": [
-          "Sačekajte, molim."
-        ],
-        "explain": [
-          "„Warten Sie bitte.” znači „Sačekajte, molim.”.",
-          "Richtig: Warten Sie bitte.."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L03:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Schreiben Sie das bitte.”?",
-        "options": [
-          "Napišite to, molim.",
-          "Pomozite mi, molim.",
-          "Govorite polako, molim."
-        ],
-        "accept": [
-          "Napišite to, molim."
-        ],
-        "explain": [
-          "„Schreiben Sie das bitte.” znači „Napišite to, molim.”.",
-          "Richtig: Schreiben Sie das bitte.."
         ]
       },
       {
@@ -497,8 +517,8 @@ export const a11Module10: Session[] = [
       },
       {
         "id": "A1.1-M10-L03:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Pomozite mi, molim.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Warten Sie bitte.”?",
         "tokens": [
           "bitte.",
           "mir",
@@ -506,17 +526,22 @@ export const a11Module10: Session[] = [
           "Helfen"
         ],
         "accept": [
-          "Helfen Sie mir bitte."
+          "Sačekajte, molim."
         ],
         "explain": [
-          "Tačno: Helfen Sie mir bitte.",
-          "Richtig: Helfen Sie mir bitte."
+          "„Warten Sie bitte.” znači „Sačekajte, molim.”.",
+          "Richtig: Warten Sie bitte.."
+        ],
+        "options": [
+          "Sačekajte, molim.",
+          "Pomozite mi, molim.",
+          "Govorite polako, molim."
         ]
       },
       {
         "id": "A1.1-M10-L03:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Govorite polako, molim.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Schreiben Sie das bitte.”?",
         "tokens": [
           "langsam.",
           "bitte",
@@ -524,45 +549,50 @@ export const a11Module10: Session[] = [
           "Sprechen"
         ],
         "accept": [
-          "Sprechen Sie bitte langsam."
+          "Napišite to, molim."
         ],
         "explain": [
-          "Tačno: Sprechen Sie bitte langsam.",
-          "Richtig: Sprechen Sie bitte langsam."
+          "„Schreiben Sie das bitte.” znači „Napišite to, molim.”.",
+          "Richtig: Schreiben Sie das bitte.."
+        ],
+        "options": [
+          "Napišite to, molim.",
+          "Pomozite mi, molim.",
+          "Govorite polako, molim."
         ]
       },
       {
         "id": "A1.1-M10-L03:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Možeš li mi pomoći?“?",
+        "prompt": "Koji izraz znači „Sačekajte, molim.”?",
         "options": [
-          "Kannst du mir helfen?",
+          "Warten Sie bitte.",
           "Helfen Sie mir bitte.",
           "Sprechen Sie bitte langsam."
         ],
         "accept": [
-          "Kannst du mir helfen?"
+          "Warten Sie bitte."
         ],
         "explain": [
-          "Pravilno: Kannst du mir helfen? To znači „Možeš li mi pomoći?“.",
-          "Richtig: Kannst du mir helfen?"
+          "Tačno: Warten Sie bitte.",
+          "Richtig: Warten Sie bitte."
         ]
       },
       {
         "id": "A1.1-M10-L03:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Dodaj mi olovku, molim te.“?",
+        "prompt": "Koji izraz znači „Napišite to, molim.”?",
         "options": [
-          "Gib mir bitte den Stift.",
+          "Schreiben Sie das bitte.",
           "Helfen Sie mir bitte.",
           "Sprechen Sie bitte langsam."
         ],
         "accept": [
-          "Gib mir bitte den Stift."
+          "Schreiben Sie das bitte."
         ],
         "explain": [
-          "Pravilno: Gib mir bitte den Stift. To znači „Dodaj mi olovku, molim te.“.",
-          "Richtig: Gib mir bitte den Stift."
+          "Tačno: Schreiben Sie das bitte.",
+          "Richtig: Schreiben Sie das bitte."
         ]
       }
     ]
@@ -584,6 +614,40 @@ export const a11Module10: Session[] = [
       {
         "id": "A1.1-M10-L04:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Izvini, to je bila moja greška.“?",
+        "options": [
+          "Entschuldigung, das war mein Fehler.",
+          "Vielen Dank für deine Hilfe.",
+          "Vielen Dank!"
+        ],
+        "accept": [
+          "Entschuldigung, das war mein Fehler."
+        ],
+        "explain": [
+          "Pravilno je „Entschuldigung, das war mein Fehler.“. To znači „Izvini, to je bila moja greška.“.",
+          "Richtig: Entschuldigung, das war mein Fehler."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L04:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Hvala puno na pomoći.“?",
+        "options": [
+          "Vielen Dank für deine Hilfe.",
+          "Entschuldigung, das war mein Fehler.",
+          "Vielen Dank!"
+        ],
+        "accept": [
+          "Vielen Dank für deine Hilfe."
+        ],
+        "explain": [
+          "Pravilno je „Vielen Dank für deine Hilfe.“. To znači „Hvala puno na pomoći.“.",
+          "Richtig: Vielen Dank für deine Hilfe."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L04:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Vielen Dank!”?",
         "options": [
           "Hvala mnogo!",
@@ -599,7 +663,7 @@ export const a11Module10: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M10-L04:q02",
+        "id": "A1.1-M10-L04:q04",
         "kind": "fill",
         "prompt": "Šta znači „Bitte schön!”?",
         "options": [
@@ -613,40 +677,6 @@ export const a11Module10: Session[] = [
         "explain": [
           "„Bitte schön!” znači „Izvolite!”.",
           "Richtig: Bitte schön!."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L04:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Entschuldigung!”?",
-        "options": [
-          "Izvinite!",
-          "Hvala mnogo!",
-          "Izvolite!"
-        ],
-        "accept": [
-          "Izvinite!"
-        ],
-        "explain": [
-          "„Entschuldigung!” znači „Izvinite!”.",
-          "Richtig: Entschuldigung!."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L04:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Es tut mir leid.”?",
-        "options": [
-          "Žao mi je.",
-          "Hvala mnogo!",
-          "Izvolite!"
-        ],
-        "accept": [
-          "Žao mi je."
-        ],
-        "explain": [
-          "„Es tut mir leid.” znači „Žao mi je.”.",
-          "Richtig: Es tut mir leid.."
         ]
       },
       {
@@ -687,68 +717,78 @@ export const a11Module10: Session[] = [
       },
       {
         "id": "A1.1-M10-L04:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Hvala mnogo!”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Entschuldigung!”?",
         "tokens": [
           "Dank!",
           "Vielen"
         ],
         "accept": [
-          "Vielen Dank!"
+          "Izvinite!"
         ],
         "explain": [
-          "Tačno: Vielen Dank!",
-          "Richtig: Vielen Dank!"
+          "„Entschuldigung!” znači „Izvinite!”.",
+          "Richtig: Entschuldigung!."
+        ],
+        "options": [
+          "Izvinite!",
+          "Hvala mnogo!",
+          "Izvolite!"
         ]
       },
       {
         "id": "A1.1-M10-L04:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Izvolite!”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Es tut mir leid.”?",
         "tokens": [
           "schön!",
           "Bitte"
         ],
         "accept": [
-          "Bitte schön!"
+          "Žao mi je."
         ],
         "explain": [
-          "Tačno: Bitte schön!",
-          "Richtig: Bitte schön!"
+          "„Es tut mir leid.” znači „Žao mi je.”.",
+          "Richtig: Es tut mir leid.."
+        ],
+        "options": [
+          "Žao mi je.",
+          "Hvala mnogo!",
+          "Izvolite!"
         ]
       },
       {
         "id": "A1.1-M10-L04:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Izvini, to je bila moja greška.“?",
+        "prompt": "Koji izraz znači „Izvinite!”?",
         "options": [
-          "Entschuldigung, das war mein Fehler.",
+          "Entschuldigung!",
           "Vielen Dank!",
           "Bitte schön!"
         ],
         "accept": [
-          "Entschuldigung, das war mein Fehler."
+          "Entschuldigung!"
         ],
         "explain": [
-          "Pravilno: Entschuldigung, das war mein Fehler. To znači „Izvini, to je bila moja greška.“.",
-          "Richtig: Entschuldigung, das war mein Fehler."
+          "Tačno: Entschuldigung!",
+          "Richtig: Entschuldigung!"
         ]
       },
       {
         "id": "A1.1-M10-L04:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Hvala puno na pomoći.“?",
+        "prompt": "Koji izraz znači „Žao mi je.”?",
         "options": [
-          "Vielen Dank für deine Hilfe.",
+          "Es tut mir leid.",
           "Vielen Dank!",
           "Bitte schön!"
         ],
         "accept": [
-          "Vielen Dank für deine Hilfe."
+          "Es tut mir leid."
         ],
         "explain": [
-          "Pravilno: Vielen Dank für deine Hilfe. To znači „Hvala puno na pomoći.“.",
-          "Richtig: Vielen Dank für deine Hilfe."
+          "Tačno: Es tut mir leid.",
+          "Richtig: Es tut mir leid."
         ]
       }
     ]
@@ -770,6 +810,40 @@ export const a11Module10: Session[] = [
       {
         "id": "A1.1-M10-L05:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Dolazim deset minuta kasnije.“?",
+        "options": [
+          "Ich komme zehn Minuten später.",
+          "Wir treffen uns morgen.",
+          "Ich komme später."
+        ],
+        "accept": [
+          "Ich komme zehn Minuten später."
+        ],
+        "explain": [
+          "Pravilno je „Ich komme zehn Minuten später.“. To znači „Dolazim deset minuta kasnije.“.",
+          "Richtig: Ich komme zehn Minuten später."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L05:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Nalazimo se sutra.“?",
+        "options": [
+          "Wir treffen uns morgen.",
+          "Ich komme zehn Minuten später.",
+          "Ich komme später."
+        ],
+        "accept": [
+          "Wir treffen uns morgen."
+        ],
+        "explain": [
+          "Pravilno je „Wir treffen uns morgen.“. To znači „Nalazimo se sutra.“.",
+          "Richtig: Wir treffen uns morgen."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L05:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Ich komme später.”?",
         "options": [
           "Dolazim kasnije.",
@@ -785,7 +859,7 @@ export const a11Module10: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M10-L05:q02",
+        "id": "A1.1-M10-L05:q04",
         "kind": "fill",
         "prompt": "Šta znači „Bis morgen!”?",
         "options": [
@@ -799,40 +873,6 @@ export const a11Module10: Session[] = [
         "explain": [
           "„Bis morgen!” znači „Vidimo se sutra!”.",
           "Richtig: Bis morgen!."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L05:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich bin schon da.”?",
-        "options": [
-          "Već sam tu.",
-          "Dolazim kasnije.",
-          "Vidimo se sutra!"
-        ],
-        "accept": [
-          "Već sam tu."
-        ],
-        "explain": [
-          "„Ich bin schon da.” znači „Već sam tu.”.",
-          "Richtig: Ich bin schon da.."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L05:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Ruf mich bitte an.”?",
-        "options": [
-          "Pozovi me, molim te.",
-          "Dolazim kasnije.",
-          "Vidimo se sutra!"
-        ],
-        "accept": [
-          "Pozovi me, molim te."
-        ],
-        "explain": [
-          "„Ruf mich bitte an.” znači „Pozovi me, molim te.”.",
-          "Richtig: Ruf mich bitte an.."
         ]
       },
       {
@@ -873,69 +913,79 @@ export const a11Module10: Session[] = [
       },
       {
         "id": "A1.1-M10-L05:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Dolazim kasnije.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich bin schon da.”?",
         "tokens": [
           "später.",
           "komme",
           "Ich"
         ],
         "accept": [
-          "Ich komme später."
+          "Već sam tu."
         ],
         "explain": [
-          "Tačno: Ich komme später.",
-          "Richtig: Ich komme später."
+          "„Ich bin schon da.” znači „Već sam tu.”.",
+          "Richtig: Ich bin schon da.."
+        ],
+        "options": [
+          "Već sam tu.",
+          "Dolazim kasnije.",
+          "Vidimo se sutra!"
         ]
       },
       {
         "id": "A1.1-M10-L05:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Vidimo se sutra!”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ruf mich bitte an.”?",
         "tokens": [
           "morgen!",
           "Bis"
         ],
         "accept": [
-          "Bis morgen!"
+          "Pozovi me, molim te."
         ],
         "explain": [
-          "Tačno: Bis morgen!",
-          "Richtig: Bis morgen!"
+          "„Ruf mich bitte an.” znači „Pozovi me, molim te.”.",
+          "Richtig: Ruf mich bitte an.."
+        ],
+        "options": [
+          "Pozovi me, molim te.",
+          "Dolazim kasnije.",
+          "Vidimo se sutra!"
         ]
       },
       {
         "id": "A1.1-M10-L05:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Dolazim deset minuta kasnije.“?",
+        "prompt": "Koji izraz znači „Već sam tu.”?",
         "options": [
-          "Ich komme zehn Minuten später.",
+          "Ich bin schon da.",
           "Ich komme später.",
           "Bis morgen!"
         ],
         "accept": [
-          "Ich komme zehn Minuten später."
+          "Ich bin schon da."
         ],
         "explain": [
-          "Pravilno: Ich komme zehn Minuten später. To znači „Dolazim deset minuta kasnije.“.",
-          "Richtig: Ich komme zehn Minuten später."
+          "Tačno: Ich bin schon da.",
+          "Richtig: Ich bin schon da."
         ]
       },
       {
         "id": "A1.1-M10-L05:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Nalazimo se sutra.“?",
+        "prompt": "Koji izraz znači „Pozovi me, molim te.”?",
         "options": [
-          "Wir treffen uns morgen.",
+          "Ruf mich bitte an.",
           "Ich komme später.",
           "Bis morgen!"
         ],
         "accept": [
-          "Wir treffen uns morgen."
+          "Ruf mich bitte an."
         ],
         "explain": [
-          "Pravilno: Wir treffen uns morgen. To znači „Nalazimo se sutra.“.",
-          "Richtig: Wir treffen uns morgen."
+          "Tačno: Ruf mich bitte an.",
+          "Richtig: Ruf mich bitte an."
         ]
       }
     ]
@@ -957,6 +1007,40 @@ export const a11Module10: Session[] = [
       {
         "id": "A1.1-M10-L06:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Molim vas napišite svoju adresu.“?",
+        "options": [
+          "Bitte schreiben Sie Ihre Adresse.",
+          "Unterschreiben Sie bitte hier.",
+          "der Vorname"
+        ],
+        "accept": [
+          "Bitte schreiben Sie Ihre Adresse."
+        ],
+        "explain": [
+          "Pravilno je „Bitte schreiben Sie Ihre Adresse.“. To znači „Molim vas napišite svoju adresu.“.",
+          "Richtig: Bitte schreiben Sie Ihre Adresse."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L06:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Potpišite se ovde, molim vas.“?",
+        "options": [
+          "Unterschreiben Sie bitte hier.",
+          "der Vorname",
+          "Bitte schreiben Sie Ihre Adresse."
+        ],
+        "accept": [
+          "Unterschreiben Sie bitte hier."
+        ],
+        "explain": [
+          "Pravilno je „Unterschreiben Sie bitte hier.“. To znači „Potpišite se ovde, molim vas.“.",
+          "Richtig: Unterschreiben Sie bitte hier."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L06:q03",
+        "kind": "fill",
         "prompt": "Šta znači „der Vorname”?",
         "options": [
           "ime",
@@ -972,7 +1056,7 @@ export const a11Module10: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M10-L06:q02",
+        "id": "A1.1-M10-L06:q04",
         "kind": "fill",
         "prompt": "Šta znači „der Nachname”?",
         "options": [
@@ -986,40 +1070,6 @@ export const a11Module10: Session[] = [
         "explain": [
           "„der Nachname” znači „prezime”.",
           "Richtig: der Nachname."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L06:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „die Adresse”?",
-        "options": [
-          "adresa",
-          "ime",
-          "prezime"
-        ],
-        "accept": [
-          "adresa"
-        ],
-        "explain": [
-          "„die Adresse” znači „adresa”.",
-          "Richtig: die Adresse."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L06:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „die Telefonnummer”?",
-        "options": [
-          "broj telefona",
-          "ime",
-          "prezime"
-        ],
-        "accept": [
-          "broj telefona"
-        ],
-        "explain": [
-          "„die Telefonnummer” znači „broj telefona”.",
-          "Richtig: die Telefonnummer."
         ]
       },
       {
@@ -1060,68 +1110,78 @@ export const a11Module10: Session[] = [
       },
       {
         "id": "A1.1-M10-L06:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „ime”.",
+        "kind": "fill",
+        "prompt": "Šta znači „die Adresse”?",
         "tokens": [
           "Vorname",
           "der"
         ],
         "accept": [
-          "der Vorname"
+          "adresa"
         ],
         "explain": [
-          "Tačno: der Vorname",
-          "Richtig: der Vorname"
+          "„die Adresse” znači „adresa”.",
+          "Richtig: die Adresse."
+        ],
+        "options": [
+          "adresa",
+          "ime",
+          "prezime"
         ]
       },
       {
         "id": "A1.1-M10-L06:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „prezime”.",
+        "kind": "fill",
+        "prompt": "Šta znači „die Telefonnummer”?",
         "tokens": [
           "Nachname",
           "der"
         ],
         "accept": [
-          "der Nachname"
+          "broj telefona"
         ],
         "explain": [
-          "Tačno: der Nachname",
-          "Richtig: der Nachname"
+          "„die Telefonnummer” znači „broj telefona”.",
+          "Richtig: die Telefonnummer."
+        ],
+        "options": [
+          "broj telefona",
+          "ime",
+          "prezime"
         ]
       },
       {
         "id": "A1.1-M10-L06:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Molim vas napišite svoju adresu.“?",
+        "prompt": "Koji izraz znači „adresa”?",
         "options": [
-          "Bitte schreiben Sie Ihre Adresse.",
+          "die Adresse",
           "der Vorname",
           "der Nachname"
         ],
         "accept": [
-          "Bitte schreiben Sie Ihre Adresse."
+          "die Adresse"
         ],
         "explain": [
-          "Pravilno: Bitte schreiben Sie Ihre Adresse. To znači „Molim vas napišite svoju adresu.“.",
-          "Richtig: Bitte schreiben Sie Ihre Adresse."
+          "Tačno: die Adresse",
+          "Richtig: die Adresse"
         ]
       },
       {
         "id": "A1.1-M10-L06:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Potpišite se ovde, molim vas.“?",
+        "prompt": "Koji izraz znači „broj telefona”?",
         "options": [
-          "Unterschreiben Sie bitte hier.",
+          "die Telefonnummer",
           "der Vorname",
           "der Nachname"
         ],
         "accept": [
-          "Unterschreiben Sie bitte hier."
+          "die Telefonnummer"
         ],
         "explain": [
-          "Pravilno: Unterschreiben Sie bitte hier. To znači „Potpišite se ovde, molim vas.“.",
-          "Richtig: Unterschreiben Sie bitte hier."
+          "Tačno: die Telefonnummer",
+          "Richtig: die Telefonnummer"
         ]
       }
     ]
@@ -1143,6 +1203,40 @@ export const a11Module10: Session[] = [
       {
         "id": "A1.1-M10-L07:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Gde mogu da se prijavim?“?",
+        "options": [
+          "Wo kann ich mich anmelden?",
+          "Wann beginnt der Deutschkurs?",
+          "Ich möchte mich anmelden."
+        ],
+        "accept": [
+          "Wo kann ich mich anmelden?"
+        ],
+        "explain": [
+          "Pravilno je „Wo kann ich mich anmelden?“. To znači „Gde mogu da se prijavim?“.",
+          "Richtig: Wo kann ich mich anmelden?"
+        ]
+      },
+      {
+        "id": "A1.1-M10-L07:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Kada počinje kurs nemačkog?“?",
+        "options": [
+          "Wann beginnt der Deutschkurs?",
+          "Wo kann ich mich anmelden?",
+          "Ich möchte mich anmelden."
+        ],
+        "accept": [
+          "Wann beginnt der Deutschkurs?"
+        ],
+        "explain": [
+          "Pravilno je „Wann beginnt der Deutschkurs?“. To znači „Kada počinje kurs nemačkog?“.",
+          "Richtig: Wann beginnt der Deutschkurs?"
+        ]
+      },
+      {
+        "id": "A1.1-M10-L07:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Ich möchte mich anmelden.”?",
         "options": [
           "Želim da se prijavim.",
@@ -1158,7 +1252,7 @@ export const a11Module10: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M10-L07:q02",
+        "id": "A1.1-M10-L07:q04",
         "kind": "fill",
         "prompt": "Šta znači „Wie heißen Sie?”?",
         "options": [
@@ -1172,40 +1266,6 @@ export const a11Module10: Session[] = [
         "explain": [
           "„Wie heißen Sie?” znači „Kako se zovete?”.",
           "Richtig: Wie heißen Sie?."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L07:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Mein Name ist Weber.”?",
-        "options": [
-          "Moje ime je Veber.",
-          "Želim da se prijavim.",
-          "Kako se zovete?"
-        ],
-        "accept": [
-          "Moje ime je Veber."
-        ],
-        "explain": [
-          "„Mein Name ist Weber.” znači „Moje ime je Veber.”.",
-          "Richtig: Mein Name ist Weber.."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L07:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Hier ist mein Ausweis.”?",
-        "options": [
-          "Evo moje lične karte.",
-          "Želim da se prijavim.",
-          "Kako se zovete?"
-        ],
-        "accept": [
-          "Evo moje lične karte."
-        ],
-        "explain": [
-          "„Hier ist mein Ausweis.” znači „Evo moje lične karte.”.",
-          "Richtig: Hier ist mein Ausweis.."
         ]
       },
       {
@@ -1246,8 +1306,8 @@ export const a11Module10: Session[] = [
       },
       {
         "id": "A1.1-M10-L07:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Želim da se prijavim.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Mein Name ist Weber.”?",
         "tokens": [
           "anmelden.",
           "mich",
@@ -1255,62 +1315,72 @@ export const a11Module10: Session[] = [
           "Ich"
         ],
         "accept": [
-          "Ich möchte mich anmelden."
+          "Moje ime je Veber."
         ],
         "explain": [
-          "Tačno: Ich möchte mich anmelden.",
-          "Richtig: Ich möchte mich anmelden."
+          "„Mein Name ist Weber.” znači „Moje ime je Veber.”.",
+          "Richtig: Mein Name ist Weber.."
+        ],
+        "options": [
+          "Moje ime je Veber.",
+          "Želim da se prijavim.",
+          "Kako se zovete?"
         ]
       },
       {
         "id": "A1.1-M10-L07:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Kako se zovete?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Hier ist mein Ausweis.”?",
         "tokens": [
           "Sie?",
           "heißen",
           "Wie"
         ],
         "accept": [
-          "Wie heißen Sie?"
+          "Evo moje lične karte."
         ],
         "explain": [
-          "Tačno: Wie heißen Sie?",
-          "Richtig: Wie heißen Sie?"
+          "„Hier ist mein Ausweis.” znači „Evo moje lične karte.”.",
+          "Richtig: Hier ist mein Ausweis.."
+        ],
+        "options": [
+          "Evo moje lične karte.",
+          "Želim da se prijavim.",
+          "Kako se zovete?"
         ]
       },
       {
         "id": "A1.1-M10-L07:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Gde mogu da se prijavim?“?",
+        "prompt": "Koji izraz znači „Moje ime je Veber.”?",
         "options": [
-          "Wo kann ich mich anmelden?",
+          "Mein Name ist Weber.",
           "Ich möchte mich anmelden.",
           "Wie heißen Sie?"
         ],
         "accept": [
-          "Wo kann ich mich anmelden?"
+          "Mein Name ist Weber."
         ],
         "explain": [
-          "Pravilno: Wo kann ich mich anmelden? To znači „Gde mogu da se prijavim?“.",
-          "Richtig: Wo kann ich mich anmelden?"
+          "Tačno: Mein Name ist Weber.",
+          "Richtig: Mein Name ist Weber."
         ]
       },
       {
         "id": "A1.1-M10-L07:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Kada počinje kurs nemačkog?“?",
+        "prompt": "Koji izraz znači „Evo moje lične karte.”?",
         "options": [
-          "Wann beginnt der Deutschkurs?",
+          "Hier ist mein Ausweis.",
           "Ich möchte mich anmelden.",
           "Wie heißen Sie?"
         ],
         "accept": [
-          "Wann beginnt der Deutschkurs?"
+          "Hier ist mein Ausweis."
         ],
         "explain": [
-          "Pravilno: Wann beginnt der Deutschkurs? To znači „Kada počinje kurs nemačkog?“.",
-          "Richtig: Wann beginnt der Deutschkurs?"
+          "Tačno: Hier ist mein Ausweis.",
+          "Richtig: Hier ist mein Ausweis."
         ]
       }
     ]
@@ -1332,6 +1402,40 @@ export const a11Module10: Session[] = [
       {
         "id": "A1.1-M10-L08:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Odakle dolaziš?“?",
+        "options": [
+          "Ich heiße Lena.",
+          "Woher kommst du?",
+          "Wie heißt du?"
+        ],
+        "accept": [
+          "Woher kommst du?"
+        ],
+        "explain": [
+          "„Woher kommst du?“ znači „Odakle dolaziš?“.",
+          "Richtig: Woher kommst du?"
+        ]
+      },
+      {
+        "id": "A1.1-M10-L08:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Možeš li mi pomoći?“?",
+        "options": [
+          "Kannst du mir helfen?",
+          "Wie heißt du?",
+          "Ich heiße Lena."
+        ],
+        "accept": [
+          "Kannst du mir helfen?"
+        ],
+        "explain": [
+          "„Kannst du mir helfen?“ znači „Možeš li mi pomoći?“.",
+          "Richtig: Kannst du mir helfen?"
+        ]
+      },
+      {
+        "id": "A1.1-M10-L08:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Wie heißt du?”?",
         "options": [
           "Kako se zoveš?",
@@ -1347,7 +1451,7 @@ export const a11Module10: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M10-L08:q02",
+        "id": "A1.1-M10-L08:q04",
         "kind": "fill",
         "prompt": "Šta znači „Ich heiße Lena.”?",
         "options": [
@@ -1361,40 +1465,6 @@ export const a11Module10: Session[] = [
         "explain": [
           "„Ich heiße Lena.” znači „Zovem se Lena.”.",
           "Richtig: Ich heiße Lena.."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L08:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Woher kommst du?”?",
-        "options": [
-          "Odakle dolaziš?",
-          "Kako se zoveš?",
-          "Zovem se Lena."
-        ],
-        "accept": [
-          "Odakle dolaziš?"
-        ],
-        "explain": [
-          "„Woher kommst du?” znači „Odakle dolaziš?”.",
-          "Richtig: Woher kommst du?."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L08:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich komme aus Serbien.”?",
-        "options": [
-          "Dolazim iz Srbije.",
-          "Kako se zoveš?",
-          "Zovem se Lena."
-        ],
-        "accept": [
-          "Dolazim iz Srbije."
-        ],
-        "explain": [
-          "„Ich komme aus Serbien.” znači „Dolazim iz Srbije.”.",
-          "Richtig: Ich komme aus Serbien.."
         ]
       },
       {
@@ -1435,70 +1505,80 @@ export const a11Module10: Session[] = [
       },
       {
         "id": "A1.1-M10-L08:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Kako se zoveš?”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Woher kommst du?”?",
         "tokens": [
           "du?",
           "heißt",
           "Wie"
         ],
         "accept": [
-          "Wie heißt du?"
+          "Odakle dolaziš?"
         ],
         "explain": [
-          "Tačno: Wie heißt du?",
-          "Richtig: Wie heißt du?"
+          "„Woher kommst du?” znači „Odakle dolaziš?”.",
+          "Richtig: Woher kommst du?."
+        ],
+        "options": [
+          "Odakle dolaziš?",
+          "Kako se zoveš?",
+          "Zovem se Lena."
         ]
       },
       {
         "id": "A1.1-M10-L08:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Zovem se Lena.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich komme aus Serbien.”?",
         "tokens": [
           "Lena.",
           "heiße",
           "Ich"
         ],
         "accept": [
-          "Ich heiße Lena."
+          "Dolazim iz Srbije."
         ],
         "explain": [
-          "Tačno: Ich heiße Lena.",
-          "Richtig: Ich heiße Lena."
+          "„Ich komme aus Serbien.” znači „Dolazim iz Srbije.”.",
+          "Richtig: Ich komme aus Serbien.."
+        ],
+        "options": [
+          "Dolazim iz Srbije.",
+          "Kako se zoveš?",
+          "Zovem se Lena."
         ]
       },
       {
         "id": "A1.1-M10-L08:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Kako se zoveš?“?",
+        "prompt": "Koji izraz znači „Dolazim iz Srbije.”?",
         "options": [
+          "Ich komme aus Serbien.",
           "Wie heißt du?",
-          "Ich heiße Lena.",
-          "Kako se zoveš?"
+          "Ich heiße Lena."
         ],
         "accept": [
-          "Wie heißt du?"
+          "Ich komme aus Serbien."
         ],
         "explain": [
-          "Pravilno: Wie heißt du? To znači „Kako se zoveš?“.",
-          "Richtig: Wie heißt du?"
+          "Tačno: Ich komme aus Serbien.",
+          "Richtig: Ich komme aus Serbien."
         ]
       },
       {
         "id": "A1.1-M10-L08:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Odakle dolaziš?“?",
+        "prompt": "Kako na nemačkom kažeš „Ne razumem pitanje.“?",
         "options": [
+          "Ich verstehe die Frage nicht.",
           "Woher kommst du?",
-          "Wie heißt du?",
-          "Ich heiße Lena."
+          "Kannst du mir helfen?"
         ],
         "accept": [
-          "Woher kommst du?"
+          "Ich verstehe die Frage nicht."
         ],
         "explain": [
-          "Pravilno: Woher kommst du? To znači „Odakle dolaziš?“.",
-          "Richtig: Woher kommst du?"
+          "„Ich verstehe die Frage nicht.“ znači „Ne razumem pitanje.“.",
+          "Richtig: Ich verstehe die Frage nicht."
         ]
       }
     ]
@@ -1520,6 +1600,40 @@ export const a11Module10: Session[] = [
       {
         "id": "A1.1-M10-L09:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Nemam vremena.“?",
+        "options": [
+          "Ich habe keine Zeit.",
+          "Er spricht gut Deutsch.",
+          "Ich habe ein Buch."
+        ],
+        "accept": [
+          "Ich habe keine Zeit."
+        ],
+        "explain": [
+          "Pravilno je „Ich habe keine Zeit.“. To znači „Nemam vremena.“.",
+          "Richtig: Ich habe keine Zeit."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L09:q02",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „On dobro govori nemački.“?",
+        "options": [
+          "Er spricht gut Deutsch.",
+          "Ich habe keine Zeit.",
+          "Ich habe ein Buch."
+        ],
+        "accept": [
+          "Er spricht gut Deutsch."
+        ],
+        "explain": [
+          "Pravilno je „Er spricht gut Deutsch.“. To znači „On dobro govori nemački.“.",
+          "Richtig: Er spricht gut Deutsch."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L09:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Ich habe ein Buch.”?",
         "options": [
           "Imam knjigu.",
@@ -1535,7 +1649,7 @@ export const a11Module10: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M10-L09:q02",
+        "id": "A1.1-M10-L09:q04",
         "kind": "fill",
         "prompt": "Šta znači „Ich bin heute zu Hause.”?",
         "options": [
@@ -1549,40 +1663,6 @@ export const a11Module10: Session[] = [
         "explain": [
           "„Ich bin heute zu Hause.” znači „Danas sam kod kuće.”.",
           "Richtig: Ich bin heute zu Hause.."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L09:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich lerne nicht.”?",
-        "options": [
-          "Ne učim.",
-          "Imam knjigu.",
-          "Danas sam kod kuće."
-        ],
-        "accept": [
-          "Ne učim."
-        ],
-        "explain": [
-          "„Ich lerne nicht.” znači „Ne učim.”.",
-          "Richtig: Ich lerne nicht.."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L09:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Wo wohnst du?”?",
-        "options": [
-          "Gde živiš?",
-          "Imam knjigu.",
-          "Danas sam kod kuće."
-        ],
-        "accept": [
-          "Gde živiš?"
-        ],
-        "explain": [
-          "„Wo wohnst du?” znači „Gde živiš?”.",
-          "Richtig: Wo wohnst du?."
         ]
       },
       {
@@ -1623,8 +1703,8 @@ export const a11Module10: Session[] = [
       },
       {
         "id": "A1.1-M10-L09:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Imam knjigu.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich lerne nicht.”?",
         "tokens": [
           "Buch.",
           "ein",
@@ -1632,17 +1712,22 @@ export const a11Module10: Session[] = [
           "Ich"
         ],
         "accept": [
-          "Ich habe ein Buch."
+          "Ne učim."
         ],
         "explain": [
-          "Tačno: Ich habe ein Buch.",
-          "Richtig: Ich habe ein Buch."
+          "„Ich lerne nicht.” znači „Ne učim.”.",
+          "Richtig: Ich lerne nicht.."
+        ],
+        "options": [
+          "Ne učim.",
+          "Imam knjigu.",
+          "Danas sam kod kuće."
         ]
       },
       {
         "id": "A1.1-M10-L09:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Danas sam kod kuće.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Wo wohnst du?”?",
         "tokens": [
           "Hause.",
           "zu",
@@ -1651,45 +1736,50 @@ export const a11Module10: Session[] = [
           "Ich"
         ],
         "accept": [
-          "Ich bin heute zu Hause."
+          "Gde živiš?"
         ],
         "explain": [
-          "Tačno: Ich bin heute zu Hause.",
-          "Richtig: Ich bin heute zu Hause."
+          "„Wo wohnst du?” znači „Gde živiš?”.",
+          "Richtig: Wo wohnst du?."
+        ],
+        "options": [
+          "Gde živiš?",
+          "Imam knjigu.",
+          "Danas sam kod kuće."
         ]
       },
       {
         "id": "A1.1-M10-L09:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Nemam vremena.“?",
+        "prompt": "Koji izraz znači „Ne učim.”?",
         "options": [
-          "Ich habe keine Zeit.",
+          "Ich lerne nicht.",
           "Ich habe ein Buch.",
           "Ich bin heute zu Hause."
         ],
         "accept": [
-          "Ich habe keine Zeit."
+          "Ich lerne nicht."
         ],
         "explain": [
-          "Pravilno: Ich habe keine Zeit. To znači „Nemam vremena.“.",
-          "Richtig: Ich habe keine Zeit."
+          "Tačno: Ich lerne nicht.",
+          "Richtig: Ich lerne nicht."
         ]
       },
       {
         "id": "A1.1-M10-L09:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „On dobro govori nemački.“?",
+        "prompt": "Koji izraz znači „Gde živiš?”?",
         "options": [
-          "Er spricht gut Deutsch.",
+          "Wo wohnst du?",
           "Ich habe ein Buch.",
           "Ich bin heute zu Hause."
         ],
         "accept": [
-          "Er spricht gut Deutsch."
+          "Wo wohnst du?"
         ],
         "explain": [
-          "Pravilno: Er spricht gut Deutsch. To znači „On dobro govori nemački.“.",
-          "Richtig: Er spricht gut Deutsch."
+          "Tačno: Wo wohnst du?",
+          "Richtig: Wo wohnst du?"
         ]
       }
     ]
@@ -1711,6 +1801,40 @@ export const a11Module10: Session[] = [
       {
         "id": "A1.1-M10-L10:q01",
         "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Živim u Minhenu.“?",
+        "options": [
+          "Ich wohne in München.",
+          "Ich lerne seit einem Monat Deutsch.",
+          "Hallo, ich heiße Sara."
+        ],
+        "accept": [
+          "Ich wohne in München."
+        ],
+        "explain": [
+          "Pravilno je „Ich wohne in München.“. To znači „Živim u Minhenu.“.",
+          "Richtig: Ich wohne in München."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L10:q02",
+        "kind": "fill",
+        "prompt": "Kako kažeš da učiš nemački?",
+        "options": [
+          "Ich lerne Deutsch.",
+          "Ich wohne in München.",
+          "Hallo, ich heiße Sara."
+        ],
+        "accept": [
+          "Ich lerne Deutsch."
+        ],
+        "explain": [
+          "Uz ich ide lerne, a ime jezika Deutsch piše se velikim slovom.",
+          "Richtig: Ich lerne Deutsch."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L10:q03",
+        "kind": "fill",
         "prompt": "Šta znači „Hallo, ich heiße Sara.”?",
         "options": [
           "Zdravo, zovem se Sara.",
@@ -1726,7 +1850,7 @@ export const a11Module10: Session[] = [
         ]
       },
       {
-        "id": "A1.1-M10-L10:q02",
+        "id": "A1.1-M10-L10:q04",
         "kind": "fill",
         "prompt": "Šta znači „Ich komme aus Serbien.”?",
         "options": [
@@ -1740,40 +1864,6 @@ export const a11Module10: Session[] = [
         "explain": [
           "„Ich komme aus Serbien.” znači „Dolazim iz Srbije.”.",
           "Richtig: Ich komme aus Serbien.."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L10:q03",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich wohne in München.”?",
-        "options": [
-          "Živim u Minhenu.",
-          "Zdravo, zovem se Sara.",
-          "Dolazim iz Srbije."
-        ],
-        "accept": [
-          "Živim u Minhenu."
-        ],
-        "explain": [
-          "„Ich wohne in München.” znači „Živim u Minhenu.”.",
-          "Richtig: Ich wohne in München.."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L10:q04",
-        "kind": "fill",
-        "prompt": "Šta znači „Ich lerne Deutsch.”?",
-        "options": [
-          "Učim nemački.",
-          "Zdravo, zovem se Sara.",
-          "Dolazim iz Srbije."
-        ],
-        "accept": [
-          "Učim nemački."
-        ],
-        "explain": [
-          "„Ich lerne Deutsch.” znači „Učim nemački.”.",
-          "Richtig: Ich lerne Deutsch.."
         ]
       },
       {
@@ -1814,8 +1904,8 @@ export const a11Module10: Session[] = [
       },
       {
         "id": "A1.1-M10-L10:q07",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Zdravo, zovem se Sara.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich wohne in München.”?",
         "tokens": [
           "Sara.",
           "heiße",
@@ -1823,17 +1913,22 @@ export const a11Module10: Session[] = [
           "Hallo,"
         ],
         "accept": [
-          "Hallo, ich heiße Sara."
+          "Živim u Minhenu."
         ],
         "explain": [
-          "Tačno: Hallo, ich heiße Sara.",
-          "Richtig: Hallo, ich heiße Sara."
+          "„Ich wohne in München.” znači „Živim u Minhenu.”.",
+          "Richtig: Ich wohne in München.."
+        ],
+        "options": [
+          "Živim u Minhenu.",
+          "Zdravo, zovem se Sara.",
+          "Dolazim iz Srbije."
         ]
       },
       {
         "id": "A1.1-M10-L10:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Dolazim iz Srbije.”.",
+        "kind": "fill",
+        "prompt": "Šta znači „Ich lerne Deutsch.”?",
         "tokens": [
           "Serbien.",
           "aus",
@@ -1841,45 +1936,50 @@ export const a11Module10: Session[] = [
           "Ich"
         ],
         "accept": [
-          "Ich komme aus Serbien."
+          "Učim nemački."
         ],
         "explain": [
-          "Tačno: Ich komme aus Serbien.",
-          "Richtig: Ich komme aus Serbien."
+          "„Ich lerne Deutsch.” znači „Učim nemački.”.",
+          "Richtig: Ich lerne Deutsch.."
+        ],
+        "options": [
+          "Učim nemački.",
+          "Zdravo, zovem se Sara.",
+          "Dolazim iz Srbije."
         ]
       },
       {
         "id": "A1.1-M10-L10:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Živim u Minhenu.“?",
-        "options": [
-          "Ich wohne in München.",
-          "Hallo, ich heiße Sara.",
-          "Ich komme aus Serbien."
-        ],
-        "accept": [
-          "Ich wohne in München."
-        ],
-        "explain": [
-          "Pravilno: Ich wohne in München. To znači „Živim u Minhenu.“.",
-          "Richtig: Ich wohne in München."
-        ]
-      },
-      {
-        "id": "A1.1-M10-L10:q10",
-        "kind": "fill",
         "prompt": "Kako na nemačkom kažeš „Učim nemački mesec dana.“?",
         "options": [
+          "Ich lerne Deutsch.",
           "Ich lerne seit einem Monat Deutsch.",
-          "Hallo, ich heiße Sara.",
-          "Ich komme aus Serbien."
+          "Hallo, ich heiße Sara."
         ],
         "accept": [
           "Ich lerne seit einem Monat Deutsch."
         ],
         "explain": [
-          "Pravilno: Ich lerne seit einem Monat Deutsch. To znači „Učim nemački mesec dana.“.",
+          "„Ich lerne seit einem Monat Deutsch.“ znači „Učim nemački mesec dana.“.",
           "Richtig: Ich lerne seit einem Monat Deutsch."
+        ]
+      },
+      {
+        "id": "A1.1-M10-L10:q10",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Možeš li mi pomoći?“?",
+        "options": [
+          "Kannst du mir helfen?",
+          "Ich wohne in München.",
+          "Ich komme aus Serbien."
+        ],
+        "accept": [
+          "Kannst du mir helfen?"
+        ],
+        "explain": [
+          "„Kannst du mir helfen?“ znači „Možeš li mi pomoći?“.",
+          "Richtig: Kannst du mir helfen?"
         ]
       }
     ]
