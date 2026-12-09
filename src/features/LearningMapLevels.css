@@ -297,3 +297,20 @@
 .lm-page .lm-header.lm-header-home{display:flex;justify-content:center;align-items:center;text-align:center;margin-bottom:22px}
 .lm-page .lm-header.lm-header-home > div{width:100%;min-width:0}
 .lm-page .lm-header.lm-header-home h1{margin:0;text-align:center}
+
+/* Main learning map redesign: only level overview */
+.lm-page .lm-map-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px;padding:10px 3px;border:1px solid #48b9ec;border-radius:22px;background:linear-gradient(145deg,#123b69,#081e43);box-shadow:0 0 12px #12caff55}
+.lm-page .lm-map-stats>div{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:4px 2px;border-right:1px solid #4b89b477}
+.lm-page .lm-map-stats>div:last-child{border-right:0}
+.lm-page .lm-map-stats span{font-size:23px;line-height:1.1}
+.lm-page .lm-map-stats strong{font-size:clamp(12px,3.5vw,17px);color:#fff}
+.lm-page .lm-map-stats small{font-size:clamp(8px,2.1vw,10px);color:#c7dcf0;line-height:1.2}
+.lm-page .lm-levels .lm-level{position:relative}
+.lm-page .lm-level-corner{position:absolute;left:10px;top:10px;z-index:3;display:flex;align-items:center;justify-content:center;height:35px;min-width:35px;box-sizing:border-box}
+.lm-page .lm-level-corner-locked{font-size:25px;line-height:1}
+.lm-page .lm-level-corner-active{gap:5px;padding:0 8px;border-radius:18px;color:#e8ffe7;font-size:11px;font-weight:800;background:linear-gradient(120deg,#1a8e29,#166d27);border:1px solid #75ee70;box-shadow:0 0 9px #30f65b88}
+.lm-page .lm-level-corner-active i{width:8px;height:8px;border-radius:50%;background:#aaff66;box-shadow:0 0 7px #b7ff83}
+.lm-page .lm-levels .lm-level-active{background:radial-gradient(ellipse at 50% 55%,#0b4a96 0%,#07356d 60%,#051f4b 100%);border-color:#42dcff;box-shadow:0 0 12px #00cfff,0 0 24px #007fff88,inset 0 0 18px #008cfa55}
+.lm-page .lm-levels .lm-level-active::before{content:"🍃";position:absolute;inset:auto 2px 10px auto;width:auto;height:auto;font-size:32px;opacity:.34;transform:rotate(-35deg);background:none;z-index:0;pointer-events:none}
+.lm-page .lm-levels .lm-level-active::after{content:"🍃";position:absolute;left:4px;bottom:25px;font-size:30px;opacity:.28;transform:rotate(25deg);pointer-events:none}
+.lm-page .lm-levels .lm-level-active .lm-level-icon-ring{box-shadow:0 0 12px #16eaff,0 0 23px #008aff99}
