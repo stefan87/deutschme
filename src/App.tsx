@@ -304,7 +304,7 @@ useEffect(() => {
     showCertificate(false);
   }
   function open(item: Session) {
-    if (!forestSessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
+    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
     if (live.current.cursor?.id !== item.id && live.current.results[item.id]) {
       const confirmed = window.confirm(
         t(
@@ -917,10 +917,17 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
       ? `${s.results[item.id].score}% · Završeno`
       : `${item.items.length} zadataka · Dostupno`,
   }))}
+    a12Sublessons={a12Sessions.map((item, index) => ({
+      id: item.id,
+      title: item.title[k],
+      subtitle: s.results[item.id]
+        ? `${s.results[item.id].score}% · Završeno`
+        : `${item.items.length} zadataka · ${index === a12Sessions.findIndex(x => !s.results[x.id]) ? "U toku" : "Nezapočeto"}`,
+    }))}
   onOpenSublesson={(id) => {
-    const item = forestSessions.find(
-      (session) => session.id === id
-    );
+    const item = [...forestSessions, ...a12Sessions].find(
+        (session) => session.id === id
+      );
 
     if (!item) return;
     // Sve A1.1 aktivnosti su dostupne bez redosleda otkljucavanja.
