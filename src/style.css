@@ -10473,22 +10473,15 @@ text-shadow: 0 0 16px rgba(0, 206, 255, .24) !important;}
 }
 /* DEUTSCHLY FULL GREEN NEON NAVIGATION */
 
-.dm-bottom-nav {
-  border: 2px solid #39ff88 !important;
-
-  background: linear-gradient(
-    180deg,
-    #126b45 0%,
-    #084d35 45%,
-    #032d24 100%
-  ) !important;
-
-  box-shadow:
-    0 0 15px rgba(57,255,136,.85),
-    0 0 35px rgba(57,255,136,.55),
-    0 0 55px rgba(57,255,136,.25),
-    inset 0 0 25px rgba(57,255,136,.25) !important;
-}
+  .dm-bottom-nav {
+    border: 1px solid rgba(0,255,255,.75) !important;
+    background-color: #06152e !important;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2242%22%20viewBox%3D%220%200%2048%2042%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2300FFFF%22%20stroke-opacity%3D%22.68%22%20stroke-width%3D%221.25%22%3E%3Cpath%20d%3D%22M12%201%20L36%201%20L48%2021%20L36%2041%20L12%2041%20L0%2021%20Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"), linear-gradient(180deg,#102c52 0%,#071b38 55%,#041126 100%) !important;
+    background-size: 48px 42px, auto !important;
+    background-repeat: repeat, no-repeat !important;
+    background-position: left top, center !important;
+    box-shadow: 0 0 12px rgba(0,255,255,.28), inset 0 1px 0 rgba(0,255,255,.15) !important;
+  }
 
 .dm-bottom-nav button.selected,
 .dm-bottom-nav button[aria-current="page"] {
@@ -10529,8 +10522,7 @@ position: fixed;
 isolation: isolate;
 }
 /* Suptilne topografske konture */
-.mobile-bottom-nav::before,
-.dm-bottom-nav::before {
+.mobile-bottom-nav::before {
 content: "";
 position: absolute;
 inset: 0;
