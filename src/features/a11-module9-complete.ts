@@ -18,69 +18,69 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L01:q01",
         "kind": "fill",
-        "prompt": "Šta znači „der Bahnhof”?",
+        "prompt": "Šta znači „Wo ist das Rathaus?“?",
         "options": [
-          "železnička stanica",
-          "apoteka",
-          "gradska kuća"
+          "Ima li ovde bolnice?",
+          "Gde je gradska kuća?",
+          "Pošta je danas zatvorena."
         ],
         "accept": [
-          "železnička stanica"
+          "Gde je gradska kuća?"
         ],
         "explain": [
-          "„der Bahnhof” znači „železnička stanica”.",
-          "Richtig: der Bahnhof."
+          "Izraz „Wo ist das Rathaus?“ znači „Gde je gradska kuća?“.",
+          "Richtig: Wo ist das Rathaus?"
         ]
       },
       {
         "id": "A1.1-M09-L01:q02",
         "kind": "fill",
-        "prompt": "Šta znači „die Apotheke”?",
+        "prompt": "Kako na nemačkom kažeš „Biblioteka je pored škole.“?",
         "options": [
-          "apoteka",
-          "železnička stanica",
-          "gradska kuća"
+          "Ich suche eine Bank.",
+          "Der Bahnhof ist im Zentrum.",
+          "Die Bibliothek ist neben der Schule."
         ],
         "accept": [
-          "apoteka"
+          "Die Bibliothek ist neben der Schule."
         ],
         "explain": [
-          "„die Apotheke” znači „apoteka”.",
-          "Richtig: die Apotheke."
+          "Izraz „Die Bibliothek ist neben der Schule.“ znači „Biblioteka je pored škole.“.",
+          "Richtig: Die Bibliothek ist neben der Schule."
         ]
       },
       {
         "id": "A1.1-M09-L01:q03",
         "kind": "fill",
-        "prompt": "Šta znači „das Rathaus”?",
+        "prompt": "Šta znači „Ich gehe in den Park.“?",
         "options": [
-          "gradska kuća",
-          "železnička stanica",
-          "apoteka"
+          "Idem u park.",
+          "Pošta je danas zatvorena.",
+          "Muzej je tamo."
         ],
         "accept": [
-          "gradska kuća"
+          "Idem u park."
         ],
         "explain": [
-          "„das Rathaus” znači „gradska kuća”.",
-          "Richtig: das Rathaus."
+          "Izraz „Ich gehe in den Park.“ znači „Idem u park.“.",
+          "Richtig: Ich gehe in den Park."
         ]
       },
       {
         "id": "A1.1-M09-L01:q04",
         "kind": "fill",
-        "prompt": "Šta znači „der Park”?",
+        "prompt": "Kako na nemačkom kažeš „Ima li ovde bolnice?“?",
         "options": [
-          "park",
-          "železnička stanica",
-          "apoteka"
+          "Ich suche eine Bank.",
+          "Wo ist das Rathaus?",
+          "Gibt es hier ein Krankenhaus?"
         ],
         "accept": [
-          "park"
+          "Gibt es hier ein Krankenhaus?"
         ],
         "explain": [
-          "„der Park” znači „park”.",
-          "Richtig: der Park."
+          "Izraz „Gibt es hier ein Krankenhaus?“ znači „Ima li ovde bolnice?“.",
+          "Richtig: Gibt es hier ein Krankenhaus?"
         ]
       },
       {
@@ -122,67 +122,73 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L01:q07",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „železnička stanica”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Železnička stanica je u centru.“.",
         "tokens": [
-          "Bahnhof",
-          "der"
+          "Der",
+          "ist",
+          "Zentrum.",
+          "im",
+          "Bahnhof"
         ],
         "accept": [
-          "der Bahnhof"
+          "Der Bahnhof ist im Zentrum."
         ],
         "explain": [
-          "Tačno: der Bahnhof",
-          "Richtig: der Bahnhof"
+          "Pravilno: Der Bahnhof ist im Zentrum. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Der Bahnhof ist im Zentrum."
         ]
       },
       {
         "id": "A1.1-M09-L01:q08",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „apoteka”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Pošta je danas zatvorena.“.",
         "tokens": [
-          "Apotheke",
-          "die"
+          "heute",
+          "geschlossen.",
+          "ist",
+          "Die",
+          "Post"
         ],
         "accept": [
-          "die Apotheke"
+          "Die Post ist heute geschlossen."
         ],
         "explain": [
-          "Tačno: die Apotheke",
-          "Richtig: die Apotheke"
+          "Pravilno: Die Post ist heute geschlossen. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Die Post ist heute geschlossen."
         ]
       },
       {
         "id": "A1.1-M09-L01:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „apoteka“?",
+        "prompt": "Kako na nemačkom kažeš „Tražim banku.“?",
         "options": [
-          "die Apotheke",
-          "der Bahnhof",
-          "das Rathaus"
+          "Gibt es hier ein Krankenhaus?",
+          "Ich suche eine Bank.",
+          "Die Bibliothek ist neben der Schule."
         ],
         "accept": [
-          "die Apotheke"
+          "Ich suche eine Bank."
         ],
         "explain": [
-          "Pravilno: die Apotheke To znači „apoteka“.",
-          "Richtig: die Apotheke"
+          "Izraz „Ich suche eine Bank.“ znači „Tražim banku.“.",
+          "Richtig: Ich suche eine Bank."
         ]
       },
       {
         "id": "A1.1-M09-L01:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „železnička stanica“?",
+        "prompt": "Kako na nemačkom kažeš „Muzej je tamo.“?",
         "options": [
-          "der Bahnhof",
-          "die Apotheke",
-          "der Park"
+          "Der Bahnhof ist im Zentrum.",
+          "Das Museum ist dort.",
+          "Ich gehe in den Park."
         ],
         "accept": [
-          "der Bahnhof"
+          "Das Museum ist dort."
         ],
         "explain": [
-          "Pravilno: der Bahnhof To znači „železnička stanica“.",
-          "Richtig: der Bahnhof"
+          "Izraz „Das Museum ist dort.“ znači „Muzej je tamo.“.",
+          "Richtig: Das Museum ist dort."
         ]
       }
     ]
@@ -204,69 +210,69 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L02:q01",
         "kind": "fill",
-        "prompt": "Šta znači „der Supermarkt”?",
+        "prompt": "Šta znači „Wo finde ich Milch?“?",
         "options": [
-          "supermarket",
-          "pekara",
-          "prodavnica"
+          "Imate li sveže povrće?",
+          "Gde je kasa?",
+          "Gde mogu da nađem mleko?"
         ],
         "accept": [
-          "supermarket"
+          "Gde mogu da nađem mleko?"
         ],
         "explain": [
-          "„der Supermarkt” znači „supermarket”.",
-          "Richtig: der Supermarkt."
+          "Izraz „Wo finde ich Milch?“ znači „Gde mogu da nađem mleko?“.",
+          "Richtig: Wo finde ich Milch?"
         ]
       },
       {
         "id": "A1.1-M09-L02:q02",
         "kind": "fill",
-        "prompt": "Šta znači „die Bäckerei”?",
+        "prompt": "Kako na nemačkom kažeš „Treba mi kilogram jabuka.“?",
         "options": [
-          "pekara",
-          "supermarket",
-          "prodavnica"
+          "Ich brauche ein Kilo Äpfel.",
+          "Ich nehme eine Flasche Wasser.",
+          "Das Brot kostet zwei Euro."
         ],
         "accept": [
-          "pekara"
+          "Ich brauche ein Kilo Äpfel."
         ],
         "explain": [
-          "„die Bäckerei” znači „pekara”.",
-          "Richtig: die Bäckerei."
+          "Izraz „Ich brauche ein Kilo Äpfel.“ znači „Treba mi kilogram jabuka.“.",
+          "Richtig: Ich brauche ein Kilo Äpfel."
         ]
       },
       {
         "id": "A1.1-M09-L02:q03",
         "kind": "fill",
-        "prompt": "Šta znači „das Geschäft”?",
+        "prompt": "Šta znači „Kann ich mit Karte bezahlen?“?",
         "options": [
-          "prodavnica",
-          "supermarket",
-          "pekara"
+          "Imate li sveže povrće?",
+          "Supermarket se zatvara u osam.",
+          "Mogu li da platim karticom?"
         ],
         "accept": [
-          "prodavnica"
+          "Mogu li da platim karticom?"
         ],
         "explain": [
-          "„das Geschäft” znači „prodavnica”.",
-          "Richtig: das Geschäft."
+          "Izraz „Kann ich mit Karte bezahlen?“ znači „Mogu li da platim karticom?“.",
+          "Richtig: Kann ich mit Karte bezahlen?"
         ]
       },
       {
         "id": "A1.1-M09-L02:q04",
         "kind": "fill",
-        "prompt": "Šta znači „die Kasse”?",
+        "prompt": "Kako na nemačkom kažeš „Gde je kasa?“?",
         "options": [
-          "kasa",
-          "supermarket",
-          "pekara"
+          "Wo finde ich Milch?",
+          "Wo ist die Kasse?",
+          "Ich nehme eine Flasche Wasser."
         ],
         "accept": [
-          "kasa"
+          "Wo ist die Kasse?"
         ],
         "explain": [
-          "„die Kasse” znači „kasa”.",
-          "Richtig: die Kasse."
+          "Izraz „Wo ist die Kasse?“ znači „Gde je kasa?“.",
+          "Richtig: Wo ist die Kasse?"
         ]
       },
       {
@@ -308,67 +314,72 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L02:q07",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „supermarket”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Hleb košta dva evra.“.",
         "tokens": [
-          "Supermarkt",
-          "der"
+          "zwei",
+          "Das",
+          "kostet",
+          "Brot",
+          "Euro."
         ],
         "accept": [
-          "der Supermarkt"
+          "Das Brot kostet zwei Euro."
         ],
         "explain": [
-          "Tačno: der Supermarkt",
-          "Richtig: der Supermarkt"
+          "Pravilno: Das Brot kostet zwei Euro. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Das Brot kostet zwei Euro."
         ]
       },
       {
         "id": "A1.1-M09-L02:q08",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „pekara”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Imate li sveže povrće?“.",
         "tokens": [
-          "Bäckerei",
-          "die"
+          "Sie",
+          "Haben",
+          "Gemüse?",
+          "frisches"
         ],
         "accept": [
-          "die Bäckerei"
+          "Haben Sie frisches Gemüse?"
         ],
         "explain": [
-          "Tačno: die Bäckerei",
-          "Richtig: die Bäckerei"
+          "Pravilno: Haben Sie frisches Gemüse? U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Haben Sie frisches Gemüse?"
         ]
       },
       {
         "id": "A1.1-M09-L02:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Gde mogu da nađem bankomat?“?",
+        "prompt": "Kako na nemačkom kažeš „Uzeću flašu vode.“?",
         "options": [
-          "Wo finde ich einen Geldautomaten?",
-          "der Supermarkt",
-          "die Bäckerei"
+          "Ich brauche ein Kilo Äpfel.",
+          "Ich nehme eine Flasche Wasser.",
+          "Wo ist die Kasse?"
         ],
         "accept": [
-          "Wo finde ich einen Geldautomaten?"
+          "Ich nehme eine Flasche Wasser."
         ],
         "explain": [
-          "Pravilno: Wo finde ich einen Geldautomaten? To znači „Gde mogu da nađem bankomat?“.",
-          "Richtig: Wo finde ich einen Geldautomaten?"
+          "Izraz „Ich nehme eine Flasche Wasser.“ znači „Uzeću flašu vode.“.",
+          "Richtig: Ich nehme eine Flasche Wasser."
         ]
       },
       {
         "id": "A1.1-M09-L02:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Mogu li da platim karticom?“?",
+        "prompt": "Kako na nemačkom kažeš „Supermarket se zatvara u osam.“?",
         "options": [
-          "Kann ich mit Karte bezahlen?",
-          "der Supermarkt",
-          "die Bäckerei"
-        ],
-        "accept": [
+          "Das Brot kostet zwei Euro.",
+          "Der Supermarkt schließt um acht.",
           "Kann ich mit Karte bezahlen?"
         ],
+        "accept": [
+          "Der Supermarkt schließt um acht."
+        ],
         "explain": [
-          "Pravilno: Kann ich mit Karte bezahlen? To znači „Mogu li da platim karticom?“.",
-          "Richtig: Kann ich mit Karte bezahlen?"
+          "Izraz „Der Supermarkt schließt um acht.“ znači „Supermarket se zatvara u osam.“.",
+          "Richtig: Der Supermarkt schließt um acht."
         ]
       }
     ]
@@ -390,69 +401,69 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L03:q01",
         "kind": "fill",
-        "prompt": "Šta znači „die Schule”?",
+        "prompt": "Šta znači „Wann beginnt der Deutschkurs?“?",
         "options": [
-          "škola",
-          "učionica za kurs",
-          "biblioteka"
+          "Kada počinje kurs nemačkog?",
+          "Možeš li mi pomoći?",
+          "Nastavnica objašnjava zadatak."
         ],
         "accept": [
-          "škola"
+          "Kada počinje kurs nemačkog?"
         ],
         "explain": [
-          "„die Schule” znači „škola”.",
-          "Richtig: die Schule."
+          "Izraz „Wann beginnt der Deutschkurs?“ znači „Kada počinje kurs nemačkog?“.",
+          "Richtig: Wann beginnt der Deutschkurs?"
         ]
       },
       {
         "id": "A1.1-M09-L03:q02",
         "kind": "fill",
-        "prompt": "Šta znači „der Kursraum”?",
+        "prompt": "Kako na nemačkom kažeš „Gde je učionica?“?",
         "options": [
-          "učionica za kurs",
-          "škola",
-          "biblioteka"
+          "Wo ist das Klassenzimmer?",
+          "Wir lernen heute Deutsch.",
+          "Die Pause dauert zehn Minuten."
         ],
         "accept": [
-          "učionica za kurs"
+          "Wo ist das Klassenzimmer?"
         ],
         "explain": [
-          "„der Kursraum” znači „učionica za kurs”.",
-          "Richtig: der Kursraum."
+          "Izraz „Wo ist das Klassenzimmer?“ znači „Gde je učionica?“.",
+          "Richtig: Wo ist das Klassenzimmer?"
         ]
       },
       {
         "id": "A1.1-M09-L03:q03",
         "kind": "fill",
-        "prompt": "Šta znači „die Bibliothek”?",
+        "prompt": "Šta znači „Ich brauche ein Heft.“?",
         "options": [
-          "biblioteka",
-          "škola",
-          "učionica za kurs"
+          "Možeš li mi pomoći?",
+          "Biblioteka je na prvom spratu.",
+          "Treba mi sveska."
         ],
         "accept": [
-          "biblioteka"
+          "Treba mi sveska."
         ],
         "explain": [
-          "„die Bibliothek” znači „biblioteka”.",
-          "Richtig: die Bibliothek."
+          "Izraz „Ich brauche ein Heft.“ znači „Treba mi sveska.“.",
+          "Richtig: Ich brauche ein Heft."
         ]
       },
       {
         "id": "A1.1-M09-L03:q04",
         "kind": "fill",
-        "prompt": "Šta znači „das Klassenzimmer”?",
+        "prompt": "Kako na nemačkom kažeš „Nastavnica objašnjava zadatak.“?",
         "options": [
-          "učionica",
-          "škola",
-          "učionica za kurs"
+          "Die Pause dauert zehn Minuten.",
+          "Wann beginnt der Deutschkurs?",
+          "Die Lehrerin erklärt die Aufgabe."
         ],
         "accept": [
-          "učionica"
+          "Die Lehrerin erklärt die Aufgabe."
         ],
         "explain": [
-          "„das Klassenzimmer” znači „učionica”.",
-          "Richtig: das Klassenzimmer."
+          "Izraz „Die Lehrerin erklärt die Aufgabe.“ znači „Nastavnica objašnjava zadatak.“.",
+          "Richtig: Die Lehrerin erklärt die Aufgabe."
         ]
       },
       {
@@ -494,67 +505,71 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L03:q07",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „škola”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Danas učimo nemački.“.",
         "tokens": [
-          "Schule",
-          "die"
+          "Wir",
+          "lernen",
+          "Deutsch.",
+          "heute"
         ],
         "accept": [
-          "die Schule"
+          "Wir lernen heute Deutsch."
         ],
         "explain": [
-          "Tačno: die Schule",
-          "Richtig: die Schule"
+          "Pravilno: Wir lernen heute Deutsch. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Wir lernen heute Deutsch."
         ]
       },
       {
         "id": "A1.1-M09-L03:q08",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „učionica za kurs”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Možeš li mi pomoći?“.",
         "tokens": [
-          "Kursraum",
-          "der"
+          "mir",
+          "helfen?",
+          "Kannst",
+          "du"
         ],
         "accept": [
-          "der Kursraum"
+          "Kannst du mir helfen?"
         ],
         "explain": [
-          "Tačno: der Kursraum",
-          "Richtig: der Kursraum"
+          "Pravilno: Kannst du mir helfen? U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Kannst du mir helfen?"
         ]
       },
       {
         "id": "A1.1-M09-L03:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Nastava počinje u devet.“?",
+        "prompt": "Kako na nemačkom kažeš „Pauza traje deset minuta.“?",
         "options": [
-          "Der Unterricht beginnt um neun.",
-          "die Schule",
-          "der Kursraum"
+          "Die Lehrerin erklärt die Aufgabe.",
+          "Wo ist das Klassenzimmer?",
+          "Die Pause dauert zehn Minuten."
         ],
         "accept": [
-          "Der Unterricht beginnt um neun."
+          "Die Pause dauert zehn Minuten."
         ],
         "explain": [
-          "Pravilno: Der Unterricht beginnt um neun. To znači „Nastava počinje u devet.“.",
-          "Richtig: Der Unterricht beginnt um neun."
+          "Izraz „Die Pause dauert zehn Minuten.“ znači „Pauza traje deset minuta.“.",
+          "Richtig: Die Pause dauert zehn Minuten."
         ]
       },
       {
         "id": "A1.1-M09-L03:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Gde je učionica?“?",
+        "prompt": "Kako na nemačkom kažeš „Biblioteka je na prvom spratu.“?",
         "options": [
-          "Wo ist das Klassenzimmer?",
-          "die Schule",
-          "der Kursraum"
+          "Ich brauche ein Heft.",
+          "Die Bibliothek ist im ersten Stock.",
+          "Wir lernen heute Deutsch."
         ],
         "accept": [
-          "Wo ist das Klassenzimmer?"
+          "Die Bibliothek ist im ersten Stock."
         ],
         "explain": [
-          "Pravilno: Wo ist das Klassenzimmer? To znači „Gde je učionica?“.",
-          "Richtig: Wo ist das Klassenzimmer?"
+          "Izraz „Die Bibliothek ist im ersten Stock.“ znači „Biblioteka je na prvom spratu.“.",
+          "Richtig: Die Bibliothek ist im ersten Stock."
         ]
       }
     ]
@@ -576,69 +591,69 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L04:q01",
         "kind": "fill",
-        "prompt": "Šta znači „das Restaurant”?",
+        "prompt": "Šta znači „Ist dieser Tisch frei?“?",
         "options": [
-          "restoran",
-          "kafić",
-          "jelovnik"
+          "Račun, molim!",
+          "Da li je ovaj sto slobodan?",
+          "Imate li vegetarijanska jela?"
         ],
         "accept": [
-          "restoran"
+          "Da li je ovaj sto slobodan?"
         ],
         "explain": [
-          "„das Restaurant” znači „restoran”.",
-          "Richtig: das Restaurant."
+          "Izraz „Ist dieser Tisch frei?“ znači „Da li je ovaj sto slobodan?“.",
+          "Richtig: Ist dieser Tisch frei?"
         ]
       },
       {
         "id": "A1.1-M09-L04:q02",
         "kind": "fill",
-        "prompt": "Šta znači „das Café”?",
+        "prompt": "Kako na nemačkom kažeš „Želeo bih jelovnik.“?",
         "options": [
-          "kafić",
-          "restoran",
-          "jelovnik"
+          "Kann ich mit Karte zahlen?",
+          "Ich hätte gern die Speisekarte.",
+          "Ich nehme die Suppe."
         ],
         "accept": [
-          "kafić"
+          "Ich hätte gern die Speisekarte."
         ],
         "explain": [
-          "„das Café” znači „kafić”.",
-          "Richtig: das Café."
+          "Izraz „Ich hätte gern die Speisekarte.“ znači „Želeo bih jelovnik.“.",
+          "Richtig: Ich hätte gern die Speisekarte."
         ]
       },
       {
         "id": "A1.1-M09-L04:q03",
         "kind": "fill",
-        "prompt": "Šta znači „die Speisekarte”?",
+        "prompt": "Šta znači „Ein Wasser, bitte.“?",
         "options": [
-          "jelovnik",
-          "restoran",
-          "kafić"
+          "Kafa je vruća.",
+          "Račun, molim!",
+          "Jednu vodu, molim."
         ],
         "accept": [
-          "jelovnik"
+          "Jednu vodu, molim."
         ],
         "explain": [
-          "„die Speisekarte” znači „jelovnik”.",
-          "Richtig: die Speisekarte."
+          "Izraz „Ein Wasser, bitte.“ znači „Jednu vodu, molim.“.",
+          "Richtig: Ein Wasser, bitte."
         ]
       },
       {
         "id": "A1.1-M09-L04:q04",
         "kind": "fill",
-        "prompt": "Šta znači „der Kellner”?",
+        "prompt": "Kako na nemačkom kažeš „Imate li vegetarijanska jela?“?",
         "options": [
-          "konobar",
-          "restoran",
-          "kafić"
+          "Ist dieser Tisch frei?",
+          "Kann ich mit Karte zahlen?",
+          "Haben Sie vegetarische Gerichte?"
         ],
         "accept": [
-          "konobar"
+          "Haben Sie vegetarische Gerichte?"
         ],
         "explain": [
-          "„der Kellner” znači „konobar”.",
-          "Richtig: der Kellner."
+          "Izraz „Haben Sie vegetarische Gerichte?“ znači „Imate li vegetarijanska jela?“.",
+          "Richtig: Haben Sie vegetarische Gerichte?"
         ]
       },
       {
@@ -680,67 +695,70 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L04:q07",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „restoran”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Uzeću supu.“.",
         "tokens": [
-          "Restaurant",
-          "das"
+          "Suppe.",
+          "die",
+          "nehme",
+          "Ich"
         ],
         "accept": [
-          "das Restaurant"
+          "Ich nehme die Suppe."
         ],
         "explain": [
-          "Tačno: das Restaurant",
-          "Richtig: das Restaurant"
+          "Pravilno: Ich nehme die Suppe. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Ich nehme die Suppe."
         ]
       },
       {
         "id": "A1.1-M09-L04:q08",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „kafić”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Račun, molim!“.",
         "tokens": [
-          "Café",
-          "das"
+          "bitte!",
+          "Rechnung,",
+          "Die"
         ],
         "accept": [
-          "das Café"
+          "Die Rechnung, bitte!"
         ],
         "explain": [
-          "Tačno: das Café",
-          "Richtig: das Café"
+          "Pravilno: Die Rechnung, bitte! U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Die Rechnung, bitte!"
         ]
       },
       {
         "id": "A1.1-M09-L04:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Želeo bih jelovnik.“?",
+        "prompt": "Kako na nemačkom kažeš „Mogu li da platim karticom?“?",
         "options": [
+          "Kann ich mit Karte zahlen?",
           "Ich hätte gern die Speisekarte.",
-          "das Restaurant",
-          "das Café"
+          "Haben Sie vegetarische Gerichte?"
         ],
         "accept": [
-          "Ich hätte gern die Speisekarte."
+          "Kann ich mit Karte zahlen?"
         ],
         "explain": [
-          "Pravilno: Ich hätte gern die Speisekarte. To znači „Želeo bih jelovnik.“.",
-          "Richtig: Ich hätte gern die Speisekarte."
+          "Izraz „Kann ich mit Karte zahlen?“ znači „Mogu li da platim karticom?“.",
+          "Richtig: Kann ich mit Karte zahlen?"
         ]
       },
       {
         "id": "A1.1-M09-L04:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Da li je ovaj sto slobodan?“?",
+        "prompt": "Kako na nemačkom kažeš „Kafa je vruća.“?",
         "options": [
-          "Ist dieser Tisch frei?",
-          "das Restaurant",
-          "das Café"
+          "Ich nehme die Suppe.",
+          "Ein Wasser, bitte.",
+          "Der Kaffee ist heiß."
         ],
         "accept": [
-          "Ist dieser Tisch frei?"
+          "Der Kaffee ist heiß."
         ],
         "explain": [
-          "Pravilno: Ist dieser Tisch frei? To znači „Da li je ovaj sto slobodan?“.",
-          "Richtig: Ist dieser Tisch frei?"
+          "Izraz „Der Kaffee ist heiß.“ znači „Kafa je vruća.“.",
+          "Richtig: Der Kaffee ist heiß."
         ]
       }
     ]
@@ -762,69 +780,69 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L05:q01",
         "kind": "fill",
-        "prompt": "Šta znači „die Straße”?",
+        "prompt": "Šta znači „Wie heißt diese Straße?“?",
         "options": [
-          "ulica",
-          "kućni broj",
-          "adresa"
+          "Kako se zove ova ulica?",
+          "Gde je gradski trg?",
+          "Idite do semafora."
         ],
         "accept": [
-          "ulica"
+          "Kako se zove ova ulica?"
         ],
         "explain": [
-          "„die Straße” znači „ulica”.",
-          "Richtig: die Straße."
+          "Izraz „Wie heißt diese Straße?“ znači „Kako se zove ova ulica?“.",
+          "Richtig: Wie heißt diese Straße?"
         ]
       },
       {
         "id": "A1.1-M09-L05:q02",
         "kind": "fill",
-        "prompt": "Šta znači „die Hausnummer”?",
+        "prompt": "Kako na nemačkom kažeš „Tražim kućni broj dvanaest.“?",
         "options": [
-          "kućni broj",
-          "ulica",
-          "adresa"
+          "Ich suche die Hausnummer zwölf.",
+          "Das Haus steht an der Ecke.",
+          "Die Postleitzahl ist fünfstellig."
         ],
         "accept": [
-          "kućni broj"
+          "Ich suche die Hausnummer zwölf."
         ],
         "explain": [
-          "„die Hausnummer” znači „kućni broj”.",
-          "Richtig: die Hausnummer."
+          "Izraz „Ich suche die Hausnummer zwölf.“ znači „Tražim kućni broj dvanaest.“.",
+          "Richtig: Ich suche die Hausnummer zwölf."
         ]
       },
       {
         "id": "A1.1-M09-L05:q03",
         "kind": "fill",
-        "prompt": "Šta znači „die Adresse”?",
+        "prompt": "Šta znači „Meine Adresse ist neu.“?",
         "options": [
-          "adresa",
-          "ulica",
-          "kućni broj"
+          "Idite do semafora.",
+          "Živim u ulici Gartenstraße.",
+          "Moja adresa je nova."
         ],
         "accept": [
-          "adresa"
+          "Moja adresa je nova."
         ],
         "explain": [
-          "„die Adresse” znači „adresa”.",
-          "Richtig: die Adresse."
+          "Izraz „Meine Adresse ist neu.“ znači „Moja adresa je nova.“.",
+          "Richtig: Meine Adresse ist neu."
         ]
       },
       {
         "id": "A1.1-M09-L05:q04",
         "kind": "fill",
-        "prompt": "Šta znači „der Platz”?",
+        "prompt": "Kako na nemačkom kažeš „Gde je gradski trg?“?",
         "options": [
-          "trg",
-          "ulica",
-          "kućni broj"
+          "Wo ist der Marktplatz?",
+          "Wie heißt diese Straße?",
+          "Die Postleitzahl ist fünfstellig."
         ],
         "accept": [
-          "trg"
+          "Wo ist der Marktplatz?"
         ],
         "explain": [
-          "„der Platz” znači „trg”.",
-          "Richtig: der Platz."
+          "Izraz „Wo ist der Marktplatz?“ znači „Gde je gradski trg?“.",
+          "Richtig: Wo ist der Marktplatz?"
         ]
       },
       {
@@ -866,67 +884,74 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L05:q07",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „ulica”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Kuća se nalazi na uglu.“.",
         "tokens": [
-          "Straße",
-          "die"
+          "steht",
+          "Das",
+          "Ecke.",
+          "Haus",
+          "der",
+          "an"
         ],
         "accept": [
-          "die Straße"
+          "Das Haus steht an der Ecke."
         ],
         "explain": [
-          "Tačno: die Straße",
-          "Richtig: die Straße"
+          "Pravilno: Das Haus steht an der Ecke. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Das Haus steht an der Ecke."
         ]
       },
       {
         "id": "A1.1-M09-L05:q08",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „kućni broj”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Idite do semafora.“.",
         "tokens": [
-          "Hausnummer",
-          "die"
+          "bis",
+          "Gehen",
+          "Sie",
+          "zur",
+          "Ampel."
         ],
         "accept": [
-          "die Hausnummer"
+          "Gehen Sie bis zur Ampel."
         ],
         "explain": [
-          "Tačno: die Hausnummer",
-          "Richtig: die Hausnummer"
+          "Pravilno: Gehen Sie bis zur Ampel. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Gehen Sie bis zur Ampel."
         ]
       },
       {
         "id": "A1.1-M09-L05:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Kako se zove ova ulica?“?",
+        "prompt": "Kako na nemačkom kažeš „Poštanski broj ima pet cifara.“?",
         "options": [
-          "Wie heißt diese Straße?",
-          "die Straße",
-          "die Hausnummer"
+          "Die Postleitzahl ist fünfstellig.",
+          "Ich suche die Hausnummer zwölf.",
+          "Wo ist der Marktplatz?"
         ],
         "accept": [
-          "Wie heißt diese Straße?"
+          "Die Postleitzahl ist fünfstellig."
         ],
         "explain": [
-          "Pravilno: Wie heißt diese Straße? To znači „Kako se zove ova ulica?“.",
-          "Richtig: Wie heißt diese Straße?"
+          "Izraz „Die Postleitzahl ist fünfstellig.“ znači „Poštanski broj ima pet cifara.“.",
+          "Richtig: Die Postleitzahl ist fünfstellig."
         ]
       },
       {
         "id": "A1.1-M09-L05:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Tražim kućni broj dvanaest.“?",
+        "prompt": "Kako na nemačkom kažeš „Živim u ulici Gartenstraße.“?",
         "options": [
-          "Ich suche die Hausnummer zwölf.",
-          "die Straße",
-          "die Hausnummer"
+          "Ich wohne in der Gartenstraße.",
+          "Meine Adresse ist neu.",
+          "Das Haus steht an der Ecke."
         ],
         "accept": [
-          "Ich suche die Hausnummer zwölf."
+          "Ich wohne in der Gartenstraße."
         ],
         "explain": [
-          "Pravilno: Ich suche die Hausnummer zwölf. To znači „Tražim kućni broj dvanaest.“.",
-          "Richtig: Ich suche die Hausnummer zwölf."
+          "Izraz „Ich wohne in der Gartenstraße.“ znači „Živim u ulici Gartenstraße.“.",
+          "Richtig: Ich wohne in der Gartenstraße."
         ]
       }
     ]
@@ -948,69 +973,69 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L06:q01",
         "kind": "fill",
-        "prompt": "Šta znači „Wo ist der Bahnhof?”?",
+        "prompt": "Šta znači „Wo ist die nächste Apotheke?“?",
         "options": [
-          "Gde je železnička stanica?",
-          "Gde mogu naći apoteku?",
-          "Da li je kafić ovde?"
+          "Ima li ovde toaleta?",
+          "Kafić je preko puta parka.",
+          "Gde je najbliža apoteka?"
         ],
         "accept": [
-          "Gde je železnička stanica?"
+          "Gde je najbliža apoteka?"
         ],
         "explain": [
-          "„Wo ist der Bahnhof?” znači „Gde je železnička stanica?”.",
-          "Richtig: Wo ist der Bahnhof?."
+          "Izraz „Wo ist die nächste Apotheke?“ znači „Gde je najbliža apoteka?“.",
+          "Richtig: Wo ist die nächste Apotheke?"
         ]
       },
       {
         "id": "A1.1-M09-L06:q02",
         "kind": "fill",
-        "prompt": "Šta znači „Wo finde ich eine Apotheke?”?",
+        "prompt": "Kako na nemačkom kažeš „Da li je stanica daleko?“?",
         "options": [
-          "Gde mogu naći apoteku?",
-          "Gde je železnička stanica?",
-          "Da li je kafić ovde?"
+          "Wie komme ich zum Museum?",
+          "Ist der Bahnhof weit weg?",
+          "Die Bank ist neben dem Kino."
         ],
         "accept": [
-          "Gde mogu naći apoteku?"
+          "Ist der Bahnhof weit weg?"
         ],
         "explain": [
-          "„Wo finde ich eine Apotheke?” znači „Gde mogu naći apoteku?”.",
-          "Richtig: Wo finde ich eine Apotheke?."
+          "Izraz „Ist der Bahnhof weit weg?“ znači „Da li je stanica daleko?“.",
+          "Richtig: Ist der Bahnhof weit weg?"
         ]
       },
       {
         "id": "A1.1-M09-L06:q03",
         "kind": "fill",
-        "prompt": "Šta znači „Ist das Café hier?”?",
+        "prompt": "Šta znači „Wo finde ich einen Geldautomaten?“?",
         "options": [
-          "Da li je kafić ovde?",
-          "Gde je železnička stanica?",
-          "Gde mogu naći apoteku?"
+          "Ulaz je sa desne strane.",
+          "Kafić je preko puta parka.",
+          "Gde mogu da nađem bankomat?"
         ],
         "accept": [
-          "Da li je kafić ovde?"
+          "Gde mogu da nađem bankomat?"
         ],
         "explain": [
-          "„Ist das Café hier?” znači „Da li je kafić ovde?”.",
-          "Richtig: Ist das Café hier?."
+          "Izraz „Wo finde ich einen Geldautomaten?“ znači „Gde mogu da nađem bankomat?“.",
+          "Richtig: Wo finde ich einen Geldautomaten?"
         ]
       },
       {
         "id": "A1.1-M09-L06:q04",
         "kind": "fill",
-        "prompt": "Šta znači „Wo liegt der Park?”?",
+        "prompt": "Kako na nemačkom kažeš „Ima li ovde toaleta?“?",
         "options": [
-          "Gde se nalazi park?",
-          "Gde je železnička stanica?",
-          "Gde mogu naći apoteku?"
+          "Wie komme ich zum Museum?",
+          "Wo ist die nächste Apotheke?",
+          "Gibt es hier eine Toilette?"
         ],
         "accept": [
-          "Gde se nalazi park?"
+          "Gibt es hier eine Toilette?"
         ],
         "explain": [
-          "„Wo liegt der Park?” znači „Gde se nalazi park?”.",
-          "Richtig: Wo liegt der Park?."
+          "Izraz „Gibt es hier eine Toilette?“ znači „Ima li ovde toaleta?“.",
+          "Richtig: Gibt es hier eine Toilette?"
         ]
       },
       {
@@ -1052,72 +1077,75 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L06:q07",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „Gde je železnička stanica?”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Banka je pored bioskopa.“.",
         "tokens": [
-          "Bahnhof?",
-          "der",
           "ist",
-          "Wo"
+          "Bank",
+          "neben",
+          "dem",
+          "Die",
+          "Kino."
         ],
         "accept": [
-          "Wo ist der Bahnhof?"
+          "Die Bank ist neben dem Kino."
         ],
         "explain": [
-          "Tačno: Wo ist der Bahnhof?",
-          "Richtig: Wo ist der Bahnhof?"
+          "Pravilno: Die Bank ist neben dem Kino. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Die Bank ist neben dem Kino."
         ]
       },
       {
         "id": "A1.1-M09-L06:q08",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „Gde mogu naći apoteku?”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Kafić je preko puta parka.“.",
         "tokens": [
-          "Apotheke?",
-          "eine",
-          "ich",
-          "finde",
-          "Wo"
+          "Das",
+          "dem",
+          "liegt",
+          "gegenüber",
+          "Park.",
+          "Café"
         ],
         "accept": [
-          "Wo finde ich eine Apotheke?"
+          "Das Café liegt gegenüber dem Park."
         ],
         "explain": [
-          "Tačno: Wo finde ich eine Apotheke?",
-          "Richtig: Wo finde ich eine Apotheke?"
+          "Pravilno: Das Café liegt gegenüber dem Park. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Das Café liegt gegenüber dem Park."
         ]
       },
       {
         "id": "A1.1-M09-L06:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Gde je najbliže stajalište?“?",
+        "prompt": "Kako na nemačkom kažeš „Kako da stignem do muzeja?“?",
         "options": [
-          "Wo ist die nächste Haltestelle?",
-          "Wo ist der Bahnhof?",
-          "Wo finde ich eine Apotheke?"
+          "Wie komme ich zum Museum?",
+          "Ist der Bahnhof weit weg?",
+          "Gibt es hier eine Toilette?"
         ],
         "accept": [
-          "Wo ist die nächste Haltestelle?"
+          "Wie komme ich zum Museum?"
         ],
         "explain": [
-          "Pravilno: Wo ist die nächste Haltestelle? To znači „Gde je najbliže stajalište?“.",
-          "Richtig: Wo ist die nächste Haltestelle?"
+          "Izraz „Wie komme ich zum Museum?“ znači „Kako da stignem do muzeja?“.",
+          "Richtig: Wie komme ich zum Museum?"
         ]
       },
       {
         "id": "A1.1-M09-L06:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Da li je banka blizu?“?",
+        "prompt": "Kako na nemačkom kažeš „Ulaz je sa desne strane.“?",
         "options": [
-          "Ist die Bank in der Nähe?",
-          "Wo ist der Bahnhof?",
-          "Wo finde ich eine Apotheke?"
+          "Der Eingang ist auf der rechten Seite.",
+          "Die Bank ist neben dem Kino.",
+          "Wo finde ich einen Geldautomaten?"
         ],
         "accept": [
-          "Ist die Bank in der Nähe?"
+          "Der Eingang ist auf der rechten Seite."
         ],
         "explain": [
-          "Pravilno: Ist die Bank in der Nähe? To znači „Da li je banka blizu?“.",
-          "Richtig: Ist die Bank in der Nähe?"
+          "Izraz „Der Eingang ist auf der rechten Seite.“ znači „Ulaz je sa desne strane.“.",
+          "Richtig: Der Eingang ist auf der rechten Seite."
         ]
       }
     ]
@@ -1139,69 +1167,69 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L07:q01",
         "kind": "fill",
-        "prompt": "Šta znači „Gehen Sie geradeaus.”?",
+        "prompt": "Šta znači „Gehen Sie bis zur Ampel.“?",
         "options": [
-          "Idite pravo.",
-          "Skrenite levo.",
-          "Skrenite desno."
+          "Idite do semafora.",
+          "Pređite preko mosta.",
+          "Pošta je pored banke."
         ],
         "accept": [
-          "Idite pravo."
+          "Idite do semafora."
         ],
         "explain": [
-          "„Gehen Sie geradeaus.” znači „Idite pravo.”.",
-          "Richtig: Gehen Sie geradeaus.."
+          "Izraz „Gehen Sie bis zur Ampel.“ znači „Idite do semafora.“.",
+          "Richtig: Gehen Sie bis zur Ampel."
         ]
       },
       {
         "id": "A1.1-M09-L07:q02",
         "kind": "fill",
-        "prompt": "Šta znači „Biegen Sie links ab.”?",
+        "prompt": "Kako na nemačkom kažeš „Skrenite desno na uglu.“?",
         "options": [
-          "Skrenite levo.",
-          "Idite pravo.",
-          "Skrenite desno."
+          "Der Park liegt gegenüber der Schule.",
+          "Gehen Sie die Straße entlang.",
+          "Biegen Sie an der Ecke rechts ab."
         ],
         "accept": [
-          "Skrenite levo."
+          "Biegen Sie an der Ecke rechts ab."
         ],
         "explain": [
-          "„Biegen Sie links ab.” znači „Skrenite levo.”.",
-          "Richtig: Biegen Sie links ab.."
+          "Izraz „Biegen Sie an der Ecke rechts ab.“ znači „Skrenite desno na uglu.“.",
+          "Richtig: Biegen Sie an der Ecke rechts ab."
         ]
       },
       {
         "id": "A1.1-M09-L07:q03",
         "kind": "fill",
-        "prompt": "Šta znači „Biegen Sie rechts ab.”?",
+        "prompt": "Šta znači „Die Haltestelle ist links.“?",
         "options": [
-          "Skrenite desno.",
-          "Idite pravo.",
-          "Skrenite levo."
+          "Gradska kuća nije daleko.",
+          "Pošta je pored banke.",
+          "Stajalište je levo."
         ],
         "accept": [
-          "Skrenite desno."
+          "Stajalište je levo."
         ],
         "explain": [
-          "„Biegen Sie rechts ab.” znači „Skrenite desno.”.",
-          "Richtig: Biegen Sie rechts ab.."
+          "Izraz „Die Haltestelle ist links.“ znači „Stajalište je levo.“.",
+          "Richtig: Die Haltestelle ist links."
         ]
       },
       {
         "id": "A1.1-M09-L07:q04",
         "kind": "fill",
-        "prompt": "Šta znači „Der Bahnhof ist dort.”?",
+        "prompt": "Kako na nemačkom kažeš „Pređite preko mosta.“?",
         "options": [
-          "Stanica je tamo.",
-          "Idite pravo.",
-          "Skrenite levo."
+          "Gehen Sie über die Brücke.",
+          "Gehen Sie die Straße entlang.",
+          "Gehen Sie bis zur Ampel."
         ],
         "accept": [
-          "Stanica je tamo."
+          "Gehen Sie über die Brücke."
         ],
         "explain": [
-          "„Der Bahnhof ist dort.” znači „Stanica je tamo.”.",
-          "Richtig: Der Bahnhof ist dort.."
+          "Izraz „Gehen Sie über die Brücke.“ znači „Pređite preko mosta.“.",
+          "Richtig: Gehen Sie über die Brücke."
         ]
       },
       {
@@ -1243,70 +1271,75 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L07:q07",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „Idite pravo.”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Park je preko puta škole.“.",
         "tokens": [
-          "geradeaus.",
-          "Sie",
-          "Gehen"
+          "Schule.",
+          "Park",
+          "gegenüber",
+          "liegt",
+          "der",
+          "Der"
         ],
         "accept": [
-          "Gehen Sie geradeaus."
+          "Der Park liegt gegenüber der Schule."
         ],
         "explain": [
-          "Tačno: Gehen Sie geradeaus.",
-          "Richtig: Gehen Sie geradeaus."
+          "Pravilno: Der Park liegt gegenüber der Schule. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Der Park liegt gegenüber der Schule."
         ]
       },
       {
         "id": "A1.1-M09-L07:q08",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „Skrenite levo.”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Pošta je pored banke.“.",
         "tokens": [
-          "ab.",
-          "links",
-          "Sie",
-          "Biegen"
+          "neben",
+          "Post",
+          "Bank.",
+          "der",
+          "ist",
+          "Die"
         ],
         "accept": [
-          "Biegen Sie links ab."
+          "Die Post ist neben der Bank."
         ],
         "explain": [
-          "Tačno: Biegen Sie links ab.",
-          "Richtig: Biegen Sie links ab."
+          "Pravilno: Die Post ist neben der Bank. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Die Post ist neben der Bank."
         ]
       },
       {
         "id": "A1.1-M09-L07:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Idite pravo.“?",
+        "prompt": "Kako na nemačkom kažeš „Idite duž ulice.“?",
         "options": [
-          "Gehen Sie geradeaus.",
-          "Biegen Sie links ab.",
-          "Idite pravo."
+          "Gehen Sie die Straße entlang.",
+          "Biegen Sie an der Ecke rechts ab.",
+          "Gehen Sie über die Brücke."
         ],
         "accept": [
-          "Gehen Sie geradeaus."
+          "Gehen Sie die Straße entlang."
         ],
         "explain": [
-          "Pravilno: Gehen Sie geradeaus. To znači „Idite pravo.“.",
-          "Richtig: Gehen Sie geradeaus."
+          "Izraz „Gehen Sie die Straße entlang.“ znači „Idite duž ulice.“.",
+          "Richtig: Gehen Sie die Straße entlang."
         ]
       },
       {
         "id": "A1.1-M09-L07:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Skrenite levo.“?",
+        "prompt": "Kako na nemačkom kažeš „Gradska kuća nije daleko.“?",
         "options": [
-          "Biegen Sie links ab.",
-          "Gehen Sie geradeaus.",
-          "Idite pravo."
+          "Das Rathaus ist nicht weit.",
+          "Der Park liegt gegenüber der Schule.",
+          "Die Haltestelle ist links."
         ],
         "accept": [
-          "Biegen Sie links ab."
+          "Das Rathaus ist nicht weit."
         ],
         "explain": [
-          "Pravilno: Biegen Sie links ab. To znači „Skrenite levo.“.",
-          "Richtig: Biegen Sie links ab."
+          "Izraz „Das Rathaus ist nicht weit.“ znači „Gradska kuća nije daleko.“.",
+          "Richtig: Das Rathaus ist nicht weit."
         ]
       }
     ]
@@ -1328,69 +1361,69 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L08:q01",
         "kind": "fill",
-        "prompt": "Šta znači „Eingang”?",
+        "prompt": "Šta znači „Bitte nicht rauchen.“?",
         "options": [
-          "ulaz",
-          "izlaz",
-          "otvoreno"
+          "Oprez!",
+          "Izlaz je desno.",
+          "Molimo ne pušite."
         ],
         "accept": [
-          "ulaz"
+          "Molimo ne pušite."
         ],
         "explain": [
-          "„Eingang” znači „ulaz”.",
-          "Richtig: Eingang."
+          "Izraz „Bitte nicht rauchen.“ znači „Molimo ne pušite.“.",
+          "Richtig: Bitte nicht rauchen."
         ]
       },
       {
         "id": "A1.1-M09-L08:q02",
         "kind": "fill",
-        "prompt": "Šta znači „Ausgang”?",
+        "prompt": "Kako na nemačkom kažeš „Samo za zaposlene.“?",
         "options": [
-          "izlaz",
-          "ulaz",
-          "otvoreno"
+          "Der Eingang ist links.",
+          "Nur für Mitarbeiter.",
+          "Bitte warten."
         ],
         "accept": [
-          "izlaz"
+          "Nur für Mitarbeiter."
         ],
         "explain": [
-          "„Ausgang” znači „izlaz”.",
-          "Richtig: Ausgang."
+          "Izraz „Nur für Mitarbeiter.“ znači „Samo za zaposlene.“.",
+          "Richtig: Nur für Mitarbeiter."
         ]
       },
       {
         "id": "A1.1-M09-L08:q03",
         "kind": "fill",
-        "prompt": "Šta znači „geöffnet”?",
+        "prompt": "Šta znači „Heute geschlossen.“?",
         "options": [
-          "otvoreno",
-          "ulaz",
-          "izlaz"
+          "Izlaz je desno.",
+          "Ovde nije dozvoljeno parkiranje.",
+          "Danas zatvoreno."
         ],
         "accept": [
-          "otvoreno"
+          "Danas zatvoreno."
         ],
         "explain": [
-          "„geöffnet” znači „otvoreno”.",
-          "Richtig: geöffnet."
+          "Izraz „Heute geschlossen.“ znači „Danas zatvoreno.“.",
+          "Richtig: Heute geschlossen."
         ]
       },
       {
         "id": "A1.1-M09-L08:q04",
         "kind": "fill",
-        "prompt": "Šta znači „geschlossen”?",
+        "prompt": "Kako na nemačkom kažeš „Oprez!“?",
         "options": [
-          "zatvoreno",
-          "ulaz",
-          "izlaz"
+          "Vorsicht!",
+          "Bitte nicht rauchen.",
+          "Bitte warten."
         ],
         "accept": [
-          "zatvoreno"
+          "Vorsicht!"
         ],
         "explain": [
-          "„geschlossen” znači „zatvoreno”.",
-          "Richtig: geschlossen."
+          "Izraz „Vorsicht!“ znači „Oprez!“.",
+          "Richtig: Vorsicht!"
         ]
       },
       {
@@ -1431,70 +1464,72 @@ export const a11Module09: Session[] = [
       },
       {
         "id": "A1.1-M09-L08:q07",
-        "kind": "fill",
-        "prompt": "Izaberi nemačku reč za „ulaz”.",
-        "options": [
-          "Eingang",
-          "Ausgang",
-          "geöffnet"
-        ],
+        "kind": "order",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Ulaz je levo.“.",
         "accept": [
-          "Eingang"
+          "Der Eingang ist links."
         ],
         "explain": [
-          "Tačno: Eingang",
-          "Richtig: Eingang"
+          "Pravilno: Der Eingang ist links. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Der Eingang ist links."
+        ],
+        "tokens": [
+          "Eingang",
+          "Der",
+          "links.",
+          "ist"
         ]
       },
       {
         "id": "A1.1-M09-L08:q08",
-        "kind": "fill",
-        "prompt": "Izaberi nemačku reč za „izlaz”.",
-        "options": [
-          "Ausgang",
-          "Eingang",
-          "geöffnet"
-        ],
+        "kind": "order",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Izlaz je desno.“.",
         "accept": [
-          "Ausgang"
+          "Der Ausgang ist rechts."
         ],
         "explain": [
-          "Tačno: Ausgang",
-          "Richtig: Ausgang"
+          "Pravilno: Der Ausgang ist rechts. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Der Ausgang ist rechts."
+        ],
+        "tokens": [
+          "Der",
+          "rechts.",
+          "Ausgang",
+          "ist"
         ]
       },
       {
         "id": "A1.1-M09-L08:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „ulaz“?",
+        "prompt": "Kako na nemačkom kažeš „Molimo sačekajte.“?",
         "options": [
-          "Eingang",
-          "Ausgang",
-          "Ich verstehe nicht."
+          "Vorsicht!",
+          "Nur für Mitarbeiter.",
+          "Bitte warten."
         ],
         "accept": [
-          "Eingang"
+          "Bitte warten."
         ],
         "explain": [
-          "Pravilno: Eingang To znači „ulaz“.",
-          "Richtig: Eingang"
+          "Izraz „Bitte warten.“ znači „Molimo sačekajte.“.",
+          "Richtig: Bitte warten."
         ]
       },
       {
         "id": "A1.1-M09-L08:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „izlaz“?",
+        "prompt": "Kako na nemačkom kažeš „Ovde nije dozvoljeno parkiranje.“?",
         "options": [
-          "Ausgang",
-          "Eingang",
-          "Ich verstehe nicht."
+          "Hier nicht parken.",
+          "Heute geschlossen.",
+          "Der Eingang ist links."
         ],
         "accept": [
-          "Ausgang"
+          "Hier nicht parken."
         ],
         "explain": [
-          "Pravilno: Ausgang To znači „izlaz“.",
-          "Richtig: Ausgang"
+          "Izraz „Hier nicht parken.“ znači „Ovde nije dozvoljeno parkiranje.“.",
+          "Richtig: Hier nicht parken."
         ]
       }
     ]
@@ -1503,7 +1538,7 @@ export const a11Module09: Session[] = [
     "id": "A1.1-M09-L09",
     "title": [
       "Jednostavne informacije u gradu",
-      "Jednostavne informacije u gradu"
+      "Einfache Informationen in der Stadt"
     ],
     "type": "lesson",
     "level": "A1.1",
@@ -1516,69 +1551,69 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L09:q01",
         "kind": "fill",
-        "prompt": "Šta znači „Der Bus fährt um neun Uhr.”?",
+        "prompt": "Šta znači „Wo ist die Touristinformation?“?",
         "options": [
-          "Autobus polazi u devet.",
-          "Prodavnica se otvara u osam.",
-          "Apoteka je zatvorena."
+          "Gde je turistički informativni centar?",
+          "Voz kasni deset minuta.",
+          "Da li je apoteka danas otvorena?"
         ],
         "accept": [
-          "Autobus polazi u devet."
+          "Gde je turistički informativni centar?"
         ],
         "explain": [
-          "„Der Bus fährt um neun Uhr.” znači „Autobus polazi u devet.”.",
-          "Richtig: Der Bus fährt um neun Uhr.."
+          "Izraz „Wo ist die Touristinformation?“ znači „Gde je turistički informativni centar?“.",
+          "Richtig: Wo ist die Touristinformation?"
         ]
       },
       {
         "id": "A1.1-M09-L09:q02",
         "kind": "fill",
-        "prompt": "Šta znači „Der Laden öffnet um acht Uhr.”?",
+        "prompt": "Kako na nemačkom kažeš „Kada polazi sledeći autobus?“?",
         "options": [
-          "Prodavnica se otvara u osam.",
-          "Autobus polazi u devet.",
-          "Apoteka je zatvorena."
+          "Wann fährt der nächste Bus?",
+          "Wo finde ich einen Geldautomaten?",
+          "Wie viel kostet die Fahrkarte?"
         ],
         "accept": [
-          "Prodavnica se otvara u osam."
+          "Wann fährt der nächste Bus?"
         ],
         "explain": [
-          "„Der Laden öffnet um acht Uhr.” znači „Prodavnica se otvara u osam.”.",
-          "Richtig: Der Laden öffnet um acht Uhr.."
+          "Izraz „Wann fährt der nächste Bus?“ znači „Kada polazi sledeći autobus?“.",
+          "Richtig: Wann fährt der nächste Bus?"
         ]
       },
       {
         "id": "A1.1-M09-L09:q03",
         "kind": "fill",
-        "prompt": "Šta znači „Die Apotheke ist geschlossen.”?",
+        "prompt": "Šta znači „Wo kann ich eine Fahrkarte kaufen?“?",
         "options": [
-          "Apoteka je zatvorena.",
-          "Autobus polazi u devet.",
-          "Prodavnica se otvara u osam."
+          "Voz kasni deset minuta.",
+          "Izvinite, možete li mi pomoći?",
+          "Gde mogu da kupim kartu?"
         ],
         "accept": [
-          "Apoteka je zatvorena."
+          "Gde mogu da kupim kartu?"
         ],
         "explain": [
-          "„Die Apotheke ist geschlossen.” znači „Apoteka je zatvorena.”.",
-          "Richtig: Die Apotheke ist geschlossen.."
+          "Izraz „Wo kann ich eine Fahrkarte kaufen?“ znači „Gde mogu da kupim kartu?“.",
+          "Richtig: Wo kann ich eine Fahrkarte kaufen?"
         ]
       },
       {
         "id": "A1.1-M09-L09:q04",
         "kind": "fill",
-        "prompt": "Šta znači „Hier ist eine Information.”?",
+        "prompt": "Kako na nemačkom kažeš „Da li je apoteka danas otvorena?“?",
         "options": [
-          "Ovde su informacije.",
-          "Autobus polazi u devet.",
-          "Prodavnica se otvara u osam."
+          "Ist die Apotheke heute geöffnet?",
+          "Wo finde ich einen Geldautomaten?",
+          "Wo ist die Touristinformation?"
         ],
         "accept": [
-          "Ovde su informacije."
+          "Ist die Apotheke heute geöffnet?"
         ],
         "explain": [
-          "„Hier ist eine Information.” znači „Ovde su informacije.”.",
-          "Richtig: Hier ist eine Information.."
+          "Izraz „Ist die Apotheke heute geöffnet?“ znači „Da li je apoteka danas otvorena?“.",
+          "Richtig: Ist die Apotheke heute geöffnet?"
         ]
       },
       {
@@ -1620,75 +1655,74 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L09:q07",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „Autobus polazi u devet.”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Koliko košta karta?“.",
         "tokens": [
-          "Uhr.",
-          "neun",
-          "um",
-          "fährt",
-          "Bus",
-          "Der"
+          "kostet",
+          "viel",
+          "Fahrkarte?",
+          "Wie",
+          "die"
         ],
         "accept": [
-          "Der Bus fährt um neun Uhr."
+          "Wie viel kostet die Fahrkarte?"
         ],
         "explain": [
-          "Tačno: Der Bus fährt um neun Uhr.",
-          "Richtig: Der Bus fährt um neun Uhr."
+          "Pravilno: Wie viel kostet die Fahrkarte? U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Wie viel kostet die Fahrkarte?"
         ]
       },
       {
         "id": "A1.1-M09-L09:q08",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „Prodavnica se otvara u osam.”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Voz kasni deset minuta.“.",
         "tokens": [
-          "Uhr.",
-          "acht",
-          "um",
-          "öffnet",
-          "Laden",
-          "Der"
+          "Zug",
+          "hat",
+          "Minuten",
+          "zehn",
+          "Der",
+          "Verspätung."
         ],
         "accept": [
-          "Der Laden öffnet um acht Uhr."
+          "Der Zug hat zehn Minuten Verspätung."
         ],
         "explain": [
-          "Tačno: Der Laden öffnet um acht Uhr.",
-          "Richtig: Der Laden öffnet um acht Uhr."
+          "Pravilno: Der Zug hat zehn Minuten Verspätung. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Der Zug hat zehn Minuten Verspätung."
         ]
       },
       {
         "id": "A1.1-M09-L09:q09",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Kada polazi autobus?“?",
+        "prompt": "Kako na nemačkom kažeš „Gde mogu da nađem bankomat?“?",
         "options": [
-          "Wann fährt der Bus?",
-          "Der Bus fährt um neun Uhr.",
-          "Der Laden öffnet um acht Uhr."
+          "Ist die Apotheke heute geöffnet?",
+          "Wann fährt der nächste Bus?",
+          "Wo finde ich einen Geldautomaten?"
         ],
         "accept": [
-          "Wann fährt der Bus?"
+          "Wo finde ich einen Geldautomaten?"
         ],
         "explain": [
-          "Pravilno: Wann fährt der Bus? To znači „Kada polazi autobus?“.",
-          "Richtig: Wann fährt der Bus?"
+          "Izraz „Wo finde ich einen Geldautomaten?“ znači „Gde mogu da nađem bankomat?“.",
+          "Richtig: Wo finde ich einen Geldautomaten?"
         ]
       },
       {
         "id": "A1.1-M09-L09:q10",
         "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Gde mogu da kupim kartu?“?",
+        "prompt": "Kako na nemačkom kažeš „Izvinite, možete li mi pomoći?“?",
         "options": [
-          "Wo kann ich ein Ticket kaufen?",
-          "Der Bus fährt um neun Uhr.",
-          "Der Laden öffnet um acht Uhr."
+          "Entschuldigung, können Sie mir helfen?",
+          "Wo kann ich eine Fahrkarte kaufen?",
+          "Wie viel kostet die Fahrkarte?"
         ],
         "accept": [
-          "Wo kann ich ein Ticket kaufen?"
+          "Entschuldigung, können Sie mir helfen?"
         ],
         "explain": [
-          "Pravilno: Wo kann ich ein Ticket kaufen? To znači „Gde mogu da kupim kartu?“.",
-          "Richtig: Wo kann ich ein Ticket kaufen?"
+          "Izraz „Entschuldigung, können Sie mir helfen?“ znači „Izvinite, možete li mi pomoći?“.",
+          "Richtig: Entschuldigung, können Sie mir helfen?"
         ]
       }
     ]
@@ -1710,69 +1744,69 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L10:q01",
         "kind": "fill",
-        "prompt": "Šta znači „Ich wohne in München.”?",
+        "prompt": "Šta znači „In meiner Stadt gibt es einen Park.“?",
         "options": [
-          "Živim u Minhenu.",
-          "Moj grad je veliki.",
-          "Postoji lep park."
+          "Moj kraj je miran.",
+          "Vikendom idem u bioskop.",
+          "U mom gradu postoji park."
         ],
         "accept": [
-          "Živim u Minhenu."
+          "U mom gradu postoji park."
         ],
         "explain": [
-          "„Ich wohne in München.” znači „Živim u Minhenu.”.",
-          "Richtig: Ich wohne in München.."
+          "Izraz „In meiner Stadt gibt es einen Park.“ znači „U mom gradu postoji park.“.",
+          "Richtig: In meiner Stadt gibt es einen Park."
         ]
       },
       {
         "id": "A1.1-M09-L10:q02",
         "kind": "fill",
-        "prompt": "Šta znači „Meine Stadt ist groß.”?",
+        "prompt": "Kako na nemačkom kažeš „Ulice su široke.“?",
         "options": [
-          "Moj grad je veliki.",
-          "Živim u Minhenu.",
-          "Postoji lep park."
+          "Die Straßen sind breit.",
+          "Die Bibliothek ist neben der Schule.",
+          "Der Markt ist am Samstag geöffnet."
         ],
         "accept": [
-          "Moj grad je veliki."
+          "Die Straßen sind breit."
         ],
         "explain": [
-          "„Meine Stadt ist groß.” znači „Moj grad je veliki.”.",
-          "Richtig: Meine Stadt ist groß.."
+          "Izraz „Die Straßen sind breit.“ znači „Ulice su široke.“.",
+          "Richtig: Die Straßen sind breit."
         ]
       },
       {
         "id": "A1.1-M09-L10:q03",
         "kind": "fill",
-        "prompt": "Šta znači „Es gibt einen schönen Park.”?",
+        "prompt": "Šta znači „Ich wohne in der Nähe vom Zentrum.“?",
         "options": [
-          "Postoji lep park.",
-          "Živim u Minhenu.",
-          "Moj grad je veliki."
+          "Živim blizu centra.",
+          "Idem autobusom na posao.",
+          "Vikendom idem u bioskop."
         ],
         "accept": [
-          "Postoji lep park."
+          "Živim blizu centra."
         ],
         "explain": [
-          "„Es gibt einen schönen Park.” znači „Postoji lep park.”.",
-          "Richtig: Es gibt einen schönen Park.."
+          "Izraz „Ich wohne in der Nähe vom Zentrum.“ znači „Živim blizu centra.“.",
+          "Richtig: Ich wohne in der Nähe vom Zentrum."
         ]
       },
       {
         "id": "A1.1-M09-L10:q04",
         "kind": "fill",
-        "prompt": "Šta znači „Der Bahnhof ist im Zentrum.”?",
+        "prompt": "Kako na nemačkom kažeš „Moj kraj je miran.“?",
         "options": [
-          "Stanica je u centru.",
-          "Živim u Minhenu.",
-          "Moj grad je veliki."
+          "In meiner Stadt gibt es einen Park.",
+          "Mein Viertel ist ruhig.",
+          "Der Markt ist am Samstag geöffnet."
         ],
         "accept": [
-          "Stanica je u centru."
+          "Mein Viertel ist ruhig."
         ],
         "explain": [
-          "„Der Bahnhof ist im Zentrum.” znači „Stanica je u centru.”.",
-          "Richtig: Der Bahnhof ist im Zentrum.."
+          "Izraz „Mein Viertel ist ruhig.“ znači „Moj kraj je miran.“.",
+          "Richtig: Mein Viertel ist ruhig."
         ]
       },
       {
@@ -1814,71 +1848,75 @@ export const a11Module09: Session[] = [
       {
         "id": "A1.1-M09-L10:q07",
         "kind": "order",
-        "prompt": "Složi nemački izraz: „Živim u Minhenu.”.",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Biblioteka je pored škole.“.",
         "tokens": [
-          "München.",
-          "in",
-          "wohne",
-          "Ich"
-        ],
-        "accept": [
-          "Ich wohne in München."
-        ],
-        "explain": [
-          "Tačno: Ich wohne in München.",
-          "Richtig: Ich wohne in München."
-        ]
-      },
-      {
-        "id": "A1.1-M09-L10:q08",
-        "kind": "order",
-        "prompt": "Složi nemački izraz: „Moj grad je veliki.”.",
-        "tokens": [
-          "groß.",
           "ist",
-          "Stadt",
-          "Meine"
-        ],
-        "accept": [
-          "Meine Stadt ist groß."
-        ],
-        "explain": [
-          "Tačno: Meine Stadt ist groß.",
-          "Richtig: Meine Stadt ist groß."
-        ]
-      },
-      {
-        "id": "A1.1-M09-L10:q09",
-        "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „U mom gradu postoji park.“?",
-        "options": [
-          "In meiner Stadt gibt es einen Park.",
-          "Ich wohne in München.",
-          "Meine Stadt ist groß."
-        ],
-        "accept": [
-          "In meiner Stadt gibt es einen Park."
-        ],
-        "explain": [
-          "Pravilno: In meiner Stadt gibt es einen Park. To znači „U mom gradu postoji park.“.",
-          "Richtig: In meiner Stadt gibt es einen Park."
-        ]
-      },
-      {
-        "id": "A1.1-M09-L10:q10",
-        "kind": "fill",
-        "prompt": "Kako na nemačkom kažeš „Biblioteka je pored škole.“?",
-        "options": [
-          "Die Bibliothek ist neben der Schule.",
-          "Ich wohne in München.",
-          "Meine Stadt ist groß."
+          "Schule.",
+          "neben",
+          "Bibliothek",
+          "der",
+          "Die"
         ],
         "accept": [
           "Die Bibliothek ist neben der Schule."
         ],
         "explain": [
-          "Pravilno: Die Bibliothek ist neben der Schule. To znači „Biblioteka je pored škole.“.",
-          "Richtig: Die Bibliothek ist neben der Schule."
+          "Pravilno: Die Bibliothek ist neben der Schule. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Die Bibliothek ist neben der Schule."
+        ]
+      },
+      {
+        "id": "A1.1-M09-L10:q08",
+        "kind": "order",
+        "prompt": "Složi reči tako da dobiješ rečenicu: „Vikendom idem u bioskop.“.",
+        "tokens": [
+          "Wochenende",
+          "Kino.",
+          "Am",
+          "gehe",
+          "ich",
+          "ins"
+        ],
+        "accept": [
+          "Am Wochenende gehe ich ins Kino."
+        ],
+        "explain": [
+          "Pravilno: Am Wochenende gehe ich ins Kino. U nemačkoj izjavi glagol obično stoji na drugom mestu; u pitanju prati odgovarajući redosled.",
+          "Richtige Reihenfolge: Am Wochenende gehe ich ins Kino."
+        ]
+      },
+      {
+        "id": "A1.1-M09-L10:q09",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Pijaca je otvorena subotom.“?",
+        "options": [
+          "Die Straßen sind breit.",
+          "Mein Viertel ist ruhig.",
+          "Der Markt ist am Samstag geöffnet."
+        ],
+        "accept": [
+          "Der Markt ist am Samstag geöffnet."
+        ],
+        "explain": [
+          "Izraz „Der Markt ist am Samstag geöffnet.“ znači „Pijaca je otvorena subotom.“.",
+          "Richtig: Der Markt ist am Samstag geöffnet."
+        ]
+      },
+      {
+        "id": "A1.1-M09-L10:q10",
+        "kind": "fill",
+        "prompt": "Kako na nemačkom kažeš „Idem autobusom na posao.“?",
+        "options": [
+          "Ich wohne in der Nähe vom Zentrum.",
+          "Ich fahre mit dem Bus zur Arbeit.",
+          "Die Bibliothek ist neben der Schule."
+        ],
+        "accept": [
+          "Ich fahre mit dem Bus zur Arbeit."
+        ],
+        "explain": [
+          "Izraz „Ich fahre mit dem Bus zur Arbeit.“ znači „Idem autobusom na posao.“.",
+          "Richtig: Ich fahre mit dem Bus zur Arbeit."
         ]
       }
     ]
