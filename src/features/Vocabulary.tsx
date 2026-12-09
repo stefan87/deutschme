@@ -31,6 +31,35 @@ const allVocabulary: CategorizedWord[] = (() => {
   });
 })();
 
+function canonicalCategory(name: string): string {
+  const c = name.trim().toLocaleLowerCase("sr");
+  if (["piće", "piće i restoran", "pice", "pice i restoran"].includes(c)) return "Piće i restoran";
+  if (["kuća", "kuca", "stanovanje", "kuća i stanovanje", "kuca i stanovanje"].includes(c)) return "Kuća i stanovanje";
+  return name;
+}
+function wordIcon(word: CategorizedWord): string {
+  const c = canonicalCategory(word.category || "").toLocaleLowerCase("sr");
+  if (/novac/.test(c)) return "💶";
+  if (/sport/.test(c)) return "⚽";
+  if (/kultur/.test(c)) return "🎭";
+  if (/piće|restoran/.test(c)) return "🥤";
+  if (/kuća|stanovanje/.test(c)) return "🏠";
+  if (/zdrav/.test(c)) return "🩺";
+  if (/hran/.test(c)) return "🍎";
+  if (/prevoz|putov/.test(c)) return "🚆";
+  if (/tehnolog/.test(c)) return "💻";
+  if (/prirod/.test(c)) return "🌳";
+  if (/vreme/.test(c)) return "🌤️";
+  if (/odeć/.test(c)) return "👕";
+  if (/škol|obrazov/.test(c)) return "📚";
+  if (/posao/.test(c)) return "💼";
+  if (/porod/.test(c)) return "👨‍👩‍👧";
+  if (/grad/.test(c)) return "🏙️";
+  if (/glagol/.test(c)) return "🏃";
+  if (/pridev|prilog/.test(c)) return "✨";
+  if (/komunik/.test(c)) return "💬";
+  return word.visual && word.visual !== "📘" ? word.visual : "🔤";
+}
 function categoryIconFile(name: string): string {
   const c = name.toLocaleLowerCase("de").trim();
   if (/lekcij|lektionen/.test(c)) return "vocabulary";
@@ -56,7 +85,10 @@ function categoryIconFile(name: string): string {
   if (/predmet|gegenstände|gegenstaende|alltag/.test(c)) return "objects";
   if (/broj|zahl/.test(c)) return "numbers";
   if (/boj|farb/.test(c)) return "colors";
-  if (/dom|kuća|kuca|haus|wohn/.test(c)) return "house";
+  if (/novac/.test(c)) return "money";
+  if (/sport/.test(c)) return "sport";
+  if (/kultur/.test(c)) return "culture";
+  if (/dom|kuća|kuca|haus|wohn|stanovanje/.test(c)) return "house";
   return "vocabulary";
 }
 
@@ -85,7 +117,7 @@ const [mode, setMode] = useState<"home" | "cards" | "quiz" | "favorites">("home"
     new: t("Nova", "Neu"), learning: t("Učim", "Im Lernprozess"),
     known: t("Naučena", "Gelernt"), hard: t("Teška", "Schwierig"),
   };
-  const categories = useMemo(() => Array.from(new Set([...extraVocabulary, ...expandedVocabulary, ...expandedVocabulary2].map(w => w.category).filter((c): c is string => !!c))), []);
+  const categories = useMemo(() => Array.from(new Set([...extraVocabulary, ...expandedVocabulary, ...expandedVocabulary2].map(w => canonicalCategory(w.category)).filter((c): c is string => !!c))), []);
   const categoryItems = [{ id: "original", label: t("Reči iz lekcija", "Wörter aus Lektionen") },
     ...categories.map(c => ({ id: c, label: c }))];
   const knownCount = allVocabulary.filter(w => state.cards[w.id]?.status === "known").length;
@@ -94,7 +126,7 @@ const [mode, setMode] = useState<"home" | "cards" | "quiz" | "favorites">("home"
     const now = Date.now();
     return allVocabulary.filter(w =>
 normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
-      (category === "all" || (category === "original" ? !w.category : w.category === category)) &&
+      (category === "all" || (category === "original" ? !w.category : canonicalCategory(w.category || "") === category)) &&
       (filter === "all" || (filter === "due" && (state.cards[w.id]?.due || 0) <= now) ||
         (filter === "favorites" && favorites.includes(w.id)) ||
         filter === (state.cards[w.id]?.status || "new"))
@@ -269,7 +301,7 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
   w ? (
     <article className="dm-vocab-study" key={w.id}>
       <span className="eyebrow">{pos + 1} / {eligible.length}</span>
-      <div className="picture"><Visual value={w.visual} /></div>
+      <div className="picture"><Visual value={wordIcon(w)} /></div>
       <h2 lang="de">{w.de}</h2>
 
 <div className="dm-vocab-audio dm-vocab-listening-player">
