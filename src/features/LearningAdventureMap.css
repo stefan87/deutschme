@@ -1,412 +1,45 @@
-/* Learning Map standalone styles, scoped */
-.lm-page{color:#f4fbff;padding:12px 14px 110px;min-height:100%;box-sizing:border-box}
-.lm-header{display:flex;align-items:center;gap:12px;margin:0 0 22px}
-.lm-header>button{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid #48dfff;background:#0a3761;color:#fff;font-size:23px}
-.lm-header span{font-size:11px;letter-spacing:.1em;color:#55eaff;font-weight:800}
-.lm-header h1{font-size:clamp(27px,7vw,35px);margin:4px 0;color:white}
-.lm-header p{margin:0;color:#b8d7ea;font-size:14px}
-.lm-progress{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid rgba(164,196,233,.28);border-radius:22px;background:linear-gradient(145deg,#263b59,#132d50);box-shadow:0 9px 20px rgba(0,0,0,.32),inset 0 2px 2px rgba(255,255,255,.10);margin-bottom:16px;min-height:74px;box-sizing:border-box}
-.lm-progress>span{font-size:40px;line-height:1}
-.lm-progress>div{flex:1;min-width:0}
-.lm-progress-top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
-.lm-progress-top small{color:#c7dcf0}
-.lm-progress-row{display:flex;align-items:center;gap:12px;margin-top:4px}
-.lm-progress-row strong{font-size:24px;color:#5beeff}
-.lm-track,.lm-mini-track{display:block;overflow:hidden;background:#09244d;border-radius:999px;height:11px;flex:1}
-.lm-track>div,.lm-mini-track>i{display:block;height:100%;background:linear-gradient(90deg,#00c4ff,#54b9ff);border-radius:999px}
-.lm-modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.lm-module{position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:78px;padding:12px;text-align:left;border:1px solid #318fd1;border-radius:20px;background:linear-gradient(130deg,#184d84,#09224c);color:white;box-shadow:inset 0 0 12px #1a8bff24}
-.lm-module:not(.lm-featured){grid-column:1/-1}
-.lm-featured{min-height:145px;flex-direction:column;align-items:flex-start}
-.lm-module-icon{font-size:39px;flex:0 0 auto}
-.lm-module-text{min-width:0;display:flex;flex-direction:column;gap:5px;flex:1}
-.lm-module-text strong{font-size:15px;line-height:1.25}
-.lm-module-text small{font-size:12px;color:#c3dbef}
-.lm-mini-track{height:7px;width:100%;flex:0 0 auto;margin-top:7px}
-.lm-module-arrow{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border:1px solid #f8c95a;border-radius:50%;color:#ffd66c;font-size:25px}
-.lm-featured .lm-module-arrow{position:absolute;right:10px;bottom:10px}
-.lm-locked{opacity:.72}
-.lm-blurred .lm-module-icon,.lm-blurred .lm-module-text{filter:blur(3px)}
-.lm-active{border-color:#6beaff;box-shadow:inset 0 0 15px #00dfff45}
-.lm-notice{padding:12px 14px;border:1px solid #f5c95d;border-radius:14px;background:#1b3557;color:#ffe3a0;font-size:13px}
-.lm-page button:focus-visible{outline:2px solid white;outline-offset:3px}
-@media(max-width:360px){.lm-level{min-height:170px}.lm-level-icon{font-size:48px}.lm-module{padding:9px;gap:6px}.lm-module-icon{font-size:31px}}
-
-/* MAPA NIVOA - kartice kao DeutschMe kategorije */
-.lm-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:8px 4px 24px;overflow:visible}
-.lm-level{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:218px;padding:20px 9px 17px;border:1px solid rgba(180,210,245,.16);border-radius:24px;color:#f4f7fc;background:#14243a;box-shadow:0 18px 32px rgba(0,0,0,.65),0 7px 12px rgba(0,0,0,.45),inset 0 2px 2px rgba(255,255,255,.16);transition:filter .15s ease}
-.lm-level-icon-ring{width:93px;height:93px;border-radius:50%;display:grid;place-items:center;border:3px solid #66839f;box-shadow:0 5px 12px rgba(0,0,0,.20),inset 0 1px 2px rgba(255,255,255,.10)}
-.lm-level-icon{font-size:55px;line-height:1;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}
-.lm-level strong{font-size:38px;line-height:1.1;color:#f4f7fc;text-shadow:none}
-.lm-level-arrow{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(180,210,245,.24);border-radius:10px;background:#203a59;color:#f4f7fc;font-size:20px;font-weight:800;box-shadow:0 4px 9px rgba(0,0,0,.20)}
-.lm-level-active{border:1px solid rgba(180,210,245,.24);background:#173f70;box-shadow:0 20px 36px rgba(0,0,0,.58),0 8px 16px rgba(0,36,83,.60),inset 0 2px 2px rgba(255,255,255,.20)}
-.lm-level-status{border:1px solid rgba(180,210,245,.24);border-radius:999px;padding:6px 13px;color:#f4f7fc;font-weight:800;font-size:13px;background:#142f52;box-shadow:0 3px 10px rgba(0,0,0,.16)}
-.lm-level-locked{filter:saturate(.25);border-color:rgba(180,210,245,.12);color:#aebbd0;background:#14243a;box-shadow:0 18px 32px rgba(0,0,0,.65),0 7px 12px rgba(0,0,0,.45),inset 0 2px 2px rgba(255,255,255,.12)}
-.lm-level-locked .lm-level-icon-ring{border-color:#7794ab;box-shadow:none}
-.lm-level-locked .lm-level-icon{filter:grayscale(1);opacity:.68}
-.lm-level-locked strong{color:#9ab2ca;text-shadow:none}
-.lm-level-locked .lm-level-arrow{border-color:#7592ae;background:#183553;color:#a5b5c8}
-.lm-level-lock{font-size:13px;color:#c3d0df}
-.lm-level-locked small{font-size:11px;color:#9eb4ca;text-align:center}
-.lm-level:focus-visible{outline:2px solid white;outline-offset:3px}
-@media(max-width:360px){.lm-level{min-height:195px}.lm-level-icon-ring{width:76px;height:76px}.lm-level-icon{font-size:45px}.lm-level strong{font-size:32px}}
-
-/* MODULI A1.1-A1.6 - isti DeutschMe stil kao kategorije */
-.lm-module{border-color:rgba(68,207,255,.7);background:radial-gradient(circle 30px at 0 0,#27e4ff40,transparent 80%),radial-gradient(circle 30px at 100% 0,#27e4ff40,transparent 80%),radial-gradient(circle 30px at 0 100%,#27e4ff40,transparent 80%),radial-gradient(circle 30px at 100% 100%,#27e4ff40,transparent 80%),linear-gradient(145deg,#143d72,#0b2a55 50%,#061d45);box-shadow:inset 0 0 10px #00cfff18}
-.lm-module-arrow{border:1px solid #f4c65c;border-radius:9px;background:linear-gradient(145deg,#1f8ff0,#0a56ad 55%,#082e70);color:#ffdc6e}
-.lm-module-arrow svg{width:16px;height:16px;stroke:#ffdc6e}
-.lm-level-arrow svg{width:19px;height:19px;stroke:#ffdc6e}
-.lm-locked{filter:saturate(.3);opacity:.68}
-.lm-locked .lm-module-arrow{border-color:#7993aa;background:#183553;color:#a7b8cb}
-.lm-active{border:2px solid #5af3ff;box-shadow:0 0 9px #00e4ff88,inset 0 0 14px #00cfff40}
-
-/* A1.1 aktivni sjaj, procentualni prsten i gornja desna strelica */
-.lm-module.lm-active{border:2px solid #61efff;box-shadow:0 0 10px rgba(0,228,255,.85),0 0 22px rgba(0,207,255,.52),inset 0 0 12px rgba(0,207,255,.25)}
-.lm-module-icon-wrap{display:grid;place-items:center;flex:0 0 auto;width:54px;height:54px;border-radius:50%}
-.lm-module-icon-progress{background:conic-gradient(#51efff var(--lm-percent,0%),#16446d 0);padding:4px;box-sizing:border-box;box-shadow:0 0 9px #00cfff60}
-.lm-module-icon-progress .lm-module-icon{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#0b2851}
-.lm-featured .lm-module-arrow{top:9px;right:9px;bottom:auto}
-.lm-module-arrow{border-radius:10px;background:linear-gradient(145deg,#1f8ff0,#0a56ad 55%,#082e70);color:#ffd66c}
-.lm-module-padlock,.lm-featured .lm-module-padlock{width:32px;height:32px;border-radius:50%;border:1px solid #91a5bb;background:#193650;box-shadow:inset 0 0 4px #8da8bd44;color:#b7c8d6;font-size:16px}
-.lm-module.lm-locked{filter:saturate(.25);opacity:.68}
-.lm-sublesson-screen h2{font-size:21px;margin:0 0 15px;color:#eafaff}
-.lm-sublesson-list{display:grid;gap:11px}
-.lm-sublesson-list button{display:flex;align-items:center;gap:14px;text-align:left;min-height:82px;width:100%;padding:10px 14px;border-radius:18px;border:1px solid #3fbfe8;background:linear-gradient(135deg,#143d72,#061d45);color:#fff}
-.lm-sublesson-list img,.lm-sublesson-fallback{width:58px;height:58px;flex:0 0 58px;object-fit:contain;display:grid;place-items:center;font-size:35px}
-.lm-sublesson-list button>span:nth-child(2){display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
-.lm-sublesson-list small{color:#b9d9ed}
-.lm-sublesson-go{color:#ffdc6e;font-size:26px}
-.lm-sublesson-empty{padding:18px;border:1px solid #3fbfe8;border-radius:18px;background:#102d55;color:#c4e4f4;line-height:1.6}
-
-/* A1 module icons: image-only, no blue progress ring */
-.lm-module .lm-module-icon-wrap{width:62px;height:62px;flex:0 0 62px;padding:0;background:none;box-shadow:none;border:0;border-radius:0}
-.lm-module .lm-module-icon-img{display:block;width:62px;height:62px;object-fit:contain;background:transparent;border:0;border-radius:0;filter:none}
-.lm-module.lm-locked .lm-module-icon-img{filter:grayscale(1);opacity:.65}
-.lm-module.lm-active .lm-module-icon-wrap{background:none;box-shadow:none;border:0}
-@media(max-width:360px){.lm-module .lm-module-icon-wrap,.lm-module .lm-module-icon-img{width:52px;height:52px}.lm-module .lm-module-icon-wrap{flex-basis:52px}}
-
-/* A1 has exactly two modules. Lessons appear inside A1.1, not as A1.3-A1.6. */
-.lm-two-modules{grid-template-columns:repeat(2,minmax(0,1fr))}
-
-/* A1.1 i A1.2: duplo veci nazivi, bez podnaslova */
-.lm-two-modules .lm-module-text strong{font-size:30px;line-height:1.15}
-
-/* A1.1: razmak izmedju modula i celina */
-.lm-a11-units{margin-top:18px}
-/* Zavrsena celina: WhatsApp zelena SAMO kada je zatvorena */
-.lm-unit-card{margin-bottom:11px;border:1px solid rgba(145,187,230,.27);border-radius:18px;background:linear-gradient(145deg,#1c3658,#0d2546);box-shadow:0 7px 14px rgba(0,0,0,.24),inset 0 1px 1px rgba(255,255,255,.07);overflow:hidden}
-.lm-unit-card.lm-unit-complete.lm-unit-collapsed{border-color:#25d366;background:linear-gradient(135deg,#167b45,#0e5836);box-shadow:0 0 12px #25d36666,inset 0 0 12px #25d36630}
-.lm-unit-card.lm-unit-complete.lm-unit-collapsed > button > span:first-child{background:transparent!important;color:inherit!important}
-/* Otvorena celina uvek ima standardnu tamnoplavu pozadinu */
-.lm-unit-card.lm-unit-expanded{border-color:rgba(85,207,242,.48);background:linear-gradient(145deg,#1c3658,#0d2546);box-shadow:0 7px 14px rgba(0,0,0,.24)}
-/* Celina u toku: narandzasta samo kada je zatvorena */
-.lm-unit-card.lm-unit-progress.lm-unit-collapsed{border-color:#ffad36;background:linear-gradient(135deg,#674017,#302414);box-shadow:0 0 9px #ffad363d}
-.lm-unit-card.lm-unit-progress.lm-unit-collapsed > button > span:first-child{background:transparent!important;color:inherit!important}
-
-/* A1 moduli: dve kompaktne kartice, centralna 3D ikonica */
-.lm-two-modules{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.lm-two-modules .lm-module{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:9px 10px 10px;text-align:center;border:1px solid rgba(164,196,233,.28);border-radius:22px;background:linear-gradient(145deg,#263b59,#132d50);box-shadow:0 9px 20px rgba(0,0,0,.32),inset 0 2px 2px rgba(255,255,255,.10)}
-.lm-two-modules .lm-module-icon-wrap{width:106px;height:106px;flex:0 0 106px}
-.lm-two-modules .lm-module-icon-img{width:106px;height:106px;object-fit:contain}
-.lm-two-modules .lm-module-text{display:flex;flex-direction:column;align-items:center}
-.lm-two-modules .lm-module-text strong{font-size:27px;line-height:1.1}
-.lm-two-modules .lm-module-text small,.lm-two-modules .lm-mini-track{display:none}
-.lm-two-modules .lm-module.lm-active{border:2px solid #50eaff;background:linear-gradient(145deg,#263b59,#132d50);box-shadow:0 0 10px #00dfff77,0 0 20px #00dfff44,inset 0 0 10px #00dfff20}
-.lm-two-modules .lm-module.lm-locked{filter:grayscale(1);opacity:.6;cursor:not-allowed}
-@media(max-width:360px){.lm-two-modules .lm-module{min-height:142px}.lm-two-modules .lm-module-icon-wrap,.lm-two-modules .lm-module-icon-img{width:94px;height:94px}.lm-two-modules .lm-module-icon-wrap{flex-basis:94px}}
-
-/* A1: napredak na krugu biljke, ostatak kruga tamnoplav */
-.lm-level-active .lm-level-icon-ring.lm-level-icon-progress {
-  border: 0;
-  padding: 4px;
-  background: conic-gradient(#51efff 0 var(--lm-level-percent, 0%), #16446d var(--lm-level-percent, 0%) 100%);
-  box-shadow: 0 5px 12px rgba(0,0,0,.20);
-}
-.lm-level-active .lm-level-icon-ring.lm-level-icon-progress .lm-level-icon {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #0b2851;
-}
-
-/* MAPA UCENJA - UNUTRASNJOST KARTICA PREMA REFERENCI */
-.lm-page .lm-levels { gap: 22px; padding: 8px 5px 28px; }
-.lm-page .lm-level {
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 235px;
-  gap: 10px;
-  padding: 20px 8px 18px;
-  border-radius: 27px;
-  background: linear-gradient(155deg,#2b3c57 0%,#1b2b43 55%,#0e2547 100%);
-  border: 1px solid rgba(169,197,232,.24);
-  box-shadow: 0 15px 27px rgba(0,0,0,.48),inset 0 2px 2px rgba(255,255,255,.13);
-}
-.lm-page .lm-level::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(148deg,rgba(255,255,255,.075),transparent 39%),
-    radial-gradient(ellipse at 108% 115%,rgba(35,99,172,.26),transparent 65%);
-}
-.lm-page .lm-level-active {
-  background: linear-gradient(145deg,#1766b4 0%,#103d7c 38%,#062756 100%);
-  border: 1px solid rgba(85,195,255,.78);
-  box-shadow: 0 16px 30px rgba(0,0,0,.42),0 0 12px rgba(38,144,245,.20),inset 0 2px 3px rgba(255,255,255,.22);
-}
-.lm-page .lm-level-locked { filter: none; color: #c7d4e6; }
-.lm-page .lm-level-locked .lm-level-icon { filter: grayscale(1) drop-shadow(0 7px 7px rgba(0,0,0,.5)); opacity: .85; }
-.lm-page .lm-level strong { font-size: 40px; letter-spacing: .02em; color: #e5efff; text-shadow: 0 2px 5px rgba(0,0,0,.28); }
-.lm-page .lm-level-locked strong { color: #bac5d7; }
-.lm-page .lm-level-icon-ring {
-  border-color: rgba(180,199,218,.68);
-  background: rgba(8,24,46,.24);
-  box-shadow: inset 0 2px 6px rgba(0,0,0,.22);
-}
-.lm-page .lm-level-active .lm-level-icon-ring.lm-level-icon-progress {
-  border: 0;
-  padding: 4px;
-  background: conic-gradient(#5beeff 0 var(--lm-level-percent,0%),#103b66 var(--lm-level-percent,0%) 100%);
-  box-shadow: 0 6px 13px rgba(0,0,0,.28);
-}
-.lm-page .lm-level-active .lm-level-icon-ring.lm-level-icon-progress .lm-level-icon {
-  width: 100%; height: 100%; display: grid; place-items: center;
-  border-radius: 50%; background: #08294f;
-}
-.lm-page .lm-level-status {
-  border: 1px solid rgba(67,171,255,.62);
-  background: linear-gradient(#0b376c,#07264e);
-  box-shadow: inset 0 1px 2px rgba(255,255,255,.13),0 5px 10px rgba(0,0,0,.23);
-}
-.lm-page .lm-level-arrow {
-  border-radius: 50%;
-  background: linear-gradient(145deg,#31577d,#102b52);
-  border: 1px solid rgba(174,209,244,.32);
-  color: #eef7ff;
-  box-shadow: 0 5px 9px rgba(0,0,0,.27);
-}
-.lm-page .lm-level-arrow svg { stroke: #ffd76a; }
-.lm-page .lm-level-lock { color: #c2cddd; }
-.lm-page .lm-level-locked small { color: #aab9ce; }
-@media(max-width:360px) {
- .lm-page .lm-level { min-height: 210px; }
- .lm-page .lm-level strong { font-size: 35px; }
-}
-
-/* Compact A1 lesson headers: overrides inline padding in TSX without changing behavior. */
-.lm-page .lm-a11-units .lm-unit-card > button{padding:7px 11px !important;min-height:58px;box-sizing:border-box}
-.lm-page .lm-a11-units .lm-unit-card > button > span:first-child{min-width:36px !important;height:36px !important;font-size:27px !important}
-
-/* A1.1: independent neon frame around lessons, no connecting strokes */
-.lm-page .lm-a11-units{
- position:relative;box-sizing:border-box;width:100%;max-width:100%;min-width:0;
- margin-top:18px;padding:12px 12px 4px;
- border:2px solid #4befff;border-radius:22px;
- background:#082748;
- box-shadow:0 0 12px #00eaff77,inset 0 0 10px #00dfff20;
-}
-.lm-page .lm-a11-units::before,.lm-page .lm-a11-units::after,
-.lm-page .lm-two-modules .lm-module.lm-active:first-child::after,
-.lm-page .lm-a11-units .lm-unit-card::before,
-.lm-page .lm-a11-units .lm-unit-card::after{content:none!important;display:none!important}
-.lm-page .lm-a11-units .lm-unit-card{
- position:relative;box-sizing:border-box;width:100%;max-width:100%;min-width:0;
- margin-bottom:9px;overflow:hidden;border-radius:17px;
-}
-.lm-page .lm-a11-units .lm-unit-card > button{
- box-sizing:border-box;width:100%;min-height:58px;padding:7px 11px!important;border-radius:17px;
-}
-.lm-page .lm-a11-units .lm-unit-card > button > span:first-child{
- min-width:32px!important;height:32px!important;font-size:25px!important;
-}
-
-/* A1.1 connected lesson tree: uniform 2px neon strokes */
-.lm-page .lm-two-modules .lm-module.lm-active:first-child{position:relative}
-.lm-page .lm-two-modules .lm-module.lm-active:first-child::after{
- content:""!important;display:block!important;position:absolute;left:50%;bottom:-20px;
- transform:translateX(-50%);width:2px;height:20px;background:#48eaff;
- box-shadow:0 0 6px #00eaff;pointer-events:none;z-index:2;
-}
-.lm-page .lm-a11-units{
- margin-top:20px;padding:12px 12px 4px 24px;overflow:visible;
-}
-/* Main vertical branch is INSIDE the frame; its dots align exactly on its center */
-.lm-page .lm-a11-units::after{
- content:""!important;display:block!important;position:absolute;left:11px;top:46px;bottom:46px;
- width:2px;background:#48eaff;box-shadow:0 0 6px #00eaff;pointer-events:none;
-}
-/* A single top connector meets the frame; no thick overlapping border segment */
-.lm-page .lm-a11-units::before{content:none!important;display:none!important}
-.lm-page .lm-a11-units .lm-unit-card{position:relative;overflow:visible}
-.lm-page .lm-a11-units .lm-unit-card::before{
- content:""!important;display:block!important;position:absolute;left:-13px;top:50%;
- width:13px;height:2px;transform:translateY(-50%);background:#48eaff;
- box-shadow:0 0 6px #00eaff;pointer-events:none;
-}
-.lm-page .lm-a11-units .lm-unit-card::after{
- content:""!important;display:block!important;position:absolute;left:-17px;top:calc(50% - 4px);
- width:8px;height:8px;border-radius:50%;background:#b8ffff;
- box-shadow:0 0 7px 2px #00eaff;pointer-events:none;
-}
-
-/* Natural height follows all current and future lesson cards. */
-.lm-page .lm-a11-units{height:auto!important;min-height:0!important;padding-bottom:4px!important}
-.lm-page .lm-a11-units::after{bottom:46px}
-
-/* A1.1 funnel connector only; all lesson styles stay unchanged. */
-.lm-page .lm-two-modules .lm-module.lm-active:first-child::after{
- content:""!important;display:block!important;position:absolute;
- left:50%;bottom:-20px;transform:translateX(-50%);
- width:44px;height:20px;
- background:#48eaff;
- clip-path:polygon(47% 0,53% 0,53% 48%,100% 100%,0 100%,47% 48%);
- filter:drop-shadow(0 0 4px #00eaff);
- pointer-events:none;z-index:2;
-}
-
-/* Only when a unit is expanded: remove branch decorations and compact sublessons. */
-.lm-page .lm-a11-units.lm-detail-open::after,
-.lm-page .lm-a11-units.lm-detail-open .lm-unit-card::before,
-.lm-page .lm-a11-units.lm-detail-open .lm-unit-card::after{
- content:none!important;display:none!important;
-}
-.lm-page .lm-a11-units.lm-detail-open{padding-left:12px}
-.lm-page .lm-a11-units.lm-detail-open .lm-unit-expanded .lm-sublesson-list{gap:8px}
-.lm-page .lm-a11-units.lm-detail-open .lm-unit-expanded .lm-sublesson-list > button{
- min-height:58px;height:auto;padding:7px 10px;gap:10px;border-radius:15px;
-}
-.lm-page .lm-a11-units.lm-detail-open .lm-unit-expanded .lm-sublesson-list > button .lm-sublesson-fallback{
- width:36px;height:36px;flex:0 0 36px;font-size:25px!important;
-}
-.lm-page .lm-a11-units.lm-detail-open .lm-unit-expanded .lm-sublesson-list > button > span:nth-child(2){gap:2px}
-
-/* Expanded unit: exactly one node at its heading, next node at next unit heading. */
-.lm-page .lm-a11-units.lm-detail-open{padding-left:24px}
-.lm-page .lm-a11-units.lm-detail-open::after{content:""!important;display:block!important}
-.lm-page .lm-a11-units.lm-detail-open .lm-unit-card::before,
-.lm-page .lm-a11-units.lm-detail-open .lm-unit-card::after{content:""!important;display:block!important}
-.lm-page .lm-a11-units .lm-unit-card.lm-unit-expanded::before{top:29px!important}
-.lm-page .lm-a11-units .lm-unit-card.lm-unit-expanded::after{top:25px!important}
-/* Main line is continuous, no additional nodes along expanded sublessons. */
-
-/* Main learning map only: clean, centered heading */
-.lm-page .lm-header.lm-header-home{display:flex;justify-content:center;align-items:center;text-align:center;margin-bottom:22px}
-.lm-page .lm-header.lm-header-home > div{width:100%;min-width:0}
-.lm-page .lm-header.lm-header-home h1{margin:0;text-align:center}
-
-/* Main learning map redesign: only level overview */
-.lm-page .lm-map-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px;padding:10px 3px;border:1px solid #48b9ec;border-radius:22px;background:linear-gradient(145deg,#123b69,#081e43);box-shadow:0 0 12px #12caff55}
-.lm-page .lm-map-stats>div{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:4px 2px;border-right:1px solid #4b89b477}
-.lm-page .lm-map-stats>div:last-child{border-right:0}
-.lm-page .lm-map-stats span{font-size:23px;line-height:1.1}
-.lm-page .lm-map-stats strong{font-size:clamp(12px,3.5vw,17px);color:#fff}
-.lm-page .lm-map-stats small{font-size:clamp(8px,2.1vw,10px);color:#c7dcf0;line-height:1.2}
-.lm-page .lm-levels .lm-level{position:relative}
-.lm-page .lm-level-corner{position:absolute;left:10px;top:10px;z-index:3;display:flex;align-items:center;justify-content:center;height:35px;min-width:35px;box-sizing:border-box}
-.lm-page .lm-level-corner-locked{font-size:25px;line-height:1}
-.lm-page .lm-level-corner-active{gap:5px;padding:0 8px;border-radius:18px;color:#e8ffe7;font-size:11px;font-weight:800;background:linear-gradient(120deg,#1a8e29,#166d27);border:1px solid #75ee70;box-shadow:0 0 9px #30f65b88}
-.lm-page .lm-level-corner-active i{width:8px;height:8px;border-radius:50%;background:#aaff66;box-shadow:0 0 7px #b7ff83}
-.lm-page .lm-levels .lm-level-active{background:radial-gradient(ellipse at 50% 55%,#0b4a96 0%,#07356d 60%,#051f4b 100%);border-color:#42dcff;box-shadow:0 0 12px #00cfff,0 0 24px #007fff88,inset 0 0 18px #008cfa55}
-.lm-page .lm-levels .lm-level-active::before{content:"🍃";position:absolute;inset:auto 2px 10px auto;width:auto;height:auto;font-size:32px;opacity:.34;transform:rotate(-35deg);background:none;z-index:0;pointer-events:none}
-.lm-page .lm-levels .lm-level-active::after{content:"🍃";position:absolute;left:4px;bottom:25px;font-size:30px;opacity:.28;transform:rotate(25deg);pointer-events:none}
-.lm-page .lm-levels .lm-level-active .lm-level-icon-ring{box-shadow:0 0 12px #16eaff,0 0 23px #008aff99}
-
-/* Fine adjustment: lift overview and keep the entire A1 icon ring visible. */
-.lm-page .lm-header.lm-header-home{margin-bottom:4px}
-.lm-page .lm-map-stats{margin-bottom:17px;padding-top:5px;padding-bottom:5px}
-.lm-page .lm-levels{padding-top:0;gap:14px}
-.lm-page .lm-level-corner{left:10px;top:10px;height:32px;min-width:32px}
-.lm-page .lm-level-corner-active{height:20px;min-width:0;padding:0 5px;gap:3px;border-radius:10px;font-size:8px;line-height:1;white-space:nowrap}
-.lm-page .lm-level-corner-active i{width:5px;height:5px;flex:0 0 5px}
-.lm-page .lm-level-corner-locked{font-size:24px;line-height:32px;filter:grayscale(1);opacity:.8}
-
-/* Overview only: transparent image replaces heading and statistics. */
-.lm-page .lm-map-banner{width:100%;height:clamp(125px,36vw,175px);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;line-height:0;background:transparent;border:0;box-shadow:none;overflow:visible}
-.lm-page .lm-map-banner img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;background:transparent}
-@media(max-width:420px){.lm-page .lm-map-banner{height:clamp(120px,36vw,150px);margin-bottom:7px}}
-
-/* A1: bright foliage and matching active badge; banner image moves without moving cards. */
-.lm-page .lm-levels .lm-level-active::before,
-.lm-page .lm-levels .lm-level-active::after{
-  opacity: .95;
-  filter: saturate(2.5) brightness(1.55) hue-rotate(-8deg) drop-shadow(0 0 4px rgba(95,255,35,.65));
-}
-.lm-page .lm-level-corner-active{
-  background: linear-gradient(120deg,#36bb22,#168b19);
-  border-color:#a5ff5b;
-  color:#fff;
-  box-shadow:0 0 9px rgba(95,255,35,.7);
-}
-.lm-page .lm-level-corner-active i{background:#bdff76}
-.lm-page .lm-map-banner{transform:none!important}
-.lm-page .lm-map-banner img{transform:translateY(-15px)}
-
-/* A1.1 and A1.2: same solid surface as progress card; active neon retained. */
-.lm-page .lm-two-modules .lm-module-arrow:not(.lm-module-padlock){
-  width:32px;height:32px;min-width:32px;flex:0 0 32px;
-  top:10px;right:10px;bottom:auto;border-radius:50%;
-  background:linear-gradient(145deg,#31577d,#102b52);
-  border:1px solid rgba(174,209,244,.32);
-  color:#ffd76a;box-shadow:0 5px 9px rgba(0,0,0,.27);
-}
-.lm-page .lm-two-modules .lm-module-arrow:not(.lm-module-padlock) svg{
-  width:19px;height:19px;stroke:#ffd76a;
-}
-
-/* Responsive A1.1 lesson tree: exact line endpoints from measured card centers. */
-.lm-page .lm-a11-units::after,
-.lm-page .lm-a11-units.lm-detail-open::after {
-  top:var(--lm-tree-line-top,41px)!important;
-  bottom:auto!important;
-  height:var(--lm-tree-line-height,0px)!important;
-}
-.lm-page .lm-a11-units .lm-unit-card > button {
-  min-width:0;
-  gap:clamp(6px,2vw,12px)!important;
-}
-.lm-page .lm-a11-units .lm-unit-card > button > span:nth-child(2) {
-  flex:1 1 auto;
-  min-width:0;
-}
-.lm-page .lm-a11-units .lm-unit-card > button > span:nth-child(2) > strong {
-  font-size:clamp(12px,3.4vw,16px)!important;
-  line-height:1.25;
-  overflow-wrap:normal;
-  text-wrap:balance;
-}
-.lm-page .lm-a11-units .lm-unit-card > button > span:last-child {
-  flex:0 0 auto;
-}
-
-/* Responsive cards inside expanded A1.1 unit: keep all controls visible. */
-.lm-page .lm-a11-units .lm-sublesson-list{min-width:0;max-width:100%;box-sizing:border-box}
-.lm-page .lm-a11-units .lm-sublesson-list > button{
-  box-sizing:border-box;max-width:100%;min-width:0;
-  display:flex;align-items:center;gap:clamp(6px,2vw,10px)!important;
-  padding:clamp(6px,1.8vw,9px) clamp(7px,2.4vw,12px)!important;
-  min-height:clamp(54px,14vw,62px);height:auto;
-}
-.lm-page .lm-a11-units .lm-sublesson-list > button > .lm-sublesson-fallback{
-  width:clamp(27px,8vw,36px)!important;height:clamp(27px,8vw,36px)!important;
-  flex:0 0 clamp(27px,8vw,36px)!important;
-  font-size:clamp(20px,6vw,25px)!important;
-}
-.lm-page .lm-a11-units .lm-sublesson-list > button > span:nth-child(2){
-  flex:1 1 0;min-width:0;max-width:100%;gap:2px;
-}
-.lm-page .lm-a11-units .lm-sublesson-list > button > span:nth-child(2) strong{
-  display:block;font-size:clamp(12px,3.5vw,16px)!important;line-height:1.25;
-  overflow-wrap:break-word;hyphens:auto;
-}
-.lm-page .lm-a11-units .lm-sublesson-list > button > span:nth-child(2) small{
-  display:block;font-size:clamp(10px,2.9vw,13px);line-height:1.25;overflow-wrap:break-word;
-}
-.lm-page .lm-a11-units .lm-sublesson-list > button > .lm-sublesson-go{
-  flex:0 0 auto;margin-left:auto;font-size:clamp(17px,5vw,24px);
-}
-
-/* A1.2 reuses the exact A1.1 unit-tree selectors and responsive styling. */
+/* Korak 70: premium world detail, isolated to the interactive map */
+.dm70-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;margin:0;padding:0;border:0;background:#04142e;color:#effaff;overflow:hidden;font-family:inherit}
+.dm70-dialog[open]{display:flex;flex-direction:column}.dm70-dialog::backdrop{background:#010b20}
+.dm70-dialog button{font-family:inherit;cursor:pointer}.dm70-dialog button:disabled{opacity:.45;cursor:not-allowed}
+.dm70-dialog button:focus-visible{outline:3px solid white;outline-offset:3px}
+.dm70-header{flex:0 0 auto;display:flex;align-items:center;gap:15px;padding:max(9px,env(safe-area-inset-top)) 14px 8px;background:linear-gradient(90deg,#051634,#0a3060);border-bottom:1px solid #258ac4;min-height:62px;box-sizing:border-box}
+.dm70-back,.dm70-header-actions button{min-width:40px;min-height:40px;border:1px solid #36a7e7;border-radius:14px;background:#0a3267;color:#fff;font-weight:800;font-size:20px}
+.dm70-heading{min-width:0;flex:1}.dm70-heading span{color:#62e7ff;letter-spacing:.15em;font-size:10px;font-weight:900}.dm70-heading h1{color:#fff;margin:0;font-size:clamp(16px,2vw,23px);line-height:1.1}.dm70-header-actions{display:flex;align-items:center;gap:8px}.dm70-header-actions strong{font-size:clamp(12px,1.4vw,16px);color:#b9f5ff;text-align:right}.dm70-header-actions button{font-size:12px;padding:4px 9px}
+.dm70-summary{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:10px clamp(12px,3vw,32px);border-bottom:1px solid #1683b7;background:linear-gradient(100deg,#092853f4,#063e6be8);box-shadow:0 3px 14px #0005;max-height:126px;box-sizing:border-box}
+.dm70-summary-icon{display:grid;place-items:center;width:66px;height:66px;flex:0 0 66px;border:2px solid #66ebff;border-radius:50%;font-size:32px;background:radial-gradient(circle,#246d7c,#0a2850);box-shadow:0 0 13px #00cfff55}
+.dm70-summary-main{flex:1;min-width:0}.dm70-summary h2{font-size:clamp(17px,2vw,24px);color:#fff;margin:0 0 4px}.dm70-summary p{font-size:clamp(11px,1.25vw,14px);margin:0 0 8px;color:#d1ecff}
+.dm70-progress{height:10px;max-width:600px;background:#06142e;border:1px solid #47a6db;border-radius:20px;overflow:hidden}.dm70-progress span{display:block;height:100%;background:linear-gradient(90deg,#38e59e,#9affc4);box-shadow:0 0 9px #61ffb5}
+.dm70-summary-values{display:grid;justify-items:end;gap:3px;white-space:nowrap}.dm70-summary-values strong{font-size:clamp(19px,3vw,32px);color:#a5ffff}.dm70-summary-values small{font-size:12px;color:#dcf7ff}
+.dm70-map-viewport{flex:1 1 auto;min-height:0;overflow:hidden;position:relative;touch-action:none;background:#051831}
+.dm70-map-canvas{position:relative;width:100%;height:100%;transform-origin:center center;isolation:isolate;background:radial-gradient(circle at 16% 72%,#14534b,transparent 32%),radial-gradient(circle at 81% 30%,#234f8d,transparent 36%),#061a3d}
+.dm70-scenery{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-1;filter:saturate(1.12)}
+.dm70-trail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.dm70-trail path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.dm70-trail-base{stroke:#003d64;stroke-width:15;filter:drop-shadow(0 0 7px #001f41)}.dm70-trail-dashes{stroke:#d0ffff;stroke-width:5;stroke-dasharray:12 13;filter:drop-shadow(0 0 8px #00f0ff)}.dm70-trail-done{stroke:#60ffb6;stroke-width:6;filter:drop-shadow(0 0 9px #5bffc1)}
+.dm70-checkpoint{position:absolute;transform:translate(-50%,-50%);width:clamp(90px,13vw,148px);min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;background:none;border:0;color:#fff;text-align:center;z-index:2}
+.dm70-platform{width:clamp(53px,7.5vmin,78px);height:clamp(48px,7vmin,72px);display:grid;place-items:center;position:relative;border-radius:50%;border:3px solid #559fd6;background:linear-gradient(140deg,#265d8e,#06204a);box-shadow:0 8px 0 #06152e,0 12px 15px #000b,inset 0 2px 6px #d2f6ff44}
+.dm70-platform-inner{display:grid;place-items:center;width:80%;height:80%;border-radius:50%;background:linear-gradient(145deg,#17629b,#06325c);font-weight:900;font-size:19px}
+.dm70-checkpoint.is-done .dm70-platform{border-color:#aaffc9;background:linear-gradient(145deg,#2ce68c,#08664a);box-shadow:0 8px 0 #063b31,0 0 17px #51ffa5}
+.dm70-checkpoint.is-done .dm70-platform-inner{background:linear-gradient(145deg,#21c67a,#087d53)}
+.dm70-checkpoint.is-current .dm70-platform{border-color:#b9faff;background:linear-gradient(145deg,#41deff,#065bb6);animation:dm70-pulse 2s ease-in-out infinite}
+.dm70-checkpoint.is-locked .dm70-platform{border-color:#7b8fa9;background:linear-gradient(145deg,#495973,#182c49);filter:brightness(.7)}
+.dm70-checkpoint:hover .dm70-platform{filter:brightness(1.17)}.dm70-stars{color:#ffd464;letter-spacing:1px;font-size:12px;text-shadow:0 0 7px #ffd100}
+.dm70-node-title{display:block;max-width:100%;padding:2px 5px;border-radius:7px;background:#04172de8;color:#fff;font-size:clamp(10px,1.1vw,13px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}.dm70-node-score{font-size:11px;font-weight:800;color:#b9efff;text-shadow:0 1px 4px #000}
+.dm70-rabbit-position{position:absolute;z-index:3;transform:translate(-50%,-90%);pointer-events:none;display:flex;align-items:flex-start;gap:3px}
+.dm70-rabbit-position img{width:clamp(45px,8vmin,80px);height:clamp(45px,8vmin,80px);object-fit:contain;filter:drop-shadow(0 0 10px #2edbff);transition:transform .45s ease}
+.dm70-rabbit-position span{max-width:120px;border-radius:16px;padding:5px 7px;background:#effcff;color:#103f83;font-size:11px;font-weight:800;box-shadow:0 0 9px #00cfff99}
+.dm70-treasure{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:2px;padding:10px;border:2px solid #ffd76c;border-radius:20px;background:linear-gradient(145deg,#845000,#4b2900);color:#ffeeb1;box-shadow:0 0 17px #ffbf3d99}.dm70-treasure span{font-size:12px;font-weight:900;white-space:nowrap}.dm70-treasure.is-unlocked{animation:dm70-gold 2.5s ease-in-out infinite}
+.dm70-world-portal{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;align-content:center;gap:5px;width:clamp(110px,15vw,190px);height:clamp(100px,20vh,165px);border:2px solid #7de9ff;border-radius:25px;background-size:cover;background-position:center;color:white;box-shadow:0 0 15px #00baff88;text-shadow:0 2px 5px #00152b}.dm70-world-portal strong{font-size:clamp(16px,2.4vw,25px)}.dm70-world-portal span,.dm70-world-portal small{font-size:clamp(10px,1.1vw,14px);font-weight:800;text-align:center}.dm70-world-portal.is-current{box-shadow:0 0 28px #00dfff}
+.dm70-footer{flex:0 0 auto;display:flex;align-items:center;justify-content:space-around;gap:10px;min-height:70px;padding:9px 12px max(9px,env(safe-area-inset-bottom));background:#071d3c;border-top:1px solid #1a96c7}
+.dm70-footer-stat{display:grid;justify-items:center;gap:2px;text-align:center}.dm70-footer-stat strong{color:#8cf5ff;font-size:18px}.dm70-footer-stat small{color:#d2efff;font-size:11px}.dm70-footer-controls{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px}
+.dm70-footer button,.dm70-zoom button{min-height:38px;padding:4px 11px;border:1px solid #3fb7ee;border-radius:12px;background:#0a3a6b;color:#efffff;font-weight:800}.dm70-footer-return{border-color:#85eaff!important;box-shadow:0 0 10px #00cfff55}
+.dm70-zoom{position:absolute;right:10px;bottom:82px;display:flex;gap:5px;z-index:5}
+.dm70-popup{position:absolute;z-index:10;bottom:clamp(80px,13vh,120px);left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 20px));box-sizing:border-box;padding:18px 52px 16px 18px;max-height:55vh;overflow:auto;border:1px solid #75eaff;border-radius:20px;background:#071b3af5;box-shadow:0 0 24px #00baff8c;color:white}
+.dm70-popup span{font-size:12px;color:#80f1ff;font-weight:900}.dm70-popup h2{margin:5px 0;font-size:21px;color:#fff}.dm70-popup p{font-size:13px;color:#d5efff}.dm70-popup-close{position:absolute;right:8px;top:8px;min-width:34px;min-height:34px;border:1px solid #2fa3da;border-radius:10px;background:#0a3769;color:white}.dm70-popup-action{width:100%;min-height:42px;border:0;border-radius:12px;background:linear-gradient(120deg,#9cffff,#04c8ff);color:#073452;font-weight:900}
+@keyframes dm70-pulse{50%{box-shadow:0 8px 0 #073b64,0 0 22px 9px #00dfff}}@keyframes dm70-gold{50%{box-shadow:0 0 28px 10px #ffd367}}
+@media(max-width:700px){.dm70-header{min-height:55px;gap:8px}.dm70-header-actions strong{font-size:11px;max-width:120px}.dm70-summary{padding:8px 10px;gap:9px}.dm70-summary-icon{width:42px;height:42px;flex-basis:42px;font-size:24px}.dm70-summary h2{font-size:15px}.dm70-summary p{font-size:11px}.dm70-summary-values strong{font-size:19px}.dm70-summary-values small{font-size:10px}.dm70-map-canvas{position:absolute;left:50%;top:50%;margin-left:-420px;margin-top:-290px;width:840px;height:580px}.dm70-checkpoint{width:102px}.dm70-platform{width:57px;height:54px}.dm70-node-title{font-size:11px}.dm70-rabbit-position span{font-size:10px;max-width:90px}.dm70-footer{gap:5px;padding-left:5px;padding-right:5px}.dm70-footer-stat strong{font-size:13px}.dm70-footer-stat small{font-size:9px}.dm70-footer-return{font-size:10px;padding:3px 5px!important}.dm70-footer-controls{gap:3px;font-size:10px}.dm70-footer-controls button{padding:3px 7px}.dm70-world-portal{width:145px;height:120px}.dm70-zoom{bottom:85px}.dm70-popup{bottom:100px}}
+@media(prefers-reduced-motion:reduce){.dm70-dialog *{animation:none!important;transition:none!important}}
+/* Layer ordering: landscape behind SVG route and interactive platforms. */
+.dm70-scenery{z-index:0}
+.dm70-trail{z-index:1}
+.dm70-checkpoint,.dm70-world-portal{z-index:2}
