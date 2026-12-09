@@ -69,9 +69,9 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
 
   };
   return <section className="lm-page">
-    <header className="lm-header">
-      {<button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
-      <div>{level !== "A1" && <span>DEUTSCHME • MAPA UČENJA</span>}<h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1>{level !== "A1" && <p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p>}</div>
+    <header className={`lm-header ${!level ? "lm-header-home" : ""}`}>
+      {level && <button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
+      <div>{level && level !== "A1" && <span>DEUTSCHME • MAPA UČENJA</span>}<h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1>{level && level !== "A1" && <p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p>}</div>
     </header>
     {openedModule!==null && level ? <div className="lm-sublesson-screen">
       <h2>Podlekcije · {level}.{openedModule+1}</h2>
