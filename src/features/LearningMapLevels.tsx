@@ -70,16 +70,13 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
 
   };
   return <section className="lm-page">
-    <header className={`lm-header ${!level ? "lm-header-home" : ""}`}>
+    {!level && <div className="lm-map-banner" role="img" aria-label="Mapa učenja: zec, globus i drvena tabla">
+      <img src="/deutschly-mapa-ucenja-banner.webp" alt="Mapa učenja" decoding="async" />
+    </div>}
+    {level && <header className={`lm-header ${!level ? "lm-header-home" : ""}`}>
       {level && <button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
       <div>{level && level !== "A1" && <span>DEUTSCHME • MAPA UČENJA</span>}<h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1>{level && level !== "A1" && <p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p>}</div>
-    </header>
-    {!level && mapStats && <div className="lm-map-stats" aria-label="Statistika učenja">
-      <div><span aria-hidden="true">🔥</span><strong>{mapStats.streak} dana</strong><small>Niz učenja</small></div>
-      <div><span aria-hidden="true">🥕</span><strong>{mapStats.xp}</strong><small>Šargarepice</small></div>
-      <div><span aria-hidden="true">🏆</span><strong>{mapStats.awards}</strong><small>Otključane oznake</small></div>
-      <div><span aria-hidden="true">🎯</span><strong>{mapStats.dailyPercent}%</strong><small>Dnevni cilj</small></div>
-    </div>}
+    </header>}
     {openedModule!==null && level ? <div className="lm-sublesson-screen">
       <h2>Podlekcije · {level}.{openedModule+1}</h2>
       {sublessons.length ? <div className="lm-sublesson-list">{sublessons.map(item => <button type="button" key={item.id} onClick={() => onOpenSublesson?.(item.id)} disabled={!onOpenSublesson}>
