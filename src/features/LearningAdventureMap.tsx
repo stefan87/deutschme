@@ -1,198 +1,159 @@
-import { useEffect, useRef, useState } from "react";
-import { Check, LockKeyhole, Play, Trophy, X } from "./icons";
-import "./LearningAdventureMap.css";
+import { useState, type CSSProperties } from "react";
+import "./LearningMapLevels.css";
 
-export const WORLD_IDS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1", "B2"] as const;
-export type WorldId = typeof WORLD_IDS[number];
-export type MapLesson = {
-  id: string;
-  title: string;
-  description: string;
-  score?: number;
-  date?: string;
-  unlocked: boolean;
+type Level = "A1" | "A2" | "B1" | "B2";
+type Module = { title: string; icon: string; subtitle: string };
+const levels: Level[] = ["A1", "A2", "B1", "B2"];
+const modules: Record<Level, Module[]> = {
+  A1: [
+    {title:"Prvi modul",icon:"deutschme-map-a11-seedling.webp",subtitle:"Početak učenja"},
+    {title:"Drugi modul",icon:"deutschme-map-a12-plant.webp",subtitle:"Nastavak učenja"},
+  ],
+  A2: [
+    {title:"Obnavljanje osnova",icon:"📘",subtitle:"Utvrđivanje A1"},
+    {title:"Svakodnevni razgovori",icon:"🎧",subtitle:"Razumevanje"},
+    {title:"Putovanja i grad",icon:"🌍",subtitle:"Snalaženje"},
+    {title:"Posao i obaveze",icon:"🏠",subtitle:"Praktični nemački"},
+    {title:"Planovi i iskustva",icon:"🧩",subtitle:"Duže rečenice"},
+    {title:"Provera znanja",icon:"⭐",subtitle:"Završni test"},
+  ],
+  B1: [
+    {title:"Samostalni razgovor",icon:"📘",subtitle:"Izražavanje mišljenja"},
+    {title:"Razumevanje sadržaja",icon:"🎧",subtitle:"Slušanje"},
+    {title:"Društvo i kultura",icon:"🌍",subtitle:"Svakodnevne teme"},
+    {title:"Posao i obrazovanje",icon:"🏠",subtitle:"Komunikacija"},
+    {title:"Argumentacija",icon:"🧩",subtitle:"Povezivanje ideja"},
+    {title:"Provera znanja",icon:"⭐",subtitle:"Završni test"},
+  ],
+  B2: [
+    {title:"Napredna komunikacija",icon:"📘",subtitle:"Tečne rečenice"},
+    {title:"Složeno slušanje",icon:"🎧",subtitle:"Detaljno razumevanje"},
+    {title:"Aktuelne teme",icon:"🌍",subtitle:"Diskusije"},
+    {title:"Profesionalni jezik",icon:"🏠",subtitle:"Formalna komunikacija"},
+    {title:"Izražavanje stavova",icon:"🧩",subtitle:"Argumenti"},
+    {title:"Provera znanja",icon:"⭐",subtitle:"Završni test"},
+  ],
 };
+
 type Props = {
-  world: WorldId | null;
-  onWorldChange: (world: WorldId | null) => void;
-  lessonsByWorld: Partial<Record<WorldId, readonly MapLesson[]>>;
-  activeLessonId?: string;
-  onOpenLesson: (id: string) => void;
-  onClose: () => void;
-  german?: boolean;
-  carrotsTotal?: number; // existing Study.xp, optional; never fabricate points
-  onHome?: () => void;
+  /** Index završenih modula po nivou, 0-6; povezati sa stvarnim napretkom. */
+  completed?: Partial<Record<Level, number>>;
+  onOpenModule?: (level: Level, index: number) => void;
+  onBack?: () => void;
+  activeModulePercent?: number;
+  mapStats?: { streak: number; xp: number; awards: number; dailyPercent: number };
+  sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
+  onOpenSublesson?: (id: string) => void;
 };
-const worlds = [
-  { id: "A1.1", sr: "Zelena šuma", de: "Grüner Wald", art: "forest", x: 17, y: 72 },
-  { id: "A1.2", sr: "Vodopadi i mostovi", de: "Wasserfälle & Brücken", art: "falls", x: 50, y: 72 },
-  { id: "A2.1", sr: "Planinska oblast", de: "Bergwelt", art: "mountain", x: 83, y: 72 },
-  { id: "A2.2", sr: "Snežno kraljevstvo", de: "Schneekönigreich", art: "snow", x: 83, y: 28 },
-  { id: "B1", sr: "Čarobni zamak", de: "Zauberschloss", art: "castle", x: 50, y: 28 },
-  { id: "B2", sr: "Kraljevstvo znanja", de: "Königreich des Wissens", art: "kingdom", x: 17, y: 28 },
-] as const;
-const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
-const passed = (x: MapLesson) => typeof x.score === "number" && x.score >= 80;
-const asset = (name: string) => `${import.meta.env.BASE_URL}${name}`;
-const chapters = (n: number) => Math.max(1, Math.ceil(n / 12));
-function sectionOf(i: number, length: number) { return Math.min(chapters(length) - 1, Math.floor(i * chapters(length) / Math.max(1, length))); }
-type Point = { x: number; y: number };
-const CHECKPOINTS: Point[] = [
-  { x: 10, y: 80 }, { x: 27, y: 66 }, { x: 45, y: 76 }, { x: 65, y: 63 },
-  { x: 86, y: 72 }, { x: 77, y: 46 }, { x: 56, y: 53 }, { x: 37, y: 42 },
-  { x: 15, y: 50 }, { x: 19, y: 23 }, { x: 42, y: 28 }, { x: 67, y: 19 },
-];
-function curve(points: Point[]) {
-  return points.map((p, i) => {
-    if (!i) return `M ${p.x * 10} ${p.y * 10}`;
-    const prev = points[i - 1];
-    const mx = (prev.x + p.x) * 5;
-    return `C ${mx} ${prev.y * 10}, ${mx} ${p.y * 10}, ${p.x * 10} ${p.y * 10}`;
-  }).join(" ");
-}
-function GlowingTrail({ points, complete }: { points: Point[]; complete: number }) {
-  const d = curve(points);
-  return <svg className="dm70-trail" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-    <path className="dm70-trail-base" d={d} />
-    <path className="dm70-trail-dashes" d={d} />
-    {complete > 0 && <path className="dm70-trail-done" d={d} pathLength={100} strokeDasharray={`${100 * complete / Math.max(1, points.length - 1)} 100`} />}
-  </svg>;
-}
-function Checkpoint({ lesson, index, point, isCurrent, onSelect, german }: {
-  lesson: MapLesson; index: number; point: Point; isCurrent: boolean; onSelect: () => void; german: boolean;
-}) {
-  const finished = passed(lesson);
-  const status = !lesson.unlocked ? (german ? "Gesperrt" : "Zaključano") : finished ? (german ? "Abgeschlossen" : "Završeno") : isCurrent ? (german ? "Aktuell" : "Trenutna") : (german ? "Verfügbar" : "Dostupno");
-  return <button type="button" className={`dm70-checkpoint ${finished ? "is-done" : isCurrent ? "is-current" : lesson.unlocked ? "is-open" : "is-locked"}`}
-    style={{ left: `${point.x}%`, top: `${point.y}%` }} onClick={onSelect}
-    aria-label={`${index + 1}. ${lesson.title}, ${status}${lesson.score !== undefined ? `, ${lesson.score}%` : ""}`} aria-current={isCurrent ? "step" : undefined}>
-    <span className="dm70-platform" aria-hidden="true">
-      <span className="dm70-platform-inner">{!lesson.unlocked ? <LockKeyhole size={20} /> : finished ? <Check size={26} /> : isCurrent ? <Play size={22} /> : index + 1}</span>
-    </span>
-    <span className="dm70-stars" aria-hidden="true">{finished ? "★★★" : "✦ ✦ ✦"}</span>
-    <span className="dm70-node-title">{index + 1}. {lesson.title}</span>
-    <span className="dm70-node-score">{lesson.score !== undefined ? `${lesson.score}%` : status}</span>
-  </button>;
-}
-export default function LearningAdventureMap({ world, onWorldChange, lessonsByWorld, activeLessonId, onOpenLesson, onClose, german = false, carrotsTotal, onHome }: Props) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const lastFocus = useRef<HTMLElement | null>(null);
-  const selectedButton = useRef<HTMLElement | null>(null);
-  const popClose = useRef<HTMLButtonElement>(null);
-  const pointerMap = useRef(new Map<number, { x: number; y: number }>());
-  const previousPinch = useRef<number | null>(null);
-  const dragged = useRef(false);
-  const [chapter, setChapter] = useState<number | null>(null);
-  const [selected, setSelected] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [mobile, setMobile] = useState(() => window.matchMedia("(max-width:700px)").matches);
-  const t = (sr: string, de: string) => german ? de : sr;
-  const area = worlds.find(x => x.id === world);
-  const all = world ? lessonsByWorld[world] ?? [] : [];
-  const completed = all.filter(passed).length;
-  const percent = all.length ? Math.round(completed * 100 / all.length) : 0;
-  const current = all.find(x => x.id === activeLessonId && x.unlocked && !passed(x)) ?? all.find(x => x.unlocked && !passed(x));
-  const sectionCount = chapters(all.length);
-  const currentChapter = current ? sectionOf(all.indexOf(current), all.length) : completed === all.length && completed ? sectionCount - 1 : 0;
-  const section = chapter ?? currentChapter;
-  const first = Math.ceil(section * all.length / sectionCount);
-  const visible = all.slice(first, Math.ceil((section + 1) * all.length / sectionCount));
-  const points = CHECKPOINTS.slice(0, visible.length);
-  const currentPoint = points[visible.findIndex(x => x.id === current?.id)];
-  const selectedLesson = all.find(x => x.id === selected);
-  const currentWorld = worlds.find(w => (lessonsByWorld[w.id] ?? []).some(x => x.id === activeLessonId && x.unlocked && !passed(x)))
-    ?? worlds.find(w => (lessonsByWorld[w.id] ?? []).some(x => x.unlocked && !passed(x)));
-  const goal = { x: 86, y: 11 };
-  const stageImage = area ? area.id === "A1.1" ? "deutschly-forest-world-69.webp" : `deutschly-world-${area.art}.jpg` : "";
-  const carrotText = carrotsTotal === undefined ? "—" : `${carrotsTotal}`;
-  const status = (x: MapLesson) => !x.unlocked ? t("Zaključano", "Gesperrt") : passed(x) ? t("Završeno", "Abgeschlossen") : x.id === current?.id ? t("Trenutna lekcija", "Aktuelle Lektion") : t("Dostupno", "Verfügbar");
-  useEffect(() => {
-    const el = dialogRef.current;
-    lastFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const previous = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    if (el && !el.open) el.showModal();
-    const mq = window.matchMedia("(max-width:700px)");
-    const update = () => { setMobile(mq.matches); setZoom(1); setPan({ x: 0, y: 0 }); };
-    mq.addEventListener("change", update);
-    return () => { mq.removeEventListener("change", update); el?.close(); document.documentElement.style.overflow = previous; lastFocus.current?.focus(); };
-  }, []);
-  useEffect(() => { if (selected) popClose.current?.focus(); }, [selected]);
-  function closePopup() { setSelected(null); selectedButton.current?.focus(); }
-  function switchWorld(next: WorldId | null) { setSelected(null); setChapter(null); setZoom(1); setPan({x:0,y:0}); onWorldChange(next); }
-  function reset() { setSelected(null); setChapter(null); setZoom(1); setPan({x:0,y:0}); }
-  function onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
-    if (!mobile) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    pointerMap.current.set(e.pointerId, { x:e.clientX, y:e.clientY }); dragged.current = false;
-  }
-  function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
-    if (!mobile || !pointerMap.current.has(e.pointerId)) return;
-    const old = pointerMap.current.get(e.pointerId)!;
-    pointerMap.current.set(e.pointerId, {x:e.clientX,y:e.clientY});
-    const dx=e.clientX-old.x,dy=e.clientY-old.y;
-    if(Math.abs(dx)+Math.abs(dy)>2)dragged.current=true;
-    const p=[...pointerMap.current.values()];
-    if(p.length===2){const distance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
-      if(previousPinch.current!==null) setZoom(z=>clamp(z*distance/previousPinch.current!,1,2.5));
-      previousPinch.current=distance;
-    } else if(p.length===1){setPan(pos=>({x:clamp(pos.x+dx,-360,360),y:clamp(pos.y+dy,-360,360)}));}
-  }
-  function onPointerEnd(e: React.PointerEvent<HTMLDivElement>) {pointerMap.current.delete(e.pointerId);previousPinch.current=null;}
-  const rewardRemaining = all.length - completed;
-  return <dialog ref={dialogRef} className="dm70-dialog" aria-labelledby="dm70-title" onCancel={e => {
-    e.preventDefault(); if(selected)closePopup(); else if(world)switchWorld(null); else onClose();
-  }}>
-    <header className="dm70-header">
-      <button type="button" className="dm70-back" onClick={() => world ? switchWorld(null) : onClose()} aria-label={world ? t("Nazad na glavnu mapu","Zur Weltkarte") : t("Zatvori","Schließen")}>←</button>
-      <div className="dm70-heading"><span>DEUTSCHLY</span><h1 id="dm70-title">{t("Tvoj svet učenja","Deine Lernwelt")}</h1></div>
-      <div className="dm70-header-actions"><strong>{world ?? "A1–B2"} {area ? t(area.sr,area.de) : ""}</strong>{onHome && <button type="button" onClick={onHome}>{t("Početna","Start")}</button>}</div>
-    </header>
-    {area && <section className="dm70-summary" aria-label={t("Napredak sveta","Weltfortschritt")}>
-      <div className="dm70-summary-icon" aria-hidden="true">🌲</div>
-      <div className="dm70-summary-main"><h2>{area.id} · {t(area.sr,area.de)}</h2><p>{area.id === "A1.1" ? t("Savladaj osnove nemačkog kroz avanturu u šumi!","Lerne die Grundlagen mit einem Abenteuer im Wald!") : t("Nastavi svoju avanturu učenja nemačkog.","Setze dein Deutsch-Abenteuer fort.")}</p>
-        <div className="dm70-progress"><span style={{width:`${percent}%`}} /></div>
+export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],onOpenSublesson,activeModulePercent,mapStats}:Props) {
+  const [level,setLevel] = useState<Level|null>(null);
+  const [blocked,setBlocked] = useState<number|null>(null);
+  const [openedModule,setOpenedModule] = useState<number|null>(null);
+  const [notice,setNotice] = useState("");
+  const [expandedUnit,setExpandedUnit] = useState(-1);
+  const progressKnown = completed[level ?? "A1"] !== undefined;
+  const moduleCount = modules[level ?? "A1"].length;
+  const done = Math.max(0,Math.min(moduleCount,Math.floor(completed[level ?? "A1"] ?? 0)));
+  const current = Math.min(done,moduleCount-1);
+  const a11Finished = sublessons.filter(item=>item.subtitle?.includes("Završeno")).length;
+  const a11Percent = sublessons.length ? Math.round(a11Finished/sublessons.length*100) : 0;
+  const selectModule = (index:number) => {
+    if(index>current) {
+      setBlocked(index);
+      setNotice(`Prvo završi ${level}.${current+1} da bi otključao ${level}.${index+1}.`);
+      return;
+    }
+    setBlocked(null);setNotice("");
+    if (level === "A1" && index === 0) return;
+    setOpenedModule(index);
+    onOpenModule?.(level!,index);
+
+  };
+  return <section className="lm-page">
+    {!level && <div className="lm-map-banner" role="img" aria-label="Mapa učenja: zec, globus i drvena tabla">
+      <img src="/deutschme/deutschly-mapa-ucenja-banner.webp" alt="Mapa učenja" decoding="async" />
+    </div>}
+    {level && <header className={`lm-header ${!level ? "lm-header-home" : ""}`}>
+      {level && <button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
+      <div>{level && level !== "A1" && <span>DEUTSCHME • MAPA UČENJA</span>}<h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1>{level && level !== "A1" && <p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p>}</div>
+    </header>}
+    {openedModule!==null && level ? <div className="lm-sublesson-screen">
+      <h2>Podlekcije · {level}.{openedModule+1}</h2>
+      {sublessons.length ? <div className="lm-sublesson-list">{sublessons.map(item => <button type="button" key={item.id} onClick={() => onOpenSublesson?.(item.id)} disabled={!onOpenSublesson}>
+        {item.image ? <img src={item.image} alt="" /> : <span className="lm-sublesson-fallback" aria-hidden="true">📘</span>}
+        <span><strong>{item.title}</strong><small>{item.subtitle ?? "Podlekcija"}</small></span>
+        <span className="lm-sublesson-go" aria-hidden="true">›</span>
+      </button>)}</div> : <p className="lm-sublesson-empty">Postojeće podlekcije A1.1 još nisu povezane. Kada ih povežemo, automatski će se prikazati ovde sa svojim slikama levo.</p>}
+    </div> : !level ? <div className="lm-levels">
+      {levels.map((l,i)=>{
+        const active=i===0;
+        const known=completed.A1 !== undefined;
+        const percent=active ? Math.round(a11Percent * 0.5) : known ? Math.round(Math.max(0,Math.min(6,completed.A1!))/6*100) : null;
+        return <button type="button" className={`lm-level ${active?"lm-level-active":"lm-level-locked"}`} key={l}
+          onClick={()=>{if(active){setLevel(l);setExpandedUnit(-1);setNotice("");setBlocked(null)}else{setNotice(`Prvo završi ${levels[i-1]} da otključaš ${l}.`)}}}
+          aria-label={`${l}${active?", u toku":", zaključano"}`}>
+          <span className={`lm-level-corner ${active ? "lm-level-corner-active" : "lm-level-corner-locked"}`} aria-hidden="true">{active ? <><i />Aktivan</> : "🔒"}</span>
+          <span className="lm-level-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></span>
+          <span className={`lm-level-icon-ring ${active ? "lm-level-icon-progress" : ""}`} style={active ? { "--lm-level-percent": `${percent ?? 0}%` } as CSSProperties : undefined}><span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span></span>
+          <strong>{l}</strong>
+          {active?<span className="lm-level-status">{percent===null?"U toku":`${percent}% završeno`}</span>
+            :<><small>Dovrši {levels[i-1]} da otključaš</small></>}
+        </button>
+      })}
+    </div> : <>
+      <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{progressKnown ? level === "A1" ? `${a11Finished} / ${sublessons.length} aktivnosti` : `${done} / ${moduleCount} modula` : "Napredak još nije povezan"}</small></div><div className="lm-progress-row"><strong>{progressKnown ? level === "A1" ? `${a11Percent}%` : `${Math.round(done/moduleCount*100)}%` : "—"}</strong><div className="lm-track"><div style={{width:progressKnown?level === "A1" ? `${a11Percent}%` : `${done/moduleCount*100}%`:"0%"}} /></div></div></div></div>
+      <div className={`lm-modules ${level === "A1" ? "lm-two-modules" : ""}`}>
+        {modules[level].map((m,i)=>{
+          const locked=i>current;const active=i===current;const pct=i<done?100:0;
+          return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} disabled={level === "A1" && i === 1} aria-label={`${level}.${i+1} ${m.title}${locked?", zaključano":""}`}>
+            <span className="lm-module-icon-wrap">
+              {m.icon.endsWith(".webp") ? <img className="lm-module-icon-img" src={`${import.meta.env.BASE_URL}${m.icon}`} alt="" aria-hidden="true" /> : <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>}
+            </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong>{level !== "A1" && <small>{active && activeModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,activeModulePercent)))}% završeno` : i<2 ? m.title : locked ? "Zaključano" : "Modul"}</small>}{i<2&&<span className="lm-mini-track"><i style={{width:`${pct}%`}} /></span>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
+          </button>
+        })}
       </div>
-      <div className="dm70-summary-values"><strong>{percent}%</strong><small>{completed}/{all.length} {t("lekcija","Lektionen")}</small><small>🥕 {carrotText}</small></div>
-    </section>}
-    <div className="dm70-map-viewport" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd}>
-      <div className="dm70-map-canvas" style={{transform:`translate(${pan.x}px,${pan.y}px) scale(${zoom})`}}>
-        {stageImage && <div className="dm70-scenery" style={{backgroundImage:`linear-gradient(180deg,#0411271a,#04112755),url(${asset(stageImage)})`}} aria-hidden="true" />}
-        {!area ? <>
-          <GlowingTrail points={worlds.map(w=>({x:w.x,y:w.y}))} complete={0}/>
-          {worlds.map(w=>{const items=lessonsByWorld[w.id]??[];const available=items.some(x=>x.unlocked);
-            return <button type="button" key={w.id} className={`dm70-world-portal ${currentWorld?.id===w.id?"is-current":""}`} disabled={!available}
-              style={{left:`${w.x}%`,top:`${w.y}%`,backgroundImage:`linear-gradient(180deg,#051b2a44,#06142edb),url(${asset(`deutschly-world-${w.art}.jpg`)})`}}
-              onClick={()=>{ if (!dragged.current) switchWorld(w.id); }} aria-label={`${w.id} ${t(w.sr,w.de)}${!available?" · "+t("Zaključano","Gesperrt"):""}`}>
-              <strong>{available?w.id:<><LockKeyhole size={15}/> {w.id}</>}</strong><span>{t(w.sr,w.de)}</span><small>{items.length?`${Math.round(100*items.filter(passed).length/items.length)}%`:t("U pripremi","In Vorbereitung")}</small>
-            </button>;
-          })}
-        </> : <>
-          <GlowingTrail points={section===sectionCount-1?[...points,goal]:points} complete={visible.filter(passed).length}/>
-          {visible.map((lesson,i)=><Checkpoint key={lesson.id} lesson={lesson} index={first+i} point={points[i]} isCurrent={lesson.id===current?.id}
-            onSelect={() => { if (dragged.current) return; selectedButton.current = document.activeElement as HTMLElement; setSelected(lesson.id); }} german={german} />)}
-          {currentPoint && <div className="dm70-rabbit-position" style={{left:`${currentPoint.x}%`,top:`${currentPoint.y}%`}}>
-            <img src={asset("deutschly-map-rabbit.png")} alt=""/><span>{t("Odlično! Nastavi dalje!","Super! Weiter so!")}</span>
-          </div>}
-          {section===sectionCount-1 && !!all.length && <div className={`dm70-treasure ${completed===all.length?"is-unlocked":""}`} style={{left:`${goal.x}%`,top:`${goal.y}%`}} aria-label={t("Završni izazov","Abschlussaufgabe")}><Trophy size={32}/><span>{t("Završni izazov","Finale")}</span></div>}
-        </>}
-      </div>
-    </div>
-    {area && <footer className="dm70-footer">
-      <div className="dm70-footer-stat"><strong>🥕 {carrotText}</strong><small>{t("Ukupno šargarepica","Karotten gesamt")}</small></div>
-      <div className="dm70-footer-controls"><button type="button" disabled={section===0} onClick={()=>{setChapter(section-1);setSelected(null);}}>‹</button><span>{t("Deonica","Abschnitt")} {section+1}/{sectionCount}</span><button type="button" disabled={section===sectionCount-1} onClick={()=>{setChapter(section+1);setSelected(null);}}>›</button></div>
-      <div className="dm70-footer-stat"><strong>{completed}/{all.length}</strong><small>{t("Završene lekcije","Fertige Lektionen")}</small></div>
-      <button type="button" className="dm70-footer-return" onClick={()=>switchWorld(null)}>{t("← Glavna mapa","← Weltkarte")}</button>
-      <div className="dm70-footer-stat"><strong>{rewardRemaining}</strong><small>{t("Do završnog cilja","Bis zum Ziel")}</small></div>
-    </footer>}
-    {area && mobile && <div className="dm70-zoom"><button type="button" onClick={()=>setZoom(z=>clamp(z+.2,1,2.5))}>+</button><button type="button" onClick={reset}>{t("Reset","Reset")}</button><button type="button" onClick={()=>setZoom(z=>clamp(z-.2,1,2.5))}>−</button></div>}
-    {selectedLesson && <section className="dm70-popup" aria-labelledby="dm70-lesson-title">
-      <button ref={popClose} className="dm70-popup-close" type="button" onClick={closePopup} aria-label={t("Zatvori detalje","Details schließen")}><X size={19}/></button>
-      <span>{status(selectedLesson)}</span><h2 id="dm70-lesson-title">{selectedLesson.title}</h2><p>{selectedLesson.description}</p>
-      <p>{t("Najbolji rezultat","Bestes Ergebnis")}: <strong>{selectedLesson.score===undefined?t("Nema rezultata","Kein Ergebnis"):`${selectedLesson.score}%`}</strong></p>
-      {selectedLesson.unlocked ? <button type="button" className="dm70-popup-action" onClick={()=>onOpenLesson(selectedLesson.id)}>{passed(selectedLesson)?t("Ponovi lekciju","Lektion wiederholen"):t("Započni lekciju","Lektion starten")}</button>
-        : <p>{t("Lekcija je zaključana. Ispuni prethodni uslov.","Lektion gesperrt. Erfülle die Voraussetzung.")}</p>}
-    </section>}
-  </dialog>;
+      {level === "A1" && (
+          <div className={`lm-sublesson-screen lm-a11-units ${expandedUnit >= 0 ? "lm-detail-open" : ""}`}>
+            
+            
+            {Array.from({length:10},(_,unitIndex)=>{
+              const items = sublessons.slice(unitIndex*10,unitIndex*10+10);
+              const completedCount = items.filter(item=>item.subtitle?.includes("Završeno")).length;
+              const titles = ["Upoznavanje i predstavljanje", "Porodica i ljudi", "Zanimanja i posao", "Brojevi, vreme i datumi", "Svakodnevni život", "Hrana i piće", "Stanovanje i prostorije", "Slobodno vreme i hobiji", "Grad i osnovna mesta", "Osnovna komunikacija i ponavljanje"];
+              const expanded = expandedUnit === unitIndex;
+              const statusClass = items.length === 10 && completedCount === 10 ? "lm-unit-complete" : completedCount > 0 ? "lm-unit-progress" : "lm-unit-idle";
+              return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
+                <button type="button" onClick={()=>setExpandedUnit(expanded?-1:unitIndex)} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
+                  <span style={{display:"grid",placeItems:"center",minWidth:42,height:42,background:"transparent",border:"none",boxShadow:"none",fontSize:30,lineHeight:1}}>{completedCount === 10 ? "✅" : completedCount > 0 ? "🕜" : "⌛"}</span>
+                  <span style={{flex:1,minWidth:0}}><strong style={{display:"block",fontSize:16}}>{titles[unitIndex]}</strong><small style={{display:"block",marginTop:4,opacity:.7}}>{completedCount} / {items.length} završeno</small></span>
+                  <span aria-hidden="true" style={{fontSize:20,color:"#6be9ff"}}>{expanded?"⌃":"⌄"}</span>
+                </button>
+                {expanded && <div className="lm-sublesson-list" style={{padding:"0 12px 14px"}}>
+                  {items.map((item,itemIndex)=>{
+                    const locked = item.subtitle?.includes("Zaključano") ?? false;
+                    const finished = item.subtitle?.includes("Završeno") ?? false;
+                    
+                    return <button type="button" key={item.id} onClick={()=>{if(!locked)onOpenSublesson?.(item.id)}} disabled={locked||!onOpenSublesson} style={{opacity:locked?.55:1}}>
+                      <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{finished ? "✅" : locked ? "⌛" : "🕜"}</span>
+                      <span><strong>{item.title}</strong><small>{item.subtitle ?? "Lekcija"}</small></span>
+                      <span className="lm-sublesson-go" aria-hidden="true">{locked?"🔒":"›"}</span>
+                    </button>;
+                  })}
+                </div>}
+              </div>;
+            })}
+            {sublessons.length>100 && <div className="lm-sublesson-list" style={{marginTop:18}}>
+              {sublessons.slice(100).map(item=>{
+                const locked = item.subtitle?.includes("Zaključano") ?? false;
+                return <button type="button" key={item.id} disabled={locked||!onOpenSublesson} onClick={()=>onOpenSublesson?.(item.id)}>
+                  <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{item.subtitle?.includes("Završeno") ? "✅" : locked ? "⌛" : "🕜"}</span><span><strong>{item.title}</strong><small>{item.subtitle}</small></span><span className="lm-sublesson-go">{locked?"🔒":"›"}</span>
+                </button>;
+              })}
+            </div>}
+          </div>
+        )}
+      {notice&&<p className="lm-notice" role="status">{notice}</p>}
+    </>}
+    {!level && notice && <p className="lm-notice" role="status">{notice}</p>}
+  </section>;
 }
