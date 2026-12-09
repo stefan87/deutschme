@@ -381,3 +381,30 @@
 .lm-page .lm-a11-units .lm-unit-card > button > span:last-child {
   flex:0 0 auto;
 }
+
+/* Responsive cards inside expanded A1.1 unit: keep all controls visible. */
+.lm-page .lm-a11-units .lm-sublesson-list{min-width:0;max-width:100%;box-sizing:border-box}
+.lm-page .lm-a11-units .lm-sublesson-list > button{
+  box-sizing:border-box;max-width:100%;min-width:0;
+  display:flex;align-items:center;gap:clamp(6px,2vw,10px)!important;
+  padding:clamp(6px,1.8vw,9px) clamp(7px,2.4vw,12px)!important;
+  min-height:clamp(54px,14vw,62px);height:auto;
+}
+.lm-page .lm-a11-units .lm-sublesson-list > button > .lm-sublesson-fallback{
+  width:clamp(27px,8vw,36px)!important;height:clamp(27px,8vw,36px)!important;
+  flex:0 0 clamp(27px,8vw,36px)!important;
+  font-size:clamp(20px,6vw,25px)!important;
+}
+.lm-page .lm-a11-units .lm-sublesson-list > button > span:nth-child(2){
+  flex:1 1 0;min-width:0;max-width:100%;gap:2px;
+}
+.lm-page .lm-a11-units .lm-sublesson-list > button > span:nth-child(2) strong{
+  display:block;font-size:clamp(12px,3.5vw,16px)!important;line-height:1.25;
+  overflow-wrap:break-word;hyphens:auto;
+}
+.lm-page .lm-a11-units .lm-sublesson-list > button > span:nth-child(2) small{
+  display:block;font-size:clamp(10px,2.9vw,13px);line-height:1.25;overflow-wrap:break-word;
+}
+.lm-page .lm-a11-units .lm-sublesson-list > button > .lm-sublesson-go{
+  flex:0 0 auto;margin-left:auto;font-size:clamp(17px,5vw,24px);
+}
