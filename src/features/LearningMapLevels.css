@@ -408,3 +408,5 @@
 .lm-page .lm-a11-units .lm-sublesson-list > button > .lm-sublesson-go{
   flex:0 0 auto;margin-left:auto;font-size:clamp(17px,5vw,24px);
 }
+
+/* A1.2 reuses the exact A1.1 unit-tree selectors and responsive styling. */
