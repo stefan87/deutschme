@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useState, useLayoutEffect, useRef, type CSSProperties } from "react";
 import "./LearningMapLevels.css";
 
 type Level = "A1" | "A2" | "B1" | "B2";
@@ -51,6 +51,35 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   const [openedModule,setOpenedModule] = useState<number|null>(null);
   const [notice,setNotice] = useState("");
   const [expandedUnit,setExpandedUnit] = useState(-1);
+  const unitTreeRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const tree = unitTreeRef.current;
+    if (!tree) return;
+    let frame = 0;
+    const updateLine = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const cards = Array.from(tree.querySelectorAll<HTMLElement>(".lm-unit-card"));
+        if (!cards.length) return;
+        const treeTop = tree.getBoundingClientRect().top;
+        const nodeCenter = (card: HTMLElement) => {
+          const box = card.getBoundingClientRect();
+          return box.top - treeTop + (card.classList.contains("lm-unit-expanded") ? 29 : box.height / 2);
+        };
+        const first = nodeCenter(cards[0]);
+        const last = nodeCenter(cards[cards.length - 1]);
+        tree.style.setProperty("--lm-tree-line-top", `${first}px`);
+        tree.style.setProperty("--lm-tree-line-height", `${Math.max(0, last - first)}px`);
+      });
+    };
+    const observer = new ResizeObserver(updateLine);
+    observer.observe(tree);
+    tree.querySelectorAll(".lm-unit-card").forEach(card => observer.observe(card));
+    updateLine();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [level, openedModule, expandedUnit, sublessons.length]);
+
+
   const progressKnown = completed[level ?? "A1"] !== undefined;
   const moduleCount = modules[level ?? "A1"].length;
   const done = Math.max(0,Math.min(moduleCount,Math.floor(completed[level ?? "A1"] ?? 0)));
@@ -113,7 +142,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         })}
       </div>
       {level === "A1" && (
-          <div className={`lm-sublesson-screen lm-a11-units ${expandedUnit >= 0 ? "lm-detail-open" : ""}`}>
+          <div ref={unitTreeRef} className={`lm-sublesson-screen lm-a11-units ${expandedUnit >= 0 ? "lm-detail-open" : ""}`}>
             
             
             {Array.from({length:10},(_,unitIndex)=>{
