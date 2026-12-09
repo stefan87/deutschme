@@ -71,7 +71,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   };
   return <section className="lm-page">
     {!level && <div className="lm-map-banner" role="img" aria-label="Mapa učenja: zec, globus i drvena tabla">
-      <img src="/deutschly-mapa-ucenja-banner.webp" alt="Mapa učenja" decoding="async" />
+      <img src="/deutschme/deutschly-mapa-ucenja-banner.webp" alt="Mapa učenja" decoding="async" />
     </div>}
     {level && <header className={`lm-header ${!level ? "lm-header-home" : ""}`}>
       {level && <button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
