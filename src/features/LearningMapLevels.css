@@ -327,4 +327,20 @@
 /* Overview only: transparent image replaces heading and statistics. */
 .lm-page .lm-map-banner{width:100%;height:clamp(125px,36vw,175px);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;line-height:0;background:transparent;border:0;box-shadow:none;overflow:hidden}
 .lm-page .lm-map-banner img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;background:transparent}
-@media(max-width:420px){.lm-page .lm-map-banner{height:clamp(120px,36vw,150px);transform: translateY(-15px);margin-bottom:7px}}
+@media(max-width:420px){.lm-page .lm-map-banner{height:clamp(120px,36vw,150px);margin-bottom:7px}}
+
+/* A1: bright foliage and matching active badge; banner image moves without moving cards. */
+.lm-page .lm-levels .lm-level-active::before,
+.lm-page .lm-levels .lm-level-active::after{
+  opacity: .95;
+  filter: saturate(2.5) brightness(1.55) hue-rotate(-8deg) drop-shadow(0 0 4px rgba(95,255,35,.65));
+}
+.lm-page .lm-level-corner-active{
+  background: linear-gradient(120deg,#36bb22,#168b19);
+  border-color:#a5ff5b;
+  color:#fff;
+  box-shadow:0 0 9px rgba(95,255,35,.7);
+}
+.lm-page .lm-level-corner-active i{background:#bdff76}
+.lm-page .lm-map-banner{transform:none!important}
+.lm-page .lm-map-banner img{transform:translateY(-15px)}
