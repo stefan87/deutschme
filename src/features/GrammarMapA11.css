@@ -16,3 +16,22 @@
  box-shadow:0 6px 15px rgba(0,0,0,.28),inset 0 1px 2px rgba(255,255,255,.08);
 }
 .gm11 .gm11-list button:hover,.gm11 .gm11-list button:focus-visible{border-color:#36b9ff}
+
+/* Shared grammar cards for A1.1 through B2.2.
+   Each future grammar screen uses class gm-grammar-level and existing gm11-module/gm11-list. */
+.gm-grammar-level .gm11-module {
+ border:1px solid rgba(164,196,233,.28);border-radius:22px;
+ background:linear-gradient(145deg,#263b59,#132d50);
+ box-shadow:0 9px 20px rgba(0,0,0,.32),inset 0 2px 2px rgba(255,255,255,.10);
+ min-height:118px;
+}
+.gm-grammar-level .gm11-module:hover,.gm-grammar-level .gm11-module:focus-visible {
+ border-color:#36b9ff;box-shadow:0 0 12px rgba(54,185,255,.36),inset 0 2px 2px rgba(255,255,255,.12);
+}
+.gm-grammar-level .gm11-list button {
+ border:1px solid rgba(164,196,233,.28);border-radius:18px;
+ background:linear-gradient(145deg,#263b59,#132d50);
+ box-shadow:0 6px 15px rgba(0,0,0,.28),inset 0 1px 2px rgba(255,255,255,.08);
+}
+.gm-grammar-level .gm11-list button:hover,.gm-grammar-level .gm11-list button:focus-visible {border-color:#36b9ff}
+.gm-grammar-level .gm11-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
