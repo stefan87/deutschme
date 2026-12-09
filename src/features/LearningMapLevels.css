@@ -410,3 +410,32 @@
 }
 
 /* A1.2 reuses the exact A1.1 unit-tree selectors and responsive styling. */
+
+/* A1.2 selected card: same funnel connector as A1.1, without affecting A1.1. */
+.lm-page .lm-two-modules .lm-module.lm-active:nth-child(2){position:relative}
+.lm-page .lm-two-modules .lm-module.lm-active:nth-child(2)::after{
+ content:""!important;display:block!important;position:absolute;
+ left:50%;bottom:-20px;transform:translateX(-50%);
+ width:44px;height:20px;background:#48eaff;
+ clip-path:polygon(47% 0,53% 0,53% 48%,100% 100%,0 100%,47% 48%);
+ filter:drop-shadow(0 0 4px #00eaff);
+ pointer-events:none;z-index:2;
+}
+
+/* Exactly one funnel: only the selected A1.1 or A1.2 card. */
+.lm-page .lm-two-modules .lm-module:not(.lm-active)::after {
+  content:none!important;
+  display:none!important;
+}
+.lm-page .lm-two-modules .lm-module.lm-active:is(:first-child,:nth-child(2))::after {
+  content:""!important;
+  display:block!important;
+  position:absolute;
+  left:50%;bottom:-20px;
+  transform:translateX(-50%);
+  width:44px;height:20px;
+  background:#48eaff;
+  clip-path:polygon(47% 0,53% 0,53% 48%,100% 100%,0 100%,47% 48%);
+  filter:drop-shadow(0 0 4px #00eaff);
+  pointer-events:none;z-index:2;
+}
