@@ -5,6 +5,7 @@ import { choose } from "../core/i18n";
 import { words } from "../data/content";
 import { extraVocabulary } from "../data/extra-vocabulary";
 import { expandedVocabulary } from "../data/expanded-vocabulary";
+import { expandedVocabulary2 } from "../data/expanded-vocabulary-2";
 import type { CardStatus, Lang, Study, Word } from "../core/types";
 import { Visual } from "./Exercise";
 import Sound from "./Sound";
@@ -22,7 +23,7 @@ function normalizeSearch(value: string): string {
 }
 const allVocabulary: CategorizedWord[] = (() => {
   const used = new Set<string>();
-  return [...words, ...extraVocabulary, ...expandedVocabulary].filter(word => {
+  return [...words, ...extraVocabulary, ...expandedVocabulary, ...expandedVocabulary2].filter(word => {
     const key = word.de.trim().toLocaleLowerCase("de");
     if (used.has(key)) return false;
     used.add(key);
@@ -84,7 +85,7 @@ const [mode, setMode] = useState<"home" | "cards" | "quiz" | "favorites">("home"
     new: t("Nova", "Neu"), learning: t("Učim", "Im Lernprozess"),
     known: t("Naučena", "Gelernt"), hard: t("Teška", "Schwierig"),
   };
-  const categories = useMemo(() => Array.from(new Set([...extraVocabulary, ...expandedVocabulary].map(w => w.category).filter((c): c is string => !!c))), []);
+  const categories = useMemo(() => Array.from(new Set([...extraVocabulary, ...expandedVocabulary, ...expandedVocabulary2].map(w => w.category).filter((c): c is string => !!c))), []);
   const categoryItems = [{ id: "original", label: t("Reči iz lekcija", "Wörter aus Lektionen") },
     ...categories.map(c => ({ id: c, label: c }))];
   const knownCount = allVocabulary.filter(w => state.cards[w.id]?.status === "known").length;
