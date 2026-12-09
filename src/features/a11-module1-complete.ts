@@ -86,7 +86,7 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q05",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Predstavljanje imena”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich heiße Ana."
       ],
@@ -104,7 +104,7 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q06",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Predstavljanje imena”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Mein Name ist Marko Petrović."
       ],
@@ -122,7 +122,7 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q07",
       "kind": "order",
-      "prompt": "Vežba iz teme „Predstavljanje imena”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich heiße Ana."
       ],
@@ -139,7 +139,7 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q08",
       "kind": "order",
-      "prompt": "Vežba iz teme „Predstavljanje imena”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Mein Name ist Marko Petrović."
       ],
@@ -158,7 +158,7 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q09",
       "kind": "fill",
-      "prompt": "Lena želi kratko da se predstavi bez glagola heißen. Koji izraz koristi?",
+      "prompt": "Lena želi kratko da se predstavi bez glagola heißen. Koji izraz i glagol koristi?",
       "accept": [
         "Ich bin Lena."
       ],
@@ -175,7 +175,7 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q10",
       "kind": "fill",
-      "prompt": "Posle predstavljanja želiš da kažeš „Drago mi je!”. Šta odgovara?",
+      "prompt": "Posle predstavljanja želiš da kažeš „Drago mi je!”. Šta odgovaraš?",
       "accept": [
         "Freut mich!"
       ],
@@ -277,7 +277,7 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q05",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Pitanje o imenu druge osobe”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Wie heißt du?"
       ],
@@ -295,7 +295,7 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q06",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Pitanje o imenu druge osobe”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Wie heißen Sie?"
       ],
@@ -313,7 +313,7 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q07",
       "kind": "order",
-      "prompt": "Vežba iz teme „Pitanje o imenu druge osobe”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Wie heißt du?"
       ],
@@ -330,7 +330,7 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q08",
       "kind": "order",
-      "prompt": "Vežba iz teme „Pitanje o imenu druge osobe”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Wie heißen Sie?"
       ],
@@ -347,18 +347,18 @@ export const a11M01L03: Session = {
     {
       "id": "A1.1-M01-L03:q09",
       "kind": "fill",
-      "prompt": "Lea kaže svoje ime. Koja je ispravna rečenica?",
+      "prompt": "Tatjana kaže svoje ime. Koja je ispravna rečenica?",
       "accept": [
-        "Ich heiße Lea."
+        "Ich heiße Tatjana."
       ],
       "explain": [
         "Uz ich ide heiße, ne heißt.",
-        "Die richtige Antwort lautet: Ich heiße Lea."
+        "Die richtige Antwort lautet: Ich heiße Tatjana."
       ],
       "options": [
-        "Ich heiße Lea.",
-        "Und du?",
-        "Wie heißt du?"
+        "Ich heiße Tatjana.",
+        "Ich name ist Tatjana?",
+        "Ich heißte Tatjana "
       ]
     },
     {
@@ -466,7 +466,7 @@ export const a11M01L04: Session = {
     {
       "id": "A1.1-M01-L04:q05",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Poreklo i nacionalnost”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Woher kommst du?"
       ],
@@ -484,7 +484,7 @@ export const a11M01L04: Session = {
     {
       "id": "A1.1-M01-L04:q06",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Poreklo i nacionalnost”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich komme aus Serbien."
       ],
@@ -502,7 +502,7 @@ export const a11M01L04: Session = {
     {
       "id": "A1.1-M01-L04:q07",
       "kind": "order",
-      "prompt": "Vežba iz teme „Poreklo i nacionalnost”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Woher kommst du?"
       ],
@@ -519,7 +519,7 @@ export const a11M01L04: Session = {
     {
       "id": "A1.1-M01-L04:q08",
       "kind": "order",
-      "prompt": "Vežba iz teme „Poreklo i nacionalnost”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich komme aus Serbien."
       ],
@@ -656,7 +656,7 @@ export const a11M01L05: Session = {
     {
       "id": "A1.1-M01-L05:q05",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Jezici koje govorimo”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich spreche Deutsch."
       ],
@@ -674,7 +674,7 @@ export const a11M01L05: Session = {
     {
       "id": "A1.1-M01-L05:q06",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Jezici koje govorimo”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich spreche Serbisch."
       ],
@@ -692,7 +692,7 @@ export const a11M01L05: Session = {
     {
       "id": "A1.1-M01-L05:q07",
       "kind": "order",
-      "prompt": "Vežba iz teme „Jezici koje govorimo”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "loži reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich spreche Deutsch."
       ],
@@ -709,7 +709,7 @@ export const a11M01L05: Session = {
     {
       "id": "A1.1-M01-L05:q08",
       "kind": "order",
-      "prompt": "Vežba iz teme „Jezici koje govorimo”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "loži reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich spreche Serbisch."
       ],
@@ -845,7 +845,7 @@ export const a11M01L06: Session = {
     {
       "id": "A1.1-M01-L06:q05",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Brojevi od 0 do 20”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "eins"
       ],
@@ -863,7 +863,7 @@ export const a11M01L06: Session = {
     {
       "id": "A1.1-M01-L06:q06",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Brojevi od 0 do 20”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "zwei"
       ],
@@ -1034,7 +1034,7 @@ export const a11M01L07: Session = {
     {
       "id": "A1.1-M01-L07:q05",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Abeceda i spelovanje”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Wie schreibt man das?"
       ],
@@ -1052,7 +1052,7 @@ export const a11M01L07: Session = {
     {
       "id": "A1.1-M01-L07:q06",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Abeceda i spelovanje”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Kannst du das buchstabieren?"
       ],
@@ -1070,7 +1070,7 @@ export const a11M01L07: Session = {
     {
       "id": "A1.1-M01-L07:q07",
       "kind": "order",
-      "prompt": "Vežba iz teme „Abeceda i spelovanje”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Wie schreibt man das?"
       ],
@@ -1088,7 +1088,7 @@ export const a11M01L07: Session = {
     {
       "id": "A1.1-M01-L07:q08",
       "kind": "order",
-      "prompt": "Vežba iz teme „Abeceda i spelovanje”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Kannst du das buchstabieren?"
       ],
@@ -1225,7 +1225,7 @@ export const a11M01L08: Session = {
     {
       "id": "A1.1-M01-L08:q05",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Lični podaci”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich wohne in München."
       ],
@@ -1243,7 +1243,7 @@ export const a11M01L08: Session = {
     {
       "id": "A1.1-M01-L08:q06",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Lični podaci”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Mein Vorname ist Sara."
       ],
@@ -1261,7 +1261,7 @@ export const a11M01L08: Session = {
     {
       "id": "A1.1-M01-L08:q07",
       "kind": "order",
-      "prompt": "Vežba iz teme „Lični podaci”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich wohne in München."
       ],
@@ -1279,7 +1279,7 @@ export const a11M01L08: Session = {
     {
       "id": "A1.1-M01-L08:q08",
       "kind": "order",
-      "prompt": "Vežba iz teme „Lični podaci”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Mein Vorname ist Sara."
       ],
@@ -1416,7 +1416,7 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q05",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Upoznavanje na kursu”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Hallo, ich bin neu hier."
       ],
@@ -1434,7 +1434,7 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q06",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Upoznavanje na kursu”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich lerne Deutsch."
       ],
@@ -1452,7 +1452,7 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q07",
       "kind": "order",
-      "prompt": "Vežba iz teme „Upoznavanje na kursu”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Hallo, ich bin neu hier."
       ],
@@ -1471,7 +1471,7 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q08",
       "kind": "order",
-      "prompt": "Vežba iz teme „Upoznavanje na kursu”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich lerne Deutsch."
       ],
@@ -1488,17 +1488,17 @@ export const a11M01L09: Session = {
     {
       "id": "A1.1-M01-L09:q09",
       "kind": "fill",
-      "prompt": "Nova polaznica se predstavlja kao Lina. Šta kaže?",
+      "prompt": "Nova polaznica se predstavlja kao Dunja. Šta kaže?",
       "accept": [
-        "Ich heiße Lina."
+        "Ich heiße Dunja."
       ],
       "explain": [
         "Uz ich koristimo heiße.",
-        "Die richtige Antwort lautet: Ich heiße Lina."
+        "Die richtige Antwort lautet: Ich heiße Dunja."
       ],
       "options": [
-        "Ich heiße Lina.",
-        "Freut mich!",
+        "Ich heiße Dunja.",
+        "Freut mich, Dunja!",
         "Hallo, ich bin neu hier."
       ]
     },
@@ -1607,7 +1607,7 @@ export const a11M01L10: Session = {
     {
       "id": "A1.1-M01-L10:q05",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Kratak razgovor pri upoznavanju”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Hallo! Wie heißt du?"
       ],
@@ -1625,7 +1625,7 @@ export const a11M01L10: Session = {
     {
       "id": "A1.1-M01-L10:q06",
       "kind": "listen",
-      "prompt": "Zamisli razgovor na temu „Kratak razgovor pri upoznavanju”. Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
+      "prompt": "Poslušaj snimak i izaberi tačno ono što je izgovoreno.",
       "accept": [
         "Ich heiße Tom. Und du?"
       ],
@@ -1643,7 +1643,7 @@ export const a11M01L10: Session = {
     {
       "id": "A1.1-M01-L10:q07",
       "kind": "order",
-      "prompt": "Vežba iz teme „Kratak razgovor pri upoznavanju”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Hallo! Wie heißt du?"
       ],
@@ -1661,7 +1661,7 @@ export const a11M01L10: Session = {
     {
       "id": "A1.1-M01-L10:q08",
       "kind": "order",
-      "prompt": "Vežba iz teme „Kratak razgovor pri upoznavanju”: složi reči tako da dobiješ pravilnu nemačku rečenicu.",
+      "prompt": "Složi reči tako da dobiješ pravilnu nemačku rečenicu.",
       "accept": [
         "Ich heiße Tom. Und du?"
       ],
