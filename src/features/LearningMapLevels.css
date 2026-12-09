@@ -292,3 +292,8 @@
 .lm-page .lm-a11-units .lm-unit-card.lm-unit-expanded::before{top:29px!important}
 .lm-page .lm-a11-units .lm-unit-card.lm-unit-expanded::after{top:25px!important}
 /* Main line is continuous, no additional nodes along expanded sublessons. */
+
+/* Main learning map only: clean, centered heading */
+.lm-page .lm-header.lm-header-home{display:flex;justify-content:center;align-items:center;text-align:center;margin-bottom:22px}
+.lm-page .lm-header.lm-header-home > div{width:100%;min-width:0}
+.lm-page .lm-header.lm-header-home h1{margin:0;text-align:center}
