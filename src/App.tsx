@@ -1688,7 +1688,7 @@ className={exerciseMenu || ["grammar", "speak", "listen", "germany"].includes(pa
     </button>
   </div>
 
-  <button type="button" className={`dm-bottom-map ${page === "learn" ? "selected" : ""}`}
+  <button type="button" className={`dm-bottom-map ${page === "learn" && !exerciseMenu ? "selected" : ""}`}
     onClick={() => { go("learn"); setMapLevelsOpen(true); }} aria-label={t("Mapa učenja", "Lernkarte")}>
     <img src={`${import.meta.env.BASE_URL}deutschly-map-rabbit.png?v=2`} alt="" />
     <span>{t("Mapa", "Karte")}</span>
