@@ -176,7 +176,7 @@ export const a11M01L02: Session = {
     {
       "id": "A1.1-M01-L02:q10",
       "kind": "fill",
-      "prompt": "Neko kaže „Ich heiße Tatjana.” Koje pitanje je najverovatnije dobio?",
+      "prompt": "Neko kaže „Ich heiße Jovan.” Koje pitanje je najverovatnije dobio?",
       "accept": [
         "Wie heißt du?"
       ],
