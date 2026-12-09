@@ -272,7 +272,7 @@ useEffect(() => {
           return <button type="button" key={c.id} className="dm-vocab-category" onClick={() => start("cards", c.id)}>
 <img
   className="dm-vocab-category-icon"
-src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp${categoryIconFile(c.label) === "vocabulary" ? "?v=2" : ""}`}
+src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp${["money", "sport", "culture"].includes(categoryIconFile(c.label)) ? "?v=3" : categoryIconFile(c.label) === "vocabulary" ? "?v=2" : ""}`}
 
   alt=""
   aria-hidden="true"
