@@ -12204,3 +12204,26 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   .shell.dm-session-fullscreen .session > form.exercise.card { padding-top: 4px !important; }
   .shell.dm-session-fullscreen .session > form.exercise.card > .exercise-action { margin-top: 8px !important; }
 }
+/* A1.1: dugme Proveri odgovor / Sledeci zadatak na stabilnoj donjoj poziciji. */
+/* Nalepi NA KRAJ postojeceg src/style.css, posle prethodne responsive izmene. */
+@media (max-width: 740px) {
+  .shell.dm-session-fullscreen .session > form.exercise.card {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: max(0px, calc(100dvh - 155px)) !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .shell.dm-session-fullscreen .session > form.exercise.card > .exercise-action {
+    position: sticky !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    margin-top: auto !important;
+    margin-bottom: 0 !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    flex-shrink: 0 !important;
+    z-index: 20 !important;
+  }
+}
