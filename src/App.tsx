@@ -1274,7 +1274,12 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
   decoding="async"
 />
       </span>
-     <strong>{u.title[k]}</strong>
+           <span className="dm-grammar-topic-number">{i + 1}</span>
+      <span className="dm-grammar-topic-copy">
+        <strong>{u.title[k]}</strong>
+        <small>{"Vežbaj nemačku gramatiku"}</small>
+        <span className="dm-grammar-topic-progress"><span className="dm-grammar-topic-track"><span style={{width: "0%"}} /></span><span>0 / 10 lekcija</span></span>
+      </span>
       <span className="dm-grammar-topic-arrow" aria-hidden="true">
         <ArrowRight size={14} />
       </span>
@@ -1688,7 +1693,7 @@ className={exerciseMenu || ["grammar", "speak", "listen", "germany"].includes(pa
     </button>
   </div>
 
-  <button type="button" className={`dm-bottom-map ${page === "learn" && !exerciseMenu ? "selected" : ""}`}
+  <button type="button" className={`dm-bottom-map ${page === "learn" ? "selected" : ""}`}
     onClick={() => { go("learn"); setMapLevelsOpen(true); }} aria-label={t("Mapa učenja", "Lernkarte")}>
     <img src={`${import.meta.env.BASE_URL}deutschly-map-rabbit.png?v=2`} alt="" />
     <span>{t("Mapa", "Karte")}</span>
