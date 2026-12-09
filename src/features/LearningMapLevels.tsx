@@ -102,16 +102,25 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   const a11Finished = sublessons.filter(item=>item.subtitle?.includes("Završeno")).length;
   const a11Percent = sublessons.length ? Math.round(a11Finished/sublessons.length*100) : 0;
   const selectModule = (index:number) => {
-    if(index>current && !(level === "A1" && index === 1)) {
+    // A1.1 and A1.2 are selectable tabs, not sequential locked levels.
+    if (level === "A1" && (index === 0 || index === 1)) {
+      setBlocked(null);
+      setNotice("");
+      setExpandedUnit(-1);
+      setOpenedModule(index);
+      onOpenModule?.(level, index);
+      return;
+    }
+    if (index > current) {
       setBlocked(index);
       setNotice(`Prvo završi ${level}.${current+1} da bi otključao ${level}.${index+1}.`);
       return;
     }
-    setBlocked(null);setNotice("");
-    if (level === "A1" && index === 0) return;
-    setExpandedUnit(-1);setOpenedModule(index);
-    onOpenModule?.(level!,index);
-
+    setBlocked(null);
+    setNotice("");
+    setExpandedUnit(-1);
+    setOpenedModule(index);
+    onOpenModule?.(level!, index);
   };
   return <section className="lm-page">
     {!level && <div className="lm-map-banner" role="img" aria-label="Mapa učenja: zec, globus i drvena tabla">
