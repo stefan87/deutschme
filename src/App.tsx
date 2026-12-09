@@ -763,7 +763,7 @@ const levelCards = (
               ) : (
                 <Exercise
                   key={`${current.id}:${s.cursor.index}`}
-neonLearning={current.type === "lesson" || current.type === "practice" || current.id.endsWith("-grammar")}
+neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                   q={current.items[s.cursor.index]}
                   lang={lang}
                   cursor={s.cursor}
@@ -901,6 +901,12 @@ neonLearning={current.type === "lesson" || current.type === "practice" || curren
     A1: 0,
   }}
   activeModulePercent={progress(s, "A1.1")}
+  mapStats={{
+    streak: run,
+    xp: s.xp,
+    awards: Object.values(s.awards).filter(Boolean).length,
+    dailyPercent: Math.min(100, Math.round(daily * 100 / Math.max(1, goal * 60))),
+  }}
   sublessons={[
     ...a11NewSessions,
   ].map((item) => ({
