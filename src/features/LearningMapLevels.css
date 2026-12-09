@@ -439,3 +439,5 @@
   filter:drop-shadow(0 0 4px #00eaff);
   pointer-events:none;z-index:2;
 }
+
+.lm-progress.lm-grammar-launch{width:100%;font:inherit;color:#fff;text-align:left;cursor:pointer}.lm-progress.lm-grammar-launch .lm-progress-row strong{font-size:17px}.lm-progress.lm-grammar-launch .lm-progress-row{justify-content:space-between}.lm-progress.lm-grammar-launch:focus-visible{outline:3px solid #36b9ff;outline-offset:3px}
