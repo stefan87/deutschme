@@ -77,7 +77,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
     {!level && mapStats && <div className="lm-map-stats" aria-label="Statistika učenja">
       <div><span aria-hidden="true">🔥</span><strong>{mapStats.streak} dana</strong><small>Niz učenja</small></div>
       <div><span aria-hidden="true">🥕</span><strong>{mapStats.xp}</strong><small>Šargarepice</small></div>
-      <div><span aria-hidden="true">🏆</span><strong>{mapStats.awards}</strong><small>Nagrade</small></div>
+      <div><span aria-hidden="true">🏆</span><strong>{mapStats.awards}</strong><small>Otključane oznake</small></div>
       <div><span aria-hidden="true">🎯</span><strong>{mapStats.dailyPercent}%</strong><small>Dnevni cilj</small></div>
     </div>}
     {openedModule!==null && level ? <div className="lm-sublesson-screen">
