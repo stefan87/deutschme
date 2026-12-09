@@ -1090,7 +1090,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar")}
                     );
                   })}
                   {level === "A1.2" && Array.from({length:10}, (_, i) => {
-                  const group = a12Sessions.slice(i*6, i*6+6);
+                  const group = a12Sessions.slice(i*10, i*10+10);
                   const completed = group.slice(0,5).filter(x => !!s.results[x.id]).length;
                   const firstAvailable = group.find(x => unlocked(s,x.id) && !s.results[x.id]);
                   const isActive = !!firstAvailable;
