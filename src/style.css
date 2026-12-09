@@ -12171,59 +12171,48 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   font-size: 13px !important;
 }
 
-/* Deutschly: responsive exercise screen only, compact on short phones. */
+/* A1.1 mobile action alignment with Vocabulary fullscreen. */
 @media (max-width: 740px) {
   .shell.dm-session-fullscreen > .main-shell > .main {
     min-height: 100dvh;
     height: auto;
-    overflow-y: auto;
-    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: visible;
+    padding: 8px 14px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
   }
   .shell.dm-session-fullscreen .session {
-    min-height: 0 !important;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 26px - env(safe-area-inset-bottom, 0px)) !important;
     height: auto !important;
   }
+  .shell.dm-session-fullscreen .session-head {
+    flex: 0 0 auto;
+    margin-bottom: 10px !important;
+  }
   .shell.dm-session-fullscreen .session > form.exercise.card {
+    display: flex !important;
+    flex: 1 0 auto !important;
+    flex-direction: column !important;
     min-height: 0 !important;
     height: auto !important;
     overflow: visible !important;
-    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: 0 !important;
   }
   .shell.dm-session-fullscreen .session > form.exercise.card > .exercise-action {
-    position: relative !important;
-    bottom: auto !important;
-    margin-top: 14px !important;
-    margin-bottom: 10px !important;
-    min-height: 48px;
+    position: sticky !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    align-self: stretch !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 52px !important;
+    margin-top: auto !important;
+    margin-bottom: 0 !important;
+    z-index: 20 !important;
   }
-  .shell.dm-session-fullscreen .session-head { margin-bottom: 10px !important; }
 }
 @media (max-width: 740px) and (max-height: 780px) {
   .shell.dm-session-fullscreen > .main-shell > .main { padding-top: 6px !important; }
   .shell.dm-session-fullscreen .session-head { margin-bottom: 6px !important; }
   .shell.dm-session-fullscreen .session > form.exercise.card { padding-top: 4px !important; }
-  .shell.dm-session-fullscreen .session > form.exercise.card > .exercise-action { margin-top: 8px !important; }
-}
-/* A1.1: dugme Proveri odgovor / Sledeci zadatak na stabilnoj donjoj poziciji. */
-/* Nalepi NA KRAJ postojeceg src/style.css, posle prethodne responsive izmene. */
-@media (max-width: 740px) {
-  .shell.dm-session-fullscreen .session > form.exercise.card {
-    display: flex !important;
-    flex-direction: column !important;
-    min-height: max(0px, calc(100dvh - 155px)) !important;
-    height: auto !important;
-    overflow: visible !important;
-    padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-  .shell.dm-session-fullscreen .session > form.exercise.card > .exercise-action {
-    position: sticky !important;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
-    top: auto !important;
-    margin-top: auto !important;
-    margin-bottom: 0 !important;
-    width: 100% !important;
-    min-height: 52px !important;
-    flex-shrink: 0 !important;
-    z-index: 20 !important;
-  }
 }
