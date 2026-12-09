@@ -343,4 +343,4 @@
 }
 .lm-page .lm-level-corner-active i{background:#bdff76}
 .lm-page .lm-map-banner{transform:none!important}
-.lm-page .lm-map-banner img{transform:none;object-fit:contain;object-position:center}
+.lm-page .lm-map-banner img{transform:translateY(-15px)}
