@@ -41,10 +41,11 @@ type Props = {
   onOpenModule?: (level: Level, index: number) => void;
   onBack?: () => void;
   activeModulePercent?: number;
+  mapStats?: { streak: number; xp: number; awards: number; dailyPercent: number };
   sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
   onOpenSublesson?: (id: string) => void;
 };
-export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],onOpenSublesson,activeModulePercent}:Props) {
+export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],onOpenSublesson,activeModulePercent,mapStats}:Props) {
   const [level,setLevel] = useState<Level|null>(null);
   const [blocked,setBlocked] = useState<number|null>(null);
   const [openedModule,setOpenedModule] = useState<number|null>(null);
@@ -73,6 +74,12 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
       {level && <button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
       <div>{level && level !== "A1" && <span>DEUTSCHME • MAPA UČENJA</span>}<h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1>{level && level !== "A1" && <p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p>}</div>
     </header>
+    {!level && mapStats && <div className="lm-map-stats" aria-label="Statistika učenja">
+      <div><span aria-hidden="true">🔥</span><strong>{mapStats.streak} dana</strong><small>Niz učenja</small></div>
+      <div><span aria-hidden="true">🥕</span><strong>{mapStats.xp}</strong><small>Šargarepice</small></div>
+      <div><span aria-hidden="true">🏆</span><strong>{mapStats.awards}</strong><small>Nagrade</small></div>
+      <div><span aria-hidden="true">🎯</span><strong>{mapStats.dailyPercent}%</strong><small>Dnevni cilj</small></div>
+    </div>}
     {openedModule!==null && level ? <div className="lm-sublesson-screen">
       <h2>Podlekcije · {level}.{openedModule+1}</h2>
       {sublessons.length ? <div className="lm-sublesson-list">{sublessons.map(item => <button type="button" key={item.id} onClick={() => onOpenSublesson?.(item.id)} disabled={!onOpenSublesson}>
@@ -88,11 +95,12 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         return <button type="button" className={`lm-level ${active?"lm-level-active":"lm-level-locked"}`} key={l}
           onClick={()=>{if(active){setLevel(l);setExpandedUnit(-1);setNotice("");setBlocked(null)}else{setNotice(`Prvo završi ${levels[i-1]} da otključaš ${l}.`)}}}
           aria-label={`${l}${active?", u toku":", zaključano"}`}>
+          <span className={`lm-level-corner ${active ? "lm-level-corner-active" : "lm-level-corner-locked"}`} aria-hidden="true">{active ? <><i />Aktivan</> : "🔒"}</span>
           <span className="lm-level-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></span>
           <span className={`lm-level-icon-ring ${active ? "lm-level-icon-progress" : ""}`} style={active ? { "--lm-level-percent": `${percent ?? 0}%` } as CSSProperties : undefined}><span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span></span>
           <strong>{l}</strong>
           {active?<span className="lm-level-status">{percent===null?"U toku":`${percent}% završeno`}</span>
-            :<><span className="lm-level-lock">🔒 Zaključano</span><small>Dovrši {levels[i-1]} da otključaš</small></>}
+            :<><small>Dovrši {levels[i-1]} da otključaš</small></>}
         </button>
       })}
     </div> : <>
