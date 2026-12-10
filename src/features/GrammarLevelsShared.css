@@ -24,36 +24,63 @@
 .gmshared-reading .gmshared-counter span{width:7px;height:7px;border-radius:50%;background:#315879}
 .gmshared-reading .gmshared-counter span.active{background:#65ff9b;box-shadow:0 0 7px #65ff9b}
 
-/* Lesson navigation is portaled to document.body so parent transforms and overflow
-   cannot clip it. Reserve room for the existing bottom navigation. */
+/* Transparent navigation controls: above the existing bottom menu. */
 .gmshared-bottom {
-  position:fixed!important;
-  z-index:2147483000!important;
-  left:0!important;right:0!important;
-  bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
-  width:100%!important;
-  box-sizing:border-box!important;
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  gap:6px!important;
-  padding:9px 14px!important;
-  background:linear-gradient(180deg,rgba(6,26,52,.97),#061a34)!important;
-  border-top:1px solid #36b9ff!important;
-  box-shadow:0 -8px 25px #0007!important;
-  visibility:visible!important;opacity:1!important;
+  position: fixed !important;
+  z-index: 1000 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 0 16px !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  pointer-events: none !important;
 }
 .gmshared-bottom .gmshared-complete {
-  display:block!important;visibility:visible!important;opacity:1!important;
-  width:min(100%,520px)!important;
-  min-height:48px!important;
-  margin:0 auto!important;
-  padding:13px 16px!important;
-  border:0!important;border-radius:14px!important;
-  color:#fff!important;font-weight:850!important;font-size:15px!important;
-  background:linear-gradient(90deg,#087bda,#36b9ff)!important;
-  cursor:pointer!important;
+  display: block !important;
+  width: min(100%, 520px) !important;
+  min-height: 52px !important;
+  margin: 0 auto !important;
+  padding: 13px 16px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 850 !important;
+  background: linear-gradient(90deg, #087BDA, #36B9FF) !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25) !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
 }
-.gmshared-bottom .gmshared-counter {display:flex;justify-content:center;gap:7px}
-.gmshared-bottom .gmshared-counter span{width:7px;height:7px;border-radius:50%;background:#315879}
-.gmshared-bottom .gmshared-counter span.active{background:#65ff9b;box-shadow:0 0 7px #65ff9b}
-.gmshared-reading{padding-bottom:calc(195px + env(safe-area-inset-bottom,0px))!important}
-@media (min-width:701px){.gmshared-bottom{bottom:env(safe-area-inset-bottom,0px)!important}}
+.gmshared-bottom .gmshared-counter {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  pointer-events: none !important;
+}
+.gmshared-bottom .gmshared-counter span {
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 50% !important;
+  background: #315879 !important;
+}
+.gmshared-bottom .gmshared-counter span.active {
+  background: #65ff9b !important;
+  box-shadow: 0 0 7px #65ff9b !important;
+}
+.gmshared-reading {
+  padding-bottom: calc(220px + env(safe-area-inset-bottom, 0px)) !important;
+}
+@media (min-width: 701px) {
+  .gmshared-bottom { bottom: 26px !important; }
+}
