@@ -5,3 +5,21 @@
 .gmshared .gmshared-pronouns li{line-height:1.5;font-size:14px}
 .gmshared .gmshared-pronouns strong,.gmshared .gmshared-neon{color:#65ff9b;font-weight:850;text-shadow:0 0 7px rgba(57,255,136,.35)}
 .gmshared .gmshared-pronouns span{color:#eaf7ff}
+
+/* Four-page teacher reading layout, scoped only to lesson screens. */
+.gmshared-reading{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px));min-height:65vh}
+.gmshared-reading .gmshared-teacher{align-items:flex-start;gap:10px}
+.gmshared-reading .gmshared-rabbit{flex:0 0 clamp(62px,19vw,100px);position:sticky;top:15px}
+.gmshared-reading .gmshared-rabbit img{display:block;width:100%;height:auto;object-fit:contain}
+.gmshared-reading .gmshared-rabbit span{font-size:clamp(48px,14vw,75px)}
+.gmshared-reading .gmshared-teacher article{box-shadow:0 0 14px #087bda33;overflow-wrap:anywhere}
+.gmshared-reading .gmshared-teacher article p{white-space:pre-line}
+.gmshared-reading .gmshared-pronouns{list-style:none;margin:10px 0 20px;padding:0;display:grid;gap:12px}
+.gmshared-reading .gmshared-pronouns li{font-size:14px;line-height:1.6}
+.gmshared-reading .gmshared-pronouns strong,.gmshared-reading .gmshared-neon{color:#65ff9b;text-shadow:0 0 7px #39ff8859}
+.gmshared-reading .gmshared-example{margin:0 0 15px;line-height:1.65}
+.gmshared-reading .gmshared-bottom{position:fixed;z-index:20;bottom:0;left:0;right:0;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,#061a34 80%,#061a34ed);border-top:1px solid #246ba6;box-shadow:0 -8px 25px #0005}
+.gmshared-reading .gmshared-bottom .gmshared-complete{display:block;width:min(100%,520px);margin:6px auto 0}
+.gmshared-reading .gmshared-counter{display:flex;justify-content:center;gap:7px}
+.gmshared-reading .gmshared-counter span{width:7px;height:7px;border-radius:50%;background:#315879}
+.gmshared-reading .gmshared-counter span.active{background:#65ff9b;box-shadow:0 0 7px #65ff9b}
