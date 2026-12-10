@@ -1,7 +1,7 @@
 import type { GrammarLevel, GrammarModule } from "../features/GrammarLevelsShared";
 // Struktura za dizajn: naslovi koji nisu posebno razrađeni su privremeni.
 // Nema izmišljenih objašnjenja niti lažnog napretka.
-export const grammarLevelModules: Partial<Record<GrammarLevel, GrammarModule[]>> =   {
+export const grammarLevelModules: Partial<Record<GrammarLevel, GrammarModule[]>> =    {
   "A1.1": [
     {
       "id": "grammar-A1.1-m01",
@@ -10,7 +10,7 @@ export const grammarLevelModules: Partial<Record<GrammarLevel, GrammarModule[]>>
         {
           "id": "grammar-A1.1-m01-l01",
           "title": "Lične zamenice u nominativu – ich, du, er, sie, es",
-          "explanation": "Lične zamenice (Personalpronomen) koriste se umesto imenica i označavaju osobu ili stvar o kojoj govorimo. Nominativ (Nominativ) je prvi padež i označava subjekat rečenice: osobu ili stvar koja vrši radnju ili o kojoj nešto tvrdimo. U nemačkom se subjekat u običnoj izjavnoj rečenici uglavnom ne izostavlja, za razliku od srpskog.\n\nJednina: ich (ja), du (ti), er (on), sie (ona), es (ono). Množina: wir (mi), ihr (vi, neformalno), sie (oni/one). Učtivo Sie (Vi) piše se velikim slovom.",
+          "explanation": "Lične zamenice (Personalpronomen) koriste se umesto imenica i označavaju osobu ili stvar o kojoj govorimo.\n\nNominativ (Nominativ) je prvi padež i označava subjekat rečenice, odnosno osobu ili stvar koja vrši radnju ili o kojoj nešto tvrdimo.\n\nU nemačkom se subjekat u običnoj izjavnoj rečenici ne izostavlja.",
           "rule": "U izjavi sa subjektom na početku: LIČNA ZAMENICA + KONJUGOVANI GLAGOL + OSTATAK.\n\nich lerne · du lernst · er/sie/es lernt · wir lernen · ihr lernt · sie/Sie lernen.\n\nGlagol mora odgovarati gramatičkom licu i broju zamenice.",
           "examples": [
             {
@@ -65,6 +65,24 @@ export const grammarLevelModules: Partial<Record<GrammarLevel, GrammarModule[]>>
             {
               "word": "ES",
               "description": "ono (treće lice jednine, srednji rod)"
+            }
+          ],
+          "pluralPronouns": [
+            {
+              "word": "WIR",
+              "description": "mi (prvo lice množine)"
+            },
+            {
+              "word": "IHR",
+              "description": "vi (drugo lice množine, neformalno)"
+            },
+            {
+              "word": "SIE",
+              "description": "oni/one (treće lice množine)"
+            },
+            {
+              "word": "Sie",
+              "description": "Vi (učtivo obraćanje)"
             }
           ]
         },
