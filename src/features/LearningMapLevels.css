@@ -562,3 +562,42 @@
   .lm-page .lm-progress.lm-grammar-launch .lm-grammar-icon{flex-basis:62px!important;width:62px!important;height:64px!important}
   .lm-page .lm-progress.lm-grammar-launch .lm-grammar-arrow{flex-basis:27px!important;width:27px!important;height:27px!important}
 }
+
+/* GRAMMAR CARD V3: explicit markup class, applies to A1.1 and A1.2. */
+.lm-page button.dm-grammar-card-v3 {
+  display:flex !important;align-items:center !important;position:relative !important;
+  isolation:isolate !important;overflow:hidden !important;box-sizing:border-box !important;
+  width:100% !important;height:76px !important;min-height:76px !important;max-height:76px !important;
+  padding:5px 10px !important;gap:8px !important;margin-bottom:16px !important;
+  border:2px solid #39dcff !important;border-radius:17px !important;
+  background:#062653 !important;
+  background-image:radial-gradient(ellipse at 85% 130%,#087bda 0%,transparent 63%),linear-gradient(110deg,#051b3d,#0b3e80) !important;
+  box-shadow:0 0 12px #00cfff88,inset 0 0 7px #008cff55 !important;
+}
+.lm-page button.dm-grammar-card-v3::before {
+  content:"" !important;display:block !important;position:absolute !important;inset:0 !important;
+  z-index:0 !important;pointer-events:none !important;opacity:1 !important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='26'%3E%3Cpath d='M7 1L23 1L29 13L23 25L7 25L1 13Z' fill='none' stroke='%2341d9ff' stroke-opacity='.35' stroke-width='1'/%3E%3C/svg%3E") !important;
+  background-size:30px 26px !important;background-repeat:repeat !important;
+}
+.lm-page button.dm-grammar-card-v3::after {
+  content:"" !important;display:block !important;position:absolute !important;
+  z-index:0 !important;pointer-events:none !important;right:-12% !important;bottom:-78px !important;
+  left:auto !important;top:auto !important;width:85% !important;height:112px !important;
+  border-radius:50% 50% 0 0 !important;transform:rotate(-14deg) !important;
+  background:linear-gradient(180deg,#2ba9ff22,#0863d5aa 45%,#10aaffbb 78%,#053c8a55) !important;
+  box-shadow:0 -3px 9px #36b9ff66 !important;
+}
+.lm-page button.dm-grammar-card-v3 > img.lm-grammar-icon {
+  position:relative !important;z-index:2 !important;flex:0 0 74px !important;
+  width:74px !important;height:68px !important;max-width:74px !important;
+  display:block !important;object-fit:contain !important;filter:drop-shadow(0 3px 5px #0008) !important;
+}
+.lm-page button.dm-grammar-card-v3 > div {position:relative !important;z-index:2 !important;min-width:0 !important;flex:1 !important;}
+.lm-page button.dm-grammar-card-v3 .lm-progress-top {display:flex !important;justify-content:space-between !important;gap:3px 7px !important;flex-wrap:wrap !important;}
+.lm-page button.dm-grammar-card-v3 .lm-progress-top > span {color:#5deaff !important;font-size:clamp(13px,3.5vw,16px) !important;font-weight:850 !important;}
+.lm-page button.dm-grammar-card-v3 .lm-progress-top > small {color:#e1efff !important;font-size:clamp(9px,2.4vw,12px) !important;white-space:nowrap !important;}
+.lm-page button.dm-grammar-card-v3 .lm-progress-row {display:flex !important;align-items:center !important;justify-content:space-between !important;gap:5px !important;margin-top:3px !important;}
+.lm-page button.dm-grammar-card-v3 .lm-progress-row > strong {color:#fff !important;font-size:clamp(13px,3.5vw,16px) !important;font-weight:850 !important;}
+.lm-page button.dm-grammar-card-v3 .lm-grammar-arrow {display:grid !important;place-items:center !important;flex:0 0 30px !important;width:30px !important;height:30px !important;border-radius:50% !important;background:#0a3991 !important;color:white !important;font-size:22px !important;}
+@media(max-width:360px){.lm-page button.dm-grammar-card-v3 > img.lm-grammar-icon{flex-basis:62px!important;width:62px!important}}
