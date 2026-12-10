@@ -84,3 +84,17 @@
 @media (min-width: 701px) {
   .gmshared-bottom { bottom: 26px !important; }
 }
+/* DeutschMe Gramatika: samo naslovi u govornom boxu, 12px -> 24px. */
+.gmshared-reading .gmshared-teacher article h3 {
+  font-size: 24px !important;
+  line-height: 1.25 !important;
+  font-weight: 850 !important;
+  letter-spacing: 0.04em !important;
+  color: #6edcff !important;
+  margin: 10px 0 14px !important;
+}
+@media (max-width: 360px) {
+  .gmshared-reading .gmshared-teacher article h3 {
+    font-size: 24px !important;
+  }
+}
