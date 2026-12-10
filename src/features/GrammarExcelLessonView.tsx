@@ -9,62 +9,64 @@ const heading = (line: string) => /^(OBJAŠNJENJE|PRAVILO|PRIMERI|ZAPAMTI|JEDNIN
 
 // A1.2: only forms that illustrate the grammar of the current module.
 // This list is deliberately scoped by module ID, rather than painting every German word.
-const patterns: Record<number, RegExp> = {
-  1: /(?<![\p{L}\p{N}])(?:den|einen|keinen|meinen|deinen|seinen|ihren|unseren|euren|mich|dich|ihn|sie|es|uns|euch|durch|für|gegen|ohne|um)(?![\p{L}\p{N}])/giu,
-  2: /(?<![\p{L}\p{N}])(?:kann|kannst|können|könnt|muss|musst|müssen|müsst|darf|darfst|dürfen|dürft|will|willst|wollen|wollt|soll|sollst|sollen|sollt|mag|magst|mögen|mögt|möchte|möchtest|möchten|möchtet)(?![\p{L}\p{N}])/giu,
-  3: /(?<![\p{L}\p{N}])(?:nicht|kein|keine|keinen|keinem|keiner|keines|sondern)(?![\p{L}\p{N}])/giu,
-  4: /(?<![\p{L}\p{N}])(?:aufstehen|aufgestanden|anrufen|angerufen|einkaufen|eingekauft|mitkommen|mitgekommen|abholen|abgeholt|auf|an|ein|mit|ab)(?![\p{L}\p{N}])/giu,
-  5: /(?<![\p{L}\p{N}])(?:mich|dich|sich|uns|euch|mir|dir|freuen|beeilen|ausruhen|interessieren|waschen|anziehen)(?![\p{L}\p{N}])/giu,
-  6: /(?<![\p{L}\p{N}])(?:komm|kommt|kommen|warte|wartet|warten|mach|macht|machen|sei|seid|seien|bitte|nicht)(?![\p{L}\p{N}])/giu,
-  7: /(?<![\p{L}\p{N}])(?:um|am|im|von|bis|ab|seit|vor|nach|montags|dienstags|morgens|abends)(?![\p{L}\p{N}])/giu,
-  8: /(?<![\p{L}\p{N}])(?:in|auf|an|neben|unter|über|vor|hinter|zwischen|bei|dem|der|den|das)(?![\p{L}\p{N}])/giu,
-  9: /(?<![\p{L}\p{N}])(?:fährst|fährt|schläfst|schläft|trägst|trägt|gibst|gibt|nimmst|nimmt|sprichst|spricht|isst|liest|siehst|sieht)(?![\p{L}\p{N}])/giu,
-  10: /(?<![\p{L}\p{N}])(?:und|oder|aber|denn|sondern|weil)(?![\p{L}\p{N}])/giu,
-};
-
-function moduleNumber(id: string): number | null {
-  const match = /grammar-A1\.2-m(\d{2})-l\d{2}/.exec(id);
-  return match ? Number(match[1]) : null;
-}
-function highlightGerman(text: string, module: number | null) {
-  const regex = module === null ? null : patterns[module];
-  if (!regex) return text;
-  regex.lastIndex = 0;
-  const parts: React.ReactNode[] = [];
-  let last = 0;
-  let match: RegExpExecArray | null;
-  while ((match = regex.exec(text)) !== null) {
-    if (match.index > last) parts.push(text.slice(last, match.index));
-    parts.push(<strong className="gmexcel-neon" key={`${match.index}-${parts.length}`}>{match[0]}</strong>);
-    last = match.index + match[0].length;
+// Gramatički oblici se određuju prema sadržaju lekcije, ne prema broju modula.
+// Book 10 (2).xlsx ima drugačiji redosled modula od prethodne pretpostavke.
+const grammarWords = [
+  "und","oder","aber","denn","sondern","weil","dass","wenn","obwohl",
+  "nicht","kein","keine","keinen","keinem","keiner","keines",
+  "kann","kannst","können","könnt","muss","musst","müssen","müsst",
+  "darf","darfst","dürfen","dürft","will","willst","wollen","wollt",
+  "soll","sollst","sollen","sollt","möchte","möchtest","möchten",
+  "bin","bist","ist","sind","seid","habe","hast","hat","haben","habt",
+  "werde","wirst","wird","werden","könnte","würde","hätte","wäre",
+  "lerne","lernst","lernt","lernen","mache","machst","macht","machen",
+  "komme","kommst","kommt","kommen","wohne","wohnst","wohnt","wohnen",
+  "gehe","gehst","geht","gehen","sehe","siehst","sieht","sehen",
+  "gebe","gibst","gibt","geben","nehme","nimmst","nimmt","nehmen",
+  "fahre","fährst","fährt","fahren","lese","liest","lesen",
+  "spreche","sprichst","spricht","sprechen","esse","isst","essen",
+  "arbeite","arbeitest","arbeitet","arbeiten","kaufe","kaufst","kauft","kaufen",
+  "den","dem","der","des","einen","einem","einer","eines",
+  "mich","dich","sich","mir","dir","ihm","ihr","uns","euch","ihnen",
+  "auf","an","mit","ab","ein","zu","seit","nach","vor","bei","für","ohne"
+];
+const grammarWordSet = new Set(grammarWords.map(w => w.toLocaleLowerCase("de-DE")));
+const germanWord = /[\p{L}]+/gu;
+function markGerman(text: string) {
+  const nodes: React.ReactNode[] = [];
+  let pos = 0;
+  for (const match of text.matchAll(germanWord)) {
+    const word = match[0];
+    const start = match.index ?? 0;
+    if (start > pos) nodes.push(text.slice(pos,start));
+    nodes.push(grammarWordSet.has(word.toLocaleLowerCase("de-DE"))
+      ? <strong className="gmexcel-neon" key={start}>{word}</strong> : word);
+    pos = start + word.length;
   }
-  if (last < text.length) parts.push(text.slice(last));
-  return parts.length ? parts : text;
+  if (pos < text.length) nodes.push(text.slice(pos));
+  return nodes;
 }
-function renderLine(line: string, module: number | null) {
-  // Only highlight the German side of translated examples. The Serbian translation remains white.
+function renderLine(line: string) {
+  // Excel uses an en dash, but both dash styles are supported.
   const divider = /\s+[–—]\s+/.exec(line);
   if (divider && divider.index !== undefined) {
-    const left = line.slice(0, divider.index);
-    const right = line.slice(divider.index + divider[0].length);
-    return <>{highlightGerman(left, module)}<span>{divider[0]}{right}</span></>;
+    const german = line.slice(0,divider.index);
+    const serbian = line.slice(divider.index + divider[0].length);
+    return <>{markGerman(german)}<span>{divider[0]}{serbian}</span></>;
   }
-  // For German-only grammar lines, highlight known forms, without touching Serbian explanations.
   return line;
 }
-
 export default function GrammarExcelLessonView({ lesson, onBack, rabbitImage }: Props) {
   const [page, setPage] = useState(0);
   const [imageError, setImageError] = useState(false);
   const current = lesson.pages[page];
-  const module = moduleNumber(lesson.id);
   const back = () => { if (page > 0) setPage(page - 1); else onBack(); };
   const next = () => { if (page + 1 < lesson.pages.length) { setPage(page + 1); window.scrollTo(0, 0); } else onBack(); };
   const image = rabbitImage || `${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`;
   return <section className="gmexcel-reader">
     <header className="gmexcel-header"><button type="button" onClick={back} aria-label="Nazad">←</button><div><h2>{lesson.title}</h2><small>Strana {page + 1} od {lesson.pages.length}</small></div></header>
     <div className="gmexcel-content"><div className="gmexcel-rabbit">{!imageError ? <img src={image} alt="Zec nastavnik" onError={() => setImageError(true)} /> : <span role="img" aria-label="Zec nastavnik">🐰</span>}</div>
-      <article className="gmexcel-bubble" aria-live="polite">{current.lines.map((line: string, i: number) => heading(line) ? <h3 key={i}>{line}</h3> : <p key={i}>{renderLine(line, module)}</p>)}</article>
+      <article className="gmexcel-bubble" aria-live="polite">{current.lines.map((line: string, i: number) => heading(line) ? <h3 key={i}>{line}</h3> : <p key={i}>{renderLine(line)}</p>)}</article>
     </div>
     {createPortal(<div className="gmexcel-footer" aria-label="Navigacija gramatičke lekcije"><div className="gmexcel-dots">{lesson.pages.map((p: { number: number; lines: string[] }, i: number) => <span key={p.number} className={i === page ? "active" : ""} />)}</div><button type="button" onClick={next}>{page + 1 === lesson.pages.length ? "Nazad na lekcije ✓" : "Sledeća strana →"}</button></div>, document.body)}
   </section>;
