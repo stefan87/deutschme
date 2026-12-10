@@ -98,3 +98,19 @@
     font-size: 24px !important;
   }
 }
+/* DeutschMe: zajednicka tipografija svih gramatičkih lekcija A1.1–B2.2. */
+/* Dodaj na KRAJ src/features/GrammarExcelLessonView.css */
+.gmexcel-reader .gmexcel-bubble p {
+  font-size: clamp(16px, 4.1vw, 18px) !important;
+  line-height: 1.75 !important;
+  letter-spacing: 0.005em;
+}
+.gmexcel-reader .gmexcel-bubble h3 {
+  font-size: 24px !important;
+  line-height: 1.25 !important;
+}
+/* Isti standard i za lekcije koje koristi zajednicka komponenta. */
+.gmshared-reading .gmshared-teacher article p {
+  font-size: clamp(16px, 4.1vw, 18px) !important;
+  line-height: 1.75 !important;
+}
