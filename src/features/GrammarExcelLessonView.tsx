@@ -19,8 +19,8 @@ export default function GrammarExcelLessonView({lesson,onBack,rabbitImage}:Props
   return <section className="gmexcel-reader">
     <header className="gmexcel-header"><button type="button" onClick={back} aria-label="Nazad">←</button><div><h2>{lesson.title}</h2><small>Strana {page+1} od {lesson.pages.length}</small></div></header>
     <div className="gmexcel-content"><div className="gmexcel-rabbit">{!imageError?<img src={image} alt="Zec nastavnik" onError={()=>setImageError(true)}/>:<span role="img" aria-label="Zec nastavnik">🐰</span>}</div>
-      <article className="gmexcel-bubble" aria-live="polite">{current.lines.map((line,i)=>heading(line)?<h3 key={i}>{line}</h3>:<p key={i}>{highlight(line)}</p>)}</article>
+      <article className="gmexcel-bubble" aria-live="polite">{current.lines.map((line: string,i: number)=>heading(line)?<h3 key={i}>{line}</h3>:<p key={i}>{highlight(line)}</p>)}</article>
     </div>
-    {createPortal(<div className="gmexcel-footer" aria-label="Navigacija gramatičke lekcije"><div className="gmexcel-dots">{lesson.pages.map((p,i)=><span key={p.number} className={i===page?"active":""}/>)}</div><button type="button" onClick={next}>{page+1===lesson.pages.length?"Nazad na lekcije ✓":"Sledeća strana →"}</button></div>,document.body)}
+    {createPortal(<div className="gmexcel-footer" aria-label="Navigacija gramatičke lekcije"><div className="gmexcel-dots">{lesson.pages.map((p: {number:number;lines:string[]},i: number)=><span key={p.number} className={i===page?"active":""}/>)}</div><button type="button" onClick={next}>{page+1===lesson.pages.length?"Nazad na lekcije ✓":"Sledeća strana →"}</button></div>,document.body)}
   </section>;
 }
