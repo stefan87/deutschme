@@ -1,4 +1,5 @@
-import GrammarMapA11 from "./GrammarMapA11";
+import GrammarLevelScreen from "./GrammarLevelScreen";
+import type { GrammarLevel } from "./GrammarLevelsShared";
 import { useState, useLayoutEffect, useRef, type CSSProperties } from "react";
 import "./LearningMapLevels.css";
 
@@ -51,7 +52,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   const [level,setLevel] = useState<Level|null>(null);
   const [blocked,setBlocked] = useState<number|null>(null);
   const [openedModule,setOpenedModule] = useState<number|null>(null);
-  const [grammarA11Open,setGrammarA11Open] = useState(false);
+  const [grammarLevel,setGrammarLevel] = useState<GrammarLevel|null>(null);
   const [notice,setNotice] = useState("");
   const [expandedUnit,setExpandedUnit] = useState(-1);
   const unitTreeRef = useRef<HTMLDivElement>(null);
@@ -124,7 +125,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
     setOpenedModule(index);
     onOpenModule?.(level!, index);
   };
-  if(grammarA11Open) return <section className="lm-page"><GrammarMapA11 onBack={()=>setGrammarA11Open(false)} /></section>;
+  if(grammarLevel) return <section className="lm-page"><GrammarLevelScreen level={grammarLevel} onBack={()=>setGrammarLevel(null)} /></section>;
   return <section className="lm-page">
     {!level && <div className="lm-map-banner" role="img" aria-label="Mapa učenja: zec, globus i drvena tabla">
       <img src="/deutschme/deutschly-mapa-ucenja-banner.webp" alt="Mapa učenja" decoding="async" />
@@ -157,7 +158,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         </button>
       })}
     </div> : <>
-      {level === "A1" && openedModule === 0 ? <button type="button" className="lm-progress lm-grammar-launch" onClick={()=>setGrammarA11Open(true)} aria-label="Otvori Gramatiku A1.1"><span aria-hidden="true">📘</span><div><div className="lm-progress-top"><span>Gramatika A1.1</span><small>10 modula · 100 lekcija</small></div><div className="lm-progress-row"><strong>Otvori gramatiku</strong><span aria-hidden="true">→</span></div></div></button> : <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{progressKnown ? level === "A1" ? `${treeFinished} / ${treeLessons.length} aktivnosti` : `${done} / ${moduleCount} modula` : "Napredak još nije povezan"}</small></div><div className="lm-progress-row"><strong>{progressKnown ? level === "A1" ? `${treePercent}%` : `${Math.round(done/moduleCount*100)}%` : "—"}</strong><div className="lm-track"><div style={{width:progressKnown?level === "A1" ? `${treePercent}%` : `${done/moduleCount*100}%`:"0%"}} /></div></div></div></div>}
+      {level === "A1" ? <button type="button" className="lm-progress lm-grammar-launch" onClick={()=>setGrammarLevel(openedModule === 1 ? "A1.2" : "A1.1")} aria-label={`Otvori Gramatiku ${openedModule === 1 ? "A1.2" : "A1.1"}`}><span aria-hidden="true">📘</span><div><div className="lm-progress-top"><span>{`Gramatika ${openedModule === 1 ? "A1.2" : "A1.1"}`}</span><small>10 modula · 100 lekcija</small></div><div className="lm-progress-row"><strong>Otvori gramatiku</strong><span aria-hidden="true">→</span></div></div></button> : <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{progressKnown ? level === "A1" ? `${treeFinished} / ${treeLessons.length} aktivnosti` : `${done} / ${moduleCount} modula` : "Napredak još nije povezan"}</small></div><div className="lm-progress-row"><strong>{progressKnown ? level === "A1" ? `${treePercent}%` : `${Math.round(done/moduleCount*100)}%` : "—"}</strong><div className="lm-track"><div style={{width:progressKnown?level === "A1" ? `${treePercent}%` : `${done/moduleCount*100}%`:"0%"}} /></div></div></div></div>}
       <div className={`lm-modules ${level === "A1" ? "lm-two-modules" : ""}`}>
         {modules[level].map((m,i)=>{
           const locked=i>current && !(level === "A1" && i === 1);const active=level === "A1" ? (showingA12 ? i === 1 : i === 0) : i===current;const pct=i<done?100:0;
