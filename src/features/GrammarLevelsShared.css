@@ -114,3 +114,11 @@
   font-size: clamp(16px, 4.1vw, 18px) !important;
   line-height: 1.75 !important;
 }
+
+/* Two equally sized navigation buttons for A1.1 first lesson. */
+.gmshared-bottom .gmshared-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100%,520px);pointer-events:auto}
+.gmshared-bottom .gmshared-actions .gmshared-complete{box-sizing:border-box;width:100%!important;min-width:0;min-height:52px;margin:0!important;padding:10px 5px!important;font-size:clamp(10px,2.8vw,14px)!important;line-height:1.2;white-space:normal;pointer-events:auto}
+.gmshared-bottom .gmshared-actions .gmshared-prev{background:linear-gradient(90deg,#12416c,#1b6b9d)!important;border:1px solid #36b9ff!important}
+.gmshared-bottom .gmshared-actions .gmshared-prev:disabled{opacity:.45;cursor:not-allowed}
+.gmshared-bottom{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;bottom:calc(108px + env(safe-area-inset-bottom,0px))!important}
+@media(min-width:701px){.gmshared-bottom{bottom:26px!important}}
