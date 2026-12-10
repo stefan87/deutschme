@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import "./GrammarLevelsShared.css";
+import { grammarA11Module1Imported } from "../data/grammar-a11-module1-import";
+import GrammarExcelLessonView from "./GrammarExcelLessonView";
 export type GrammarLevel = "A1.1" | "A1.2" | "A2.1" | "A2.2" | "B1.1" | "B1.2" | "B2.1" | "B2.2";
 type Pronoun = {word:string;description:string};
 type Example = {de:string;sr:string;highlight?:string};
@@ -14,6 +16,7 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
  const [rabbitMissing,setRabbitMissing]=useState(false);
  const module=moduleIndex===null?null:modules[moduleIndex];
  const lesson=lessonIndex===null?null:module?.lessons[lessonIndex];
+ const importedLesson = level === "A1.1" && moduleIndex === 0 && lessonIndex !== null && lessonIndex >= 1 && lessonIndex <= 8 ? grammarA11Module1Imported[lessonIndex-1] : null;
  const paged=!!lesson && (Boolean(lesson.pronouns?.length) || (level === "A1.1" && moduleIndex === 0 && lessonIndex === 0));
  const pageCount=paged?4:1;
  const back=()=>{if(lessonIndex!==null){if(page>0)setPage(page-1);else setLessonIndex(null);}else if(moduleIndex!==null)setModuleIndex(null);else onBack();};
@@ -21,10 +24,10 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
  const examples=(items:Example[]) => items.map((e,i)=><p className="gmshared-example" key={i}>• <strong>{e.highlight && e.de.startsWith(e.highlight)?<><span className="gmshared-neon">{e.highlight}</span>{e.de.slice(e.highlight.length)}</>:e.de}</strong> — {e.sr}</p>);
  const image=rabbitImage || `${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`;
  return <section className={`gmshared ${lesson?"gmshared-reading":""}`} aria-label={`Gramatika ${level}`}>
- <header className="gmshared-head"><button type="button" onClick={back} aria-label="Nazad">←</button><div><h2>{lesson?.title??module?.title??`Gramatika ${level}`}</h2><small>{lesson?`Strana ${page+1} od ${pageCount}`:module?`${module.lessons.length} lekcija`:`${modules.length} modula`}</small></div></header>
+ {!importedLesson && <header className="gmshared-head"><button type="button" onClick={back} aria-label="Nazad">←</button><div><h2>{lesson?.title??module?.title??`Gramatika ${level}`}</h2><small>{lesson?`Strana ${page+1} od ${pageCount}`:module?`${module.lessons.length} lekcija`:`${modules.length} modula`}</small></div></header>}
  {!module&&<div className="gmshared-grid">{modules.map((m,i)=><button className="gmshared-card" type="button" key={m.id} onClick={()=>{setModuleIndex(i);setLessonIndex(null);setPage(0);}}><span className="gmshared-num">{i+1}</span><strong>{m.title}</strong><small>{m.lessons.filter(x=>completedIds.includes(x.id)).length} / {m.lessons.length} završeno</small><span className="gmshared-arrow">›</span></button>)}</div>}
- {module&&!lesson&&<div className="gmshared-list">{module.lessons.map((x,i)=><button type="button" key={x.id} onClick={()=>{setLessonIndex(i);setPage(0);}}><span className="gmshared-num">{i+1}</span><span><strong>{x.title}</strong><small>{completedIds.includes(x.id)?"Završeno":"Nezapočeto"}</small></span><span>›</span></button>)}</div>}
- {lesson&&<><div className="gmshared-teacher"><div className="gmshared-rabbit">{!rabbitMissing?<img src={image} alt="Zec nastavnik" onError={()=>setRabbitMissing(true)}/>:<span role="img" aria-label="Zec nastavnik">🐰</span>}</div><article aria-live="polite">
+ {module&&!lesson&&<div className="gmshared-list">{module.lessons.map((x,i)=><button type="button" key={x.id} onClick={()=>{setLessonIndex(i);setPage(0);}}><span className="gmshared-num">{i+1}</span><span><strong>{level === "A1.1" && moduleIndex === 0 && i >= 1 && i <= 8 ? grammarA11Module1Imported[i-1].title : x.title}</strong><small>{completedIds.includes(x.id)?"Završeno":"Nezapočeto"}</small></span><span>›</span></button>)}</div>}
+ {importedLesson ? <GrammarExcelLessonView key={importedLesson.id} lesson={importedLesson} onBack={()=>{setLessonIndex(null);setPage(0);}} rabbitImage={image}/> : lesson&&<><div className="gmshared-teacher"><div className="gmshared-rabbit">{!rabbitMissing?<img src={image} alt="Zec nastavnik" onError={()=>setRabbitMissing(true)}/>:<span role="img" aria-label="Zec nastavnik">🐰</span>}</div><article aria-live="polite">
  {(!paged||page===0)&&<><h3>OBJAŠNJENJE</h3><p>{lesson.explanation||"Sadržaj ove lekcije je u pripremi."}</p></>}
  {paged&&page===1&&<><h3>JEDNINA</h3>{pronouns(lesson.pronouns||[])}<h3>MNOŽINA</h3>{pronouns(lesson.pluralPronouns||[])}<p>Učtivo <span className="gmshared-neon">Sie</span> piše se velikim početnim slovom.</p></>}
  {(!paged||page===2)&&<>{lesson.rule&&<><h3>PRAVILO</h3><p>{lesson.rule}</p></>}{lesson.remember&&<><h3>ZAPAMTI</h3><p>{lesson.remember}</p></>}</>}
