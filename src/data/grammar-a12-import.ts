@@ -9,7 +9,7 @@ export const grammarA12Modules: GrammarA12Module[] = [
     "lessons": [
       {
         "id": "grammar-A1.2-m01-l01",
-        "title": "UND",
+        "title": "Veznik UND",
         "description": "Povezivanje dve reči ili rečenice veznikom und.",
         "pages": [
           {
@@ -38,7 +38,7 @@ export const grammarA12Modules: GrammarA12Module[] = [
       },
       {
         "id": "grammar-A1.2-m01-l02",
-        "title": "ODER",
+        "title": "Veznik ODER",
         "description": "Upotreba veznika oder za izražavanje izbora.",
         "pages": [
           {
@@ -67,7 +67,7 @@ export const grammarA12Modules: GrammarA12Module[] = [
       },
       {
         "id": "grammar-A1.2-m01-l03",
-        "title": "ABER",
+        "title": "Veznik ABER",
         "description": "Izražavanje suprotnosti između dve izjave.",
         "pages": [
           {
@@ -96,7 +96,7 @@ export const grammarA12Modules: GrammarA12Module[] = [
       },
       {
         "id": "grammar-A1.2-m01-l04",
-        "title": "DENN",
+        "title": "Veznik DENN",
         "description": "Izražavanje razloga pomoću veznika denn.",
         "pages": [
           {
