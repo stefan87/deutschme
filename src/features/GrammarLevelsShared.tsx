@@ -4,6 +4,7 @@ import "./GrammarLevelsShared.css";
 import { grammarA11Module1Imported } from "../data/grammar-a11-module1-import";
 import GrammarExcelLessonView from "./GrammarExcelLessonView";
 import { grammarA12Modules } from "../data/grammar-a12-import";
+import { grammarA21Modules } from "../data/grammar-a21-import";
 export type GrammarLevel = "A1.1" | "A1.2" | "A2.1" | "A2.2" | "B1.1" | "B1.2" | "B2.1" | "B2.2";
 type Pronoun = {word:string;description:string};
 type Example = {de:string;sr:string;highlight?:string};
@@ -15,10 +16,10 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
  const [lessonIndex,setLessonIndex]=useState<number|null>(null);
  const [page,setPage]=useState(0);
  const [rabbitMissing,setRabbitMissing]=useState(false);
- const displayModules = level === "A1.2" ? grammarA12Modules : modules;
+ const displayModules = level === "A2.1" ? grammarA21Modules : level === "A1.2" ? grammarA12Modules : modules;
  const module=moduleIndex===null?null:displayModules[moduleIndex];
  const lesson=lessonIndex===null?null:modules[moduleIndex??0]?.lessons[lessonIndex];
- const importedLesson = level === "A1.2" && moduleIndex !== null && lessonIndex !== null ? grammarA12Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.1" && moduleIndex === 0 && lessonIndex !== null && lessonIndex >= 1 && lessonIndex <= 8 ? grammarA11Module1Imported[lessonIndex-1] : null;
+ const importedLesson = level === "A2.1" && moduleIndex !== null && lessonIndex !== null ? grammarA21Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.2" && moduleIndex !== null && lessonIndex !== null ? grammarA12Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.1" && moduleIndex === 0 && lessonIndex !== null && lessonIndex >= 1 && lessonIndex <= 8 ? grammarA11Module1Imported[lessonIndex-1] : null;
  const paged=!!lesson && (Boolean(lesson.pronouns?.length) || (level === "A1.1" && moduleIndex === 0 && lessonIndex === 0));
  const pageCount=paged?4:1;
  const back=()=>{if(lessonIndex!==null){if(page>0)setPage(page-1);else setLessonIndex(null);}else if(moduleIndex!==null)setModuleIndex(null);else onBack();};
@@ -35,7 +36,7 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
  {(!paged||page===2)&&<>{lesson.rule&&<><h3>PRAVILO</h3><p>{lesson.rule}</p></>}{lesson.remember&&<><h3>ZAPAMTI</h3><p>{lesson.remember}</p></>}</>}
  {(!paged||page===3)&&!!lesson.examples?.length&&<><h3>PRIMERI</h3>{examples(lesson.examples)}</>}
  </article></div>
- {paged&&createPortal(<div className="gmshared-bottom"><div className="gmshared-counter" aria-label={`Strana ${page+1} od 4`}>{[0,1,2,3].map(n=><span key={n} className={n===page?"active":""}/>)}</div><div className="gmshared-actions"><button type="button" className="gmshared-complete gmshared-prev" disabled={page===0} onClick={()=>{setPage(x=>Math.max(0,x-1));window.scrollTo({top:0,behavior:"auto"});}}>← Prethodna strana</button>{page<3?<button type="button" className="gmshared-complete" onClick={()=>{setPage(x=>Math.min(3,x+1));window.scrollTo({top:0,behavior:"auto"});}}>Sledeća strana →</button>:<button type="button" className="gmshared-complete" onClick={()=>{if(onComplete)onComplete(lesson.id);setLessonIndex(null);setPage(0);}}>{onComplete?"Završio sam lekciju ✓":"Nazad na lekcije ✓"}</button>}</div></div>,document.body)}
+ {paged&&createPortal(<div className="gmshared-bottom"><div className="gmshared-counter" aria-label={`Strana ${page+1} od 4`}>{[0,1,2,3].map(n=><span key={n} className={n===page?"active":""}/>)}</div>{page<3?<button type="button" className="gmshared-complete" onClick={()=>{setPage(x=>Math.min(3,x+1));window.scrollTo({top:0,behavior:"auto"});}}>Sledeća strana →</button>:<button type="button" className="gmshared-complete" onClick={()=>{if(onComplete)onComplete(lesson.id);setLessonIndex(null);setPage(0);}}>{onComplete?"Završio sam lekciju ✓":"Nazad na lekcije ✓"}</button>}</div>,document.body)}
  {!paged&&onComplete&&lesson.explanation&&<button className="gmshared-complete" type="button" onClick={()=>{onComplete(lesson.id);setLessonIndex(null);}}>Završio sam lekciju ✓</button>}
  </>}
  </section>;

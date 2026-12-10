@@ -1,9 +1,9 @@
-import GrammarLevelsShared, { type GrammarLevel } from "./GrammarLevelsShared";
+import GrammarLevelsShared, { type GrammarLevel, type GrammarModule } from "./GrammarLevelsShared";
 import { grammarLevelModules } from "../data/grammar-level-modules";
-
-type Props = { level: GrammarLevel; onBack: () => void; rabbitImage?: string };
+import { grammarA21Modules } from "../data/grammar-a21-import";
+type Props={level:GrammarLevel;onBack:()=>void;rabbitImage?:string};
 export default function GrammarLevelScreen({level,onBack,rabbitImage}:Props){
- const modules=grammarLevelModules[level];
- if(!modules) return <section><h2>Gramatika {level}</h2><p>Ovaj nivo je u pripremi.</p><button type="button" onClick={onBack}>Nazad</button></section>;
- return <GrammarLevelsShared level={level} modules={modules} onBack={onBack} rabbitImage={rabbitImage}/>;
+  const modules = level === "A2.1" ? grammarA21Modules : grammarLevelModules[level];
+  if(!modules) return <section><h2>Gramatika {level}</h2><p>Ovaj nivo je u pripremi.</p><button type="button" onClick={onBack}>Nazad</button></section>;
+  return <GrammarLevelsShared level={level} modules={modules as GrammarModule[]} onBack={onBack} rabbitImage={rabbitImage}/>;
 }
