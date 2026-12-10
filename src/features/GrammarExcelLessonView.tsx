@@ -10,16 +10,16 @@ const heading = (line: string) => /^(OBJAŠNJENJE|PRAVILO|PRIMERI|ZAPAMTI|JEDNIN
 // A1.2: only forms that illustrate the grammar of the current module.
 // This list is deliberately scoped by module ID, rather than painting every German word.
 const patterns: Record<number, RegExp> = {
-  1: /\b(?:den|einen|keinen|meinen|deinen|seinen|ihren|unseren|euren|mich|dich|ihn|sie|es|uns|euch|durch|für|gegen|ohne|um)\b/gi,
-  2: /\b(?:kann|kannst|können|könnt|muss|musst|müssen|müsst|darf|darfst|dürfen|dürft|will|willst|wollen|wollt|soll|sollst|sollen|sollt|mag|magst|mögen|mögt|möchte|möchtest|möchten|möchtet)\b/gi,
-  3: /\b(?:nicht|kein|keine|keinen|keinem|keiner|keines|sondern)\b/gi,
-  4: /\b(?:aufstehen|aufgestanden|anrufen|angerufen|einkaufen|eingekauft|mitkommen|mitgekommen|abholen|abgeholt|auf|an|ein|mit|ab)\b/gi,
-  5: /\b(?:mich|dich|sich|uns|euch|mir|dir|freuen|beeilen|ausruhen|interessieren|waschen|anziehen)\b/gi,
-  6: /\b(?:komm|kommt|kommen|warte|wartet|warten|mach|macht|machen|sei|seid|seien|bitte|nicht)\b/gi,
-  7: /\b(?:um|am|im|von|bis|ab|seit|vor|nach|montags|dienstags|morgens|abends)\b/gi,
-  8: /\b(?:in|auf|an|neben|unter|über|vor|hinter|zwischen|bei|dem|der|den|das)\b/gi,
-  9: /\b(?:fährst|fährt|schläfst|schläft|trägst|trägt|gibst|gibt|nimmst|nimmt|sprichst|spricht|isst|liest|siehst|sieht)\b/gi,
-  10: /\b(?:und|oder|aber|denn|sondern|weil)\b/gi,
+  1: /(?<![\p{L}\p{N}])(?:den|einen|keinen|meinen|deinen|seinen|ihren|unseren|euren|mich|dich|ihn|sie|es|uns|euch|durch|für|gegen|ohne|um)(?![\p{L}\p{N}])/giu,
+  2: /(?<![\p{L}\p{N}])(?:kann|kannst|können|könnt|muss|musst|müssen|müsst|darf|darfst|dürfen|dürft|will|willst|wollen|wollt|soll|sollst|sollen|sollt|mag|magst|mögen|mögt|möchte|möchtest|möchten|möchtet)(?![\p{L}\p{N}])/giu,
+  3: /(?<![\p{L}\p{N}])(?:nicht|kein|keine|keinen|keinem|keiner|keines|sondern)(?![\p{L}\p{N}])/giu,
+  4: /(?<![\p{L}\p{N}])(?:aufstehen|aufgestanden|anrufen|angerufen|einkaufen|eingekauft|mitkommen|mitgekommen|abholen|abgeholt|auf|an|ein|mit|ab)(?![\p{L}\p{N}])/giu,
+  5: /(?<![\p{L}\p{N}])(?:mich|dich|sich|uns|euch|mir|dir|freuen|beeilen|ausruhen|interessieren|waschen|anziehen)(?![\p{L}\p{N}])/giu,
+  6: /(?<![\p{L}\p{N}])(?:komm|kommt|kommen|warte|wartet|warten|mach|macht|machen|sei|seid|seien|bitte|nicht)(?![\p{L}\p{N}])/giu,
+  7: /(?<![\p{L}\p{N}])(?:um|am|im|von|bis|ab|seit|vor|nach|montags|dienstags|morgens|abends)(?![\p{L}\p{N}])/giu,
+  8: /(?<![\p{L}\p{N}])(?:in|auf|an|neben|unter|über|vor|hinter|zwischen|bei|dem|der|den|das)(?![\p{L}\p{N}])/giu,
+  9: /(?<![\p{L}\p{N}])(?:fährst|fährt|schläfst|schläft|trägst|trägt|gibst|gibt|nimmst|nimmt|sprichst|spricht|isst|liest|siehst|sieht)(?![\p{L}\p{N}])/giu,
+  10: /(?<![\p{L}\p{N}])(?:und|oder|aber|denn|sondern|weil)(?![\p{L}\p{N}])/giu,
 };
 
 function moduleNumber(id: string): number | null {
@@ -43,9 +43,13 @@ function highlightGerman(text: string, module: number | null) {
 }
 function renderLine(line: string, module: number | null) {
   // Only highlight the German side of translated examples. The Serbian translation remains white.
-  const divider = line.indexOf(" — ");
-  if (divider !== -1) return <>{highlightGerman(line.slice(0, divider), module)}<span> — {line.slice(divider + 3)}</span></>;
-  // Lines without a translation are kept intact; do not guess which words are German.
+  const divider = /\s+[–—]\s+/.exec(line);
+  if (divider && divider.index !== undefined) {
+    const left = line.slice(0, divider.index);
+    const right = line.slice(divider.index + divider[0].length);
+    return <>{highlightGerman(left, module)}<span>{divider[0]}{right}</span></>;
+  }
+  // For German-only grammar lines, highlight known forms, without touching Serbian explanations.
   return line;
 }
 
