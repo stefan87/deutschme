@@ -628,3 +628,40 @@
 .lm-page .lm-two-modules .lm-module:not(.lm-active) {border-color:rgba(95,147,204,.35)!important;}
 .lm-page .lm-two-modules .lm-module > * {position:relative;z-index:1;}
 /* Active A1.1 connector and the surrounding lesson frame remain unchanged. */
+/* A1.1/A1.2: strelice gore desno, levak samo na aktivnoj kartici */
+.lm-page .lm-two-modules .lm-module {
+  overflow: visible !important;
+}
+.lm-page .lm-two-modules .lm-module > .lm-module-arrow {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 4 !important;
+}
+/* Postojeci ::after je zauzet dekorativnim talasom i zato levak nestaje. */
+.lm-page .lm-two-modules .lm-module::after {
+  content: none !important;
+  display: none !important;
+}
+.lm-page .lm-two-modules .lm-module.lm-active::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: auto !important;
+  bottom: -20px !important;
+  left: 50% !important;
+  right: auto !important;
+  width: 44px !important;
+  height: 20px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  transform: translateX(-50%) !important;
+  background: #48eaff !important;
+  clip-path: polygon(47% 0,53% 0,53% 48%,100% 100%,0 100%,47% 48%) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 0 4px #00eaff) !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+}
