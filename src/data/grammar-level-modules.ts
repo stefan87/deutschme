@@ -5,7 +5,7 @@ export const grammarLevelModules: Partial<Record<GrammarLevel, GrammarModule[]>>
   "A1.1": [
     {
       "id": "grammar-A1.1-m01",
-      "title": "Lične zamenice",
+      "title": "Lične zamenice i osnovna konjugacija",
       "lessons": [
         {
           "id": "grammar-A1.1-m01-l01",
