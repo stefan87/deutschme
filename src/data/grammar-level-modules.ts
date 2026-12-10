@@ -1,7 +1,7 @@
 import type { GrammarLevel, GrammarModule } from "../features/GrammarLevelsShared";
 // Struktura za dizajn: naslovi koji nisu posebno razrađeni su privremeni.
 // Nema izmišljenih objašnjenja niti lažnog napretka.
-export const grammarLevelModules: Partial<Record<GrammarLevel, GrammarModule[]>> = {
+export const grammarLevelModules: Partial<Record<GrammarLevel, GrammarModule[]>> =   {
   "A1.1": [
     {
       "id": "grammar-A1.1-m01",
@@ -9,7 +9,64 @@ export const grammarLevelModules: Partial<Record<GrammarLevel, GrammarModule[]>>
       "lessons": [
         {
           "id": "grammar-A1.1-m01-l01",
-          "title": "Lične zamenice u nominativu"
+          "title": "Lične zamenice u nominativu – ich, du, er, sie, es",
+          "explanation": "Lične zamenice (Personalpronomen) koriste se umesto imenica i označavaju osobu ili stvar o kojoj govorimo. Nominativ (Nominativ) je prvi padež i označava subjekat rečenice: osobu ili stvar koja vrši radnju ili o kojoj nešto tvrdimo. U nemačkom se subjekat u običnoj izjavnoj rečenici uglavnom ne izostavlja, za razliku od srpskog.\n\nJednina: ich (ja), du (ti), er (on), sie (ona), es (ono). Množina: wir (mi), ihr (vi, neformalno), sie (oni/one). Učtivo Sie (Vi) piše se velikim slovom.",
+          "rule": "U izjavi sa subjektom na početku: LIČNA ZAMENICA + KONJUGOVANI GLAGOL + OSTATAK.\n\nich lerne · du lernst · er/sie/es lernt · wir lernen · ihr lernt · sie/Sie lernen.\n\nGlagol mora odgovarati gramatičkom licu i broju zamenice.",
+          "examples": [
+            {
+              "de": "Ich bin Stefan.",
+              "sr": "Ja sam Stefan.",
+              "highlight": "Ich bin"
+            },
+            {
+              "de": "Du bist mein Freund.",
+              "sr": "Ti si moj prijatelj.",
+              "highlight": "Du bist"
+            },
+            {
+              "de": "Er ist Lehrer.",
+              "sr": "On je nastavnik.",
+              "highlight": "Er ist"
+            },
+            {
+              "de": "Sie ist müde.",
+              "sr": "Ona je umorna.",
+              "highlight": "Sie ist"
+            },
+            {
+              "de": "Es ist ein Buch.",
+              "sr": "To je knjiga.",
+              "highlight": "Es ist"
+            },
+            {
+              "de": "Er kommt aus Deutschland.",
+              "sr": "On dolazi iz Nemačke.",
+              "highlight": "Er kommt"
+            }
+          ],
+          "remember": "U običnoj nemačkoj izjavi nemoj izostavljati ličnu zamenicu kao subjekat. Razlikuj sie (ona), sie (oni/one) i Sie (učtivo Vi) prema kontekstu, velikom slovu i obliku glagola. Nominativ odgovara na pitanje wer? (ko?) ili was? (šta?).",
+          "pronouns": [
+            {
+              "word": "ICH",
+              "description": "ja (prvo lice jednine)"
+            },
+            {
+              "word": "DU",
+              "description": "ti (drugo lice jednine)"
+            },
+            {
+              "word": "ER",
+              "description": "on (treće lice jednine, muški rod)"
+            },
+            {
+              "word": "SIE",
+              "description": "ona (treće lice jednine, ženski rod)"
+            },
+            {
+              "word": "ES",
+              "description": "ono (treće lice jednine, srednji rod)"
+            }
+          ]
         },
         {
           "id": "grammar-A1.1-m01-l02",
