@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import "./GrammarLevelsShared.css";
 export type GrammarLevel = "A1.1" | "A1.2" | "A2.1" | "A2.2" | "B1.1" | "B1.2" | "B2.1" | "B2.2";
 type Pronoun = {word:string;description:string};
@@ -13,7 +14,7 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
  const [rabbitMissing,setRabbitMissing]=useState(false);
  const module=moduleIndex===null?null:modules[moduleIndex];
  const lesson=lessonIndex===null?null:module?.lessons[lessonIndex];
- const paged=!!lesson?.pronouns?.length;
+ const paged=!!lesson && (Boolean(lesson.pronouns?.length) || (level === "A1.1" && moduleIndex === 0 && lessonIndex === 0));
  const pageCount=paged?4:1;
  const back=()=>{if(lessonIndex!==null){if(page>0)setPage(page-1);else setLessonIndex(null);}else if(moduleIndex!==null)setModuleIndex(null);else onBack();};
  const pronouns=(items:Pronoun[]) => <ul className="gmshared-pronouns">{items.map((x,i)=><li key={i}>• <strong>{x.word}</strong> – {x.description}</li>)}</ul>;
@@ -29,7 +30,7 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
  {(!paged||page===2)&&<>{lesson.rule&&<><h3>PRAVILO</h3><p>{lesson.rule}</p></>}{lesson.remember&&<><h3>ZAPAMTI</h3><p>{lesson.remember}</p></>}</>}
  {(!paged||page===3)&&!!lesson.examples?.length&&<><h3>PRIMERI</h3>{examples(lesson.examples)}</>}
  </article></div>
- {paged&&<div className="gmshared-bottom"><div className="gmshared-counter" aria-label={`Strana ${page+1} od 4`}>{[0,1,2,3].map(n=><span key={n} className={n===page?"active":""}/>)}</div>{page<3?<button type="button" className="gmshared-complete" onClick={()=>{setPage(x=>Math.min(3,x+1));window.scrollTo({top:0,behavior:"auto"});}}>Sledeća strana →</button>:<button type="button" className="gmshared-complete" onClick={()=>{if(onComplete)onComplete(lesson.id);setLessonIndex(null);setPage(0);}}>{onComplete?"Završio sam lekciju ✓":"Nazad na lekcije ✓"}</button>}</div>}
+ {paged&&createPortal(<div className="gmshared-bottom"><div className="gmshared-counter" aria-label={`Strana ${page+1} od 4`}>{[0,1,2,3].map(n=><span key={n} className={n===page?"active":""}/>)}</div>{page<3?<button type="button" className="gmshared-complete" onClick={()=>{setPage(x=>Math.min(3,x+1));window.scrollTo({top:0,behavior:"auto"});}}>Sledeća strana →</button>:<button type="button" className="gmshared-complete" onClick={()=>{if(onComplete)onComplete(lesson.id);setLessonIndex(null);setPage(0);}}>{onComplete?"Završio sam lekciju ✓":"Nazad na lekcije ✓"}</button>}</div>,document.body)}
  {!paged&&onComplete&&lesson.explanation&&<button className="gmshared-complete" type="button" onClick={()=>{onComplete(lesson.id);setLessonIndex(null);}}>Završio sam lekciju ✓</button>}
  </>}
  </section>;
