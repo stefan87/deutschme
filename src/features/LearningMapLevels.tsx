@@ -81,7 +81,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
     tree.querySelectorAll(".lm-unit-card").forEach(card => observer.observe(card));
     updateLine();
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [level, openedModule, expandedUnit, sublessons.length, a12Sublessons.length]);
+  }, [level, openedModule, expandedUnit, sublessons.length, a12Sublessons.length, grammarLevel]);
 
 
   const showingA12 = level === "A1" && openedModule === 1;
