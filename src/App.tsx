@@ -186,6 +186,8 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const [certificate, showCertificate] = useState(false);
   const [saved, setSaved] = useState(true);
   const main = useRef<HTMLElement | null>(null);
+  const avatarInput = useRef<HTMLInputElement | null>(null);
+  const [avatarError, setAvatarError] = useState("");
   const live = useRef(s);
   const lang = s.profile?.language || "sr";
   const de = lang === "de";
@@ -426,8 +428,29 @@ useEffect(() => {
     ],
   ] as const;
   const medalCount = medals.filter((x) => x[2]).length;
+  async function updateAvatar(file?: File) {
+    if (!file) return;
+    setAvatarError("");
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 12 * 1024 * 1024) {
+      setAvatarError("Izaberi JPG, PNG ili WebP sliku manju od 12 MB."); return;
+    }
+    const url = URL.createObjectURL(file);
+    try {
+      const image = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const img = new Image(); img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("Neispravna slika")); img.src = url;
+      });
+      const canvas = document.createElement("canvas"); canvas.width = 256; canvas.height = 256;
+      const ctx = canvas.getContext("2d"); if (!ctx) throw new Error("Canvas unavailable");
+      const side = Math.min(image.naturalWidth, image.naturalHeight);
+      ctx.drawImage(image, (image.naturalWidth-side)/2, (image.naturalHeight-side)/2, side, side, 0, 0, 256, 256);
+      const avatarUrl = canvas.toDataURL("image/jpeg", .78);
+      change(old => ({...old, profile: {...old.profile!, avatarUrl}}));
+    } catch { setAvatarError("Slika nije obrađena. Probaj drugu fotografiju."); }
+    finally { URL.revokeObjectURL(url); if (avatarInput.current) avatarInput.current.value = ""; }
+  }
   function storeProfile(p: Profile) {
-    change((old) => ({ ...old, profile: p }));
+    change((old) => ({ ...old, profile: { ...p, avatarUrl: (old.profile as Profile & { avatarUrl?: string } | null)?.avatarUrl } }));
     setLevel(p.start);
   if (!s.profile) go("learn");
   }
@@ -1623,8 +1646,26 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
 
             ) : (
               <section className="dm-profile-new" aria-label={t("Profil i podešavanja", "Profil und Einstellungen")}>
-                <div className="dm-profile-new-avatar">
+                <style>{`
+.dm-profile-avatar-edit{display:flex;flex-direction:column;align-items:center;margin:10px auto 20px}
+.dm-profile-avatar-button{position:relative;width:112px;height:112px;padding:0;border:0;background:transparent;border-radius:50%;cursor:pointer}
+.dm-profile-avatar-button .dm-profile-new-avatar{display:grid;place-items:center;width:112px;height:112px;margin:0;overflow:hidden;border-radius:50%;border:2px solid #48dfff;background:#103b63;box-shadow:0 0 22px #00cfff55}
+.dm-profile-avatar-button .dm-profile-new-avatar img{width:100%;height:100%;object-fit:cover}
+.dm-profile-avatar-camera{position:absolute;right:-4px;bottom:0;display:grid;place-items:center;width:36px;height:36px;border:2px solid #49dbff;border-radius:50%;background:#092b51;font-size:19px}
+.dm-profile-avatar-button:focus-visible{outline:3px solid #75eaff;outline-offset:5px}
+.dm-profile-avatar-file{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.dm-profile-avatar-error{font-size:13px;color:#ffd1d1;margin:8px 0;text-align:center}
+@media(max-width:520px){.dm-profile-avatar-button,.dm-profile-avatar-button .dm-profile-new-avatar{width:100px;height:100px}}
+`}</style>
+                <div className="dm-profile-avatar-edit">
+                  <button type="button" className="dm-profile-avatar-button" onClick={() => avatarInput.current?.click()} aria-label={t("Promeni profilnu sliku", "Profilbild ändern")}>
+                    <span className="dm-profile-new-avatar">
                   <img src={(s.profile as Profile & { avatarUrl?: string; photoURL?: string }).avatarUrl || (s.profile as Profile & { avatarUrl?: string; photoURL?: string }).photoURL || `${import.meta.env.BASE_URL}deutschly-profile-rabbit.png`} alt={t("Profilna slika", "Profilbild")} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = `${import.meta.env.BASE_URL}deutschly-profile-rabbit.png`; }} />
+                    </span>
+                    <span className="dm-profile-avatar-camera" aria-hidden="true">📷</span>
+                  </button>
+                  <input ref={avatarInput} type="file" accept="image/png,image/jpeg,image/webp" className="dm-profile-avatar-file" aria-label={t("Izaberi profilnu sliku", "Profilbild auswählen")} onChange={e => { void updateAvatar(e.currentTarget.files?.[0]); }} />
+                  {avatarError && <p className="dm-profile-avatar-error" role="alert">{avatarError}</p>}
                 </div>
                 <div className="dm-profile-new-tabs" role="tablist" aria-label={t("Sekcije profila", "Profilbereiche")}>
                   {([ ["personal",t("Lični podaci","Persönliche Daten")], ["achievements",t("Dostignuća","Erfolge")], ["settings",t("Podešavanja","Einstellungen")] ] as const).map(([id,label]) => <button key={id} type="button" role="tab" aria-selected={profileTab===id} className={profileTab===id?"active":""} onClick={()=>setProfileTab(id)}>{label}</button>)}
