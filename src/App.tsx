@@ -1749,9 +1749,6 @@ className={exerciseMenu || ["grammar", "speak", "listen", "germany"].includes(pa
 
   {exerciseMenu && (
     <div className="dm-bottom-popover" id="dm-exercise-menu">
-      <button type="button" onClick={() => { setExerciseMenu(false); go("grammar"); }}>
-        <BookOpen size={19} aria-hidden="true" />{t("Gramatika", "Grammatik")}
-      </button>
       <button type="button" onClick={() => { setExerciseMenu(false); go("speak"); }}>
         <Mic size={19} aria-hidden="true" />{t("Govor", "Sprechen")}
       </button>
