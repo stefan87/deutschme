@@ -1,4 +1,5 @@
-// Source: DeutschMe_A2.1_100_lekcija_min3_primera.xlsx; original text preserved.
+// DeutschMe A2.1: all 100 lessons from A2.1 ISPRAVLJEN.csv.
+// Original lesson IDs preserved.
 import type { GrammarExcelLesson } from "./grammar-a11-module1-import";
 export type GrammarA21Module = {id:string;title:string;lessons:GrammarExcelLesson[]};
 export const grammarA21Modules: GrammarA21Module[] = [
@@ -31,7 +32,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Perfekt = haben/sein u prezentu na 2. mestu + Partizip II na kraju rečenice (Satzklammer): „Ich habe gearbeitet.“ Uvek uči glagol zajedno sa pomoćnim glagolom."
             ]
           }
         ]
@@ -61,7 +62,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Većina glagola, naročito oni sa akuzativnim objektom, gradi Perfekt sa haben: „Ich habe einen Film gesehen.“ Menja se samo haben (habe, hast, hat...), particip ostaje isti."
             ]
           }
         ]
@@ -91,7 +92,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Sein koristi uz glagole kretanja sa promenom mesta (gehen, fahren, kommen) i promene stanja (einschlafen, aufstehen): uči ih kao „ist gefahren“, „ist eingeschlafen“."
             ]
           }
         ]
@@ -121,7 +122,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Pravilni glagoli: ge- + osnova + -t (machen – gemacht); osnova na -t/-d dobija -et (arbeiten – gearbeitet); glagoli na -ieren nemaju ge- (renovieren – renoviert)."
             ]
           }
         ]
@@ -151,7 +152,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Nepravilni glagoli: ge- + osnova (često promenjena) + -en (schreiben – geschrieben, finden – gefunden). Oblik se ne može izvesti, zato ga uči iz liste nepravilnih glagola."
             ]
           }
         ]
@@ -181,7 +182,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Razdvojivi glagoli: ge- ide između prefiksa i osnove (aufmachen – aufgemacht, anrufen – angerufen); prefiks i ge- čine jednu reč na kraju rečenice."
             ]
           }
         ]
@@ -211,7 +212,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Nerazdvojivi prefiksi be-, emp-, ent-, er-, ge-, miss-, ver-, zer- ne dobijaju ge-: bekommen – bekommen, erklären – erklärt, vergessen – vergessen."
             ]
           }
         ]
@@ -241,7 +242,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Pomoćni glagol je uvek na 2. mestu, particip na poslednjem. Ako rečenica počne vremenskim izrazom, subjekat ide iza glagola: „Gestern habe ich meine Oma besucht.“"
             ]
           }
         ]
@@ -271,7 +272,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Pitanje bez upitne reči počinje pomoćnim glagolom („Hast du ... geschlafen?“). Kod negacije glagola nicht stoji ispred participa: „Ich habe den Film nicht gesehen.“"
             ]
           }
         ]
@@ -301,7 +302,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Gestern, letzte Woche, vor zwei Tagen, schon, noch nie stoje na 1. mestu ili u sredini između pomoćnog glagola i participa; oblik Perfekta se zbog njih ne menja."
             ]
           }
         ]
@@ -337,7 +338,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Pitaj se: da li se kreće sa jednog mesta na drugo (A → B)? Ako da, koristi sein: gehen, fahren, fliegen, laufen, einsteigen – „ist gelaufen“, „ist geflogen“."
             ]
           }
         ]
@@ -367,7 +368,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Glagoli koji opisuju prelazak iz jednog stanja u drugo grade Perfekt sa sein: einschlafen, aufwachen, wachsen, sterben – „ist eingeschlafen“, „ist aufgewacht“."
             ]
           }
         ]
@@ -397,7 +398,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Glagol sa akuzativnim objektom (schreiben, hören, sehen) ili glagol aktivnosti bez promene mesta (arbeiten, spielen) gradi Perfekt sa haben."
             ]
           }
         ]
@@ -427,7 +428,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Isti glagol može imati različit pomoćni glagol: fahren + kretanje = „ist gefahren“, fahren + akuzativni objekat = „hat das Auto gefahren“. Proveri: ima li akuzativ?"
             ]
           }
         ]
@@ -457,7 +458,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Bleiben nije glagol kretanja, ali uvek gradi Perfekt sa sein: „ist geblieben“. Zapamti kao izuzetak zajedno sa sein i werden."
             ]
           }
         ]
@@ -487,7 +488,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Werden – ist geworden (nikada „hat geworden“). Zapamti trojku koja uvek ide sa sein: sein – ist gewesen, bleiben – ist geblieben, werden – ist geworden."
             ]
           }
         ]
@@ -517,7 +518,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Povratni glagoli uvek koriste haben, a povratna zamenica (mich, dich, sich, uns, euch) stoji iza pomoćnog glagola: „Ich habe mich beeilt.“"
             ]
           }
         ]
@@ -547,7 +548,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Modalni glagol + drugi glagol u Perfektu: haben + infinitiv + modalni infinitiv na kraju („Ich habe arbeiten müssen“). U govoru je češći Präteritum: „Ich musste arbeiten.“"
             ]
           }
         ]
@@ -577,7 +578,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Redosled u srednjem polju: prvo vreme, zatim mesto (Time – Place): „Ich habe gestern im Büro gearbeitet.“ Pomoćni glagol je 2., particip poslednji."
             ]
           }
         ]
@@ -607,7 +608,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Pre svakog novog glagola postavi pitanje: kretanje ili promena stanja? Ako da – sein, ako ne – haben. Uči infinitiv + particip + pomoćni glagol kao jednu celinu."
             ]
           }
         ]
@@ -643,7 +644,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Pravilni particip: ge- + osnova + -t (machen – gemacht, lernen – gelernt). Ako osnova završava na -t ili -d, dodaje se -et: arbeiten – gearbeitet, warten – gewartet."
             ]
           }
         ]
@@ -673,7 +674,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Nepravilni particip: ge- + osnova + -en, uz promenu samoglasnika u osnovi (trinken – getrunken, sehen – gesehen). Uči ih napamet iz liste nepravilnih glagola."
             ]
           }
         ]
@@ -703,7 +704,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Mešoviti glagoli menjaju osnovu i dobijaju -t: bringen – gebracht, denken – gedacht, kennen – gekannt, wissen – gewusst. Ima ih malo, zato ih nauči pojedinačno."
             ]
           }
         ]
@@ -733,7 +734,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Glagoli na -ieren nikada nemaju ge-: studieren – studiert, kopieren – kopiert, diskutieren – diskutiert. Particip se završava na -iert."
             ]
           }
         ]
@@ -763,7 +764,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Nenaglašeni prefiksi be-, emp-, ent-, er-, ge-, miss-, ver-, zer- znače: bez ge-. Zapamti: verstehen – verstanden, bezahlen – bezahlt, besuchen – besucht."
             ]
           }
         ]
@@ -793,7 +794,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Razdvojivi prefiks je naglašen, a ge- se umeće iza njega: aufstehen – aufgestanden, einkaufen – eingekauft, anrufen – angerufen. Napiši particip kao jednu reč."
             ]
           }
         ]
@@ -823,7 +824,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Neke česte participe ne možeš izvesti iz infinitiva, nauči ih kao listu: gehen – ist gegangen, nehmen – hat genommen, finden – hat gefunden."
             ]
           }
         ]
@@ -853,7 +854,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Particip se ne menja po licu: menja se samo pomoćni glagol (ich habe, er hat, wir haben ... gelernt). Particip uvek ide na kraj glavne rečenice."
             ]
           }
         ]
@@ -883,7 +884,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Pitanje: pomoćni glagol na 1. mestu, particip na kraju („Hast du die Nachricht gelesen?“). Negacija: nicht ispred participa („... nicht vergessen“)."
             ]
           }
         ]
@@ -913,7 +914,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Za svaki novi glagol zapiši tri oblika i pomoćni glagol: gehen – ging – ist gegangen; machen – machte – hat gemacht. Tako učiš Perfekt i Präteritum odjednom."
             ]
           }
         ]
@@ -949,7 +950,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "U govoru koristi Präteritum za sein, haben i modalne glagole (ich war, ich hatte, ich musste), a za većinu ostalih glagola Perfekt."
             ]
           }
         ]
@@ -979,7 +980,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "ich war, du warst, er/sie/es war, wir waren, ihr wart, sie/Sie waren. Oblici za ich i er/sie/es su isti (war) i nemaju nastavak."
             ]
           }
         ]
@@ -1009,7 +1010,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "ich hatte, du hattest, er/sie/es hatte, wir hatten, ihr hattet, sie/Sie hatten. Oblici za ich i er/sie/es su isti (hatte)."
             ]
           }
         ]
@@ -1039,7 +1040,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Pitanje bez upitne reči: glagol na 1. mestu („Warst du zu Hause?“). Pitanje sa upitnom rečju: upitna reč + glagol na 2. mestu („Warum war er traurig?“)."
             ]
           }
         ]
@@ -1069,7 +1070,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Nicht negira glagol ili pridev („Ich war nicht müde“), a kein negira imenicu bez člana ili sa neodređenim članom („Wir hatten kein Geld“)."
             ]
           }
         ]
@@ -1099,7 +1100,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "U govoru reci „Ich war gestern beim Arzt“, a ne „Ich bin gewesen“. Perfekt „ist gewesen“ je ispravan, ali u svakodnevnom govoru mnogo ređi."
             ]
           }
         ]
@@ -1129,7 +1130,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Reci „Ich hatte früher ein Fahrrad“, a ne „Ich habe gehabt“. Za haben u prošlosti u govoru najčešće koristi hatte."
             ]
           }
         ]
@@ -1159,7 +1160,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Za opis stanja, vremena i posedovanja u prošlosti koristi war i hatte: „Das Wetter war schön“, „Meine Eltern hatten ein Haus“."
             ]
           }
         ]
@@ -1189,7 +1190,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Uobičajena kombinacija: stanje u Präteritumu (war/hatte), događaj u Perfektu. Iza deshalb glagol ostaje na 2. mestu: „..., deshalb bin ich früh schlafen gegangen.“"
             ]
           }
         ]
@@ -1219,7 +1220,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Razlikuj ich war (bio sam) od ich warte (čekam) i ich hatte od er hatte (isti oblik). Množina je -en: wir waren, sie hatten. Nema oblika „ich bin war“."
             ]
           }
         ]
@@ -1255,7 +1256,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Dativ odgovara na pitanje Wem? i označava primaoca ili osobu kojoj se nešto čini: „Ich gebe dem Mann das Buch.“ Primalac je uvek u dativu."
             ]
           }
         ]
@@ -1285,7 +1286,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Određeni član u dativu: dem (m i n), der (f), den (množina) + -n na imenici: dem Vater, dem Kind, der Frau, den Kindern."
             ]
           }
         ]
@@ -1315,7 +1316,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Neodređeni član u dativu: einem (m i n), einer (f). Množina nema neodređeni član. Isto važi za kein- i prisvojne zamenice: keinem, meiner."
             ]
           }
         ]
@@ -1345,7 +1346,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Lične zamenice u dativu uči u parovima: ich – mir, du – dir, er – ihm, sie – ihr, es – ihm, wir – uns, ihr – euch, sie – ihnen, Sie – Ihnen."
             ]
           }
         ]
@@ -1375,7 +1376,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Dativ množine = den + imenica + -n (den Freunden, den Kindern). Izuzetak: množina koja već ima -n ili -s ne dobija novo -n (den Frauen, den Autos)."
             ]
           }
         ]
@@ -1405,7 +1406,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Nauči listu glagola sa dativom zajedno sa osobom: jemandem helfen, danken, antworten, gefallen, gehören, schmecken, passen. Ne koristi akuzativ za osobu."
             ]
           }
         ]
@@ -1435,7 +1436,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Kod gefallen stvar koja se dopada je subjekat (nominativ), a osoba je u dativu: „Das Buch gefällt mir.“ Glagol se slaže sa stvari: „Die Schuhe gefallen mir.“"
             ]
           }
         ]
@@ -1465,7 +1466,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Osoba kojoj nešto pripada ili odgovara je u dativu: „Das Fahrrad gehört meinem Sohn“, „Die Jacke passt mir.“ Pitanje glasi „Wem gehört ...?“."
             ]
           }
         ]
@@ -1495,7 +1496,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Wem? pita za dativ (primalac), wen? za akuzativ. Odgovor na „Wem gibst du das Geschenk?“ mora imati dativ: „dem Kind“, „meiner Mutter“."
             ]
           }
         ]
@@ -1525,7 +1526,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Geben, schenken, zeigen imaju dva objekta: primalac (dativ, Wem?) i stvar (akuzativ, Was?). Kada su oba imenice, dativ ide ispred akuzativa."
             ]
           }
         ]
@@ -1561,7 +1562,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Zapamti: ihm (er/es), ihr (sie, jednina), ihnen (sie, množina), Ihnen (Sie). Pazi: ihr može biti nominativ (vi) ili dativ (njoj); razlikuješ ga po rečenici."
             ]
           }
         ]
@@ -1591,7 +1592,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Izrazi sa mir/dir uči kao gotove fraze: „Mir ist kalt“, „Wie geht es dir?“, „Das tut mir leid.“ Ne prevodi ih reč po reč."
             ]
           }
         ]
@@ -1621,7 +1622,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Ihm = muški/srednji rod, ihr = ženski rod, ihnen = množina. Formalno Ihnen piše se velikim slovom: „Wir danken Ihnen.“"
             ]
           }
         ]
@@ -1651,7 +1652,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Helfen + dativ: „Ich helfe dir“, nikada „Ich helfe dich“. Pazi na nepravilan prezent: du hilfst, er/sie hilft."
             ]
           }
         ]
@@ -1681,7 +1682,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Danken + dativ osobe + für + akuzativ: „Ich danke dir für die Hilfe.“ Izraz „sich bedanken“ koristi bei + dativ: „Sie bedankt sich bei ihrer Freundin.“"
             ]
           }
         ]
@@ -1711,7 +1712,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Antworten + dativ osobe („Ich antworte dem Lehrer“), a na pitanje se odgovara sa auf + akuzativ („Er antwortet auf die Frage“)."
             ]
           }
         ]
@@ -1741,7 +1742,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Gehören + dativ: „Das gehört mir“, „Wem gehört die Tasche?“ Ne koristi haben za pripadnost: umesto „Das ist mein“ reci „Das gehört mir“."
             ]
           }
         ]
@@ -1771,7 +1772,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Schmecken: stvar je subjekat, osoba u dativu: „Die Suppe schmeckt mir.“ Glagol se menja prema stvari: „Die Äpfel schmecken mir.“"
             ]
           }
         ]
@@ -1801,7 +1802,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Redosled objekata: imenica + imenica – dativ pa akuzativ („Ich gebe dem Kind das Buch“); zamenica ide ispred imenice („Ich gebe es dem Kind“); dve zamenice – akuzativ pa dativ („Ich gebe es ihm“)."
             ]
           }
         ]
@@ -1831,7 +1832,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Dativ = primalac (Wem?), akuzativ = stvar (Was?). Glagoli sa oba objekta: geben, schicken, kaufen, zeigen, schenken, bringen, erklären."
             ]
           }
         ]
@@ -1867,7 +1868,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Napamet nauči niz: aus, bei, mit, nach, seit, von, zu. Posle ovih predloga uvek sledi dativ, bez obzira na značenje rečenice."
             ]
           }
         ]
@@ -1897,7 +1898,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Mit + dativ: mit dem Bus (m), mit der Bahn (f), mit dem Auto (n), mit den Kindern (pl). Za prevozna sredstva uvek koristi „mit dem/der“."
             ]
           }
         ]
@@ -1927,7 +1928,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Nach koristi za gradove i države bez člana (nach Berlin, nach Spanien), za nach Hause i za vreme (nach dem Essen). Za osobe i ustanove koristi zu."
             ]
           }
         ]
@@ -1957,7 +1958,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Zu koristi za osobe i ustanove: zum Arzt, zur Schule, zu meinen Freunden. Sažimanje: zu dem = zum, zu der = zur. Pitanje glasi Wohin?"
             ]
           }
         ]
@@ -1987,7 +1988,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Von + dativ: polazište (vom Bahnhof), pripadnost ili autor (ein Geschenk von meiner Tante) i tema (erzählen von). Sažimanje: von dem = vom."
             ]
           }
         ]
@@ -2017,7 +2018,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Bei + dativ označava boravak kod osobe ili u firmi: bei meinen Eltern, bei einer Bank, beim Arzt (bei dem = beim). Pitanje glasi Wo?, a ne Wohin?."
             ]
           }
         ]
@@ -2047,7 +2048,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Aus + dativ: poreklo (aus der Türkei, pitanje Woher?), kretanje iz unutrašnjosti (aus der Tasche) i materijal (aus Holz)."
             ]
           }
         ]
@@ -2077,7 +2078,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Seit + dativ + prezent: „Ich lerne seit einem Jahr Deutsch“ (ne Perfekt!). Pitanje glasi „Seit wann?“. Ne mešaj sa vor + dativ (pre dva dana)."
             ]
           }
         ]
@@ -2107,7 +2108,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Nauči sažimanja: zum, zur, beim, vom, im, am. Ona se grade samo sa određenim članom dem/der: zu dem = zum, zu der = zur, bei dem = beim."
             ]
           }
         ]
@@ -2137,7 +2138,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Predlog + član + imenica čine celinu i član je uvek u dativu: mit meinem Bruder (m), mit meiner Schwester (f), mit meinen Eltern (pl). Isto važi na početku rečenice."
             ]
           }
         ]
@@ -2173,7 +2174,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Komparativ = pridev + -er + als: „Mein Bruder ist älter als ich.“ Poređenje nejednakih stvari uvek ide sa als, nikada sa wie."
             ]
           }
         ]
@@ -2203,7 +2204,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Kratki pridevi dobijaju -er (lang – länger). Pridevi na -el i -er gube e: dunkel – dunkler, teuer – teurer. Pridevi na -e dobijaju samo -r: leise – leiser."
             ]
           }
         ]
@@ -2233,7 +2234,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Umlaut u komparativu: alt – älter, jung – jünger, groß – größer, kalt – kälter, warm – wärmer, lang – länger. Bez umlauta: schnell – schneller, klein – kleiner."
             ]
           }
         ]
@@ -2263,7 +2264,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Nauči nepravilne oblike (pridev – komparativ – superlativ): gut – besser – am besten, viel – mehr – am meisten, gern – lieber – am liebsten, hoch – höher – am höchsten."
             ]
           }
         ]
@@ -2293,7 +2294,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Za nejednakost: komparativ + als („Anna ist größer als Maria“). Posle als sledi isti padež kao kod prvog člana poređenja."
             ]
           }
         ]
@@ -2323,7 +2324,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Za jednakost: so + osnovni oblik prideva (bez -er) + wie: „so alt wie“, „so groß wie“. Ne koristi komparativ u ovoj konstrukciji."
             ]
           }
         ]
@@ -2353,7 +2354,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Superlativ posle glagola sein: am + pridev + -sten (am schnellsten). Pridevi na -d, -t, -s, -ß, -z dobijaju -esten: am ältesten, am heißesten. Umlaut kao u komparativu."
             ]
           }
         ]
@@ -2383,7 +2384,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Superlativ ispred imenice: član + pridev + -st + nastavak prema rodu i padežu: der höchste Berg, die schönste Straße, das größte Museum; u dativu: in der schönsten Straße."
             ]
           }
         ]
@@ -2413,7 +2414,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Nauči nepravilne oblike priloga: gern – lieber – am liebsten; gut – besser – am besten; viel – mehr – am meisten. Primer: „Ich fahre lieber mit dem Zug.“"
             ]
           }
         ]
@@ -2443,7 +2444,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Za paralelni rast koristi je + komparativ ..., desto + komparativ: „Je länger ich lerne, desto besser spreche ich.“ U je-rečenici glagol ide na kraj."
             ]
           }
         ]
@@ -2479,7 +2480,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "U zavisnoj rečenici konjugovani glagol je na poslednjem mestu, a ispred zavisne rečenice uvek stoji zarez: „..., weil ich krank bin.“"
             ]
           }
         ]
@@ -2509,7 +2510,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Weil = jer/zato što, odgovara na pitanje Warum? Glagol ide na kraj: „weil er in Deutschland lebt“. Greška: „weil er lebt in Deutschland“."
             ]
           }
         ]
@@ -2539,7 +2540,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Kada je weil-rečenica iza glavne, glavna ima običan red reči, a u weil-rečenici konjugovani glagol je poslednji: „..., weil ich morgen arbeiten muss.“"
             ]
           }
         ]
@@ -2569,7 +2570,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Kada weil-rečenica stoji prva, ona zauzima 1. mesto, pa glagol glavne rečenice dolazi odmah iza zareza: „Weil ich müde bin, gehe ich ins Bett.“"
             ]
           }
         ]
@@ -2599,7 +2600,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Dass = da, uvodi sadržaj misli, znanja ili izjave. Piše se sa dva s (dass ≠ das), ispred njega je zarez, a glagol ide na kraj."
             ]
           }
         ]
@@ -2629,7 +2630,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Posle glagola sagen, glauben, wissen, hoffen, denken, finden često sledi zarez + dass: „Ich denke, dass Deutsch interessant ist.“"
             ]
           }
         ]
@@ -2659,7 +2660,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Dass-rečenica je objekat glavnog glagola: proveri pitanjem „Was hoffe ich?“ – odgovor je cela dass-rečenica: „..., dass alles gut geht.“"
             ]
           }
         ]
@@ -2689,7 +2690,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Test: ako odgovaraš na Warum? koristi weil (razlog), ako navodiš šta neko zna, misli ili kaže koristi dass (sadržaj). U oba slučaja glagol ide na kraj."
             ]
           }
         ]
@@ -2719,7 +2720,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Zarez ispred zavisne rečenice (weil, dass, wenn) je obavezan, bez obzira na pauzu u govoru. Ako zavisna rečenica stoji prva, zarez ide iza nje."
             ]
           }
         ]
@@ -2749,7 +2750,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "U zavisnoj rečenici Perfekt se završava ovako: particip + pomoćni glagol („..., dass du gut geschlafen hast“). Redosled je obrnut nego u glavnoj rečenici."
             ]
           }
         ]
@@ -2785,7 +2786,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Wenn = ako (uslov). Glagol u wenn-rečenici ide na kraj, a ako je ona prva, glavna rečenica počinje glagolom: „Wenn ich Zeit habe, besuche ich dich.“"
             ]
           }
         ]
@@ -2815,7 +2816,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Wenn znači i „kad god / svaki put kad“ za ponavljane radnje: „Wenn ich müde bin, trinke ich Kaffee.“ Koristi prezent za uobičajene situacije."
             ]
           }
         ]
@@ -2845,7 +2846,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Wenn-rečenica na početku: iza zareza ide glagol glavne rečenice („Wenn ich fertig bin, rufe ich dich an“). Na kraju: glavna rečenica zadržava običan red reči."
             ]
           }
         ]
@@ -2875,7 +2876,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Za budući uslov dovoljan je prezent u obe rečenice: „Wenn ich morgen Zeit habe, komme ich vorbei.“ Vremenski izraz (morgen) pokazuje budućnost, werden nije obavezan."
             ]
           }
         ]
@@ -2905,7 +2906,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Als = jedan događaj ili period u prošlosti („Als ich ein Kind war ...“). Wenn = ponavljanje, uslov, sadašnjost i budućnost. Pitaj se: desilo li se jednom u prošlosti?"
             ]
           }
         ]
@@ -2935,7 +2936,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Futur I: werden (2. mesto) + infinitiv na kraju: „Ich werde morgen lernen.“ U svakodnevnom govoru budućnost se često izražava prezentom uz vremenski izraz."
             ]
           }
         ]
@@ -2965,7 +2966,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "ich werde, du wirst, er/sie/es wird, wir werden, ihr werdet, sie/Sie werden. Nepravilni su du wirst i er wird; glavni glagol ostaje u infinitivu na kraju."
             ]
           }
         ]
@@ -2995,7 +2996,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Könnte (ich, er/sie/es), könntest (du), könnten (wir, sie/Sie), könntet (ihr). „Könnten Sie das bitte wiederholen?“ je ljubaznije od „Können Sie ...?“; infinitiv ide na kraj."
             ]
           }
         ]
@@ -3025,7 +3026,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Za predlog koristi „Wir könnten + infinitiv“ (mogli bismo). Prihvatanje: „Gute Idee!“; odbijanje: „Leider geht das nicht.“ Könnte čini predlog ljubaznijim."
             ]
           }
         ]
@@ -3055,7 +3056,7 @@ export const grammarA21Modules: GrammarA21Module[] = [
             "number": 3,
             "lines": [
               "ZAPAMTI",
-              "Obrati pažnju na gramatički oblik i red reči. Primeri pokazuju kako se pravilo koristi u celovitoj nemačkoj rečenici."
+              "Kada wenn-rečenica stoji prva, glavna počinje glagolom (werden ili könnte) uz infinitiv na kraju: „Wenn ich Zeit habe, werde ich dich besuchen.“"
             ]
           }
         ]
