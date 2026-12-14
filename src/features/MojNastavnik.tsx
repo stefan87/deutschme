@@ -7,10 +7,11 @@ export default function MojNastavnik() {
 const [query,setQuery] = useState("");
 const [searched,setSearched] = useState(false);
 const [selected,setSelected] = useState<number|null>(null);
+const [openQuestion,setOpenQuestion] = useState<string|null>(null);
 const current = selected === null ? null : teacherEntries[selected];
 const matches = useMemo(() => { const q=norm(query); if(!q)return []; const words=q.split(/\s+/).filter(w=>w.length>2); return teacherEntries.map((entry,index)=>({entry,index,text:norm(entry.question)})).filter(({text})=>text.includes(q)||(words.length>0&&words.every(w=>text.includes(w)))).slice(0,24); },[query]);
-useEffect(()=>{if(selected===null)return;const b=document.body.style.overflow,h=document.documentElement.style.overflow;document.body.style.overflow="hidden";document.documentElement.style.overflow="hidden";return()=>{document.body.style.overflow=b;document.documentElement.style.overflow=h;};},[selected]);
-function ask(value=query){const q=value.trim();setQuery(q);setSearched(Boolean(q));if(!q)return;const index=teacherEntries.findIndex(e=>norm(e.question)===norm(q));if(index>=0)setSelected(index);}
+useEffect(()=>{if(openQuestion===null)return;const b=document.body.style.overflow,h=document.documentElement.style.overflow;document.body.style.overflow="hidden";document.documentElement.style.overflow="hidden";return()=>{document.body.style.overflow=b;document.documentElement.style.overflow=h;};},[openQuestion]);
+function ask(value=query){const q=value.trim();setQuery(q);setSearched(Boolean(q));if(!q)return;const index=teacherEntries.findIndex(e=>norm(e.question)===norm(q));if(index>=0){setSelected(index);setOpenQuestion(teacherEntries[index].question);}}
 return <section className="dm-mnt">
 <style>{`
 .dm-mnt-rabbit-answer{display:flex;align-items:flex-start;gap:12px;margin:18px 0;padding:12px;background:#072b4a;border:1px solid #1bbbe9;border-radius:18px;color:#e9faff}
@@ -47,17 +48,17 @@ return <section className="dm-mnt">
 <header className="dm-mnt-head"><h1>🎓 Moj nastavnik</h1><p>Postavi pitanje o nemačkom jeziku i pronađi jasno, stručno objašnjenje!</p><ul><li>Pitanja za nivoe A1–B2</li><li>Detaljna objašnjenja</li><li>Primeri iz prakse</li></ul></header>
 <form className="dm-mnt-search" onSubmit={e=>{e.preventDefault();ask();}}><label className="dm-mnt-field"><span aria-hidden="true">💬</span><input aria-label="Pitanje za nastavnika" value={query} onChange={e=>{setQuery(e.target.value);setSearched(false);}} placeholder="Napiši svoje pitanje..." /></label><button type="submit" className="dm-mnt-ask">➤ Pitaj</button></form>
 <h2>💡 {searched ? "Pronađena pitanja" : "Popularna pitanja"}</h2>
-<div className="dm-mnt-grid">{searched ? matches.map(({entry,index})=><button type="button" key={index} className="dm-mnt-card" onClick={()=>setSelected(index)}><span>{entry.question}</span><b aria-hidden="true">›</b></button>) : popular.map((q,index)=><button type="button" key={index} className="dm-mnt-card" onClick={()=>ask(q)}><span>{q}</span><b aria-hidden="true">›</b></button>)}</div>
+<div className="dm-mnt-grid">{searched ? matches.map(({entry,index})=><button type="button" key={index} className="dm-mnt-card" onClick={()=>{setSelected(index);setOpenQuestion(entry.question);}}><span>{entry.question}</span><b aria-hidden="true">›</b></button>) : popular.map((q,index)=><button type="button" key={index} className="dm-mnt-card" onClick={()=>{const index=teacherEntries.findIndex(e=>norm(e.question)===norm(q));setSelected(index>=0?index:null);setOpenQuestion(q);}}><span>{q}</span><b aria-hidden="true">›</b></button>)}</div>
 {searched&&matches.length===0&&<p role="status" className="dm-mnt-empty">Nema odgovarajućeg pitanja u postojećoj bazi. Probaj kraći izraz.</p>}
-    {current && createPortal(<section className="dm-teacher-v2-fullscreen" role="dialog" aria-modal="true" aria-labelledby="dm-teacher-answer-title">
+    {openQuestion && createPortal(<section className="dm-teacher-v2-fullscreen" role="dialog" aria-modal="true" aria-labelledby="dm-teacher-answer-title">
       <div className="dm-teacher-v2-answer-inner">
-        <header><button type="button" onClick={() => setSelected(null)} aria-label="Nazad na pitanja">←</button><span>MOJ NASTAVNIK</span><button type="button" onClick={() => setSelected(null)} aria-label="Zatvori">✕</button></header>
-        <article><small>{current.category}</small><h2 id="dm-teacher-answer-title">{current.question}</h2>
-          <div className="dm-mnt-rabbit-answer"><img src={`${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`} alt="DeutschMe zec nastavnik" /><div className="dm-mnt-speech"><strong>🐰 Objašnjenje</strong><p>{current.explanation}</p></div></div>
-          <h3>Primeri na nemačkom</h3><ul>{current.examples.map((example,i) => <li key={i} lang="de">{example}</li>)}</ul>
-          <div className="dm-teacher-v2-task"><strong>🐰 Probaj sam</strong><p>{current.practice}</p></div>
+        <header><button type="button" onClick={() => setOpenQuestion(null)} aria-label="Nazad na pitanja">←</button><span>MOJ NASTAVNIK</span><button type="button" onClick={() => setOpenQuestion(null)} aria-label="Zatvori">✕</button></header>
+        <article><small>{current?.category ?? "POPULARNO PITANJE"}</small><h2 id="dm-teacher-answer-title">{openQuestion}</h2>
+          <div className="dm-mnt-rabbit-answer"><img src={`${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`} alt="DeutschMe zec nastavnik" /><div className="dm-mnt-speech"><strong>🐰 Objašnjenje</strong><p>{current?.explanation ?? "Za ovo popularno pitanje još nije dodat odgovor u bazi nastavnika."}</p></div></div>
+          {current && <><h3>Primeri na nemačkom</h3><ul>{current.examples.map((example,i) => <li key={i} lang="de">{example}</li>)}</ul></>}
+          {current && <div className="dm-teacher-v2-task"><strong>🐰 Probaj sam</strong><p>{current.practice}</p></div>}
         </article>
-        <button type="button" className="dm-teacher-v2-done" onClick={() => setSelected(null)}>Nazad na pitanja</button>
+        <button type="button" className="dm-teacher-v2-done" onClick={() => setOpenQuestion(null)}>Nazad na pitanja</button>
       </div>
     </section>, document.body)}
 </section>;
