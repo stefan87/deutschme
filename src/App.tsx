@@ -661,7 +661,7 @@ const levelCards = (
         </div>
       </aside>
       <div className="main-shell">
-        <header className="top">
+        <header className={`top ${page === "profile" ? "dm-profile-hide-top" : ""}`}>
           <div className="top-left">
             <button
               className="icon-btn menu"
@@ -1645,14 +1645,14 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   </> : <>
                     <h2>{t("Dostignuća i statistika","Erfolge und Statistik")}</h2>
                     <div className="dm-profile-new-summary">
-                      <div><span>🥕</span><strong>{s.xp}</strong></div>
-                      <div><span>🏆</span><strong>{medalCount}/{medals.length}</strong></div>
-                      <div><span>📚</span><strong>{Object.keys(s.results).length}</strong></div>
-                      <div><span>🔥</span><strong>{run}</strong></div>
+                      <div><span>🥕</span><strong>{s.xp}</strong><small>{t("Šargarepice","Karotten")}</small></div>
+                      <div><span>🏆</span><strong>{medalCount}/{medals.length}</strong><small>{t("Dostignuća","Erfolge")}</small></div>
+                      <div><span>📚</span><strong>{Object.keys(s.results).length}</strong><small>{t("Završene sesije","Abgeschlossene Einheiten")}</small></div>
+                      <div><span>🔥</span><strong>{run}</strong><small>{t("Dani u nizu","Tage in Folge")}</small></div>
                     </div>
                     <h3>{t("Aktivnost učenja","Lernaktivität")}</h3>
                     <div className="dm-profile-new-periods" role="group" aria-label={t("Period statistike","Statistikzeitraum")}>
-                      {([7,15,30] as const).map(n=><button type="button" key={n} aria-pressed={activityPeriod===n} onClick={()=>setActivityPeriod(n)}>{t(`${n} dana`,`Letzte ${n} Tage`)}</button>)}
+                      {([7,15,30] as const).map(n=><button type="button" key={n} aria-pressed={activityPeriod===n} onClick={()=>setActivityPeriod(n)}>{t(`Poslednjih ${n} dana`,`Letzte ${n} Tage`)}</button>)}
                     </div>
                     {(() => {
                       const days = Array.from({length:activityPeriod},(_,i)=>{const date=new Date();date.setHours(12,0,0,0);date.setDate(date.getDate()-(activityPeriod-1-i));const key=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;return {key, label:date.toLocaleDateString(de?"de-DE":"sr-Latn-RS",{day:"2-digit",month:"2-digit"}),minutes:Math.floor((s.days[key]||0)/60)};});
