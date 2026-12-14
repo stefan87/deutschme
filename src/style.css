@@ -12307,24 +12307,35 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 }
 
 
-/* Moj nastavnik: answer screen, aligned with grammar lesson cards */
-.dm-teacher-v2-fullscreen{position:fixed!important;inset:0!important;z-index:2147483000!important;overflow:hidden!important;background:#081d3a!important;padding:0!important;color:#f3fbff!important;font-family:var(--dm-font,"Nunito",sans-serif)!important}
-.dm-teacher-v2-fullscreen .dm-teacher-v2-answer-inner{height:100%;height:100dvh;max-width:720px;width:100%;display:flex;flex-direction:column;min-height:0;margin:0 auto;padding:0 15px}
-.dm-teacher-v2-fullscreen .dm-teacher-v2-answer-inner>header{flex:0 0 auto;min-height:72px;padding-top:env(safe-area-inset-top,0px);display:flex;justify-content:space-between;align-items:center;color:#83e7fa;font-weight:900;letter-spacing:.04em}
-.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:24px}
+
+/* Moj nastavnik: grammar reading layout. Scoped to the answer overlay only. */
+.dm-teacher-v2-fullscreen{
+ position:fixed!important;inset:0 0 92px!important;z-index:8000!important;
+ overflow:hidden!important;padding:0!important;color:#f6fbff!important;
+ background-color:#06152e!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='42' viewBox='0 0 48 42'%3E%3Cpath d='M12 1L24 8L24 22L12 29L0 22L0 8Z M36 1L48 8L48 22L36 29L24 22L24 8Z M24 22L36 29L36 43L24 50L12 43L12 29Z' fill='none' stroke='%2328c3ff' stroke-opacity='.18' stroke-width='.6'/%3E%3C/svg%3E"),linear-gradient(180deg,#0a2444,#06152e 60%,#041126)!important;
+ background-size:48px 42px,auto!important;font-family:var(--dm-font,"Nunito",sans-serif)!important;
+}
+.dm-teacher-v2-fullscreen .dm-teacher-v2-answer-inner{height:100%!important;max-width:760px;width:100%;min-height:0;display:flex;flex-direction:column;margin:auto;padding:0 12px}
+.dm-teacher-v2-fullscreen .dm-teacher-v2-answer-inner>header{display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;min-height:64px;padding-top:env(safe-area-inset-top,0px);color:#83e7fa;font-weight:900}
+.dm-teacher-v2-fullscreen .dm-teacher-v2-answer-inner>header button{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border:1px solid #39dcff;border-radius:50%;background:#082d48;color:white;font-size:23px;cursor:pointer}
+.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 0 16px}
+.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll::-webkit-scrollbar{display:none}
 .dm-teacher-v2-fullscreen .dm-teacher-answer-scroll article{margin:0;line-height:1.6}
-.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll article>small{display:block;color:#80dff5;font-weight:800;margin:22px 0 10px}
-.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll article>h2{color:white;font-size:clamp(22px,5vw,29px);line-height:1.25;margin:0 0 22px}
-.dm-teacher-v2-fullscreen .dm-mnt-rabbit-answer{display:grid!important;grid-template-columns:minmax(70px,105px) minmax(0,1fr)!important;align-items:center;gap:12px;padding:12px;margin:0 0 25px;border:1px solid #0cbfe9;border-radius:20px;background:#082b49!important}
-.dm-teacher-v2-fullscreen .dm-mnt-rabbit-answer img{width:100%!important;max-width:100%!important;height:auto;object-fit:contain}
-.dm-teacher-v2-fullscreen .dm-mnt-speech{min-width:0;background:#103b60!important;border:1px solid #1bbbe9!important;border-radius:17px;padding:16px!important;color:#f5fbff}
-.dm-teacher-v2-fullscreen .dm-mnt-speech strong{font-size:18px;color:#83e7fa}
-.dm-teacher-v2-fullscreen .dm-mnt-speech p{font-size:16px;line-height:1.7;margin:12px 0 0;overflow-wrap:anywhere}
-.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll article>h3{color:#83e7fa;margin:25px 0 12px;font-size:17px}
-.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll article>ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px}
-.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll article>ul li{margin:0;line-height:1.6}
-.dm-teacher-v2-fullscreen .dm-teacher-v2-task{background:#103b60!important;border:1px solid #1b9acb!important;border-radius:19px;padding:18px;margin:25px 0}
-.dm-teacher-v2-fullscreen .dm-teacher-answer-footer{flex:0 0 auto;padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));background:#081d3a;border-top:1px solid #174267}
-.dm-teacher-v2-fullscreen .dm-teacher-answer-footer .dm-teacher-v2-done{width:100%;min-height:56px;margin:0!important;border-radius:999px;background:linear-gradient(100deg,#ffba08,#ff7b18)!important;border:1px solid #ffcc57!important;color:#fff!important;font-size:17px;font-weight:900;cursor:pointer}
-@media(max-width:430px){.dm-teacher-v2-fullscreen .dm-mnt-rabbit-answer{grid-template-columns:95px minmax(0,1fr)!important;gap:9px;padding:10px}.dm-teacher-v2-fullscreen .dm-mnt-speech{padding:12px!important}.dm-teacher-v2-fullscreen .dm-mnt-speech p{font-size:15px}}
-@media(max-width:350px){.dm-teacher-v2-fullscreen .dm-mnt-rabbit-answer{grid-template-columns:70px minmax(0,1fr)!important}}
+.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll article>small{display:block;margin:12px 0 7px;color:#a7d5ef;font-size:12px}
+.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll article>h2{font-size:clamp(21px,5vw,27px);line-height:1.2;font-weight:900;color:#fff;margin:0 0 24px}
+.dm-teacher-v2-fullscreen .dm-mnt-rabbit-answer.gmshared-teacher{display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;align-items:start!important;gap:10px!important;width:100%;margin:0 0 25px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.dm-teacher-v2-fullscreen .dm-mnt-rabbit-answer.gmshared-teacher>img{display:block;width:84px!important;max-width:100%!important;height:auto;object-fit:contain;margin-top:30px;filter:drop-shadow(0 0 8px #008cff55)}
+.dm-teacher-v2-fullscreen .dm-mnt-rabbit-answer.gmshared-teacher>.dm-mnt-speech{box-sizing:border-box;min-width:0;min-height:260px;padding:22px 17px 30px!important;border:1px solid #28bdff!important;border-radius:20px!important;background:linear-gradient(145deg,#184574,#102e59)!important;box-shadow:inset 0 1px 0 #ffffff1a!important;color:#eaf7ff!important}
+.dm-teacher-v2-fullscreen .dm-mnt-speech>strong{display:block;color:#68d8ff!important;font-size:clamp(21px,5vw,28px)!important;font-weight:900!important;letter-spacing:.02em;line-height:1.2}
+.dm-teacher-v2-fullscreen .dm-mnt-speech>p{margin:20px 0 0!important;color:#e9f5ff!important;font-size:clamp(17px,4vw,20px)!important;line-height:1.75!important;white-space:pre-line;overflow-wrap:anywhere}
+.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll article>h3{font-size:20px;color:#6bdcff;margin:22px 0 12px}
+.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll article>ul{padding:0;list-style:none;margin:0 0 25px;display:grid;gap:12px}
+.dm-teacher-v2-fullscreen .dm-teacher-answer-scroll article>ul li{font-size:17px;line-height:1.6;margin:0}
+.dm-teacher-v2-fullscreen .dm-teacher-v2-task{border:1px solid #28bdff;border-radius:20px;padding:20px;background:linear-gradient(145deg,#184574,#102e59);margin:22px 0}
+.dm-teacher-v2-fullscreen .dm-teacher-v2-task strong{color:#68d8ff;font-size:20px}
+.dm-teacher-v2-fullscreen .dm-teacher-v2-task p{font-size:17px;margin-top:10px}
+.dm-teacher-v2-fullscreen .dm-teacher-answer-footer{flex:0 0 auto;padding:10px 0 12px;border:0!important;background:transparent!important}
+.dm-teacher-v2-fullscreen .dm-teacher-answer-footer .dm-teacher-v2-done{width:100%;height:56px;min-height:56px;margin:0!important;border:0!important;border-radius:15px!important;background:linear-gradient(100deg,#0785e5,#36baff)!important;color:white!important;font-size:17px;font-weight:900;box-shadow:0 5px 14px #008cff44;cursor:pointer}
+@media(max-width:380px){.dm-teacher-v2-fullscreen .dm-mnt-rabbit-answer.gmshared-teacher{grid-template-columns:70px minmax(0,1fr)!important;gap:7px!important}.dm-teacher-v2-fullscreen .dm-mnt-rabbit-answer.gmshared-teacher>img{width:70px!important}.dm-teacher-v2-fullscreen .dm-mnt-rabbit-answer.gmshared-teacher>.dm-mnt-speech{padding:16px 12px!important}.dm-teacher-v2-fullscreen .dm-mnt-speech>p{font-size:16px!important}}
+@media(min-width:741px){.dm-teacher-v2-fullscreen{inset:0!important}.dm-teacher-v2-fullscreen .dm-teacher-v2-answer-inner{padding:0 20px}}
