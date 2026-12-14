@@ -12431,3 +12431,6 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .dm-profile-new-panel button[type="submit"]:hover{background:linear-gradient(120deg,#1297e6,#2166bd)!important;}
 .dm-profile-new-panel .dm-profile-new-placement{padding:16px;margin-top:20px;}
 .dm-profile-new-panel .dm-profile-new-placement h3{color:#7fe4ff;}
+
+/* Profile only: no breadcrumb/settings/logout bar above centered avatar. */
+.main-shell > .top.dm-profile-hide-top{display:none!important}
