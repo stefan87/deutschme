@@ -60,7 +60,7 @@ export default function GrammarExcelLessonView({ lesson, onBack, rabbitImage }: 
   const [page, setPage] = useState(0);
   const [imageError, setImageError] = useState(false);
   const current = lesson.pages[page];
-  const back = () => { if (page > 0) setPage(page - 1); else onBack(); };
+  const back = () => { onBack(); };
   const next = () => { if (page + 1 < lesson.pages.length) { setPage(page + 1); window.scrollTo(0, 0); } else onBack(); };
   const image = rabbitImage || `${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`;
   return <section className="gmexcel-reader">

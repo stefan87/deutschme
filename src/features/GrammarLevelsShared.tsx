@@ -23,7 +23,7 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
  const importedLesson = level === "A2.1" && moduleIndex !== null && lessonIndex !== null ? grammarA21Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.2" && moduleIndex !== null && lessonIndex !== null ? grammarA12Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.1" && moduleIndex === 0 && lessonIndex !== null && lessonIndex >= 1 && lessonIndex <= 8 ? grammarA11Module1Imported[lessonIndex-1] : null;
  const paged=!!lesson && (Boolean(lesson.pronouns?.length) || (level === "A1.1" && moduleIndex === 0 && lessonIndex === 0));
  const pageCount=paged?4:1;
- const back=()=>{if(lessonIndex!==null){if(page>0)setPage(page-1);else setLessonIndex(null);}else if(moduleIndex!==null)setModuleIndex(null);else onBack();};
+ const back=()=>{if(lessonIndex!==null){setLessonIndex(null);setPage(0);}else if(moduleIndex!==null)setModuleIndex(null);else onBack();};
  const pronouns=(items:Pronoun[]) => <ul className="gmshared-pronouns">{items.map((x,i)=><li key={i}>• <strong>{x.word}</strong> – {x.description}</li>)}</ul>;
  const examples=(items:Example[]) => items.map((e,i)=><p className="gmshared-example" key={i}>• <strong>{e.highlight && e.de.startsWith(e.highlight)?<><span className="gmshared-neon">{e.highlight}</span>{e.de.slice(e.highlight.length)}</>:e.de}</strong> — {e.sr}</p>);
  const image=rabbitImage || `${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`;
