@@ -151,3 +151,8 @@
 
 /* One grammar module per row at every screen width. */
 .gmshared .gmshared-grid{grid-template-columns:minmax(0,1fr)!important;}
+
+/* Compact single-row grammar module cards (about half the original 120px). */
+.gmshared .gmshared-grid .gmshared-card{min-height:60px!important;grid-template-rows:auto auto!important;align-content:center;row-gap:3px;padding:8px 42px 8px 12px!important;}
+.gmshared .gmshared-grid .gmshared-card>strong{padding-right:0!important;}
+.gmshared .gmshared-grid .gmshared-card>small{margin:0;line-height:1.15;}
