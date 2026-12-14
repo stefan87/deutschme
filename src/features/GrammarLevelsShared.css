@@ -311,3 +311,19 @@
 .gm-learn-yes{border:1px solid #55e7a0;background:linear-gradient(110deg,#078f65,#20c78b);color:white}
 .gmshared .gmshared-list>button.gm-lesson-learned{background:linear-gradient(145deg,#155c4c,#103f40)!important;border-color:#37d99d!important;box-shadow:inset 0 1px #8fffd733,0 4px 14px #002d2360}
 .gmshared .gmshared-list>button.gm-lesson-learned>small{color:#9affd0!important}
+
+/* DeutschMe learning confirmation, visual treatment only. */
+.gm-learn-overlay{padding:18px!important;background:rgba(2,12,32,.83)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.gm-learn-dialog{width:min(100%,390px)!important;padding:27px 22px 22px!important;border:1px solid #39cfff!important;border-radius:26px!important;background:linear-gradient(155deg,#163e70 0%,#0b2b54 52%,#081d3c 100%)!important;box-shadow:0 0 0 1px #6adfff22,inset 0 1px #ffffff25,0 24px 60px #000a,0 0 25px #009cff2b!important;text-align:center}
+.gm-learn-icon{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 15px;border:2px solid #5cf0ba;border-radius:50%;background:radial-gradient(circle at 35% 25%,#20c990,#087b69);color:#fff;font-size:36px;font-weight:900;box-shadow:0 0 20px #17db9c55}
+.gm-learn-eyebrow{font-size:11px;font-weight:900;letter-spacing:.12em;color:#6bdcff;margin-bottom:10px}
+.gm-learn-dialog h2{font-family:var(--dm-font,"Nunito",sans-serif);font-size:clamp(19px,5vw,23px)!important;line-height:1.38!important;margin:0 auto 12px!important;max-width:320px;font-weight:900;color:#fff}
+.gm-learn-subtitle{font-size:14px;line-height:1.55;color:#c4e0f3;margin:0 0 25px}
+.gm-learn-actions{gap:10px!important}
+.gm-learn-actions button{min-width:0;min-height:52px!important;border-radius:14px!important;font-family:var(--dm-font,"Nunito",sans-serif)!important;font-size:16px!important;transition:filter .15s ease,transform .15s ease}
+.gm-learn-actions button:active{transform:scale(.98)}
+.gm-learn-actions button:focus-visible{outline:3px solid #93efff;outline-offset:3px}
+.gm-learn-no{background:#0b2a4b!important;border:1px solid #3a85ba!important;color:#e7f6ff!important}
+.gm-learn-yes{background:linear-gradient(110deg,#0eaa79,#24d39c)!important;border:1px solid #70f5c3!important;color:#062c2a!important;box-shadow:0 4px 13px #00c88b3b}
+@media(max-width:360px){.gm-learn-dialog{padding:22px 16px 18px!important}.gm-learn-subtitle{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.gm-learn-actions button{transition:none}}
