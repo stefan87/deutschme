@@ -665,3 +665,18 @@
   pointer-events: none !important;
   z-index: 3 !important;
 }
+
+/* Only the inactive A1.1/A1.2 featured card is softened. Both remain clickable. */
+.lm-page .lm-modules .lm-module.lm-featured-inactive{
+  filter:none!important;
+  opacity:.78;
+  border-color:rgba(150,185,220,.35);
+  box-shadow:0 8px 22px rgba(0,0,0,.32);
+  cursor:pointer;
+}
+.lm-page .lm-modules .lm-module.lm-featured-inactive .lm-module-icon-wrap,
+.lm-page .lm-modules .lm-module.lm-featured-inactive .lm-module-text,
+.lm-page .lm-modules .lm-module.lm-featured-inactive .lm-module-arrow{
+  filter:blur(2px) saturate(.7);
+}
+.lm-page .lm-modules .lm-module.lm-featured-inactive:focus-visible{outline:2px solid #6cecff;outline-offset:3px}
