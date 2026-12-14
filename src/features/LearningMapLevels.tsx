@@ -121,7 +121,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
       setNotice("");
       setExpandedUnit(-1);
       setOpenedModule(index);
-      onOpenModule?.(level, index);
+      if (level) onOpenModule?.(level, index);
       return;
     }
     if (index > current) {
