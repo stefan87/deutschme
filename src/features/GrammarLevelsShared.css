@@ -148,3 +148,6 @@
 @media(max-width:600px){
   .gmshared .gmshared-grid .gmshared-card > strong {padding-right:25px;}
 }
+
+/* One grammar module per row at every screen width. */
+.gmshared .gmshared-grid{grid-template-columns:minmax(0,1fr)!important;}
