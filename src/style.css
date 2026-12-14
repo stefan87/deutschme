@@ -12205,3 +12205,19 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .dm-grammar .dm-grammar-topic-track > span {display:block;height:100%;background:#36b9ff}
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic-launch > .dm-grammar-topic-arrow {position:absolute!important;right:6px!important;top:auto!important;bottom:8px!important;display:grid!important;place-items:center!important;width:25px!important;height:25px!important;border-radius:50%!important;background:linear-gradient(145deg,#1fafff,#0763cf)!important;color:#fff!important}
 @media(max-width:380px){.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic.dm-grammar-topic-launch{grid-template-columns:42px minmax(0,1fr)!important;padding:6px 24px 6px 4px!important;height:100px!important;min-height:100px!important;max-height:100px!important;column-gap:5px!important}.dm-grammar .dm-grammar-topic-launch > .dm-grammar-topic-number{left:43px;width:20px;height:20px;font-size:10px}.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic-launch > .dm-grammar-topic-icon{height:64px!important}.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic-launch .dm-grammar-topic-copy > strong{font-size:10px!important}.dm-grammar .dm-grammar-topic-copy > small{font-size:9px}.dm-grammar .dm-grammar-topic-progress{font-size:9px}}
+
+/* DeutschMe: Moj nastavnik - transparent top header, scoped only to teacher page. */
+.shell:not(.dm-session-fullscreen):has(.dm-mnt) > .main-shell > .top {
+  background: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-mnt),
+.shell:not(.dm-session-fullscreen):has(.dm-mnt) > .main-shell,
+.shell:not(.dm-session-fullscreen):has(.dm-mnt) > .main-shell > .main {
+  background-color: transparent !important;
+  background-image: none !important;
+}
