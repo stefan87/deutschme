@@ -1644,12 +1644,10 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                     </div>
                   </> : <>
                     <h2>{t("Dostignuća i statistika","Erfolge und Statistik")}</h2>
-                    <div className="dm-profile-new-summary">
-                      <div><span>🥕</span><strong>{s.xp}</strong><</div>
-                      <div><span>🏆</span><strong>{medalCount}/{medals.length}</strong></div>
-                      <div><span>📚</span><strong>{Object.keys(s.results).length}</strong></div>
-                      <div><span>🔥</span><strong>{run}</strong>></div>
-                    </div>
+                     <div><span>🥕</span><strong>{s.xp}</strong><small></small></div>
+                      <div><span>🏆</span><strong>{medalCount}/{medals.length}</strong><small></small></div>
+                      <div><span>📚</span><strong>{Object.keys(s.results).length}</strong><small></small></div>
+                      <div><span>🔥</span><strong>{run}</strong><small></small></div>
                     <h3>{t("Aktivnost učenja","Lernaktivität")}</h3>
                     <div className="dm-profile-new-periods" role="group" aria-label={t("Period statistike","Statistikzeitraum")}>
                       {([7,15,30] as const).map(n=><button type="button" key={n} aria-pressed={activityPeriod===n} onClick={()=>setActivityPeriod(n)}>{t(`${n} dana`,`Letzte ${n} Tage`)}</button>)}
