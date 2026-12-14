@@ -212,3 +212,10 @@
 .gmshared .gmshared-list > button > span:nth-child(2) small {font-size:13px!important;line-height:1.25!important;color:#b9cce1;}
 .gmshared .gmshared-list > button > span:last-child {flex:0 0 auto;color:#65e0f7;font-size:20px;}
 @media(max-width:380px){.gmshared .gmshared-list > button{padding:9px 11px!important;gap:9px!important}.gmshared .gmshared-list > button > span:nth-child(2) strong{font-size:15px!important}}
+
+/* Only height of grammar overview module cards: match A1.1 learning dropdown rows. */
+.gmshared .gmshared-grid .gmshared-card {
+  min-height: 68px !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
