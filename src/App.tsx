@@ -79,7 +79,6 @@ import Listening from "./features/Listening";
 const nav = [
     ["learn", "Učenje", "Lernen", Route],
   ["vocab", "Vokabular", "Wortschatz", Layers3],
-  ["grammar", "Gramatika", "Grammatik", BookOpen],
   ["listen", "Slušanje", "Hörverstehen", Headphones],
   ["speak", "Govor", "Sprechen", Mic],
   ["teacher", "Moj nastavnik", "Mein Lehrer", GraduationCap],
