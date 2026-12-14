@@ -1644,10 +1644,11 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                     </div>
                   </> : <>
                     <h2>{t("Dostignuća i statistika","Erfolge und Statistik")}</h2>
-                     <div><span>🥕</span><strong>{s.xp}</strong><small></small></div>
-                      <div><span>🏆</span><strong>{medalCount}/{medals.length}</strong><small></small></div>
-                      <div><span>📚</span><strong>{Object.keys(s.results).length}</strong><small></small></div>
-                      <div><span>🔥</span><strong>{run}</strong><small></small></div>
+                    <div className="dm-profile-new-summary" style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,marginBottom:18}}>
+                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Broj šargarepica", "Anzahl Karotten")}><span aria-hidden="true" style={{fontSize:23}}>🥕</span><strong style={{fontSize:20}}>{s.xp}</strong></div>
+                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Osvojeni trofeji", "Erreichte Trophäen")}><span aria-hidden="true" style={{fontSize:23}}>🏆</span><strong style={{fontSize:20}}>{medalCount}/{medals.length}</strong></div>
+                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Dani u nizu", "Tage in Folge")}><span aria-hidden="true" style={{fontSize:23}}>🔥</span><strong style={{fontSize:20}}>{run}</strong></div>
+                    </div>
                     <h3>{t("Aktivnost učenja","Lernaktivität")}</h3>
                     <div className="dm-profile-new-periods" role="group" aria-label={t("Period statistike","Statistikzeitraum")}>
                       {([7,15,30] as const).map(n=><button type="button" key={n} aria-pressed={activityPeriod===n} onClick={()=>setActivityPeriod(n)}>{t(`${n} dana`,`Letzte ${n} Tage`)}</button>)}
