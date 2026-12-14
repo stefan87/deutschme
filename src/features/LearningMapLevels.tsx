@@ -56,6 +56,26 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   const [notice,setNotice] = useState("");
   const [expandedUnit,setExpandedUnit] = useState(-1);
   const unitTreeRef = useRef<HTMLDivElement>(null);
+  const pendingUnitScroll = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const index = pendingUnitScroll.current;
+    if (index === null || expandedUnit !== index) return;
+    const tree = unitTreeRef.current;
+    if (!tree) return;
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        const card = tree.querySelectorAll<HTMLElement>(".lm-unit-card")[index];
+        const firstLesson = card?.querySelector<HTMLElement>(".lm-sublesson-list button");
+        if (firstLesson) {
+          firstLesson.style.scrollMarginTop = "100px";
+          firstLesson.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
+        }
+        pendingUnitScroll.current = null;
+      });
+    });
+    return () => { cancelAnimationFrame(firstFrame); cancelAnimationFrame(secondFrame); };
+  }, [expandedUnit]);
   useLayoutEffect(() => {
     const tree = unitTreeRef.current;
     if (!tree) return;
@@ -181,7 +201,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
               const expanded = expandedUnit === unitIndex;
               const statusClass = items.length === 10 && completedCount === 10 ? "lm-unit-complete" : completedCount > 0 ? "lm-unit-progress" : "lm-unit-idle";
               return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
-                <button type="button" onClick={()=>setExpandedUnit(expanded?-1:unitIndex)} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
+                <button type="button" onClick={()=>{ pendingUnitScroll.current = expanded ? null : unitIndex; setExpandedUnit(expanded?-1:unitIndex); }} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
                   <span style={{display:"grid",placeItems:"center",minWidth:42,height:42,background:"transparent",border:"none",boxShadow:"none",fontSize:30,lineHeight:1}}>{completedCount === 10 ? "✅" : completedCount > 0 || (showingA12 && items.some(item => item.subtitle?.includes("U toku"))) ? "🕜" : "⌛"}</span>
                   <span style={{flex:1,minWidth:0}}><strong style={{display:"block",fontSize:16}}>{titles[unitIndex]}</strong><small style={{display:"block",marginTop:4,opacity:.7}}>{completedCount} / {items.length} završeno</small></span>
                   <span aria-hidden="true" style={{fontSize:20,color:"#6be9ff"}}>{expanded?"⌃":"⌄"}</span>
