@@ -149,6 +149,26 @@ return <section className="dm-mnt">
 .dm-teacher-v2-task{border:1px solid #278ab9;background:#0a3152;padding:16px;border-radius:17px;margin-top:20px}
 .dm-teacher-v2-done{display:block;width:100%;min-height:52px;border:1px solid #ffcc57;border-radius:999px;background:linear-gradient(110deg,#ffb900,#ff7b18);color:#fff;font-weight:800;cursor:pointer}
 .dm-mnt-more{display:block;margin:18px auto;padding:13px 22px;border:1px solid #19b9e7;border-radius:12px;background:#06395c;color:white;font-weight:800;cursor:pointer}
+
+/* Answer screen: same compact, rounded card language as grammar lessons */
+.dm-teacher-v2-fullscreen{background:linear-gradient(165deg,#0e315a 0%,#081e3d 55%,#07152f 100%)!important}
+.dm-teacher-v2-answer-inner{max-width:680px}
+.dm-teacher-v2-answer-inner article>small{display:block;margin:26px 0 8px;font-size:14px;color:#83e7fa}
+.dm-teacher-v2-answer-inner article>h2{font-weight:900;letter-spacing:-.025em;line-height:1.25;margin:0 0 20px}
+.dm-teacher-v2-answer-inner .dm-mnt-rabbit-answer{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:10px;margin:20px 0 24px;padding:13px;background:#082b49;border:1px solid #17c7ed;border-radius:20px;box-shadow:none}
+.dm-teacher-v2-answer-inner .dm-mnt-rabbit-answer img{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
+.dm-teacher-v2-answer-inner .dm-mnt-speech{padding:17px 16px;background:#103c60;border:1px solid #1bbbe9;border-radius:17px;min-width:0}
+.dm-teacher-v2-answer-inner .dm-mnt-speech strong{display:block;color:#85e6ff;font-size:19px;font-weight:800}
+.dm-teacher-v2-answer-inner .dm-mnt-speech p{margin:12px 0 0;font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+.dm-teacher-v2-answer-inner article>h3{font-size:17px;color:#83e7fa;margin:25px 0 13px}
+.dm-teacher-v2-answer-inner article>ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px}
+.dm-teacher-v2-answer-inner article>ul li{font-size:16px;line-height:1.65;margin:0;overflow-wrap:anywhere}
+.dm-teacher-v2-answer-inner .dm-teacher-v2-task{background:#10395b;border:1px solid #1a9fce;border-radius:19px;padding:19px 20px;margin:24px 0 22px}
+.dm-teacher-v2-answer-inner .dm-teacher-v2-task strong{font-size:17px;color:#f2faff}
+.dm-teacher-v2-answer-inner .dm-teacher-v2-task p{margin:8px 0 0;line-height:1.6}
+.dm-teacher-v2-answer-inner .dm-teacher-v2-done{margin:12px 0 22px;font-family:var(--dm-font,"Nunito",sans-serif);font-size:17px}
+@media(max-width:480px){.dm-teacher-v2-fullscreen{padding-left:15px;padding-right:15px}.dm-teacher-v2-answer-inner .dm-mnt-rabbit-answer{grid-template-columns:100px minmax(0,1fr);padding:11px;gap:9px}.dm-teacher-v2-answer-inner .dm-mnt-speech{padding:13px 12px}.dm-teacher-v2-answer-inner .dm-mnt-speech p{font-size:15px;line-height:1.65}.dm-teacher-v2-answer-inner .dm-mnt-speech strong{font-size:17px}}
+@media(max-width:350px){.dm-teacher-v2-answer-inner .dm-mnt-rabbit-answer{grid-template-columns:70px minmax(0,1fr)}}
 `}</style>
 <header className="dm-mnt-head"><h1>🎓 Moj nastavnik</h1><p>Postavi pitanje o nemačkom jeziku i pronađi jasno, stručno objašnjenje!</p><ul><li>Pitanja za nivoe A1–B2</li><li>Detaljna objašnjenja</li><li>Primeri iz prakse</li></ul></header>
 <form className="dm-mnt-search" onSubmit={e=>{e.preventDefault();ask();}}><label className="dm-mnt-field"><span aria-hidden="true">💬</span><input aria-label="Pitanje za nastavnika" value={query} onChange={e=>{setQuery(e.target.value);setShowAll(false);}} placeholder="Napiši svoje pitanje..." /></label><button type="submit" className="dm-mnt-ask">➤ Pitaj</button></form>
