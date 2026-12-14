@@ -138,3 +138,13 @@
  .gmshared .gmshared-grid .gmshared-card .gmshared-arrow {top:6px;right:6px;width:23px;height:23px;min-width:23px;min-height:23px;}
  .gmshared .gmshared-grid .gmshared-card .gmshared-arrow svg {width:14px;height:14px;}
 }
+
+/* Reserve space for the top-right arrow so module titles never run underneath it. */
+.gmshared .gmshared-grid .gmshared-card > strong {
+  min-width:0;
+  padding-right:30px;
+  overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  .gmshared .gmshared-grid .gmshared-card > strong {padding-right:25px;}
+}
