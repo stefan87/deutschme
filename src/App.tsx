@@ -1652,7 +1652,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                     </div>
                     <h3>{t("Aktivnost učenja","Lernaktivität")}</h3>
                     <div className="dm-profile-new-periods" role="group" aria-label={t("Period statistike","Statistikzeitraum")}>
-                      {([7,15,30] as const).map(n=><button type="button" key={n} aria-pressed={activityPeriod===n} onClick={()=>setActivityPeriod(n)}>{t(`Poslednjih ${n} dana`,`Letzte ${n} Tage`)}</button>)}
+                      {([7,15,30] as const).map(n=><button type="button" key={n} aria-pressed={activityPeriod===n} onClick={()=>setActivityPeriod(n)}>{t(`${n} dana`,`Letzte ${n} Tage`)}</button>)}
                     </div>
                     {(() => {
                       const days = Array.from({length:activityPeriod},(_,i)=>{const date=new Date();date.setHours(12,0,0,0);date.setDate(date.getDate()-(activityPeriod-1-i));const key=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;return {key, label:date.toLocaleDateString(de?"de-DE":"sr-Latn-RS",{day:"2-digit",month:"2-digit"}),minutes:Math.floor((s.days[key]||0)/60)};});
