@@ -3,17 +3,107 @@ import { createPortal } from "react-dom";
 import { teacherEntries } from "../data/moj-nastavnik-questions";
 import { teacherExcelEntries } from "../data/moj-nastavnik-excel";
 const allTeacherEntries = [...teacherEntries, ...teacherExcelEntries];
-const popular = ["Koja je razlika između sein i haben?", "Kada koristim akuzativ?", "Kako se kaže „nemam vremena“?", "Zašto ide glagol na kraj rečenice?", "Kako formirati pitanje?", "Šta znače die, der i das?", "Kako se koriste modalni glagoli?", "Kako napraviti množinu?"];
+const popularEntries = [
+  {
+    "category": "Gramatika",
+    "question": "Koja je razlika između sein i haben?",
+    "explanation": "Sein znači „biti“, a haben znači „imati“. U prezentu: ich bin, du bist, er/sie/es ist; ich habe, du hast, er/sie/es hat. Oba glagola mogu biti pomoćni u Perfektu.",
+    "examples": [
+      "Ich bin müde. – Umoran sam.",
+      "Ich habe Zeit. – Imam vremena."
+    ],
+    "practice": "Prevedi: Imam knjigu."
+  },
+  {
+    "category": "Gramatika",
+    "question": "Kada koristim akuzativ?",
+    "explanation": "Akuzativ se često koristi za direktni objekat, odnosno odgovor na „koga?“ ili „šta?“. U muškom rodu der prelazi u den, a ein u einen.",
+    "examples": [
+      "Ich sehe den Hund. – Vidim psa.",
+      "Ich kaufe einen Apfel. – Kupujem jabuku."
+    ],
+    "practice": "Popuni: Ich sehe ___ Mann."
+  },
+  {
+    "category": "Gramatika",
+    "question": "Kako se kaže „nemam vremena“?",
+    "explanation": "Kaže se „Ich habe keine Zeit.“ Imenica Zeit je ženskog roda (die Zeit), pa se u ovoj odričnoj konstrukciji koristi keine, a ne nicht.",
+    "examples": [
+      "Ich habe keine Zeit. – Nemam vremena.",
+      "Heute habe ich leider keine Zeit. – Danas, nažalost, nemam vremena."
+    ],
+    "practice": "Prevedi: Nemam automobil."
+  },
+  {
+    "category": "Gramatika",
+    "question": "Zašto ide glagol na kraj rečenice?",
+    "explanation": "U zavisnim rečenicama sa veznicima kao što su weil, dass i wenn, promenjeni glagol ide na kraj zavisne rečenice. U glavnoj izjavnoj rečenici obično je na drugom mestu.",
+    "examples": [
+      "Ich bleibe zu Hause, weil ich krank bin. – Ostajem kod kuće jer sam bolestan."
+    ],
+    "practice": "Pronađi glagol na kraju zavisne rečenice."
+  },
+  {
+    "category": "Gramatika",
+    "question": "Kako formirati pitanje?",
+    "explanation": "Za da/ne pitanja promenjeni glagol stoji na prvom mestu. Za W-pitanja prvo dolazi upitna reč, a zatim glagol.",
+    "examples": [
+      "Lernst du Deutsch? – Učiš li nemački?",
+      "Wo wohnst du? – Gde živiš?"
+    ],
+    "practice": "Pretvori „Du lernst Deutsch.“ u pitanje."
+  },
+  {
+    "category": "Gramatika",
+    "question": "Šta znače die, der i das?",
+    "explanation": "Der, die i das su određeni članovi u nominativu jednine: der za muški, die za ženski, das za srednji gramatički rod. Rod imenice uči se zajedno sa imenicom.",
+    "examples": [
+      "der Tisch – sto",
+      "die Lampe – lampa",
+      "das Buch – knjiga"
+    ],
+    "practice": "Navedi po jednu imenicu uz svaki član."
+  },
+  {
+    "category": "Gramatika",
+    "question": "Kako se koriste modalni glagoli?",
+    "explanation": "Modalni glagoli kao können, müssen, dürfen, wollen, sollen i mögen izražavaju mogućnost, obavezu, dozvolu ili želju. U glavnoj rečenici modalni glagol se menja po licu, a drugi glagol obično stoji u infinitivu na kraju.",
+    "examples": [
+      "Ich kann schwimmen. – Umem da plivam.",
+      "Wir müssen lernen. – Moramo da učimo."
+    ],
+    "practice": "Prevedi: Moram da radim."
+  },
+  {
+    "category": "Gramatika",
+    "question": "Kako napraviti množinu?",
+    "explanation": "Nemačke imenice nemaju jedan univerzalan nastavak za množinu. Mogu dobiti -e, -er, -n/-en, -s ili ostati bez nastavka; nekad se menja i samoglasnik. U množini je određeni član die.",
+    "examples": [
+      "das Kind → die Kinder",
+      "die Frau → die Frauen",
+      "der Tisch → die Tische"
+    ],
+    "practice": "Napravi množinu: das Buch."
+  }
+];
 const norm = (s: string) => s.toLocaleLowerCase("sr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[„“?.,!]/g, "").trim();
 export default function MojNastavnik() {
 const [query,setQuery] = useState("");
-const [searched,setSearched] = useState(false);
-const [selected,setSelected] = useState<number|null>(null);
+const [selectedEntry,setSelectedEntry] = useState<(typeof allTeacherEntries)[number] | null>(null);
+const current = selectedEntry;
+const normalizedQuery = norm(query);
+const matches = useMemo(() => {
+ if (!normalizedQuery) return [];
+ const terms = normalizedQuery.split(/\s+/).filter(Boolean);
+ return allTeacherEntries.map((entry,index) => ({entry,index,text:norm(entry.question)}))
+  .filter(({text}) => terms.every(term => text.includes(term)))
+  .sort((a,b) => Number(b.text.startsWith(normalizedQuery))-Number(a.text.startsWith(normalizedQuery)) || a.index-b.index);
+},[normalizedQuery]);
+const [showAll,setShowAll] = useState(false);
 const [openQuestion,setOpenQuestion] = useState<string|null>(null);
-const current = selected === null ? null : allTeacherEntries[selected];
-const matches = useMemo(() => { const q=norm(query); if(!q)return []; const words=q.split(/\s+/).filter(w=>w.length>2); return allTeacherEntries.map((entry,index)=>({entry,index,text:norm(entry.question + " " + entry.explanation)})).filter(({text})=>text.includes(q)||(words.length>0&&words.every(w=>text.includes(w)))).slice(0,24); },[query]);
+function openEntry(entry: (typeof allTeacherEntries)[number]) {setSelectedEntry(entry);setOpenQuestion(entry.question);}
 useEffect(()=>{if(openQuestion===null)return;const b=document.body.style.overflow,h=document.documentElement.style.overflow;document.body.style.overflow="hidden";document.documentElement.style.overflow="hidden";return()=>{document.body.style.overflow=b;document.documentElement.style.overflow=h;};},[openQuestion]);
-function ask(value=query){const q=value.trim();setQuery(q);setSearched(Boolean(q));if(!q)return;const index=allTeacherEntries.findIndex(e=>norm(e.question)===norm(q));if(index>=0){setSelected(index);setOpenQuestion(allTeacherEntries[index].question);}}
+function ask(){if(!normalizedQuery)return;const exact=matches.find(({entry})=>norm(entry.question)===normalizedQuery);if(exact)openEntry(exact.entry);else if(matches.length===1)openEntry(matches[0].entry);else setShowAll(true);}
 return <section className="dm-mnt">
 <style>{`
 .dm-mnt-rabbit-answer{display:flex;align-items:flex-start;gap:12px;margin:18px 0;padding:12px;background:#072b4a;border:1px solid #1bbbe9;border-radius:18px;color:#e9faff}
@@ -48,14 +138,16 @@ return <section className="dm-mnt">
 @media(max-width:360px){.dm-mnt-head{padding-left:18px}.dm-mnt-grid{grid-template-columns:1fr}.dm-mnt-field span{display:none}}
 `}</style>
 <header className="dm-mnt-head"><h1>🎓 Moj nastavnik</h1><p>Postavi pitanje o nemačkom jeziku i pronađi jasno, stručno objašnjenje!</p><ul><li>Pitanja za nivoe A1–B2</li><li>Detaljna objašnjenja</li><li>Primeri iz prakse</li></ul></header>
-<form className="dm-mnt-search" onSubmit={e=>{e.preventDefault();ask();}}><label className="dm-mnt-field"><span aria-hidden="true">💬</span><input aria-label="Pitanje za nastavnika" value={query} onChange={e=>{setQuery(e.target.value);setSearched(false);}} placeholder="Napiši svoje pitanje..." /></label><button type="submit" className="dm-mnt-ask">➤ Pitaj</button></form>
-<h2>💡 {searched ? "Pronađena pitanja" : "Popularna pitanja"}</h2>
-<div className="dm-mnt-grid">{searched ? matches.map(({entry,index})=><button type="button" key={index} className="dm-mnt-card" onClick={()=>{setSelected(index);setOpenQuestion(entry.question);}}><span>{entry.question}</span><b aria-hidden="true">›</b></button>) : popular.map((q,index)=><button type="button" key={index} className="dm-mnt-card" onClick={()=>{const index=allTeacherEntries.findIndex(e=>norm(e.question)===norm(q));setSelected(index>=0?index:null);setOpenQuestion(q);}}><span>{q}</span><b aria-hidden="true">›</b></button>)}</div>
-{searched&&matches.length===0&&<p role="status" className="dm-mnt-empty">Nema odgovarajućeg pitanja u postojećoj bazi. Probaj kraći izraz.</p>}
+<form className="dm-mnt-search" onSubmit={e=>{e.preventDefault();ask();}}><label className="dm-mnt-field"><span aria-hidden="true">💬</span><input aria-label="Pitanje za nastavnika" value={query} onChange={e=>{setQuery(e.target.value);setShowAll(false);}} placeholder="Napiši svoje pitanje..." /></label><button type="submit" className="dm-mnt-ask">➤ Pitaj</button></form>
+  <h2>💡 {normalizedQuery ? `Pronađena pitanja (${matches.length})` : "Popularna pitanja"}</h2>
+  {normalizedQuery && <p className="dm-mnt-empty" role="status">Predlozi se ažuriraju dok kucaš. Klikni na pitanje da otvoriš objašnjenje.</p>}
+  <div className="dm-mnt-grid">{normalizedQuery ? (showAll ? matches : matches.slice(0,12)).map(({entry,index})=><button type="button" key={`result-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span>{entry.question}</span><b aria-hidden="true">›</b></button>) : popularEntries.map((entry,index)=><button type="button" key={`popular-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span>{entry.question}</span><b aria-hidden="true">›</b></button>)}</div>
+  {normalizedQuery && !showAll && matches.length>12 && <button type="button" className="dm-mnt-more" onClick={()=>setShowAll(true)}>Prikaži sva pitanja ({matches.length})</button>}
+  {normalizedQuery && matches.length===0 && <p role="status" className="dm-mnt-empty">Nema pitanja koja sadrže uneti izraz. Probaj kraću reč.</p>}
     {openQuestion && createPortal(<section className="dm-teacher-v2-fullscreen" role="dialog" aria-modal="true" aria-labelledby="dm-teacher-answer-title">
       <div className="dm-teacher-v2-answer-inner">
         <header><button type="button" onClick={() => setOpenQuestion(null)} aria-label="Nazad na pitanja">←</button><span>MOJ NASTAVNIK</span><button type="button" onClick={() => setOpenQuestion(null)} aria-label="Zatvori">✕</button></header>
-        <article><small>{current?.category ?? "POPULARNO PITANJE"}</small><h2 id="dm-teacher-answer-title">{openQuestion}</h2>
+        <article><small>{current?.category ?? "Gramatika"}</small><h2 id="dm-teacher-answer-title">{openQuestion}</h2>
           <div className="dm-mnt-rabbit-answer"><img src={`${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`} alt="DeutschMe zec nastavnik" /><div className="dm-mnt-speech"><strong>🐰 Objašnjenje</strong><p>{current?.explanation ?? "Za ovo popularno pitanje još nije dodat odgovor u bazi nastavnika."}</p></div></div>
           {current && current.examples.length > 0 && <><h3>Primeri na nemačkom</h3><ul>{current.examples.map((example,i) => <li key={i} lang="de">{example}</li>)}</ul></>}
           {current && current.practice && <div className="dm-teacher-v2-task"><strong>🐰 Probaj sam</strong><p>{current.practice}</p></div>}
