@@ -1,1777 +1,237 @@
-import { a11NewSessions } from "./features/a11-all-modules";
-import { useEffect, useRef, useState } from "react";
-import LearningAdventureMap, { type WorldId, type MapLesson } from "./features/LearningAdventureMap";
-import LearningMapLevels from "./features/LearningMapLevels";
-import { createPortal } from "react-dom";
-import {
-  ArrowRight,
-  Award,
-  BookOpen,
-  Check,
-  ChevronRight,
-  CircleUserRound,
-  Flame,
-  GraduationCap,
-  Headphones,
-  House,
-  Languages,
-  Layers3,
-  LockKeyhole,
-  Map,
-  Menu,
-  Mic,
-  Moon,
-  Play,
-  Route,
-  Sparkles,
-  Sun,
-  Target,
-  Trophy,
-  TrendingUp,
-  X,
-  Zap,
-} from "./features/icons";
-import type { IconType as LucideIcon } from "react-icons";
-import type { LevelId, Profile, Session, Study } from "./core/types";
-import { choose } from "./core/i18n";
-import {
-  answer,
-  finish,
-  localDay,
-  mark,
-  award,
-  streak,
-  tick,
-  week,
-} from "./core/engine";
-import { repository, fresh } from "./services/repository";
-import {cloud,loadCloud,saveCloud,type Account} from "./services/cloud";
-import {
-  LuLandmark, LuStethoscope, LuBriefcaseBusiness,
-  LuUsers, LuShoppingCart, LuHouse, LuSchool,
-  LuBuilding2, LuPhone, LuWallet,
-  LuHandshake, LuCoffee, LuMapPin, LuBus,
-} from "react-icons/lu";
-import Auth from "./features/Auth";
-import Placement from "./features/placement/Placement";
-import {
-  allSessions,
-  a12Sessions,
-  curriculum,
-  drills,
-  exam,
-  lessons,
-  nextSession,
-  practiceScenes,
-  progress,
-  unlocked,
-} from "./data/content";
-import { colors, levels, roadmap } from "./data/roadmap";
-import BeginnerBasics from "./features/BeginnerBasics";
-import Exercise, { Sound } from "./features/Exercise";
-import { a12Unit1 } from "./data/a12-unit1";
-import Vocabulary from "./features/Vocabulary";
-import ProfileForm from "./features/Profile";
-import AccountSettings from "./features/AccountSettings";
-import Speaking from "./features/Speaking";
-import MojNastavnik from "./features/MojNastavnik";
-import Listening from "./features/Listening";
-const nav = [
-    ["learn", "Učenje", "Lernen", Route],
-  ["vocab", "Vokabular", "Wortschatz", Layers3],
-  ["listen", "Slušanje", "Hörverstehen", Headphones],
-  ["speak", "Govor", "Sprechen", Mic],
-  ["teacher", "Moj nastavnik", "Mein Lehrer", GraduationCap],
-  ["germany", "German in Germany", "Deutsch in Deutschland", Map],
-  ["progress", "Napredak", "Fortschritt", TrendingUp],
-  ["awards", "Dostignuća", "Erfolge", Trophy],
-  [
-    "profile",
-    "Profil i podešavanja",
-    "Profil und Einstellungen",
-    CircleUserRound,
+import GrammarLevelScreen from "./GrammarLevelScreen";
+import type { GrammarLevel } from "./GrammarLevelsShared";
+import { useState, useLayoutEffect, useRef, type CSSProperties } from "react";
+import "./LearningMapLevels.css";
+
+type Level = "A1" | "A2" | "B1" | "B2";
+type Module = { title: string; icon: string; subtitle: string };
+const levels: Level[] = ["A1", "A2", "B1", "B2"];
+const modules: Record<Level, Module[]> = {
+  A1: [
+    {title:"Prvi modul",icon:"deutschme-map-a11-seedling.webp",subtitle:"Početak učenja"},
+    {title:"Drugi modul",icon:"deutschme-map-a12-plant.webp",subtitle:"Nastavak učenja"},
   ],
-] as const;
-type Page = (typeof nav)[number][0];
-const a11IconForSession = (id: string): string => {
-  if (id === "A1.1-exam") return `${import.meta.env.BASE_URL}deutschly-a11-03-numbers.webp`;
-  const unitNumber = Number(id.match(/^u(\d+)(?:-|$)/)?.[1]);
-  const index = Number.isInteger(unitNumber) && unitNumber >= 1 && unitNumber <= 10 ? unitNumber : 1;
-  const iconNames = ["alphabet", "greetings", "numbers", "countries", "identity", "family", "home", "daily-routine", "weather", "food"];
-  return `${import.meta.env.BASE_URL}deutschly-a11-${String(index).padStart(2, "0")}-${iconNames[index - 1]}.webp`;
+  A2: [
+    {title:"Obnavljanje osnova",icon:"📘",subtitle:"Utvrđivanje A1"},
+    {title:"Svakodnevni razgovori",icon:"🎧",subtitle:"Razumevanje"},
+    {title:"Putovanja i grad",icon:"🌍",subtitle:"Snalaženje"},
+    {title:"Posao i obaveze",icon:"🏠",subtitle:"Praktični nemački"},
+    {title:"Planovi i iskustva",icon:"🧩",subtitle:"Duže rečenice"},
+    {title:"Provera znanja",icon:"⭐",subtitle:"Završni test"},
+  ],
+  B1: [
+    {title:"Samostalni razgovor",icon:"📘",subtitle:"Izražavanje mišljenja"},
+    {title:"Razumevanje sadržaja",icon:"🎧",subtitle:"Slušanje"},
+    {title:"Društvo i kultura",icon:"🌍",subtitle:"Svakodnevne teme"},
+    {title:"Posao i obrazovanje",icon:"🏠",subtitle:"Komunikacija"},
+    {title:"Argumentacija",icon:"🧩",subtitle:"Povezivanje ideja"},
+    {title:"Provera znanja",icon:"⭐",subtitle:"Završni test"},
+  ],
+  B2: [
+    {title:"Napredna komunikacija",icon:"📘",subtitle:"Tečne rečenice"},
+    {title:"Složeno slušanje",icon:"🎧",subtitle:"Detaljno razumevanje"},
+    {title:"Aktuelne teme",icon:"🌍",subtitle:"Diskusije"},
+    {title:"Profesionalni jezik",icon:"🏠",subtitle:"Formalna komunikacija"},
+    {title:"Izražavanje stavova",icon:"🧩",subtitle:"Argumenti"},
+    {title:"Provera znanja",icon:"⭐",subtitle:"Završni test"},
+  ],
 };
-const brand = (
-  <div className="brand">
-  <span className="brandmark">
-  <img
-    src={`${import.meta.env.BASE_URL}deutschly-logo.png`}
-    alt="Deutschly logo"
-    style={{
-      width: "42px",
-      height: "42px",
-      objectFit: "contain",
-      borderRadius: "10px",
-    }}
-  />
-</span>
-    <span>
-Deutsch<span>ly</span>
-    </span>
-  </div>
-);
-export function Bar({ value, label }: { value: number; label: string }) {
-  return (
-    <progress className="bar" value={value} max={100} aria-label={label} />
-  );
-}
-const dateTxt = (val: string, de: boolean) =>
-  new Date(val).toLocaleDateString(de ? "de-DE" : "sr-Latn-RS");
-const germanyIcons = [
-  LuLandmark,         // s0 Auslaenderbehoerde
-  LuStethoscope,      // s1 Lekar
-  LuBriefcaseBusiness,// s2 Poslodavac
-  LuUsers,            // s3 Kolege
-  LuShoppingCart,     // s4 Supermarket
-  LuHouse,            // s5 Stan
-  LuSchool,           // s6 Skola
-  LuBuilding2,        // s7 Institucija
-  LuPhone,            // s8 Telefon
-  LuWallet,           // s9 Banka
-  LuHandshake,        // s10 Upoznavanje
-  LuCoffee,           // s11 Kafa
-  LuMapPin,           // s12 Adresa
-  LuBus,              // s13 Prevoz
-];
 
-function GermanySceneIcon({ id }: { id: string }) {
-const index = /^s([0-9]+)$/.exec(id);
-const Icon = index ? germanyIcons[Number(index[1])] : undefined;
-return Icon ? <Icon size={19} aria-hidden="true" /> : <GraduationCap size={18} />;
-}
-export default function App() {
-  const [s, setState] = useState<Study>(() => cloud?fresh():repository.load());
-  const [grammarTopicIndex, setGrammarTopicIndex] = useState<number | null>(null);
-  const [showAllGrammar, setShowAllGrammar] = useState(false);
-const [showAllGermany, setShowAllGermany] = useState(false);
-
-  const [account,setAccount]=useState<Account|null>(null);
-  const [authReady,setAuthReady]=useState(!cloud);
-  const [cloudError,setCloudError]=useState("");
-  const cloudLoaded=useRef(false);
-  const activeUserId=useRef<string|null>(null);
-  const pendingSave=useRef<ReturnType<typeof setTimeout>|null>(null);
-  const [page, setPage] = useState<Page>("learn");
-  const [profileTab, setProfileTab] = useState<"personal" | "achievements" | "settings">("achievements");
-  const [activityPeriod, setActivityPeriod] = useState<7 | 15 | 30>(7);
-  const [retakePlacement, setRetakePlacement] = useState(false);
-  const [level, setLevel] = useState<LevelId>(
-    () => repository.load().profile?.start || "A1.1",
-  );
-  const [sidebar, setSidebar] = useState(false);
-  const [mapOpen, setMapOpen] = useState(false);
-  const [mapLevelsOpen, setMapLevelsOpen] = useState(true);
-  const [mapWorld, setMapWorld] = useState<WorldId | null>(null);
-  const [exerciseMenu, setExerciseMenu] = useState(false);
-  const [navCompact, setNavCompact] = useState(false);
-  const [basicsUnitId, setBasicsUnitId] = useState<string | null>(null);
-  const [active, setActive] = useState(false);
-  const [intro, setIntro] = useState(false);
-  const [result, setResult] = useState<{
-    session: Session;
-    score: number;
-    passed: boolean;
-    earned: number;
-  } | null>(null);
-  const [certificate, showCertificate] = useState(false);
-  const [saved, setSaved] = useState(true);
-  const main = useRef<HTMLElement | null>(null);
-  const avatarInput = useRef<HTMLInputElement | null>(null);
-  const [avatarError, setAvatarError] = useState("");
-  const live = useRef(s);
-  const lang = s.profile?.language || "sr";
-  const de = lang === "de";
-  const k = de ? 1 : 0;
-  const t = (a: string, b: string) => choose(lang, a, b);
-  const current = allSessions.find((x) => x.id === s.cursor?.id);
-  const next = nextSession(s);
-  const finished = a11NewSessions.filter((x) => s.results[x.id]).length;
-  const pct = progress(s, "A1.1");
-  const daily = s.days[localDay()] || 0;
-  const run = streak(s);
-  const weekSec = week(s);
-  const goal = s.profile?.goal || 10;
-  const cert = s.results[exam.id];
-  const dailyCorrect = Object.keys(s.awards).filter((x) =>
-    x.startsWith(`daily:${localDay()}:`),
-  ).length;
-  useEffect(()=>{
-    if(!cloud)return;
-    let alive=true;
-    const {data:{subscription}}=cloud.auth.onAuthStateChange((_event,session)=>{
-      if(!alive)return;
-      const user=session?.user||null;
-      setAccount(user);
-      if(!user){if(pendingSave.current)clearTimeout(pendingSave.current);activeUserId.current=null;cloudLoaded.current=false;live.current=fresh();setState(fresh());setAuthReady(true);return;}
-      if(activeUserId.current===user.id&&cloudLoaded.current)return;
-      activeUserId.current=user.id;cloudLoaded.current=false;setAuthReady(false);
-      void loadCloud(user.id).then(data=>{if(!alive||activeUserId.current!==user.id)return;live.current=data;setState(data);cloudLoaded.current=true;setAuthReady(true);setCloudError('');}).catch(e=>{if(!alive||activeUserId.current!==user.id)return;setCloudError('Nije moguće učitati napredak. Proveri bazu i vezu. '+String(e));setAuthReady(true)});
-    });
-    return ()=>{alive=false;subscription.unsubscribe()};
-  },[]);
-  useEffect(()=>()=>{if(pendingSave.current)clearTimeout(pendingSave.current)},[]);
-  function change(update: (state: Study) => Study) {
-    const n = update(live.current);
-    live.current = n;
-    setState(n);
-    if(cloud){
-      if(!account||!cloudLoaded.current)return;
-      setSaved(false);
-      if(pendingSave.current)clearTimeout(pendingSave.current);
-      const id=account.id;
-      pendingSave.current=setTimeout(()=>{void saveCloud(id,live.current).then(()=>{setSaved(true);setCloudError('')}).catch(e=>{setSaved(false);setCloudError('Sinhronizacija nije uspela: '+String(e))})},400);
-    }else setSaved(repository.save(n));
-  }
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dataset.theme = s.profile?.theme || "system";
-  }, [lang, s.profile?.theme]);
-  useEffect(() => {
-    if (!s.profile || (!active && !["vocab", "speak"].includes(page))) return;
-    let last = Date.now();
-    const timer = window.setInterval(() => {
-      const now = Date.now(),
-        diff = Math.min(5, Math.floor((now - last) / 1000));
-      last = now;
-      if (document.visibilityState === "visible" && diff > 0)
-        change((old) => tick(old, diff));
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, [active, page, !!s.profile]);
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [page, active, result, certificate, s.cursor?.index]);
-  useEffect(() => {
-  let lastY = window.scrollY;
-  let accumulated = 0;
-  let frame = 0;
-
-  const handleScroll = () => {
-    if (frame) return;
-
-    frame = window.requestAnimationFrame(() => {
-      frame = 0;
-      const currentY = Math.max(0, window.scrollY);
-      const difference = currentY - lastY;
-      lastY = currentY;
-
-      if (currentY < 40) {
-        accumulated = 0;
-        setNavCompact(false);
-        return;
-      }
-      if (difference === 0) return;
-      if (Math.sign(difference) !== Math.sign(accumulated)) {
-        accumulated = 0;
-      }
-      accumulated += difference;
-      if (accumulated > 35) {
-        setNavCompact(true);
-        accumulated = 0;
-      }
-      if (accumulated < -25) {
-        setNavCompact(false);
-        accumulated = 0;
-      }
-    });
-  };
-
-  window.addEventListener("scroll", handleScroll, { passive: true });
-  return () => {
-    window.removeEventListener("scroll", handleScroll);
-    if (frame) window.cancelAnimationFrame(frame);
-  };
-}, []);
-
-useEffect(() => {
-  setNavCompact(false);
-}, [page, active]);
-  function go(p: Page) {
-    setPage(p);
-    setGrammarTopicIndex(null);
-    setMapOpen(false);
-    setMapLevelsOpen(p === "learn");
-    setSidebar(false);
-    setExerciseMenu(false);
-    setActive(false);
-    setResult(null);
-    showCertificate(false);
-  }
-  function open(item: Session) {
-    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
-    if (live.current.cursor?.id !== item.id && live.current.results[item.id]) {
-      const confirmed = window.confirm(
-        t(
-          "Uradi ponovo ovu lekciju? Novi pokusaj pocinje od prvog zadatka. Već osvojene šargarepice i najbolji rezultat ostaju sacuvani. Za iste tacne odgovore XP se ne dodeljuje ponovo.",
-          "Diese Lektion wiederholen? Der neue Versuch beginnt bei Aufgabe 1. Bereits verdiente karotten und das beste Ergebnis bleiben erhalten. Fuer dieselben richtigen Antworten gibt es keine weiteren XP.",
-        ),
-      );
-      if (!confirmed) return;
-    }
-    if (live.current.cursor?.id !== item.id) {
-      if (
-        live.current.cursor &&
-        live.current.cursor.index > 0 &&
-        !window.confirm(
-          t(
-            "Otvori novu sesiju? šargarepice ostaju sačuvane, ali mesto u trenutnoj sesiji neće biti sačuvano.",
-            "Neue Sitzung starten? Deine Punkte bleiben erhalten, aber die aktuelle Position geht verloren.",
-          ),
-        )
-      )
-        return;
-      change((old) => ({
-        ...old,
-        cursor: { id: item.id, index: 0, correct: 0, earned: 0 },
-      }));
-       setIntro(false);
-    } else setIntro(false);
-    setResult(null);
-    showCertificate(false);
-    setActive(true);
-    setSidebar(false);
-  }
-  const forestSessions = a11NewSessions;
-  const sessionsByWorld: Partial<Record<WorldId, readonly Session[]>> = {
-    "A1.1": forestSessions,
-    "A1.2": a12Sessions,
-  };
-  function mapLessons(items: readonly Session[]): MapLesson[] {
-    const used = new Set<string>();
-    return items.filter(item => {
-      if (used.has(item.id)) return false;
-      used.add(item.id);
-      return true;
-    }).map(item => ({
-      id: item.id,
-      image: a11IconForSession(item.id),
-
-      title: item.title[k],
-      description: item.intro?.[k] || (item.type === "exam"
-        ? t(`Završni ispit · ${item.items.length} zadataka`, `Abschlussprüfung · ${item.items.length} Aufgaben`)
-        : t(`Vežba iz kursa · ${item.items.length} zadataka`, `Kursübung · ${item.items.length} Aufgaben`)),
-      score: s.results[item.id]?.score,
-      date: s.results[item.id]?.date,
-      unlocked: unlocked(s, item.id),
-    }));
-  }
-  const known = Object.values(s.cards).filter(
-    (x) => x.status === "known",
-  ).length;
-  const grammar = Object.keys(s.awards).filter(
-    (x) => x.startsWith("question:") && x.endsWith(":grammar"),
-  ).length;
-  const listen = Object.keys(s.awards).filter(
-    (x) => x.startsWith("question:") && x.endsWith(":listen"),
-  ).length;
-  const medals = [
-    [
-      "First Steps",
-      t("Završi prvu lekciju", "Schließe deine erste Lektion ab"),
-      finished >= 1,
-      "🌱",
-    ],
-    [
-      "Vocabulary Master",
-      t("Označi 100 naučenih reči", "Markiere 100 Wörter als gelernt"),
-      known >= 100 || !!Object.hasOwn(s.awards, "medal:vocabulary"),
-      "📚",
-    ],
-    [
-      "Grammar Hero",
-      t(
-        "Tačno uradi 50 gramatičkih zadataka",
-        "Löse 50 Grammatikaufgaben richtig",
-      ),
-      grammar >= 50,
-      "🧩",
-    ],
-    [
-      "Listening Pro",
-      t("Tačno uradi 20 zadataka slušanja", "Löse 20 Höraufgaben richtig"),
-      listen >= 20,
-      "🎧",
-    ],
-    [
-      "Seven-Day Streak",
-      t("Uči sedam dana zaredom", "Lerne sieben Tage hintereinander"),
-      !!s.awards["streak:7"],
-      "🔥",
-    ],
-    [
-      "A1.1 Milestone",
-      t("Položi A1.1 ispit", "Bestehe die A1.1-Prüfung"),
-      !!cert,
-      "🏅",
-    ],
-    [
-      "A1 Champion",
-      t("Po dostupnosti nivoa A1.2", "Nach Freigabe von A1.2"),
-      false,
-      "🥇",
-    ],
-    [
-      "A2 Champion",
-      t("Po dostupnosti nivoa A2.2", "Nach Freigabe von A2.2"),
-      false,
-      "🏆",
-    ],
-  ] as const;
-  const medalCount = medals.filter((x) => x[2]).length;
-  async function updateAvatar(file?: File) {
-    if (!file) return;
-    setAvatarError("");
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 12 * 1024 * 1024) {
-      setAvatarError("Izaberi JPG, PNG ili WebP sliku manju od 12 MB."); return;
-    }
-    const url = URL.createObjectURL(file);
-    try {
-      const image = await new Promise<HTMLImageElement>((resolve, reject) => {
-        const img = new Image(); img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("Neispravna slika")); img.src = url;
-      });
-      const canvas = document.createElement("canvas"); canvas.width = 256; canvas.height = 256;
-      const ctx = canvas.getContext("2d"); if (!ctx) throw new Error("Canvas unavailable");
-      const side = Math.min(image.naturalWidth, image.naturalHeight);
-      ctx.drawImage(image, (image.naturalWidth-side)/2, (image.naturalHeight-side)/2, side, side, 0, 0, 256, 256);
-      const avatarUrl = canvas.toDataURL("image/jpeg", .78);
-      change(old => ({...old, profile: {...old.profile!, avatarUrl}}));
-    } catch { setAvatarError("Slika nije obrađena. Probaj drugu fotografiju."); }
-    finally { URL.revokeObjectURL(url); if (avatarInput.current) avatarInput.current.value = ""; }
-  }
-  function storeProfile(p: Profile) {
-    change((old) => ({ ...old, profile: { ...p, avatarUrl: (old.profile as Profile & { avatarUrl?: string } | null)?.avatarUrl } }));
-    setLevel(p.start);
-  if (!s.profile) go("learn");
-  }
-  const head = (title: string, sub: string) => (
-    <div className="page-head">
-      <span className="eyebrow">DEUTSCHME STUDIO</span>
-      <h1>{title}</h1>
-      <p>{sub}</p>
-    </div>
-  );
-  const rank =
-    s.xp >= 4000
-      ? t("Napredni učenik", "Fortgeschrittener Lerner")
-      : s.xp >= 1000
-        ? t("Istraživač", "Entdecker")
-        : t("Početnik", "Einsteiger");
-  if(cloud&&!authReady)return <div className="welcome-main"><h2>Učitavanje naloga i napretka...</h2></div>;
-  if(cloud&&!account)return <Auth/>;
-  if(cloud&&cloudError&&!cloudLoaded.current)return <div className="welcome-main"><h2>Greška pri učitavanju</h2><p role="alert">{cloudError}</p><button className="secondary" onClick={()=>void cloud?.auth.signOut()}>Odjavi se</button></div>;
-  if (s.profile && retakePlacement) {
-    return (
-      <Placement
-        onDone={(placementResult) => {
-          change((old) => ({ ...old, placement: placementResult }));
-          setRetakePlacement(false);
-          setPage("profile");
-        }}
-      />
-    );
-  }
-  if (!s.profile && !s.placement)
-    return <Placement onDone={r=>{change(old=>({...old,placement:r}));setLevel(r.recommended)}}/>;
-  if (!s.profile)
-    return (
-      <div className="welcome">
-        <aside className="welcome-art">
-          {brand}
-          <div>
-            <span className="eyebrow">DEUTSCH IM ALLTAG</span>
-            <h1>
-              Hallo!
-              <br />
-              <span>
-                Schön, dass
-                <br />
-                du da bist.
-              </span>
-            </h1>
-            <p>Ein bisschen Deutsch. Jeden Tag.</p>
-          </div>
-          <div className="art-label">
-            <span>01</span>
-            <span>LEARN · PRACTICE · REPEAT</span>
-          </div>
-        </aside>
-        <section className="welcome-main">
-          <span className="eyebrow">01 / START</span>
-          <h2>
-            Dobrodošao! <span>Willkommen!</span>
-          </h2>
-          <p>Prilagodi svoj profil za prve korake na nemačkom.</p>
-          <ProfileForm profile={null} onSave={storeProfile} suggestedLevel={s.placement?.recommended} />
-         {cloudError && (
-  <p className="callout" role="alert">
-    {cloudError}
-  </p>
-)}
-
-{!cloud && !saved && (
-  <p className="callout" role="alert">
-    {t(
-      "Napredak nije sačuvan.",
-      "Fortschritt wurde nicht gespeichert.",
-    )}
-  </p>
-)}
-
-        </section>
-      </div>
-    );
-  const stats: [LucideIcon, string, string, string][] = [
-    [Zap, `🥕 ${s.xp}`, t("Ukupno šargarepica", "Karotten gesamt"), "yellow"],
-    [Flame, `${run}`, t("Dani u nizu", "Tage in Folge"), "orange"],
-    [
-      BookOpen,
-      `${finished} / ${a11NewSessions.length}`,
-      t("Završene lekcije", "Lektionen abgeschlossen"),
-      "blue",
-    ],
-    [Award, `${medalCount}`, t("Medalje", "Medaillen"), "green"],
-  ];
-  const renderObj = (item: Session) => (
-    <button
-      key={item.id}
-      className="lesson-row"
-      disabled={!unlocked(s, item.id) && item.type !== "practice"}
-      onClick={() => open(item)}
-    >
-      <span className={`lesson-icon ${s.results[item.id] ? "done" : ""}`}>
-        {item.type === "practice" ? (
-  <GermanySceneIcon id={item.id} />
-) : s.results[item.id] ? (
-  <Check size={17} />
-) : !unlocked(s, item.id) ? (
-  <LockKeyhole size={16} />
-) : item.type === "lesson" ? (
-  <Play size={16} />
-) : (
-  <GraduationCap size={18} />
-)}
-      </span>
-      <span>
-        {item.title[k]}
-        <small>
-          {s.results[item.id]
-            ? `${s.results[item.id].score}% · ${t("Uradi ponovo", "Erneut machen")}`
-            : `${item.items.length} ${t("zadataka", "Aufgaben")}`}
-        </small>
-      </span>
-      <ChevronRight size={18} />
-    </button>
-  );
-const levelCards = (
-    <div
-      className="level-grid"
-      style={page === "learn" ? {
-        maxWidth: 1040,
-        margin: "0 auto 18px",
-        gap: 10,
-      } : undefined}
-    >
-      {levels.map((l, i) => (
-        <button
-          key={l}
-          type="button"
-          className={`card level ${level === l ? "current" : ""}`}
-          style={{
-            "--level": colors[i],
-            ...(page === "learn" ? {
-              padding: "12px 16px",
-              minHeight: 58,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 10,
-              textAlign: "center" as const,
-            } : {}),
-          } as React.CSSProperties}
-          aria-pressed={level === l}
-          onClick={() => {
-            setLevel(l);
-            go("learn");
-          }}
-        >
-          <span className="level-label">
-            {l}
-            {l === "A1.1" || l === "A1.2"
-              ? <BookOpen size={15} />
-              : <LockKeyhole size={14} />}
-          </span>
-          {page !== "learn" && (
-            <>
-              <b>{progress(s, l)}%</b>
-              <Bar value={progress(s, l)} label={l} />
-              <small>
-                {l === "A1.1"
-                  ? t("Dostupno", "Verfügbar")
-                  : l === "A1.2"
-                    ? t("Dostupno · 1. celina", "Verfügbar · Einheit 1")
-                    : t("Plan · u pripremi", "Plan · in Vorbereitung")}
-              </small>
-            </>
-          )}
-        </button>
-      ))}
-    </div>
-  );
-
-
-  const cardList = (items: Session[]) => (
-    <div className="card rows">{items.map(renderObj)}</div>
-  );
-  const sessionHeader =
-    current && s.cursor ? (
-      <div className="session-head">
-        <button
-          className="secondary"
-          aria-label={t("Pauziraj sesiju", "Sitzung pausieren")}
-          onClick={() => setActive(false)}
-        >
-          <X size={19} />
-        </button>
-        <div>
-          <strong>{current.title[k]}</strong>
-          <small>
-            {s.cursor.index + 1} / {current.items.length}
-          </small>
-          <Bar
-            value={
-              ((s.cursor.index + Number(!!s.cursor.graded)) * 100) /
-              current.items.length
-            }
-            label={t("Napredak sesije", "Sitzungsfortschritt")}
-          />
-        </div>
-      </div>
-    ) : null;
-  return (
-<div className={`shell ${page === "learn" && !active ? "dm-learning-page" : ""} ${active && current && s.cursor ? "dm-session-fullscreen" : ""}`}>      <aside className={`sidebar ${sidebar ? "expanded" : ""}`}>
-        <button className="brand-button" onClick={() => go("learn")}>
-          {brand}
-        </button>
-        <span className="nav-label">
-          {t("RADNI PROSTOR", "ARBEITSBEREICH")}
-        </span>
-        <nav aria-label={t("Glavna navigacija", "Hauptnavigation")}>
-     {nav.filter(([id]) => id !== "learn").map(([id, sr, de, I]) => (
-            <button
-              key={id}
-              aria-current={page === id && !active ? "page" : undefined}
-              className={page === id && !active ? "nav active" : "nav"}
-              onClick={() => go(id)}
-            >
-              <I size={19} />
-              {t(sr, de)}
-            </button>
-          ))}
-        </nav>
-        <div className="local">
-          <span /> {t("Lokalni profil", "Lokales Profil")}
-        </div>
-      </aside>
-      <div className="main-shell">
-        <header className={`top ${page === "profile" ? "dm-profile-hide-top" : ""}`}>
-          <div className="top-left">
-            <button
-              className="icon-btn menu"
-              aria-expanded={sidebar}
-              aria-label={t("Meni", "Menü")}
-              onClick={() => setSidebar(!sidebar)}
-            >
-              {sidebar ? <X size={22} /> : <Menu size={22} />}
-            </button>
-{(page === "listen" || page === "vocab" || page === "learn" || page === "progress" || page === "grammar" || page === "germany" || page === "speak" || page === "teacher") && !active ? (
-
-  <button
-    type="button"
-    className="dm-top-profile"
-    onClick={() => go("profile")}
-    aria-label={t("Otvori profil", "Profil öffnen")}
-  >
-    <img
-      src={
-        (s.profile as Profile & { avatarUrl?: string; photoURL?: string }).avatarUrl ||
-        (s.profile as Profile & { avatarUrl?: string; photoURL?: string }).photoURL ||
-        `${import.meta.env.BASE_URL}deutschly-map-rabbit.png`
-      }
-      alt=""
-      onError={(event) => {
-        event.currentTarget.onerror = null;
-        event.currentTarget.src = `${import.meta.env.BASE_URL}deutschly-map-rabbit.png`;
-      }}
-    />
-    <span className="dm-top-profile-text">
-      <strong>{s.profile.name}</strong>
-      <small>{s.profile.start}</small>
-    </span>
-    <ChevronRight size={15} aria-hidden="true" />
-  </button>
-) : (
-  <span className="crumb">
-    Studio <ChevronRight size={15} />{" "}
-    {active ? t("Vežba", "Übung") : nav.find((x) => x[0] === page)?.[de ? 2 : 1]}
-  </span>
-)}
-
-          </div>
-          <div className="top-right">
-            <button
-  type="button"
-  className="dm-top-settings-circle"
-  onClick={() => go("profile")}
-  aria-label={t("Podešavanja", "Einstellungen")}
-  title={t("Podešavanja", "Einstellungen")}
->
- <img
-     src={`${import.meta.env.BASE_URL}deutschme-settings-3d.webp`}
-     alt=""
-     aria-hidden="true"
-     style={{ width: 25, height: 25, objectFit: "contain", display: "block" }}
-   />
-</button>
-            {cloud&&account&&<button className="secondary" type="button" onClick={()=>void cloud?.auth.signOut()}>Odjavi se</button>}
-
-          </div>
-        </header>
-        <main
-          ref={main}
-          className="main"
-          onClick={() => {
-            if (sidebar) setSidebar(false);
-          }}
-        >
-          {cloudError && (
-  <p className="callout" role="alert">
-    {cloudError}
-  </p>
-)}
-
-{!cloud && !saved && (
-  <p className="callout" role="alert">
-    {t(
-      "Napredak nije sačuvan.",
-      "Fortschritt wurde nicht gespeichert.",
-    )}
-  </p>
-)}
-
-          {active && current && s.cursor ? (
-          <div className="session">
-      {sessionHeader}
-              {intro && current.intro ? (
-                <article className="card exercise">
-                  <span className="eyebrow">
-                    {t("MINI LEKCIJA", "MINILEKTION")}
-                  </span>
-                  <h2>{current.title[k]}</h2>
-                  <p>{current.intro[k]}</p>
-                  <blockquote lang="de">{current.example}</blockquote>
-                  <button className="primary" onClick={() => setIntro(false)}>
-                    {t("Započni zadatke", "Aufgaben starten")}
-                    <ArrowRight size={18} />
-                  </button>
-                </article>
-              ) : (
-                <Exercise
-                  key={`${current.id}:${s.cursor.index}`}
-neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || practiceScenes.some(scene => scene.id === current.id)}
-                  q={current.items[s.cursor.index]}
-                  lang={lang}
-                  cursor={s.cursor}
-                  checkMode={current.type === "exam" || current.type === "unit"}
-                  onAnswer={(values) =>
-                    change((old) => {
-                      const q = current.items[old.cursor!.index];
-                      const n = answer(old, current, q, values);
-                      return n !== old && n.cursor?.graded?.ok
-                        ? {
-                            ...n,
-                            awards: {
-                              ...n.awards,
-                              [`daily:${localDay()}:${q.id}`]: 0,
-                            },
-                          }
-                        : n;
-                    })
-                  }
-                  onNext={() => {
-                    if (s.cursor!.index < current.items.length - 1)
-                      change((old) => ({
-                        ...old,
-                        cursor: {
-                          ...old.cursor!,
-                          index: old.cursor!.index + 1,
-                          graded: undefined,
-                        },
-                      }));
-                    else {
-                      const r = finish(live.current, current);
-                      setResult({
-                        session: current,
-                        score: r.score,
-                        passed: r.passed,
-                        earned: s.cursor!.earned + r.bonus,
-                      });
-                      change(() => r.state);
-                      setActive(false);
-                    }
-                  }}
-                />
-              )}
-            </div>
-          ) : certificate && cert ? (
-            <section className="card certificate">
-              <GraduationCap size={58} />
-              <span className="eyebrow">DEUTSCHME LERNSTUDIO</span>
-              <h1>{t("Interni sertifikat", "Internes Zertifikat")}</h1>
-              <p>{t("Dodeljuje se", "Verliehen an")}</p>
-              <h2>{s.profile.name}</h2>
-              <p>
-                A1.1 · {cert.score}% · {dateTxt(cert.date, de)}
-              </p>
-              <p>
-                {t(
-                  "Interna potvrda aplikacije. Nije zvanični Goethe-Institut ili telc sertifikat.",
-                  "App-interner Nachweis. Kein offizielles Goethe-Institut- oder telc-Zertifikat.",
-                )}
-              </p>
-              <div className="tiles noprint">
-                <button className="secondary" onClick={() => go("progress")}>
-                  {t("Nazad", "Zurück")}
-                </button>
-                <button className="primary" onClick={() => window.print()}>
-                  {t(
-                    "Štampaj / Sačuvaj kao PDF",
-                    "Drucken / Als PDF speichern",
-                  )}
-                </button>
-              </div>
-            </section>
-          ) : result ? (
-            <article className="card result">
-              <Sparkles size={45} />
-              <span className="eyebrow">{result.session.title[k]}</span>
-              <h1>
-                {result.passed ? "Ausgezeichnet!" : "Keine Sorge, weiter üben!"}
-              </h1>
-              <p>
-    {result.score}% · +{result.earned} 🥕
-              </p>
-              <p>
-                {result.passed
-                  ? t("Odlično odrađeno!", "Gut gemacht!")
-                  : t(
-                      "Za prolaz je potrebno 80%. Možeš ponovo pokušati.",
-                      "Zum Bestehen brauchst du 80 %. Du kannst es erneut versuchen.",
-                    )}
-              </p>
-              <div className="tiles">
-                {result.passed && (
-                  <button
-                    type="button"
-                    className="primary"
-                    onClick={() => open(result.session)}
-                  >
-                    {t("Uradi ponovo", "Erneut machen")}
-                  </button>
-                )}
-                {!result.passed && (
-                  <button
-                    className="primary"
-                    onClick={() => open(result.session)}
-                  >
-                    {t("Pokušaj ponovo", "Erneut versuchen")}
-                  </button>
-                )}
-                {result.passed && result.session.type === "exam" && (
-                  <button
-                    className="primary"
-                    onClick={() => showCertificate(true)}
-                  >
-                    {t("Prikaži sertifikat", "Zertifikat ansehen")}
-                  </button>
-                )}
-                <button
-                  className="secondary"
-                  onClick={() => {
-  if (mapOpen && mapWorld) { setResult(null); return; }
-  go(result.session.type === "practice" ? page : "learn");
-}}
-                >
-{mapOpen && mapWorld ? t("Nazad na mapu sveta", "Zurück zur Weltkarte") : t("Nazad na pregled", "Zurück zur Übersicht")}                </button>
-              </div>
-            </article>
-          
-
-          ) : page === "learn" ? (
-            <>
-              {mapLevelsOpen && !mapOpen ? (
-                <LearningMapLevels
-  onBack={() => setMapLevelsOpen(false)}
-  completed={{
-    A1: 0,
-  }}
-  activeModulePercent={progress(s, "A1.1")}
-  mapStats={{
-    streak: run,
-    xp: s.xp,
-    awards: Object.values(s.awards).filter(Boolean).length,
-    dailyPercent: Math.min(100, Math.round(daily * 100 / Math.max(1, goal * 60))),
-  }}
-  sublessons={[
-    ...a11NewSessions,
-  ].map((item) => ({
-    id: item.id,
-    image: a11IconForSession(item.id),
-    title: item.title[k],
-    subtitle: s.results[item.id]
-      ? `${s.results[item.id].score}% · Završeno`
-      : `${item.items.length} zadataka · Dostupno`,
-  }))}
-    a12Sublessons={a12Sessions.map((item, index) => ({
-      id: item.id,
-      title: item.title[k],
-      subtitle: s.results[item.id]
-        ? `${s.results[item.id].score}% · Završeno`
-        : `${item.items.length} zadataka · ${index === a12Sessions.findIndex(x => !s.results[x.id]) ? "U toku" : "Nezapočeto"}`,
-    }))}
-  onOpenSublesson={(id) => {
-    const item = [...forestSessions, ...a12Sessions].find(
-        (session) => session.id === id
-      );
-
-    if (!item) return;
-    // Sve A1.1 aktivnosti su dostupne bez redosleda otkljucavanja.
-
-    open(item);
-  }}
-/>
-
-              ) : (
-                <>
-
-
-
-              <section className="dm-map-stats" aria-label={t("Statistika", "Statistik")}>
-                <div><span aria-hidden="true">🔥</span><strong>{run} {t("dana", "Tage")}</strong><small>{t("Dnevni niz", "Lernserie")}</small></div>
-                <div><span aria-hidden="true">🥕</span><strong>{s.xp} šargarepica </strong><small>{t("šargarepica", "Punkte")}</small></div>
-                <div><span aria-hidden="true">🎯</span><strong>{Math.min(100, Math.floor(daily * 100 / (goal * 60)))}%</strong><small>{t("Dnevni cilj", "Tagesziel")}</small></div>
-              </section>
-    <div className="dm-map-adventure-trigger-row">
-  <button type="button" className="dm-map-adventure-trigger" onClick={() => { setMapWorld(null); setMapOpen(true); }}>
-    {t("Pogledaj svoju mapu", "Deine Lernkarte ansehen")}
-    <ArrowRight size={17} aria-hidden="true" />
-  </button>
-</div>
-
-
-              <div className="dm-map-levels" role="group" aria-label={t("Izaberi nivo", "Niveau wählen")}>
-                {levels.map(l => (
-                  <button key={l} type="button"
-                    className={level === l ? "dm-map-level-active" : ""}
-                    aria-pressed={level === l}
-                    onClick={() => setLevel(l)}>{l}</button>
-                ))}
-              </div>
-
-            
-
-
-              <div className="dm-map-path">
-                {level === "A1.1" && (
-  <div className="dm-map-stop dm-map-basics-stop">
-    <div className="dm-map-node active" aria-hidden="true">▶</div>
-    <details id="dm-basics-details" className="dm-map-unit dm-map-unit-active dm-map-basics-unit">
-      <summary>
-        <span className="dm-map-book" aria-hidden="true">📖</span>
-        <span className="dm-map-unit-info">
-          <small>A1.1 · {t("Početni modul", "Einstiegsmodul")}</small>
-          <strong>{t("Prvi koraci", "Erste Schritte")}</strong>
-          <span className="dm-map-progress">
-            <span style={{ width: `${Math.round(100 * ["pronouns", "numbers", "colors", "objects"].filter(
-              id => (s.basics?.[id]?.score ?? 0) >= 80
-            ).length / 4)}%` }} />
-          </span>
-          <small>{Math.round(100 * ["pronouns", "numbers", "colors", "objects"].filter(
-            id => (s.basics?.[id]?.score ?? 0) >= 80
-          ).length / 4)}% {t("završeno", "abgeschlossen")}</small>
-        </span>
-<span className="dm-map-status dm-basics-status">
-  <span>{t("U toku", "Aktiv")}</span>
-  <span className="dm-basics-chevron" aria-hidden="true">⌄</span>
-</span>      </summary>
-     <div className="dm-map-unit-body dm-basics-list-body">
-  {basicsUnitId === null ? (
-    <div className="dm-basics-lesson-list">
-      {([
-        { id: "pronouns", title: "Lične zamenice" },
-        { id: "numbers", title: "Brojevi 0–20" },
-        { id: "colors", title: "Boje" },
-        { id: "objects", title: "Osnovni pojmovi" },
-      ] as const).map(unit => {
-        const score = s.basics?.[unit.id]?.score;
-        const completed = score !== undefined;
-        return (
-          <button
-            type="button"
-            className="lesson-row dm-basics-lesson-row"
-            key={unit.id}
-            onClick={() => setBasicsUnitId(unit.id)}
-          >
-            <span className={`lesson-icon ${completed ? "done" : ""}`}>
-              {completed ? <Check size={17} /> : <Play size={16} />}
-            </span>
-            <span>
-              {unit.title}
-              <small>
-                {completed
-                  ? `${score}% · ${t("Uradi ponovo", "Erneut machen")}`
-                  : t("Započni vežbu", "Übung starten")}
-              </small>
-            </span>
-            <ChevronRight size={18} />
-          </button>
-        );
-      })}
-    </div>
-  ) : (
-    <div className="dm-basics-open-unit">
-      <button
-        type="button"
-  className="secondary dm-basics-back dm-basics-cyan-action"
-        onClick={() => setBasicsUnitId(null)}
-      >
-        ← {t("Nazad na listu", "Zurück zur Liste")}
-      </button>
-      <BeginnerBasics
-        key={basicsUnitId}
-        initialUnitId={basicsUnitId}
-        embedded
-        state={s}
-        onComplete={(unitId, score) =>
-          change(old => {
-            const previous = old.basics?.[unitId];
-            return {
-              ...old,
-              basics: {
-                ...old.basics,
-                [unitId]: {
-                  score: Math.max(previous?.score ?? 0, score),
-                  date: previous?.date || new Date().toISOString(),
-                },
-              },
-            };
-          })
+type Props = {
+  /** Index završenih modula po nivou, 0-6; povezati sa stvarnim napretkom. */
+  completed?: Partial<Record<Level, number>>;
+  onOpenModule?: (level: Level, index: number) => void;
+  onBack?: () => void;
+  activeModulePercent?: number;
+  mapStats?: { streak: number; xp: number; awards: number; dailyPercent: number };
+  sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
+  a12Sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
+  onOpenSublesson?: (id: string) => void;
+};
+export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],a12Sublessons=[],onOpenSublesson,activeModulePercent,mapStats}:Props) {
+  const [level,setLevel] = useState<Level|null>(null);
+  const [blocked,setBlocked] = useState<number|null>(null);
+  const [openedModule,setOpenedModule] = useState<number|null>(null);
+  const [grammarLevel,setGrammarLevel] = useState<GrammarLevel|null>(null);
+  const [notice,setNotice] = useState("");
+  const [expandedUnit,setExpandedUnit] = useState(-1);
+  const unitTreeRef = useRef<HTMLDivElement>(null);
+  const pendingUnitScroll = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const index = pendingUnitScroll.current;
+    if (index === null || expandedUnit !== index) return;
+    const tree = unitTreeRef.current;
+    if (!tree) return;
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        const card = tree.querySelectorAll<HTMLElement>(".lm-unit-card")[index];
+        const firstLesson = card?.querySelector<HTMLElement>(".lm-sublesson-list button");
+        if (firstLesson) {
+          firstLesson.style.scrollMarginTop = "100px";
+          firstLesson.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
         }
-      />
-    </div>
-  )}
-</div>
-    </details>
-    <button
-      type="button"
-      className="dm-map-continue"
-      onClick={() => {
-        const details = document.getElementById("dm-basics-details") as HTMLDetailsElement | null;
-        if (details) details.open = !details.open;
-      }}
-    >
-      {t("Nastavi učenje", "Weiterlernen")} <ArrowRight size={18} />
-    </button>
-  </div>
-)}
-
-                {level === "A1.1" && Array.from({length:10}, (_, i) => {
-                    const unitLessons = a11NewSessions.slice(i * 10, i * 10 + 10);
-                    const completed = unitLessons.filter(x => !!s.results[x.id]).length;
-                    const target = unitLessons.find(x => !s.results[x.id]) ?? unitLessons[0];
-                    const isActive = completed < unitLessons.length;
-                    const unitTitles = ["Upoznavanje i predstavljanje", "Porodica i ljudi", "Zanimanja i posao", "Brojevi, vreme i datumi", "Svakodnevni život", "Hrana i piće", "Stanovanje i prostorije", "Slobodno vreme i hobiji", "Grad i osnovna mesta", "Osnovna komunikacija i ponavljanje"];
-                    return (
-                      <div className="dm-map-stop" key={`a11-${i}`}>
-                        <div className={`dm-map-node ${completed === 10 ? "done" : "active"}`} aria-hidden="true">{completed === 10 ? "✓" : "▶"}</div>
-                        <details className="dm-map-unit dm-map-unit-active">
-                          <summary>
-                            <span className="dm-map-book" aria-hidden="true">📖</span>
-                            <span className="dm-map-unit-info">
-                              <small>A1.1 · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
-                              <strong>{unitTitles[i]}</strong>
-                              <span className="dm-map-progress"><span style={{width:`${completed * 10}%`}} /></span>
-                              <small>{completed}/10 {t("završeno", "abgeschlossen")}</small>
-                            </span>
-                            <span className="dm-map-status">{completed === 10 ? "✓" : t("U toku", "Aktiv")}</span>
-                          </summary>
-                          <div className="dm-map-unit-body">{unitLessons.map(renderObj)}</div>
-                        </details>
-                        {isActive && target && <button type="button" className="dm-map-continue" onClick={() => open(target)}>{t("Nastavi učenje", "Weiterlernen")} <ArrowRight size={18}/></button>}
-                      </div>
-                    );
-                  })}
-                  {level === "A1.2" && Array.from({length:10}, (_, i) => {
-                  const group = a12Sessions.slice(i*10, i*10+10);
-                  const completed = group.slice(0,5).filter(x => !!s.results[x.id]).length;
-                  const firstAvailable = group.find(x => unlocked(s,x.id) && !s.results[x.id]);
-                  const isActive = !!firstAvailable;
-                  return (
-                    <div className="dm-map-stop" key={`a12-${i}`}>
-                      <div className={`dm-map-node ${completed === 5 ? "done" : isActive ? "active" : "locked"}`} aria-hidden="true">
-                        {completed === 5 ? "✓" : isActive ? "▶" : "🔒"}
-                      </div>
-                      <details className={`dm-map-unit ${isActive ? "dm-map-unit-active" : ""}`}>
-                        <summary>
-                          <span className="dm-map-book" aria-hidden="true">📖</span>
-                          <span className="dm-map-unit-info">
-                            <small>A1.2 · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
-                            <strong>{roadmap[0][i].title[k]}</strong>
-                            <span className="dm-map-progress"><span style={{width:`${completed*20}%`}} /></span>
-                            <small>{completed}/5 {t("lekcija", "Lektionen")}</small>
-                          </span>
-                          <span className="dm-map-status">{completed === 5 ? "✓" : isActive ? t("U toku", "Aktiv") : "🔒"}</span>
-                        </summary>
-                        <div className="dm-map-unit-body">{group.map(renderObj)}</div>
-                      </details>
-                      {firstAvailable && <button type="button" className="dm-map-continue" onClick={() => open(firstAvailable)}>
-                        {t("Nastavi učenje", "Weiterlernen")} <ArrowRight size={18}/>
-                      </button>}
-                    </div>
-                  );
-                })}
-
-                {level !== "A1.1" && level !== "A1.2" &&
-                  roadmap[levels.indexOf(level)-1]?.map((u,i) => (
-                    <div className="dm-map-stop" key={`${level}-${i}`}>
-                      <div className="dm-map-node locked" aria-hidden="true">🔒</div>
-                      <details className="dm-map-unit">
-                        <summary>
-                          <span className="dm-map-book" aria-hidden="true">📖</span>
-                          <span className="dm-map-unit-info">
-                            <small>{level} · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
-                            <strong>{u.title[k]}</strong>
-                          </span>
-                          <span className="dm-map-status">🔒</span>
-                        </summary>
-                        <div className="dm-map-unit-body">
-                          <p className="muted">{t("Lekcije su u pripremi.", "Lektionen in Vorbereitung.")}</p>
-                        </div>
-                      </details>
-                    </div>
-                  ))}
-                
-                {level === "A1.2" && <div className="dm-map-stop">
-                  <div className="dm-map-node locked" aria-hidden="true">🏅</div>
-                  <div className="dm-map-unit dm-map-unit-body">{renderObj(a12Sessions[a12Sessions.length - 1])}</div>
-                </div>}
-              </div>
-
-              <button type="button" className="dm-map-achievement" onClick={() => go("progress")}>
-                <span aria-hidden="true">🏆</span>
-                <span><strong>{t("Tvoj napredak", "Dein Fortschritt")}</strong><small>{t("Ti si na dobrom putu!", "Du bist auf dem richtigen Weg!")}</small></span>
-                <ChevronRight size={22}/>
-              </button>
-                </>
-              )}
-                {mapOpen && createPortal(
-  <LearningAdventureMap
-    world={mapWorld}
-    onWorldChange={setMapWorld}
-    lessonsByWorld={{ "A1.1": mapLessons(forestSessions), "A1.2": mapLessons(a12Sessions) }}
-    activeLessonId={s.cursor?.id}
-    german={de}
-    onClose={() => { setMapOpen(false); setMapLevelsOpen(true); }}
-    onOpenLesson={(id) => {
-      if (!mapWorld) return;
-      const item = sessionsByWorld[mapWorld]?.find(session => session.id === id);
-      if (item) open(item);
-    }}
-  />,
-  document.body
-)}
-            </>
-
-          ) : page === "vocab" ? (
-            <>
-              <Vocabulary
-                lang={lang}
-                state={s}
-                onMark={(id, status) =>
-                  change((old) => {
-                    const n = mark(old, id, status);
-                    return Object.values(n.cards).filter(
-                      (c) => c.status === "known",
-                    ).length >= 100
-                      ? award(n, "medal:vocabulary", 0)
-                      : n;
-                  })
-                }
-             onToggleFavorite={(id) =>
-  change((old) => {
-    const current = old.favorites || [];
-
-    return {
-      ...old,
-      favorites: current.includes(id)
-        ? current.filter((wordId) => wordId !== id)
-        : [...current, id],
+        pendingUnitScroll.current = null;
+      });
+    });
+    return () => { cancelAnimationFrame(firstFrame); cancelAnimationFrame(secondFrame); };
+  }, [expandedUnit]);
+  useLayoutEffect(() => {
+    const tree = unitTreeRef.current;
+    if (!tree) return;
+    let frame = 0;
+    const updateLine = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const cards = Array.from(tree.querySelectorAll<HTMLElement>(".lm-unit-card"));
+        if (!cards.length) return;
+        const treeTop = tree.getBoundingClientRect().top;
+        const nodeCenter = (card: HTMLElement) => {
+          const box = card.getBoundingClientRect();
+          return box.top - treeTop + (card.classList.contains("lm-unit-expanded") ? 29 : box.height / 2);
+        };
+        const first = nodeCenter(cards[0]);
+        const last = nodeCenter(cards[cards.length - 1]);
+        tree.style.setProperty("--lm-tree-line-top", `${first}px`);
+        tree.style.setProperty("--lm-tree-line-height", `${Math.max(0, last - first)}px`);
+      });
     };
-  })
-} />
-            </>
-                   ) : page === "listen" ? (
-            <>
-              
-              <Listening
-  lang={lang}
-  sessions={drills.filter(x => x.id.endsWith("-listen"))}
-  results={s.results}
-  onOpen={open}
-/>
-            </>
-         ) : page === "grammar" ? (
-            <>
-              
-              <section className="dm-grammar">
-                <div className="dm-grammar-hero">
-<img className="dm-grammar-hero-icon dm-rabbit-hero-image" src={`${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`} alt="" aria-hidden="true" />                  <div>
-                    
-<h2>{t("Savladaj nemačku", "Deutsche")}<br /><span>{t("gramatiku", "Grammatik meistern")}</span></h2>
-                   
-                  </div>
-                </div>
-                {(() => {
-                  const tasks = curriculum.flatMap(unit => [...unit.lessons, unit.test]);
-                  const total = tasks.length;
-                  const done = tasks.filter(task => Boolean(s.results[task.id])).length;
-                  const percent = total ? Math.round((done / total) * 100) : 0;
-                  return (
-                    <div className="dm-vocab-progress dm-vocab-progress-premium dm-grammar-progress-card">
-                      <div className="dm-vocab-premium-trophy" aria-hidden="true">
-                        <img src={`${import.meta.env.BASE_URL}deutschly-vocabulary-trophy-D.webp`} alt="" />
-                      </div>
-                      <div className="dm-vocab-premium-stats">
-                        <div className="dm-vocab-premium-stats-top"><span>{t("Tvoj napredak", "Dein Fortschritt")}</span><strong>{percent}%</strong></div>
-                        <div className="dm-vocab-premium-track" role="progressbar" aria-label={t("Napredak gramatike", "Grammatikfortschritt")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
-                          <div className="dm-vocab-premium-fill" style={{ width: `${percent}%` }} />
-                        </div>
-                        <p>{t("Završio si", "Abgeschlossen:")} {done} {t("od", "von")} {total} {t("zadataka", "Aufgaben")}</p>
-                      </div>
-                    </div>
-                  );
-                })()}
-                <h2 className="dm-grammar-section-title">{t("Izaberi temu", "Thema auswählen")}</h2>
-             <div className="dm-grammar-topics">
-{(showAllGrammar ? curriculum : curriculum.slice(0, 6)).map((u, i) => (
-    <button
-      type="button"
-      className="dm-grammar-topic dm-grammar-topic-launch"
-      key={u.id}
-      onClick={() => setGrammarTopicIndex(i)}
-    >
-      <span className="dm-grammar-topic-icon" aria-hidden="true">
-        <img
-  src={`${import.meta.env.BASE_URL}icons/${[
-    "listen-abeceda-izgovor.webp",
-    "listen-pozdravi-predstavljanje.webp",
-    "listen-brojevi.webp",
-    "listen-drzave-nacionalnosti.webp",
-    "listen-licni-podaci.webp",
-    "listen-porodica.webp",
-    "listen-osnovni-glagoli.webp",
-    "listen-dani-meseci.webp",
-    "listen-hrana-pice.webp",
-    "listen-osnovno-formiranje-recenica.webp",
-  ][i] ?? "listen-abeceda-izgovor.webp"}`}
-  alt=""
-  loading="lazy"
-  decoding="async"
-/>
-      </span>
-           <span className="dm-grammar-topic-number">{i + 1}</span>
-      <span className="dm-grammar-topic-copy">
-        <strong>{u.title[k]}</strong>
-        <small>{"Vežbaj nemačku gramatiku"}</small>
-        <span className="dm-grammar-topic-progress"><span className="dm-grammar-topic-track"><span style={{width: "0%"}} /></span><span>0 / 10 lekcija</span></span>
-      </span>
-      <span className="dm-grammar-topic-arrow" aria-hidden="true">
-        <ArrowRight size={14} />
-      </span>
-    </button>
-  ))}
-</div>
-                {curriculum.length > 6 && (
-  <div className="dm-category-more-row">
-    <button
-      type="button"
-      className="dm-category-more-btn"
-      onClick={() => setShowAllGrammar(v => !v)}
-      aria-expanded={showAllGrammar}
-    >
-      {showAllGrammar ? t("Manje", "Weniger") : t("Sve kategorije", "Alle Kategorien")}
-      <ArrowRight size={16} aria-hidden="true" />
-    </button>
-  </div>
-)}
-{grammarTopicIndex !== null && curriculum[grammarTopicIndex] &&
-  createPortal(
-    <section className="dm-grammar-fullscreen" role="dialog" aria-modal="true" aria-label={curriculum[grammarTopicIndex].title[k]}>
-      <div className="dm-grammar-fullscreen-inner">
-        <header className="dm-grammar-fullscreen-head">
-          <button
-            type="button"
-            className="dm-grammar-fullscreen-close"
-            aria-label={t("Nazad na teme", "Zurück zu den Themen")}
-            onClick={() => setGrammarTopicIndex(null)}
-          >
-            <X size={22} />
+    const observer = new ResizeObserver(updateLine);
+    observer.observe(tree);
+    tree.querySelectorAll(".lm-unit-card").forEach(card => observer.observe(card));
+    updateLine();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [level, openedModule, expandedUnit, sublessons.length, a12Sublessons.length, grammarLevel]);
+
+
+  const showingA12 = level === "A1" && openedModule === 1;
+  const treeLessons = showingA12 ? a12Sublessons : sublessons;
+  const treeTitles = showingA12 ? [
+    "Kupovina i odeća", "Hrana i naručivanje", "Grad i snalaženje", "Putovanja i prevoz",
+    "Zdravlje i telo", "Vreme i priroda", "Prošlost i iskustva", "Pozivi i društveni život",
+    "Stan i svakodnevni problemi", "Ponavljanje i praktične situacije"
+  ] : [
+    "Upoznavanje i predstavljanje", "Porodica i ljudi", "Zanimanja i posao",
+    "Brojevi, vreme i datumi", "Svakodnevni život", "Hrana i piće",
+    "Stanovanje i prostorije", "Slobodno vreme i hobiji", "Grad i osnovna mesta",
+    "Osnovna komunikacija i ponavljanje"
+  ];
+  const treeFinished = treeLessons.filter(item => item.subtitle?.includes("Završeno")).length;
+  const treePercent = treeLessons.length ? Math.round(treeFinished / treeLessons.length * 100) : 0;
+  const progressKnown = completed[level ?? "A1"] !== undefined;
+  const moduleCount = modules[level ?? "A1"].length;
+  const done = Math.max(0,Math.min(moduleCount,Math.floor(completed[level ?? "A1"] ?? 0)));
+  const current = Math.min(done,moduleCount-1);
+  const a11Finished = sublessons.filter(item=>item.subtitle?.includes("Završeno")).length;
+  const a11Percent = sublessons.length ? Math.round(a11Finished/sublessons.length*100) : 0;
+  const selectModule = (index:number) => {
+    // A1.1 and A1.2 are selectable tabs, not sequential locked levels.
+    if (level === "A1" && (index === 0 || index === 1)) {
+      setBlocked(null);
+      setNotice("");
+      setExpandedUnit(-1);
+      setOpenedModule(index);
+      onOpenModule?.(level, index);
+      return;
+    }
+    if (index > current) {
+      setBlocked(index);
+      setNotice(`Prvo završi ${level}.${current+1} da bi otključao ${level}.${index+1}.`);
+      return;
+    }
+    setBlocked(null);
+    setNotice("");
+    setExpandedUnit(-1);
+    setOpenedModule(index);
+    onOpenModule?.(level!, index);
+  };
+  if(grammarLevel) return <section className="lm-page"><GrammarLevelScreen level={grammarLevel} onBack={()=>setGrammarLevel(null)} /></section>;
+  return <section className="lm-page">
+    {!level && <div className="lm-map-banner" role="img" aria-label="Mapa učenja: zec, globus i drvena tabla">
+      <img src="/deutschme/deutschly-mapa-ucenja-banner.webp" alt="Mapa učenja" decoding="async" />
+    </div>}
+    {level && <header className={`lm-header ${!level ? "lm-header-home" : ""}`}>
+      {level && <button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
+      <div>{level && level !== "A1" && <span>DEUTSCHME • MAPA UČENJA</span>}<h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1>{level && level !== "A1" && <p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p>}</div>
+    </header>}
+    {openedModule!==null && level !== "A1" ? <div className="lm-sublesson-screen">
+      <h2>Podlekcije · {level}.{openedModule+1}</h2>
+      {sublessons.length ? <div className="lm-sublesson-list">{sublessons.map(item => <button type="button" key={item.id} onClick={() => onOpenSublesson?.(item.id)} disabled={!onOpenSublesson}>
+        {item.image ? <img src={item.image} alt="" /> : <span className="lm-sublesson-fallback" aria-hidden="true">📘</span>}
+        <span><strong>{item.title}</strong><small>{item.subtitle ?? "Podlekcija"}</small></span>
+        <span className="lm-sublesson-go" aria-hidden="true">›</span>
+      </button>)}</div> : <p className="lm-sublesson-empty">Postojeće podlekcije A1.1 još nisu povezane. Kada ih povežemo, automatski će se prikazati ovde sa svojim slikama levo.</p>}
+    </div> : !level ? <div className="lm-levels">
+      {levels.map((l,i)=>{
+        const active=i===0;
+        const known=completed.A1 !== undefined;
+        const percent=active ? Math.round(a11Percent * 0.5) : known ? Math.round(Math.max(0,Math.min(6,completed.A1!))/6*100) : null;
+        return <button type="button" className={`lm-level ${active?"lm-level-active":"lm-level-locked"}`} key={l}
+          onClick={()=>{if(active){setLevel(l);setExpandedUnit(-1);setNotice("");setBlocked(null)}else{setNotice(`Prvo završi ${levels[i-1]} da otključaš ${l}.`)}}}
+          aria-label={`${l}${active?", u toku":", zaključano"}`}>
+          <span className={`lm-level-corner ${active ? "lm-level-corner-active" : "lm-level-corner-locked"}`} aria-hidden="true">{active ? <><i />Aktivan</> : "🔒"}</span>
+          <span className="lm-level-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></span>
+          <span className={`lm-level-icon-ring ${active ? "lm-level-icon-progress" : ""}`} style={active ? { "--lm-level-percent": `${percent ?? 0}%` } as CSSProperties : undefined}><span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span></span>
+          <strong>{l}</strong>
+          {active?<span className="lm-level-status">{percent===null?"U toku":`${percent}% završeno`}</span>
+            :<><small>Dovrši {levels[i-1]} da otključaš</small></>}
+        </button>
+      })}
+    </div> : <>
+      {level === "A1" ? <button type="button" className="lm-progress lm-grammar-launch dm-grammar-card-v3" onClick={()=>setGrammarLevel(openedModule === 1 ? "A1.2" : "A1.1")} aria-label={`Otvori Gramatiku ${openedModule === 1 ? "A1.2" : "A1.1"}`}><img className="lm-grammar-icon" src={`${import.meta.env.BASE_URL}deutschme-grammar-3d-book.webp`} alt="" aria-hidden="true" /><div><div className="lm-progress-top"><span>{`Gramatika ${openedModule === 1 ? "A1.2" : "A1.1"}`}</span><small>10 modula · 100 lekcija</small></div><div className="lm-progress-row"><strong>Otvori gramatiku</strong><span className="lm-grammar-arrow" aria-hidden="true">→</span>
+</div></div></button> : <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{progressKnown ? `${done} / ${moduleCount} modula` : "Napredak još nije povezan"}</small></div><div className="lm-progress-row"><strong>{progressKnown ? `${Math.round(done / moduleCount * 100)}%` : "—"}</strong><div className="lm-track"><div style={{width:progressKnown ? `${done / moduleCount * 100}%` : "0%"}} /></div></div></div></div>}
+      <div className={`lm-modules ${level === "A1" ? "lm-two-modules" : ""}`}>
+        {modules[level].map((m,i)=>{
+          const locked=i>current && !(level === "A1" && i === 1);const active=level === "A1" ? (showingA12 ? i === 1 : i === 0) : i===current;const pct=i<done?100:0;
+          return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} disabled={false} aria-label={`${level}.${i+1} ${m.title}${locked?", zaključano":""}`}>
+            <span className="lm-module-icon-wrap">
+              {m.icon.endsWith(".webp") ? <img className="lm-module-icon-img" src={`${import.meta.env.BASE_URL}${m.icon}`} alt="" aria-hidden="true" /> : <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>}
+            </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong>{level !== "A1" && <small>{active && activeModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,activeModulePercent)))}% završeno` : i<2 ? m.title : locked ? "Zaključano" : "Modul"}</small>}{i<2&&<span className="lm-mini-track"><i style={{width:`${pct}%`}} /></span>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
           </button>
-          <h2>{curriculum[grammarTopicIndex].title[k]}</h2>
-        </header>
-        <div className="dm-grammar-fullscreen-rules">
-          {curriculum[grammarTopicIndex].lessons.map(x => (
-            <section className="dm-grammar-rule" key={x.id}>
-              <strong>{x.title[k]}</strong>
-              <p>{x.intro?.[k]}</p>
-              <p lang="de" className="dm-grammar-example">{x.example}</p>
-            </section>
-          ))}
-          <div className="dm-grammar-drill">
-            {renderObj(drills.find(x => x.id === `drill-${grammarTopicIndex}-grammar`)!)}
+        })}
+      </div>
+      {level === "A1" && (
+          <div ref={unitTreeRef} className={`lm-sublesson-screen lm-a11-units ${expandedUnit >= 0 ? "lm-detail-open" : ""}`}>
+            
+            
+            {Array.from({length:10},(_,unitIndex)=>{
+              const items = treeLessons.slice(unitIndex*10,unitIndex*10+10);
+              const completedCount = items.filter(item=>item.subtitle?.includes("Završeno")).length;
+              const titles = treeTitles;
+              const expanded = expandedUnit === unitIndex;
+              const statusClass = items.length === 10 && completedCount === 10 ? "lm-unit-complete" : completedCount > 0 ? "lm-unit-progress" : "lm-unit-idle";
+              return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
+                <button type="button" onClick={()=>{ pendingUnitScroll.current = expanded ? null : unitIndex; setExpandedUnit(expanded?-1:unitIndex); }} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
+                  <span style={{display:"grid",placeItems:"center",minWidth:42,height:42,background:"transparent",border:"none",boxShadow:"none",fontSize:30,lineHeight:1}}>{completedCount === 10 ? "✅" : completedCount > 0 || (showingA12 && items.some(item => item.subtitle?.includes("U toku"))) ? "🕜" : "⌛"}</span>
+                  <span style={{flex:1,minWidth:0}}><strong style={{display:"block",fontSize:16}}>{titles[unitIndex]}</strong><small style={{display:"block",marginTop:4,opacity:.7}}>{completedCount} / {items.length} završeno</small></span>
+                  <span aria-hidden="true" style={{fontSize:20,color:"#6be9ff"}}>{expanded?"⌃":"⌄"}</span>
+                </button>
+                {expanded && <div className="lm-sublesson-list" style={{padding:"0 12px 14px"}}>
+                  {items.map((item,itemIndex)=>{
+                    const locked = item.subtitle?.includes("Zaključano") ?? false;
+                    const finished = item.subtitle?.includes("Završeno") ?? false;
+                    
+                    return <button type="button" key={item.id} onClick={()=>{if(!locked)onOpenSublesson?.(item.id)}} disabled={locked||!onOpenSublesson} style={{opacity:locked?.55:1}}>
+                      <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{finished ? "✅" : locked ? "⌛" : showingA12 && !item.subtitle?.includes("U toku") ? "⌛" : "🕜"}</span>
+                      <span><strong>{item.title}</strong><small>{item.subtitle ?? "Lekcija"}</small></span>
+                      <span className="lm-sublesson-go" aria-hidden="true">{locked?"🔒":"›"}</span>
+                    </button>;
+                  })}
+                </div>}
+              </div>;
+            })}
+            {treeLessons.length>100 && <div className="lm-sublesson-list" style={{marginTop:18}}>
+              {treeLessons.slice(100).map(item=>{
+                const locked = item.subtitle?.includes("Zaključano") ?? false;
+                return <button type="button" key={item.id} disabled={locked||!onOpenSublesson} onClick={()=>onOpenSublesson?.(item.id)}>
+                  <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{item.subtitle?.includes("Završeno") ? "✅" : locked ? "⌛" : "🕜"}</span><span><strong>{item.title}</strong><small>{item.subtitle}</small></span><span className="lm-sublesson-go">{locked?"🔒":"›"}</span>
+                </button>;
+              })}
+            </div>}
           </div>
-        </div>
-      </div>
-    </section>,
-    document.body
-  )
-}
-
-
-                <p className="dm-grammar-note">💡 {t("Klikni na temu da otvoriš pravila i vežbu.", "Klicke auf ein Thema, um Regeln und Übungen zu öffnen.")}</p>
-              </section>
-            </>
-
-          ) : page === "speak" ? (
-            <>
-              
-              <Speaking lang={lang} userId={account?.id} />
-            </>
-
-          ) : page === "teacher" ? (
-            <MojNastavnik />
-
-          ) : page === "germany" ? (
-            <>
-              
-              <section className="dm-germany">
-               <div className="dm-germany-hero dm-germany-banner dm-germany-vocab-match">
-  <img
-    className="dm-germany-banner-image"
-src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
-    alt=""
-    aria-hidden="true"
-  />
-
-  <div className="dm-germany-banner-copy">
-    <h2>
-      {t("Snađi se", "Finde dich")}
-      <br />
-      <span>{t("u Nemačkoj", "in Deutschland zurecht")}</span>
-    </h2>
-  </div>
-</div>
-                {(() => {
-                  const total = practiceScenes.length;
-                  const completed = practiceScenes.filter(session => Boolean(s.results[session.id])).length;
-                  const percent = total ? Math.round((completed / total) * 100) : 0;
-                  return (
-                    <div className="dm-germany-progress-card" aria-label={t("Napredak u Nemačkoj", "Fortschritt in Deutschland")}>
-                      <div className="dm-vocab-premium-trophy" aria-hidden="true">
-                        <img src={`${import.meta.env.BASE_URL}deutschly-vocabulary-trophy-D.webp`} alt="" />
-                      </div>
-                      <div className="dm-vocab-premium-stats">
-                        <div className="dm-vocab-premium-stats-top"><span>{t("Tvoj napredak", "Dein Fortschritt")}</span><strong>{percent}%</strong></div>
-                        <div className="dm-vocab-premium-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label={t("Završene situacije", "Abgeschlossene Situationen")}>
-                          <div className="dm-vocab-premium-fill" style={{ width: `${percent}%` }} />
-                        </div>
-                        <p>{t("Završio si", "Abgeschlossen:")} {completed} {t("od", "von")} {total} {t("situacija", "Situationen")}</p>
-                      </div>
-                    </div>
-                  );
-                })()}
-
-                <h2 className="dm-germany-section-title">{t("Izaberi situaciju", "Situation auswählen")}</h2>
-                <div className="dm-germany-topics">
-{practiceScenes.slice(0, showAllGermany ? 10 : 6).map((session, i) => (
-                    <button
-                      type="button"
-                      className="dm-germany-topic"
-                      key={session.id}
-                      onClick={() => open(session)}
-                    >
-                      <span className="dm-germany-topic-icon" aria-hidden="true">
-  {i < 7 ? (
-    <img
-      className="dm-germany-topic-webp"
-      src={`${import.meta.env.BASE_URL}icons/${[
-        "dm-germany-s0-auslaenderbehoerde.webp",
-        "dm-germany-s1-lekar.webp",
-        "dm-germany-s2-poslodavac.webp",
-        "dm-germany-s3-kolege.webp",
-        "dm-germany-s4-supermarket.webp",
-        "dm-germany-s5-stan.webp",
-        "dm-germany-s6-skola.webp",
-      ][i]}`}
-      alt=""
-      loading={i < 6 ? "eager" : "lazy"}
-      decoding="async"
-    />
- ) : (
-  <img
-    className="dm-germany-topic-webp"
-    src={`${import.meta.env.BASE_URL}icons/${[
-      "dm-germany-s7-institucija.webp",
-      "dm-germany-s8-telefon.webp",
-      "dm-germany-s9-banka.webp",
-    ][i - 7]}`}
-    alt=""
-    loading="lazy"
-    decoding="async"
-  />
-)}
-
-</span>
-
-                      <strong>{session.title[k]}</strong>
-                      <span className="dm-germany-topic-arrow" aria-hidden="true">
-  <ArrowRight size={17} />
-</span>
-
-                    </button>
-                  ))}
-                </div>
-                {practiceScenes.length > 6 && (
-  <div className="dm-category-more-row">
-    <button
-      type="button"
-      className="dm-category-more-btn"
-      onClick={() => setShowAllGermany(v => !v)}
-      aria-expanded={showAllGermany}
-    >
-      {showAllGermany ? t("Manje", "Weniger") : t("Sve kategorije", "Alle Kategorien")}
-      <ArrowRight size={16} aria-hidden="true" />
-    </button>
-  </div>
-)}
-
-                <p className="dm-germany-note">💡 {t(
-                  "Izaberi situaciju da započneš razgovor. Neke rečenice su zahtevnije od nivoa A1.1.",
-                  "Wähle eine Situation, um ein Gespräch zu üben. Einige Sätze liegen über A1.1.",
-                )}</p>
-              </section>
-            </>
-
-          ) : page === "progress" ? (
-            <>
-              <div className="dm-progress-head">
-                <h1>{t("Tvoj napredak", "Dein Fortschritt")}</h1>
-                <p>{t("Prati završene lekcije, poene i vreme koje ulažeš u učenje.", "Verfolge Lektionen, Punkte und deine Lernzeit.")}</p>
-              </div>
-<div className="dm-progress-summary">
-                <article className="dm-progress-tile">
-                  <span aria-hidden="true">🔥</span>
-                  <strong>{run}</strong>
-                  <small>{t("dana u nizu", "Tage in Folge")}</small>
-                </article>
-                <article className="dm-progress-tile">
-                  <span aria-hidden="true">🥕</span>
-                  <strong>{s.xp}</strong>
-                  <small>{t("šargarepice", "Karotten")}</small>
-                </article>
-                <article className="dm-progress-tile">
-                  <div className="dm-progress-ring" style={{
-                    "--value": `${Math.min(100, Math.round(daily * 100 / (goal * 60)))}%`
-                  } as React.CSSProperties}>
-                    <strong>{Math.min(100, Math.round(daily * 100 / (goal * 60)))}%</strong>
-                  </div>
-                  <small>{t("Dnevni cilj", "Tagesziel")}</small>
-                </article>
-              </div>
-              <section className="dm-progress-skills" aria-label={t("Napredak po veštinama", "Fortschritt nach Fähigkeiten")}>
-                <h2>{t("Tvoj napredak po veštinama", "Dein Fortschritt nach Fähigkeiten")}</h2>
-                {([
-                  { icon: "📚", sr: "Vokabular", de: "Wortschatz", kind: "vocabulary" },
-                  { icon: "🎧", sr: "Slušanje", de: "Hören", kind: "listen" },
-                  { icon: "🏛️", sr: "Gramatika", de: "Grammatik", kind: "grammar" },
-                  { icon: "💬", sr: "Konverzacija", de: "Konversation", kind: "conversation" },
-                ] as const).map(skill => {
-                  const questions = new globalThis.Map<string, string>();
-                  if (skill.kind !== "vocabulary") {
-                    allSessions.forEach(session => session.items.forEach(q => {
-                      const matches = skill.kind === "conversation"
-                        ? q.kind === "conversation" || q.kind === "dialog"
-                        : skill.kind === "grammar"
-                          ? q.kind === "grammar" || q.kind === "fill" || q.kind === "correct"
-                          : q.kind === "listen";
-                      if (matches) questions.set(q.id, q.id);
-                    }));
-                  }
-                  const total = skill.kind === "vocabulary"
-                    ? Object.keys(s.cards).length
-                    : questions.size;
-                  const achieved = skill.kind === "vocabulary"
-                    ? Object.values(s.cards).filter(card => card.status === "known").length
-                    : Array.from(questions.keys()).filter(id => Object.hasOwn(s.awards, `question:${id}`)).length;
-                  const value = total > 0 ? Math.min(100, Math.round(achieved * 100 / total)) : 0;
-                  return <div className="dm-progress-skill" key={skill.kind}>
-                    <span aria-hidden="true" className="dm-progress-skill-icon">{skill.icon}</span>
-                    <span className="dm-progress-skill-label">{t(skill.sr, skill.de)}</span>
-                    <progress className="bar" value={value} max={100} aria-label={t(skill.sr, skill.de)} />
-                    <strong>{value}%</strong>
-                  </div>;
-                })}
-                <small className="muted">{t(
-                  "Prikaz: naučene među pregledanim rečima i jedinstveni tačni zadaci. Ovo nije procena ukupnog znanja jezika.",
-                  "Anzeige: gelernte unter den bearbeiteten Wörtern und einmalig richtig gelöste Aufgaben. Keine Einstufung des gesamten Sprachniveaus."
-                )}</small>
-              </section>
-
-              <div className="home-grid">
-                <article className="card">
-                  <h2>{t("Nedeljni cilj", "Wochenziel")}</h2>
-                  <p>
-                    {Math.floor(weekSec / 60)} / {goal * 5} min
-                  </p>
-                  <Bar
-                    value={Math.min(100, (weekSec * 100) / (goal * 5 * 60))}
-                    label={t("Nedeljni cilj", "Wochenziel")}
-                  />
-                  <p className="muted">
-                    {t(
-                      "Pet dnevnih ciljeva nedeljno",
-                      "Fünf Tagesziele pro Woche",
-                    )}
-                  </p>
-                </article>
-                <article className="card">
-                  <h2>{t("Interni sertifikat", "Internes Zertifikat")}</h2>
-                  {cert ? (
-                    <button
-                      className="primary"
-                      onClick={() => showCertificate(true)}
-                    >
-                      {t("Otvori sertifikat", "Zertifikat öffnen")}
-                    </button>
-                  ) : (
-                    <p>
-                      {t(
-                        "Položi završni ispit sa najmanje 80% da otključaš sertifikat.",
-                        "Bestehe die Abschlussprüfung mit mindestens 80 %, um das Zertifikat freizuschalten.",
-                      )}
-                    </p>
-                  )}
-                </article>
-              </div>
-              <div className="dm-progress-congrats" role="note">
-                <span className="dm-progress-trophy" aria-hidden="true">🏆</span>
-                <div className="dm-progress-congrats-copy">
-                  <h2>{t("Odličan napredak!", "Toller Fortschritt!")}</h2>
-                  <p>{t(
-                    "Nastavi u istom ritmu! Svaka nova lekcija donosi te bliže cilju.",
-                    "Mach weiter so! Jede neue Lektion bringt dich deinem Ziel näher."
-                  )}</p>
-                </div>
-              </div>
-            </>
-          ) : page === "awards" ? (
-            <>
-              {head(
-                t("Dostignuća", "Erfolge"),
-                t("Prati osvojene nagrade i nastavi da učiš.", "Sieh dir deine Erfolge an und lerne weiter."),
-              )}
-              <section className="dm-awards">
-                <div className="dm-awards-hero">
-                  <img
-                    className="dm-awards-hero-image"
-                    src={`${import.meta.env.BASE_URL}deutschly-awards-rabbit.png`}
-                    alt=""
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <span className="eyebrow">{t("TVOJE NAGRADE", "DEINE AUSZEICHNUNGEN")}</span>
-                    <h2>{t("Svaki korak se računa!", "Jeder Schritt zählt!")}</h2>
-                    <p>{t("Uči redovno, skupljaj šargarepice i otključavaj dostignuća.", "Lerne regelmäßig, sammle Karotten und schalte Erfolge frei.")}</p>
-                  </div>
-                </div>
-
-                <div className="dm-awards-summary">
-                  <div><span aria-hidden="true">🏆</span><strong>{medalCount}/{medals.length}</strong><small>{t("Osvojene nagrade", "Erreichte Erfolge")}</small></div>
-                  <div><span aria-hidden="true">🥕</span><strong>{s.xp}</strong><small>{t("Šargarepice", "Karotten")}</small></div>
-                  <div><span aria-hidden="true">🎖️</span><strong>{rank}</strong><small>{t("Tvoj rang", "Dein Rang")}</small></div>
-                </div>
-
-                <div className="dm-awards-heading">
-                  <h2>{t("Tvoja dostignuća", "Deine Erfolge")}</h2>
-                  <small>{medalCount} / {medals.length}</small>
-                </div>
-                <div className="dm-awards-grid">
-                  {medals.map(([title, desc, won, icon]) => (
-                    <article className={`dm-awards-card ${won ? "won" : "locked"}`} key={title}>
-                      <span className="dm-awards-card-icon" aria-hidden="true">
-                        {won ? icon : <LockKeyhole size={28} />}
-                      </span>
-                      <h2>{title}</h2>
-                      <p>{desc}</p>
-                      <small>{won ? t("✓ Osvojeno", "✓ Erreicht") : t("🔒 Zaključano", "🔒 Gesperrt")}</small>
-                    </article>
-                  ))}
-                </div>
-                <div className="dm-awards-footer">
-                  <span aria-hidden="true">🥕</span>
-                  <p>{t("Nastavi da učiš! Nova dostignuća čekaju na tebe.", "Lerne weiter! Neue Erfolge warten auf dich.")}</p>
-                </div>
-              </section>
-            </>
-
-            ) : (
-              <section className="dm-profile-new" aria-label={t("Profil i podešavanja", "Profil und Einstellungen")}>
-                <style>{`
-.dm-profile-avatar-edit{display:flex;flex-direction:column;align-items:center;margin:10px auto 20px}
-.dm-profile-avatar-button{position:relative;width:112px;height:112px;padding:0;border:0;background:transparent;border-radius:50%;cursor:pointer}
-.dm-profile-avatar-button .dm-profile-new-avatar{display:grid;place-items:center;width:112px;height:112px;margin:0;overflow:hidden;border-radius:50%;border:2px solid #48dfff;background:#103b63;box-shadow:0 0 22px #00cfff55}
-.dm-profile-avatar-button .dm-profile-new-avatar img{width:100%;height:100%;object-fit:cover}
-.dm-profile-avatar-camera{position:absolute;right:-4px;bottom:0;display:grid;place-items:center;width:36px;height:36px;border:2px solid #49dbff;border-radius:50%;background:#092b51;font-size:19px}
-.dm-profile-avatar-button:focus-visible{outline:3px solid #75eaff;outline-offset:5px}
-.dm-profile-avatar-file{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
-.dm-profile-avatar-error{font-size:13px;color:#ffd1d1;margin:8px 0;text-align:center}
-@media(max-width:520px){.dm-profile-avatar-button,.dm-profile-avatar-button .dm-profile-new-avatar{width:100px;height:100px}}
-`}</style>
-                <div className="dm-profile-avatar-edit">
-                  <button type="button" className="dm-profile-avatar-button" onClick={() => avatarInput.current?.click()} aria-label={t("Promeni profilnu sliku", "Profilbild ändern")}>
-                    <span className="dm-profile-new-avatar">
-                  <img src={(s.profile as Profile & { avatarUrl?: string; photoURL?: string }).avatarUrl || (s.profile as Profile & { avatarUrl?: string; photoURL?: string }).photoURL || `${import.meta.env.BASE_URL}deutschly-profile-rabbit.png`} alt={t("Profilna slika", "Profilbild")} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = `${import.meta.env.BASE_URL}deutschly-profile-rabbit.png`; }} />
-                    </span>
-                    <span className="dm-profile-avatar-camera" aria-hidden="true">📷</span>
-                  </button>
-                  <input ref={avatarInput} type="file" accept="image/png,image/jpeg,image/webp" className="dm-profile-avatar-file" aria-label={t("Izaberi profilnu sliku", "Profilbild auswählen")} onChange={e => { void updateAvatar(e.currentTarget.files?.[0]); }} />
-                  {avatarError && <p className="dm-profile-avatar-error" role="alert">{avatarError}</p>}
-                </div>
-                <div className="dm-profile-new-tabs" role="tablist" aria-label={t("Sekcije profila", "Profilbereiche")}>
-                  {([ ["personal",t("Lični podaci","Persönliche Daten")], ["achievements",t("Dostignuća","Erfolge")], ["settings",t("Podešavanja","Einstellungen")] ] as const).map(([id,label]) => <button key={id} type="button" role="tab" aria-selected={profileTab===id} className={profileTab===id?"active":""} onClick={()=>setProfileTab(id)}>{label}</button>)}
-                </div>
-                <div className="dm-profile-new-panel" role="tabpanel">
-                  {profileTab === "personal" ? <>
-                    <h2>{t("Lični podaci i učenje","Persönliche Daten und Lernen")}</h2>
-                    <ProfileForm profile={s.profile} onSave={storeProfile} />
-                  </> : profileTab === "settings" ? <>
-                    <h2>{t("Podešavanja naloga","Kontoeinstellungen")}</h2>
-                    <AccountSettings account={account} />
-                    <div className="dm-profile-new-placement">
-                      <h3>{t("Procena znanja nemačkog","Deutsch-Einstufungstest")}</h3>
-                      <p>{t("Proveri svoj nivo kroz 24 pitanja. Rezultat ne briše napredak.","Prüfe dein Niveau mit 24 Fragen. Dein Fortschritt bleibt erhalten.")}</p>
-                      {s.placement && <p>{t("Poslednja preporuka","Letzte Empfehlung")}: <strong>{s.placement.recommended}</strong></p>}
-                      <button type="button" className="primary" onClick={()=>setRetakePlacement(true)}>{t("Započni test procene znanja","Einstufungstest starten")}</button>
-                    </div>
-                  </> : <>
-                    <h2>{t("Dostignuća i statistika","Erfolge und Statistik")}</h2>
-                    <div className="dm-profile-new-summary" style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,marginBottom:18}}>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Broj šargarepica", "Anzahl Karotten")}><span aria-hidden="true" style={{fontSize:23}}>🥕</span><strong style={{fontSize:20}}>{s.xp}</strong></div>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Osvojeni trofeji", "Erreichte Trophäen")}><span aria-hidden="true" style={{fontSize:23}}>🏆</span><strong style={{fontSize:20}}>{medalCount}/{medals.length}</strong></div>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Dani u nizu", "Tage in Folge")}><span aria-hidden="true" style={{fontSize:23}}>🔥</span><strong style={{fontSize:20}}>{run}</strong></div>
-                    </div>
-                    <h3>{t("Aktivnost učenja","Lernaktivität")}</h3>
-                    <div className="dm-profile-new-periods" role="group" aria-label={t("Period statistike","Statistikzeitraum")}>
-                      {([7,15,30] as const).map(n=><button type="button" key={n} aria-pressed={activityPeriod===n} onClick={()=>setActivityPeriod(n)}>{t(`${n} dana`,`Letzte ${n} Tage`)}</button>)}
-                    </div>
-                    {(() => {
-                      const days = Array.from({length:activityPeriod},(_,i)=>{const date=new Date();date.setHours(12,0,0,0);date.setDate(date.getDate()-(activityPeriod-1-i));const key=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;return {key, label:date.toLocaleDateString(de?"de-DE":"sr-Latn-RS",{day:"2-digit",month:"2-digit"}),minutes:Math.floor((s.days[key]||0)/60)};});
-                      const max=Math.max(1,...days.map(d=>d.minutes));const total=days.reduce((sum,d)=>sum+d.minutes,0);
-                      const completed=Object.values(s.results).filter(r=>{const day=r.date?.slice(0,10);return day && day>=days[0].key && day<=days[days.length-1].key;}).length;
-                      return <>
-                        <div className="dm-profile-new-metrics"><div><small>{t("Minuta učenja","Lernminuten")}</small><strong>{total}</strong></div><div><small>{t("Završenih sesija","Abgeschlossene Einheiten")}</small><strong>{completed}</strong></div><div><small>{t("Aktivnih dana","Aktive Tage")}</small><strong>{days.filter(d=>d.minutes>0).length}</strong></div></div>
-                        <div className="dm-profile-new-chart" role="img" aria-label={t("Dnevni minuti učenja u izabranom periodu","Tägliche Lernminuten im gewählten Zeitraum")}>
-                          {days.map((d,i)=><div className="dm-profile-new-day" key={d.key} title={`${d.label}: ${d.minutes} min`}><span className="dm-profile-new-bar" style={{height:`${d.minutes ? Math.max(5,d.minutes/max*100) : 0}%`}} /><small>{activityPeriod===7 || i%(activityPeriod===15?3:5)===0 ? d.label.slice(0,5) : ""}</small></div>)}
-                        </div>
-                        <p className="dm-profile-new-hint">{t("Stubići prikazuju stvarno zabeležene minute učenja po danu. Dani bez zapisa ostaju prazni.","Die Balken zeigen tatsächlich erfasste Lernminuten pro Tag. Tage ohne Eintrag bleiben leer.")}</p>
-                      </>;
-                    })()}
-                    <h3>{t("Tvoje značke","Deine Abzeichen")}</h3>
-                    <div className="dm-profile-new-badges">{medals.map(([title,desc,won,icon])=><div key={title} className={won?"won":"locked"}><span>{won?icon:"🔒"}</span><strong>{title}</strong><small>{desc}</small></div>)}</div>
-                  </>}
-                </div>
-              </section>
-            )}
-        </main>
-      </div>
-     {!active && grammarTopicIndex === null && basicsUnitId === null && (
-          <nav className={`dm-bottom-nav ${exerciseMenu ? "dm-bottom-nav-open" : ""} ${navCompact && !exerciseMenu ? "dm-bottom-nav-compact" : ""}`} aria-label={t("Glavna navigacija", "Hauptnavigation")}>
-  <button type="button" className={page === "vocab" && !exerciseMenu ? "selected" : ""}
- onClick={() => go("vocab")} aria-label={t("Reči", "Wörter")}>
-    <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-vocab.png`} alt="" aria-hidden="true" />
-    <span className="dm-nav-label">{t("Reči", "Wörter")}</span>
-  </button>
-
-  <div className="dm-bottom-exercises">
-    <button type="button" aria-expanded={exerciseMenu} aria-controls="dm-exercise-menu"
-      aria-label={t("Učenje", "Lernen")}
-className={exerciseMenu || ["grammar", "speak", "listen", "germany"].includes(page) ? "selected" : ""}
-      onClick={() => setExerciseMenu(v => !v)}>
-      <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-exercises.png`} alt="" aria-hidden="true" />
-      <span className="dm-nav-label">{t("Učenje", "Lernen")}</span>
-    </button>
-  </div>
-
-  <button type="button" className={`dm-bottom-map ${page === "learn" ? "selected" : ""}`}
-    onClick={() => { go("learn"); setMapLevelsOpen(true); }} aria-label={t("Mapa učenja", "Lernkarte")}>
-    <img src={`${import.meta.env.BASE_URL}deutschly-map-rabbit.png?v=2`} alt="" />
-    <span>{t("Mapa", "Karte")}</span>
-  </button>
-
-  <button type="button" className={page === "progress" ? "selected" : ""} onClick={() => go("progress")} aria-label={t("Napredak", "Fortschritt")}>
-    <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-progress.png`} alt="" aria-hidden="true" />
-    <span className="dm-nav-label">{t("Napredak", "Fortschritt")}</span>
-  </button>
-
-<button type="button" className={page === "teacher" ? "selected" : ""} onClick={() => go("teacher")} aria-label={t("Moj nastavnik", "Mein Lehrer")}>
-  <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschme-teacher-icon.webp`} alt="" aria-hidden="true" />
-  <span className="dm-nav-label">{t("Nastavnik", "Lehrer")}</span>
-</button>
-
-  {exerciseMenu && (
-    <div className="dm-bottom-popover" id="dm-exercise-menu">
-      <button type="button" onClick={() => { setExerciseMenu(false); go("grammar"); }}>
-        <BookOpen size={19} aria-hidden="true" />{t("Gramatika", "Grammatik")}
-      </button>
-      <button type="button" onClick={() => { setExerciseMenu(false); go("speak"); }}>
-        <Mic size={19} aria-hidden="true" />{t("Govor", "Sprechen")}
-      </button>
-      <button type="button" onClick={() => { setExerciseMenu(false); go("listen"); }}>
-        <Headphones size={19} aria-hidden="true" />{t("Slušanje", "Hören")}
-      </button>
-      <button type="button" onClick={() => { setExerciseMenu(false); go("germany"); }}>
-        <Map size={19} aria-hidden="true" />German in Germany
-      </button>
-    </div>
-  )}
-</nav>
         )}
-    </div>
-  );
-}
-function MessageMotif() {
-  return (
-    <span className="dots" aria-hidden="true">
-      •••
-    </span>
-  );
+      {notice&&<p className="lm-notice" role="status">{notice}</p>}
+    </>}
+    {!level && notice && <p className="lm-notice" role="status">{notice}</p>}
+  </section>;
 }
