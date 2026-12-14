@@ -92,7 +92,7 @@ const nav = [
     CircleUserRound,
   ],
 ] as const;
-type Page = (typeof nav)[number][0];
+type Page = (typeof nav)[number][0] | "grammar";
 const a11IconForSession = (id: string): string => {
   if (id === "A1.1-exam") return `${import.meta.env.BASE_URL}deutschly-a11-03-numbers.webp`;
   const unitNumber = Number(id.match(/^u(\d+)(?:-|$)/)?.[1]);
