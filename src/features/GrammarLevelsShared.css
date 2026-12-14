@@ -213,37 +213,56 @@
 .gmshared .gmshared-list > button > span:last-child {flex:0 0 auto;color:#65e0f7;font-size:20px;}
 @media(max-width:380px){.gmshared .gmshared-list > button{padding:9px 11px!important;gap:9px!important}.gmshared .gmshared-list > button > span:nth-child(2) strong{font-size:15px!important}}
 
-/* Only height of grammar overview module cards: match A1.1 learning dropdown rows. */
-.gmshared .gmshared-grid .gmshared-card {
-  min-height: 68px !important;
-  padding-top: 10px !important;
-  padding-bottom: 10px !important;
+/* Lesson rows inside a grammar module: compact like Learning A1.1, with visible arrow. */
+.gmshared .gmshared-list > button {
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto auto!important;
+  align-content:center!important;
+  gap:4px!important;
+  min-height:68px!important;
+  height:auto!important;
+  padding:10px 49px 10px 15px!important;
 }
-
-/* Sublessons: reuse the module-card design without changing content or behavior. */
-.gmshared .gmshared-list > .gmshared-sublesson-card {
- position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
- grid-template-rows:auto auto!important;align-content:center!important;row-gap:4px!important;
- width:100%!important;min-height:68px!important;height:auto!important;
- padding:10px 44px 10px 14px!important;text-align:left!important;
- border:1px solid rgba(145,187,230,.32)!important;border-radius:18px!important;
- background:linear-gradient(145deg,#1c3658,#0d2546)!important;
- box-shadow:0 7px 14px rgba(0,0,0,.24),inset 0 1px 1px rgba(255,255,255,.07)!important;
- color:#f0f8ff!important;font-family:var(--dm-font,"Nunito",sans-serif)!important;
+.gmshared .gmshared-list > button > strong {
+  display:block!important;
+  grid-column:1!important;
+  min-width:0!important;
+  font-size:16px!important;
+  line-height:1.25!important;
+  overflow-wrap:break-word;
 }
-.gmshared .gmshared-list > .gmshared-sublesson-card > strong {
- grid-column:1!important;font-size:16px!important;font-weight:800!important;line-height:1.3!important;
- overflow-wrap:anywhere!important;
+.gmshared .gmshared-list > button > small {
+  display:block!important;
+  grid-column:1!important;
+  margin:0!important;
+  font-size:13px!important;
+  line-height:1.2!important;
+  color:#b9cce1!important;
 }
-.gmshared .gmshared-list > .gmshared-sublesson-card > small {
- grid-column:1!important;margin:0!important;font-size:14px!important;line-height:1.3!important;color:#b9cce1!important;
+.gmshared .gmshared-list > button > .gmshared-arrow {
+  position:absolute!important;
+  top:50%!important;
+  right:12px!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+  width:27px!important;
+  height:27px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  border:1px solid #5487a9!important;
+  border-radius:50%!important;
+  background:linear-gradient(145deg,#315c83,#153654)!important;
+  color:#ffd05c!important;
+  box-shadow:0 2px 7px #00162b88!important;
+  flex:none!important;
+  pointer-events:none!important;
 }
-.gmshared .gmshared-list > .gmshared-sublesson-card > .gmshared-arrow {
- position:absolute!important;top:50%!important;right:9px!important;bottom:auto!important;
- transform:translateY(-50%)!important;display:grid!important;place-items:center!important;
- width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;
- padding:0!important;border-radius:50%!important;
- border:1px solid #5487a9!important;background:linear-gradient(145deg,#315c83,#153654)!important;
- color:#ffd05c!important;box-shadow:0 2px 7px #00162b88!important;pointer-events:none!important;
+.gmshared .gmshared-list > button > .gmshared-arrow svg {
+  display:block!important;
+  width:17px!important;
+  height:17px!important;
+  stroke:currentColor!important;
 }
-.gmshared .gmshared-list > .gmshared-sublesson-card > .gmshared-arrow svg {width:17px!important;height:17px!important;stroke:currentColor!important}
