@@ -1705,7 +1705,7 @@ className={exerciseMenu || ["grammar", "speak", "listen", "germany"].includes(pa
   </button>
 
 <button type="button" className={page === "teacher" ? "selected" : ""} onClick={() => go("teacher")} aria-label={t("Moj nastavnik", "Mein Lehrer")}>
-  <GraduationCap className="dm-nav-3d-icon" size={30} aria-hidden="true" />
+  <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschme-teacher-icon.webp`} alt="" aria-hidden="true" />
   <span className="dm-nav-label">{t("Nastavnik", "Lehrer")}</span>
 </button>
 
