@@ -680,3 +680,13 @@
   filter:blur(2px) saturate(.7);
 }
 .lm-page .lm-modules .lm-module.lm-featured-inactive:focus-visible{outline:2px solid #6cecff;outline-offset:3px}
+
+/* A2, B1 and B2 preparation: same two-card system, no invented lessons. */
+.lm-page .lm-level.lm-level-ready{filter:none;opacity:1;cursor:pointer;border-color:#3987bb}
+.lm-page .lm-level.lm-level-ready .lm-level-icon{filter:none;opacity:1}
+.lm-page .lm-advanced-unit-grid{display:grid;gap:12px;margin:20px 0}
+.lm-page .lm-advanced-unit{display:flex;align-items:center;gap:14px;min-height:72px;padding:13px 16px;border:1px solid #236c9f;border-radius:17px;background:linear-gradient(140deg,#11365e,#0a2547);color:#e9f8ff}
+.lm-page .lm-advanced-unit-number{font-size:15px;color:#7bdfff;font-weight:900}
+.lm-page .lm-advanced-unit strong{flex:1;font-size:16px}
+.lm-page .lm-advanced-unit small{font-size:12px;color:#a7c8dd;text-align:right}
+@media(max-width:420px){.lm-page .lm-advanced-unit{gap:8px;padding:12px}.lm-page .lm-advanced-unit small{max-width:100px}}
