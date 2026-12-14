@@ -156,3 +156,20 @@
 .gmshared .gmshared-grid .gmshared-card{min-height:60px!important;grid-template-rows:auto auto!important;align-content:center;row-gap:3px;padding:8px 42px 8px 12px!important;}
 .gmshared .gmshared-grid .gmshared-card>strong{padding-right:0!important;}
 .gmshared .gmshared-grid .gmshared-card>small{margin:0;line-height:1.15;}
+
+/* Overview module cards only: no number badges, arrow centered vertically on right. */
+.gmshared .gmshared-grid .gmshared-card{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:1fr auto!important;
+  padding-right:44px!important;
+}
+.gmshared .gmshared-grid .gmshared-card > strong,
+.gmshared .gmshared-grid .gmshared-card > small{grid-column:1!important;min-width:0}
+.gmshared .gmshared-grid .gmshared-card .gmshared-arrow{
+  position:absolute!important;
+  top:50%!important;
+  right:9px!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+}
+@media(max-width:600px){.gmshared .gmshared-grid .gmshared-card .gmshared-arrow{right:7px!important}}
