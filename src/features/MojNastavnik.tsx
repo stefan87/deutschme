@@ -180,12 +180,12 @@ return <section className="dm-mnt">
     {openQuestion && createPortal(<section className="dm-teacher-v2-fullscreen" role="dialog" aria-modal="true" aria-labelledby="dm-teacher-answer-title">
       <div className="dm-teacher-v2-answer-inner">
         <header><button type="button" onClick={() => setOpenQuestion(null)} aria-label="Nazad na pitanja">←</button><span>MOJ NASTAVNIK</span><button type="button" onClick={() => setOpenQuestion(null)} aria-label="Zatvori">✕</button></header>
-        <article><small>{current?.category ?? "Gramatika"}</small><h2 id="dm-teacher-answer-title">{openQuestion}</h2>
+        <main className="dm-teacher-answer-scroll"><article><small>{current?.category ?? "Gramatika"}</small><h2 id="dm-teacher-answer-title">{openQuestion}</h2>
           <div className="dm-mnt-rabbit-answer"><img src={`${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`} alt="DeutschMe zec nastavnik" /><div className="dm-mnt-speech"><strong>🐰 Objašnjenje</strong><p>{current?.explanation ?? "Za ovo popularno pitanje još nije dodat odgovor u bazi nastavnika."}</p></div></div>
           {current && current.examples.length > 0 && <><h3>Primeri na nemačkom</h3><ul>{current.examples.map((example,i) => <li key={i} lang="de">{example}</li>)}</ul></>}
           {current && current.practice && <div className="dm-teacher-v2-task"><strong>🐰 Probaj sam</strong><p>{current.practice}</p></div>}
-        </article>
-        <button type="button" className="dm-teacher-v2-done" onClick={() => setOpenQuestion(null)}>Nazad na pitanja</button>
+        </article></main>
+        <footer className="dm-teacher-answer-footer"><button type="button" className="dm-teacher-v2-done" onClick={() => setOpenQuestion(null)}>Nazad na pitanja</button></footer>
       </div>
     </section>, document.body)}
 </section>;
