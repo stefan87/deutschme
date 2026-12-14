@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useScrollFocus } from "../hooks/useScrollFocus";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, RotateCcw } from "./icons";
 import { choose } from "../core/i18n";
@@ -99,6 +100,7 @@ export default function Vocabulary({ state, lang, onMark, onToggleFavorite }: {
   onToggleFavorite: (id: string) => void;
 }) {
   const t = (a: string, b: string) => choose(lang, a, b);
+  const scrollFocus=useScrollFocus();
   const [filter, setFilter] = useState("all");
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
@@ -149,7 +151,8 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
     return [...list.slice(rotate), ...list.slice(0, rotate)];
   }, [quizWord, quizPos]);
   const reset = () => { setIndex(0); setQuizIndex(0); setSelected(null); setChecked(false); flip(false); };
-  const start = (nextMode: "cards" | "quiz", cat = category) => {
+  const start = (nextMode: "cards" | "quiz", cat = category, origin?:HTMLElement) => {
+    scrollFocus.save(origin);
     setCategory(cat); setFilter("all"); setQuery(""); reset(); setMode(nextMode);
   };
 useEffect(() => {
@@ -168,7 +171,7 @@ useEffect(() => {
 <button
   type="button"
   className="dm-vocab-icon"
-  onClick={() => { setMode("home"); reset(); setSearchOpen(false); }}
+  onClick={() => { setMode("home"); reset(); setSearchOpen(false); scrollFocus.restore(); }}
   aria-label={t("Nazad na vokabular", "Zurück zum Wortschatz")}
 >
   {mode !== "home" ? <span aria-hidden="true">✕</span> : <ArrowLeft size={21}/>}
@@ -263,13 +266,13 @@ useEffect(() => {
 </div>
 <div className="dm-vocab-section-title dm-vocab-category-heading">
   <h2>{t("Kategorije", "Kategorien")}</h2>
-  <button type="button" className="dm-vocab-heading-start" onClick={() => start("quiz", "all")}>
+  <button type="button" className="dm-vocab-heading-start" onClick={(event) => start("quiz", "all", event.currentTarget)}>
     {t("Započni vežbu", "Übung starten")}
     <ArrowRight size={16} aria-hidden="true" />
   </button>
 </div>      <div className="dm-vocab-categories">
         {(showAllCategories ? categoryItems : categoryItems.slice(0, 6)).map(c => {
-          return <button type="button" key={c.id} className="dm-vocab-category" onClick={() => start("cards", c.id)}>
+          return <button type="button" key={c.id} className="dm-vocab-category" onClick={(event) => start("cards", c.id, event.currentTarget)}>
 <img
   className="dm-vocab-category-icon"
 src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp${["money", "sport", "culture"].includes(categoryIconFile(c.label)) ? "?v=3" : categoryIconFile(c.label) === "vocabulary" ? "?v=2" : ""}`}
@@ -433,7 +436,7 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
 
       <button type="button" className="primary dm-vocab-next" disabled={selected === null} onClick={() => {
         if (!checked) { setChecked(true); return; }
-        if (quizPos + 1 >= quizWords.length) { setMode("home"); reset(); return; }
+        if (quizPos + 1 >= quizWords.length) { setMode("home"); reset(); scrollFocus.restore(); return; }
         setQuizIndex(quizPos + 1); setSelected(null); setChecked(false);
       }}>{checked ? (quizPos + 1 === quizWords.length ? t("Završi", "Beenden") : t("Sledeće pitanje", "Nächste Frage")) : t("Proveri odgovor", "Antwort prüfen")} <ArrowRight size={18}/></button>
       <small className="muted">{t("Vežba ne menja status naučenih reči. Za označavanje koristi kartice.", "Diese Übung ändert den Lernstatus nicht. Verwende dazu die Karten.")}</small>

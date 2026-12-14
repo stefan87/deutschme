@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useScrollFocus } from "../hooks/useScrollFocus";
 import { ArrowRight } from "./icons";
 import { createPortal } from "react-dom";
 import "./GrammarLevelsShared.css";
@@ -13,6 +14,7 @@ export type GrammarLesson = {id:string;title:string;explanation?:string;rule?:st
 export type GrammarModule = {id:string;title:string;lessons:GrammarLesson[]};
 type Props = {level:GrammarLevel;modules:GrammarModule[];onBack:()=>void;onComplete?:(id:string)=>void;completedIds?:readonly string[];rabbitImage?:string};
 export default function GrammarLevelsShared({level,modules,onBack,onComplete,completedIds=[],rabbitImage}:Props){
+ const scrollFocus=useScrollFocus();
  const [moduleIndex,setModuleIndex]=useState<number|null>(null);
  const [lessonIndex,setLessonIndex]=useState<number|null>(null);
  const [page,setPage]=useState(0);
@@ -23,7 +25,7 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
    try {const data=JSON.parse(localStorage.getItem(progressKey)||"[]");return Array.isArray(data)?data.filter((id):id is string=>typeof id==="string"):[];}catch{return [];}
  });
  const learnedIds=new Set([...completedIds,...savedLearned]);
- const leaveLesson=()=>{setConfirmLearned(false);setLessonIndex(null);setPage(0);};
+ const leaveLesson=()=>{setConfirmLearned(false);setLessonIndex(null);setPage(0);scrollFocus.restore();};
  const confirmChoice=(yes:boolean)=>{
    if(yes && moduleIndex!==null && lessonIndex!==null){
      const id=displayModules[moduleIndex]?.lessons[lessonIndex]?.id;
@@ -42,14 +44,14 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
  const importedLesson = level === "A2.1" && moduleIndex !== null && lessonIndex !== null ? grammarA21Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.2" && moduleIndex !== null && lessonIndex !== null ? grammarA12Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.1" && moduleIndex !== null && lessonIndex !== null ? grammarA11ExcelModules[moduleIndex]?.lessons[lessonIndex] : null;
  const paged=!!lesson && (Boolean(lesson.pronouns?.length) || (level === "A1.1" && moduleIndex === 0 && lessonIndex === 0));
  const pageCount=paged?4:1;
- const back=()=>{if(lessonIndex!==null){setLessonIndex(null);setPage(0);}else if(moduleIndex!==null)setModuleIndex(null);else onBack();};
+ const back=()=>{if(lessonIndex!==null){setLessonIndex(null);setPage(0);scrollFocus.restore();}else if(moduleIndex!==null){setModuleIndex(null);scrollFocus.restore();}else onBack();};
  const pronouns=(items:Pronoun[]) => <ul className="gmshared-pronouns">{items.map((x,i)=><li key={i}>• <strong>{x.word}</strong> – {x.description}</li>)}</ul>;
  const examples=(items:Example[]) => items.map((e,i)=><p className="gmshared-example" key={i}>• <strong>{e.highlight && e.de.startsWith(e.highlight)?<><span className="gmshared-neon">{e.highlight}</span>{e.de.slice(e.highlight.length)}</>:e.de}</strong> — {e.sr}</p>);
  const image=rabbitImage || `${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`;
  return <section className={`gmshared ${lesson?"gmshared-reading":""}`} aria-label={`Gramatika ${level}`}>
  {!importedLesson && <header className="gmshared-head"><button type="button" onClick={back} aria-label="Nazad">←</button><div><h2>{lesson?.title??module?.title??`Gramatika ${level}`}</h2><small>{lesson?`Strana ${page+1} od ${pageCount}`:module?`${module.lessons.length} lekcija`:`${displayModules.length} modula`}</small></div></header>}
- {!module&&<div className="gmshared-grid">{displayModules.map((m,i)=><button className="gmshared-card" type="button" key={m.id} onClick={()=>{setModuleIndex(i);setLessonIndex(null);setPage(0);}}><strong>{m.title}</strong><small>{m.lessons.filter(x=>learnedIds.has(x.id)).length} / {m.lessons.length} završeno</small><span className="gmshared-arrow" aria-hidden="true"><ArrowRight size={17} /></span></button>)}</div>}
- {module&&lessonIndex===null&&<div className="gmshared-list">{module.lessons.map((x,i)=><button type="button" key={x.id} className={learnedIds.has(x.id)?"gm-lesson-learned":""} onClick={()=>{setLessonIndex(i);setPage(0);}}><strong>{x.title}</strong><small>{learnedIds.has(x.id)?"Naučeno ✓":"Nezapočeto"}</small><span className="gmshared-arrow" aria-hidden="true"><ArrowRight size={17} /></span></button>)}</div>}
+ {!module&&<div className="gmshared-grid">{displayModules.map((m,i)=><button className="gmshared-card" type="button" key={m.id} onClick={(event)=>{scrollFocus.save(event.currentTarget);setModuleIndex(i);setLessonIndex(null);setPage(0);}}><strong>{m.title}</strong><small>{m.lessons.filter(x=>learnedIds.has(x.id)).length} / {m.lessons.length} završeno</small><span className="gmshared-arrow" aria-hidden="true"><ArrowRight size={17} /></span></button>)}</div>}
+ {module&&lessonIndex===null&&<div className="gmshared-list">{module.lessons.map((x,i)=><button type="button" key={x.id} className={learnedIds.has(x.id)?"gm-lesson-learned":""} onClick={(event)=>{scrollFocus.save(event.currentTarget);setLessonIndex(i);setPage(0);}}><strong>{x.title}</strong><small>{learnedIds.has(x.id)?"Naučeno ✓":"Nezapočeto"}</small><span className="gmshared-arrow" aria-hidden="true"><ArrowRight size={17} /></span></button>)}</div>}
  {importedLesson ? <GrammarExcelLessonView key={importedLesson.id} lesson={importedLesson} onBack={leaveLesson} onFinish={()=>setConfirmLearned(true)} rabbitImage={image}/> : lesson&&<><div className="gmshared-teacher"><div className="gmshared-rabbit">{!rabbitMissing?<img src={image} alt="Zec nastavnik" onError={()=>setRabbitMissing(true)}/>:<span role="img" aria-label="Zec nastavnik">🐰</span>}</div><article aria-live="polite">
  {(!paged||page===0)&&<><h3>OBJAŠNJENJE</h3><p>{lesson.explanation||"Sadržaj ove lekcije je u pripremi."}</p></>}
  {paged&&page===1&&<><h3>JEDNINA</h3>{pronouns(lesson.pronouns||[])}<h3>MNOŽINA</h3>{pronouns(lesson.pluralPronouns||[])}<p>Učtivo <span className="gmshared-neon">Sie</span> piše se velikim početnim slovom.</p></>}

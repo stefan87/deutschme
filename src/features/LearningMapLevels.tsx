@@ -1,4 +1,5 @@
 import GrammarLevelScreen from "./GrammarLevelScreen";
+import { useScrollFocus } from "../hooks/useScrollFocus";
 import type { GrammarLevel } from "./GrammarLevelsShared";
 import { useState, useLayoutEffect, useRef, type CSSProperties } from "react";
 import "./LearningMapLevels.css";
@@ -56,6 +57,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   const [notice,setNotice] = useState("");
   const [expandedUnit,setExpandedUnit] = useState(-1);
   const unitTreeRef = useRef<HTMLDivElement>(null);
+  const scrollFocus = useScrollFocus();
   const pendingUnitScroll = useRef<number | null>(null);
   useLayoutEffect(() => {
     const index = pendingUnitScroll.current;
@@ -68,8 +70,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         const card = tree.querySelectorAll<HTMLElement>(".lm-unit-card")[index];
         const firstLesson = card?.querySelector<HTMLElement>(".lm-sublesson-list button");
         if (firstLesson) {
-          firstLesson.style.scrollMarginTop = "100px";
-          firstLesson.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
+          scrollFocus.focus(firstLesson, 100);
         }
         pendingUnitScroll.current = null;
       });
@@ -145,7 +146,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
     setOpenedModule(index);
     onOpenModule?.(level!, index);
   };
-  if(grammarLevel) return <section className="lm-page"><GrammarLevelScreen level={grammarLevel} onBack={()=>setGrammarLevel(null)} /></section>;
+  if(grammarLevel) return <section className="lm-page"><GrammarLevelScreen level={grammarLevel} onBack={()=>{setGrammarLevel(null);scrollFocus.restore();}} /></section>;
   return <section className="lm-page">
     {!level && <div className="lm-map-banner" role="img" aria-label="Mapa učenja: zec, globus i drvena tabla">
       <img src="/deutschme/deutschly-mapa-ucenja-banner.webp" alt="Mapa učenja" decoding="async" />
@@ -178,7 +179,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         </button>
       })}
     </div> : <>
-      {level === "A1" ? <button type="button" className="lm-progress lm-grammar-launch dm-grammar-card-v3" onClick={()=>setGrammarLevel(openedModule === 1 ? "A1.2" : "A1.1")} aria-label={`Otvori Gramatiku ${openedModule === 1 ? "A1.2" : "A1.1"}`}><img className="lm-grammar-icon" src={`${import.meta.env.BASE_URL}deutschme-grammar-3d-book.webp`} alt="" aria-hidden="true" /><div><div className="lm-progress-top"><span>{`Gramatika ${openedModule === 1 ? "A1.2" : "A1.1"}`}</span><small>10 modula · 100 lekcija</small></div><div className="lm-progress-row"><strong>Otvori gramatiku</strong><span className="lm-grammar-arrow" aria-hidden="true">→</span>
+      {level === "A1" ? <button type="button" className="lm-progress lm-grammar-launch dm-grammar-card-v3" onClick={(event)=>{scrollFocus.save(event.currentTarget);setGrammarLevel(openedModule === 1 ? "A1.2" : "A1.1");}} aria-label={`Otvori Gramatiku ${openedModule === 1 ? "A1.2" : "A1.1"}`}><img className="lm-grammar-icon" src={`${import.meta.env.BASE_URL}deutschme-grammar-3d-book.webp`} alt="" aria-hidden="true" /><div><div className="lm-progress-top"><span>{`Gramatika ${openedModule === 1 ? "A1.2" : "A1.1"}`}</span><small>10 modula · 100 lekcija</small></div><div className="lm-progress-row"><strong>Otvori gramatiku</strong><span className="lm-grammar-arrow" aria-hidden="true">→</span>
 </div></div></button> : <div className="lm-progress"><span aria-hidden="true">🏆</span><div><div className="lm-progress-top"><span>Tvoj napredak</span><small>{progressKnown ? `${done} / ${moduleCount} modula` : "Napredak još nije povezan"}</small></div><div className="lm-progress-row"><strong>{progressKnown ? `${Math.round(done / moduleCount * 100)}%` : "—"}</strong><div className="lm-track"><div style={{width:progressKnown ? `${done / moduleCount * 100}%` : "0%"}} /></div></div></div></div>}
       <div className={`lm-modules ${level === "A1" ? "lm-two-modules" : ""}`}>
         {modules[level].map((m,i)=>{
