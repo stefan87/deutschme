@@ -31,7 +31,7 @@ return <section className="dm-mnt">
 .dm-mnt-field{flex:1;display:flex;align-items:center;gap:10px;min-width:0;background:#041c30;border:1px solid #1687c3;border-radius:12px;padding:0 13px}
 .dm-mnt-field:focus-within{outline:2px solid #00cfff}
 .dm-mnt-field span{font-size:21px}
-.dm-mnt-field input{width:100%;min-width:0;min-height:50px;background:transparent;border:0;outline:0;color:#f1fbff;font:inherit;font-size:15px}
+.dm-mnt .dm-mnt-field input:not([type="radio"]):not([type="checkbox"]){box-sizing:border-box;width:100%;min-width:0;min-height:50px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0;color:#f1fbff;font:inherit;font-size:15px;padding:0!important}
 .dm-mnt-field input::placeholder{color:#9fc2d6;opacity:1}
 .dm-mnt-ask{border:1px solid #16b9ed;border-radius:12px;background:linear-gradient(140deg,#0578c8,#00b9ef);color:white;font:inherit;font-weight:800;padding:0 23px;cursor:pointer}
 .dm-mnt-ask:focus-visible,.dm-mnt-card:focus-visible{outline:3px solid #8ceaff;outline-offset:2px}
