@@ -13,14 +13,14 @@ useEffect(()=>{if(selected===null)return;const b=document.body.style.overflow,h=
 function ask(value=query){const q=value.trim();setQuery(q);setSearched(Boolean(q));if(!q)return;const index=teacherEntries.findIndex(e=>norm(e.question)===norm(q));if(index>=0)setSelected(index);}
 return <section className="dm-mnt">
 <style>{`
-.dm-mnt{max-width:1050px;margin:0 auto;padding:14px 12px 120px;color:#e8f7ff;font-family:inherit;background:transparent}
-.dm-mnt *{box-sizing:border-box}
+.dm-mnt{max-width:1050px;margin:0 auto;padding:14px 12px 120px;color:#e8f7ff;font-family:var(--dm-font,"Nunito",sans-serif);background:transparent}
+.dm-mnt *{box-sizing:border-box;font-family:var(--dm-font,"Nunito",sans-serif)}
 .dm-mnt-head{padding:22px 22px 18px 27%;background:linear-gradient(120deg,rgba(5,28,57,.93),rgba(8,55,95,.85));border:1px solid #1687c3;border-radius:22px;box-shadow:0 0 22px #00cfff26;min-height:218px}
 .dm-mnt-head h1{font-size:clamp(25px,5vw,39px);line-height:1.15;color:#f3fbff;text-shadow:0 0 13px #00cfff70;margin:0 0 14px;font-weight:800}
 .dm-mnt-head p{font-size:clamp(13px,2vw,17px);line-height:1.5;color:#c9eaff;margin:0 0 16px}
 .dm-mnt-head ul{padding:0;margin:0;list-style:none;display:grid;gap:9px;color:#e3f6ff;font-size:14px}
 .dm-mnt-head li:before{content:'✓';display:inline-grid;place-items:center;margin-right:10px;width:23px;height:23px;border-radius:50%;background:#16a77d;color:white;font-weight:bold}
-.dm-mnt-search{display:flex;gap:10px;padding:13px;background:#082b4c;border:1px solid #1687c3;border-radius:18px;margin-top:12px;box-shadow:0 0 14px #00bfff26}
+.dm-mnt-search{display:flex;gap:10px;padding:0;background:transparent;border:0;border-radius:0;margin-top:14px;box-shadow:none}
 .dm-mnt-field{flex:1;display:flex;align-items:center;gap:10px;min-width:0;background:#041c30;border:1px solid #1687c3;border-radius:12px;padding:0 13px}
 .dm-mnt-field:focus-within{outline:2px solid #00cfff}
 .dm-mnt-field span{font-size:21px}
@@ -30,11 +30,11 @@ return <section className="dm-mnt">
 .dm-mnt-ask:focus-visible,.dm-mnt-card:focus-visible{outline:3px solid #8ceaff;outline-offset:2px}
 .dm-mnt h2{font-size:clamp(21px,3vw,27px);margin:30px 4px 18px;color:#effbff;text-shadow:0 0 12px #00cfff50}
 .dm-mnt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.dm-mnt-card{min-height:95px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:16px;border:1px solid #158ac3;border-radius:16px;background:linear-gradient(140deg,#08355d,#06243f);color:#ecfaff;font:inherit;font-size:15px;line-height:1.45;box-shadow:inset 0 1px #6ad6ff26,0 5px 15px #00162b50;cursor:pointer}
+.dm-mnt-card{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:10px 13px;border:1px solid #158ac3;border-radius:16px;background:linear-gradient(140deg,#08355d,#06243f);color:#ecfaff;font:inherit;font-size:15px;line-height:1.45;box-shadow:inset 0 1px #6ad6ff26,0 5px 15px #00162b50;cursor:pointer}
 .dm-mnt-card:hover{border-color:#31d8ff;background:#0a426f}
 .dm-mnt-card b{font-size:24px;color:#44d8ff}
 .dm-mnt-empty{color:#b6d8e8;padding:12px}
-@media(max-width:700px){.dm-mnt{padding:8px 8px 115px}.dm-mnt-head{padding:22px 14px 18px 27%;min-height:230px}.dm-mnt-head ul{font-size:12px}.dm-mnt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dm-mnt-card{min-height:98px;padding:12px;font-size:14px}.dm-mnt-search{padding:9px;gap:7px}.dm-mnt-field{padding:0 8px}.dm-mnt-field input{font-size:13px}.dm-mnt-ask{padding:0 13px}}
+@media(max-width:700px){.dm-mnt{padding:8px 8px 115px}.dm-mnt-head{padding:22px 14px 18px 27%;min-height:230px}.dm-mnt-head ul{font-size:12px}.dm-mnt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dm-mnt-card{min-height:72px;padding:9px 11px;font-size:14px}.dm-mnt-search{padding:0;gap:7px}.dm-mnt-field{padding:0 8px}.dm-mnt-field input{font-size:13px}.dm-mnt-ask{padding:0 13px}}
 @media(max-width:360px){.dm-mnt-head{padding-left:18px}.dm-mnt-grid{grid-template-columns:1fr}.dm-mnt-field span{display:none}}
 `}</style>
 <header className="dm-mnt-head"><h1>🎓 Moj nastavnik</h1><p>Postavi pitanje o nemačkom jeziku i pronađi jasno, stručno objašnjenje!</p><ul><li>Pitanja za nivoe A1–B2</li><li>Detaljna objašnjenja</li><li>Primeri iz prakse</li></ul></header>
