@@ -266,3 +266,37 @@
   height:17px!important;
   stroke:currentColor!important;
 }
+
+/* One identical arrow size for module cards and lesson rows. */
+.gmshared .gmshared-grid .gmshared-card > .gmshared-arrow,
+.gmshared .gmshared-list > button > .gmshared-arrow {
+  box-sizing:border-box!important;
+  width:27px!important;
+  min-width:27px!important;
+  max-width:27px!important;
+  height:27px!important;
+  min-height:27px!important;
+  max-height:27px!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 27px!important;
+  border:1px solid #5487a9!important;
+  border-radius:50%!important;
+  background:linear-gradient(145deg,#315c83,#153654)!important;
+  color:#ffd05c!important;
+  box-shadow:0 2px 7px #00162b88!important;
+  top:50%!important;
+  right:12px!important;
+  bottom:auto!important;
+  transform:translateY(-50%)!important;
+}
+.gmshared .gmshared-grid .gmshared-card > .gmshared-arrow svg,
+.gmshared .gmshared-list > button > .gmshared-arrow svg {
+  width:17px!important;
+  height:17px!important;
+  min-width:17px!important;
+  min-height:17px!important;
+  display:block!important;
+  stroke:currentColor!important;
+}
