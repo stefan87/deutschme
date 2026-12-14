@@ -123,5 +123,18 @@
 .gmshared-bottom{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;bottom:calc(108px + env(safe-area-inset-bottom,0px))!important}
 @media(min-width:701px){.gmshared-bottom{bottom:26px!important}}
 
-/* All grammar-level overview module cards: A1.1, A1.2, A2.1, A2.2 and future levels. */
-.gmshared .gmshared-grid .gmshared-card .gmshared-arrow{position:absolute;right:10px;bottom:10px;display:grid;place-items:center;box-sizing:border-box;width:24px;height:36px;padding:0;border-radius:50%;background:#0788df;color:#fff;font-size:20px;font-weight:800;line-height:1;box-shadow:none;pointer-events:none}
+/* Grammar module arrows: same ArrowRight icon and final Vocabulary category styling. */
+.gmshared .gmshared-grid .gmshared-card .gmshared-arrow {
+ position:absolute;top:9px;right:9px;bottom:auto;display:inline-flex;align-items:center;justify-content:center;
+ box-sizing:border-box;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;
+ border:1px solid rgba(174,209,244,.32);border-radius:50%;
+ background:linear-gradient(145deg,#31577d,#102b52);color:#ffd76a;
+ box-shadow:0 5px 9px rgba(0,0,0,.27);pointer-events:none;
+}
+.gmshared .gmshared-grid .gmshared-card .gmshared-arrow svg {
+ display:block;width:16px;height:16px;stroke:#ffd76a;stroke-width:2.5;fill:none;filter:none;
+}
+@media(max-width:600px){
+ .gmshared .gmshared-grid .gmshared-card .gmshared-arrow {top:6px;right:6px;width:23px;height:23px;min-width:23px;min-height:23px;}
+ .gmshared .gmshared-grid .gmshared-card .gmshared-arrow svg {width:14px;height:14px;}
+}
