@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight } from "./icons";
 import { createPortal } from "react-dom";
 import "./GrammarLevelsShared.css";
-import { grammarA11Module1Imported } from "../data/grammar-a11-module1-import";
+import { grammarA11ExcelModules } from "../data/grammar-a11-excel";
 import GrammarExcelLessonView from "./GrammarExcelLessonView";
 import { grammarA12Modules } from "../data/grammar-a12-import";
 import { grammarA21Modules } from "../data/grammar-a21-import";
@@ -36,10 +36,10 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
    }
    leaveLesson();
  };
- const displayModules = level === "A2.1" ? grammarA21Modules : level === "A1.2" ? grammarA12Modules : modules;
+ const displayModules = level === "A1.1" ? grammarA11ExcelModules : level === "A2.1" ? grammarA21Modules : level === "A1.2" ? grammarA12Modules : modules;
  const module=moduleIndex===null?null:displayModules[moduleIndex];
  const lesson=lessonIndex===null?null:modules[moduleIndex??0]?.lessons[lessonIndex];
- const importedLesson = level === "A2.1" && moduleIndex !== null && lessonIndex !== null ? grammarA21Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.2" && moduleIndex !== null && lessonIndex !== null ? grammarA12Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.1" && moduleIndex === 0 && lessonIndex !== null && lessonIndex >= 1 && lessonIndex <= 8 ? grammarA11Module1Imported[lessonIndex-1] : null;
+ const importedLesson = level === "A2.1" && moduleIndex !== null && lessonIndex !== null ? grammarA21Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.2" && moduleIndex !== null && lessonIndex !== null ? grammarA12Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.1" && moduleIndex !== null && lessonIndex !== null ? grammarA11ExcelModules[moduleIndex]?.lessons[lessonIndex] : null;
  const paged=!!lesson && (Boolean(lesson.pronouns?.length) || (level === "A1.1" && moduleIndex === 0 && lessonIndex === 0));
  const pageCount=paged?4:1;
  const back=()=>{if(lessonIndex!==null){setLessonIndex(null);setPage(0);}else if(moduleIndex!==null)setModuleIndex(null);else onBack();};
@@ -49,7 +49,7 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
  return <section className={`gmshared ${lesson?"gmshared-reading":""}`} aria-label={`Gramatika ${level}`}>
  {!importedLesson && <header className="gmshared-head"><button type="button" onClick={back} aria-label="Nazad">←</button><div><h2>{lesson?.title??module?.title??`Gramatika ${level}`}</h2><small>{lesson?`Strana ${page+1} od ${pageCount}`:module?`${module.lessons.length} lekcija`:`${displayModules.length} modula`}</small></div></header>}
  {!module&&<div className="gmshared-grid">{displayModules.map((m,i)=><button className="gmshared-card" type="button" key={m.id} onClick={()=>{setModuleIndex(i);setLessonIndex(null);setPage(0);}}><strong>{m.title}</strong><small>{m.lessons.filter(x=>learnedIds.has(x.id)).length} / {m.lessons.length} završeno</small><span className="gmshared-arrow" aria-hidden="true"><ArrowRight size={17} /></span></button>)}</div>}
- {module&&lessonIndex===null&&<div className="gmshared-list">{module.lessons.map((x,i)=><button type="button" key={x.id} className={learnedIds.has(x.id)?"gm-lesson-learned":""} onClick={()=>{setLessonIndex(i);setPage(0);}}><strong>{level === "A1.1" && moduleIndex === 0 && i >= 1 && i <= 8 ? grammarA11Module1Imported[i-1].title : x.title}</strong><small>{learnedIds.has(x.id)?"Naučeno ✓":"Nezapočeto"}</small><span className="gmshared-arrow" aria-hidden="true"><ArrowRight size={17} /></span></button>)}</div>}
+ {module&&lessonIndex===null&&<div className="gmshared-list">{module.lessons.map((x,i)=><button type="button" key={x.id} className={learnedIds.has(x.id)?"gm-lesson-learned":""} onClick={()=>{setLessonIndex(i);setPage(0);}}><strong>{x.title}</strong><small>{learnedIds.has(x.id)?"Naučeno ✓":"Nezapočeto"}</small><span className="gmshared-arrow" aria-hidden="true"><ArrowRight size={17} /></span></button>)}</div>}
  {importedLesson ? <GrammarExcelLessonView key={importedLesson.id} lesson={importedLesson} onBack={leaveLesson} onFinish={()=>setConfirmLearned(true)} rabbitImage={image}/> : lesson&&<><div className="gmshared-teacher"><div className="gmshared-rabbit">{!rabbitMissing?<img src={image} alt="Zec nastavnik" onError={()=>setRabbitMissing(true)}/>:<span role="img" aria-label="Zec nastavnik">🐰</span>}</div><article aria-live="polite">
  {(!paged||page===0)&&<><h3>OBJAŠNJENJE</h3><p>{lesson.explanation||"Sadržaj ove lekcije je u pripremi."}</p></>}
  {paged&&page===1&&<><h3>JEDNINA</h3>{pronouns(lesson.pronouns||[])}<h3>MNOŽINA</h3>{pronouns(lesson.pluralPronouns||[])}<p>Učtivo <span className="gmshared-neon">Sie</span> piše se velikim početnim slovom.</p></>}
