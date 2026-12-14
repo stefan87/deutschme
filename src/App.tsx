@@ -1645,10 +1645,10 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   </> : <>
                     <h2>{t("Dostignuća i statistika","Erfolge und Statistik")}</h2>
                     <div className="dm-profile-new-summary">
-                      <div><span>🥕</span><strong>{s.xp}</strong><small>{t("Šargarepice","Karotten")}</small></div>
-                      <div><span>🏆</span><strong>{medalCount}/{medals.length}</strong><small>{t("Dostignuća","Erfolge")}</small></div>
-                      <div><span>📚</span><strong>{Object.keys(s.results).length}</strong><small>{t("Završene sesije","Abgeschlossene Einheiten")}</small></div>
-                      <div><span>🔥</span><strong>{run}</strong><small>{t("Dani u nizu","Tage in Folge")}</small></div>
+                      <div><span>🥕</span><strong>{s.xp}</strong></div>
+                      <div><span>🏆</span><strong>{medalCount}/{medals.length}</strong></div>
+                      <div><span>📚</span><strong>{Object.keys(s.results).length}</strong></div>
+                      <div><span>🔥</span><strong>{run}</strong></div>
                     </div>
                     <h3>{t("Aktivnost učenja","Lernaktivität")}</h3>
                     <div className="dm-profile-new-periods" role="group" aria-label={t("Period statistike","Statistikzeitraum")}>
