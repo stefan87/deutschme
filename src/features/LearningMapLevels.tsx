@@ -160,9 +160,9 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
         const known=completed.A1 !== undefined;
         const percent=active ? Math.round(a11Percent * 0.5) : known ? Math.round(Math.max(0,Math.min(6,completed.A1!))/6*100) : null;
         return <button type="button" className={`lm-level ${i===0?"lm-level-active":"lm-level-ready"}`} key={l}
-          onClick={()=>{if(active){setLevel(l);setExpandedUnit(-1);setNotice("");setBlocked(null)}else{setNotice(`Prvo završi ${levels[i-1]} da otključaš ${l}.`)}}}
-          aria-label={`${l}${active?", u toku":", zaključano"}`}>
-          <span className={`lm-level-corner ${active ? "lm-level-corner-active" : "lm-level-corner-locked"}`} aria-hidden="true">{active ? <><i />Aktivan</> : "🔒"}</span>
+          onClick={()=>{setLevel(l);setOpenedModule(null);setExpandedUnit(-1);setNotice("");setBlocked(null)}}
+          aria-label={`${l}${active?", u toku":", dostupno"}`}>
+          <span className={`lm-level-corner ${active ? "lm-level-corner-active" : "lm-level-corner-ready"}`} aria-hidden="true">{active ? <><i />Aktivan</> : "Dostupno"}</span>
           <span className="lm-level-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></span>
           <span className={`lm-level-icon-ring ${active ? "lm-level-icon-progress" : ""}`} style={active ? { "--lm-level-percent": `${percent ?? 0}%` } as CSSProperties : undefined}><span className="lm-level-icon" aria-hidden="true">{["🌱","📚","🎒","🏆"][i]}</span></span>
           <strong>{l}</strong>
