@@ -136,6 +136,19 @@ return <section className="dm-mnt">
 .dm-mnt-empty{color:#b6d8e8;padding:12px}
 @media(max-width:700px){.dm-mnt{padding:8px 8px 115px}.dm-mnt-head{padding:22px 14px 18px 27%;min-height:230px}.dm-mnt-head ul{font-size:12px}.dm-mnt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dm-mnt-card{min-height:72px;padding:10px;font-size:14px}.dm-mnt-search{padding:0;gap:7px}.dm-mnt-field{padding:0 8px}.dm-mnt-field input{font-size:13px}.dm-mnt-ask{padding:0 13px}}
 @media(max-width:360px){.dm-mnt-head{padding-left:18px}.dm-mnt-grid{grid-template-columns:1fr}.dm-mnt-field span{display:none}}
+
+.dm-teacher-v2-fullscreen{position:fixed!important;inset:0!important;z-index:2147483000!important;overflow-y:auto!important;overscroll-behavior:contain;background:linear-gradient(155deg,#0b3563,#071e3e 40%,#06172f);color:#f6fbff;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(25px + env(safe-area-inset-bottom,0px));font-family:var(--dm-font,"Nunito",sans-serif)}
+.dm-teacher-v2-answer-inner{width:min(100%,680px);margin:auto}
+.dm-teacher-v2-answer-inner>header{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#8ceaff;font-weight:900}
+.dm-teacher-v2-answer-inner>header button{width:44px;height:44px;border-radius:50%;border:1px solid #39dcff;background:#082d48;color:white;font-size:22px;cursor:pointer}
+.dm-teacher-v2-answer-inner article{margin:20px 0;line-height:1.55}
+.dm-teacher-v2-answer-inner article>small{color:#65dfff;font-weight:800}
+.dm-teacher-v2-answer-inner article>h2{font-size:clamp(23px,5vw,32px);color:#fff;margin:10px 0 18px}
+.dm-teacher-v2-answer-inner article>h3{color:#8ceaff;margin:22px 0 10px}
+.dm-teacher-v2-answer-inner li{margin:8px 0}
+.dm-teacher-v2-task{border:1px solid #278ab9;background:#0a3152;padding:16px;border-radius:17px;margin-top:20px}
+.dm-teacher-v2-done{display:block;width:100%;min-height:52px;border:1px solid #ffcc57;border-radius:999px;background:linear-gradient(110deg,#ffb900,#ff7b18);color:#fff;font-weight:800;cursor:pointer}
+.dm-mnt-more{display:block;margin:18px auto;padding:13px 22px;border:1px solid #19b9e7;border-radius:12px;background:#06395c;color:white;font-weight:800;cursor:pointer}
 `}</style>
 <header className="dm-mnt-head"><h1>🎓 Moj nastavnik</h1><p>Postavi pitanje o nemačkom jeziku i pronađi jasno, stručno objašnjenje!</p><ul><li>Pitanja za nivoe A1–B2</li><li>Detaljna objašnjenja</li><li>Primeri iz prakse</li></ul></header>
 <form className="dm-mnt-search" onSubmit={e=>{e.preventDefault();ask();}}><label className="dm-mnt-field"><span aria-hidden="true">💬</span><input aria-label="Pitanje za nastavnika" value={query} onChange={e=>{setQuery(e.target.value);setShowAll(false);}} placeholder="Napiši svoje pitanje..." /></label><button type="submit" className="dm-mnt-ask">➤ Pitaj</button></form>
