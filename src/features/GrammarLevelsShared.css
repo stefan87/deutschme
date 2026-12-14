@@ -300,3 +300,14 @@
   display:block!important;
   stroke:currentColor!important;
 }
+
+/* Confirmation when finishing a grammar lesson. */
+.gm-learn-overlay{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:20px;background:rgba(2,12,29,.76);backdrop-filter:blur(5px)}
+.gm-learn-dialog{box-sizing:border-box;width:min(100%,410px);padding:26px 20px;border:1px solid #4acfff;border-radius:22px;background:linear-gradient(145deg,#173d67,#0a2245);color:#f5fbff;box-shadow:0 20px 60px #0009;font-family:var(--dm-font,"Nunito",sans-serif)}
+.gm-learn-dialog h2{font-size:clamp(19px,5vw,24px);line-height:1.4;text-align:center;margin:0 0 25px}
+.gm-learn-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gm-learn-actions button{min-height:50px;border-radius:13px;font:inherit;font-weight:900;font-size:17px;cursor:pointer}
+.gm-learn-no{border:1px solid #4789b6;background:#102b4c;color:white}
+.gm-learn-yes{border:1px solid #55e7a0;background:linear-gradient(110deg,#078f65,#20c78b);color:white}
+.gmshared .gmshared-list>button.gm-lesson-learned{background:linear-gradient(145deg,#155c4c,#103f40)!important;border-color:#37d99d!important;box-shadow:inset 0 1px #8fffd733,0 4px 14px #002d2360}
+.gmshared .gmshared-list>button.gm-lesson-learned>small{color:#9affd0!important}

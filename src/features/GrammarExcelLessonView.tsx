@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import type { GrammarExcelLesson } from "../data/grammar-a11-module1-import";
 import "./GrammarExcelLessonView.css";
 
-type Props = { lesson: GrammarExcelLesson; onBack: () => void; rabbitImage?: string };
+type Props = { lesson: GrammarExcelLesson; onBack: () => void; onFinish?: () => void; rabbitImage?: string };
 
 const heading = (line: string) => /^(OBJAŠNJENJE|PRAVILO|PRIMERI|ZAPAMTI|JEDNINA:?|MNOŽINA:?)$/i.test(line.trim());
 
@@ -56,12 +56,12 @@ function renderLine(line: string) {
   }
   return line;
 }
-export default function GrammarExcelLessonView({ lesson, onBack, rabbitImage }: Props) {
+export default function GrammarExcelLessonView({ lesson, onBack, onFinish, rabbitImage }: Props) {
   const [page, setPage] = useState(0);
   const [imageError, setImageError] = useState(false);
   const current = lesson.pages[page];
   const back = () => { onBack(); };
-  const next = () => { if (page + 1 < lesson.pages.length) { setPage(page + 1); window.scrollTo(0, 0); } else onBack(); };
+  const next = () => { if (page + 1 < lesson.pages.length) { setPage(page + 1); window.scrollTo(0, 0); } else (onFinish ?? onBack)(); };
   const image = rabbitImage || `${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`;
   return <section className="gmexcel-reader">
     <header className="gmexcel-header"><button type="button" onClick={back} aria-label="Nazad">←</button><div><h2>{lesson.title}</h2><small>Strana {page + 1} od {lesson.pages.length}</small></div></header>
