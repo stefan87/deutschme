@@ -69,6 +69,7 @@ import {
 import { colors, levels, roadmap } from "./data/roadmap";
 import BeginnerBasics from "./features/BeginnerBasics";
 import Exercise, { Sound } from "./features/Exercise";
+import { a21Sessions } from "./data/a21-sessions";
 import { a12Unit1 } from "./data/a12-unit1";
 import Vocabulary from "./features/Vocabulary";
 import ProfileForm from "./features/Profile";
@@ -192,7 +193,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const de = lang === "de";
   const k = de ? 1 : 0;
   const t = (a: string, b: string) => choose(lang, a, b);
-  const current = allSessions.find((x) => x.id === s.cursor?.id);
+  const current = [...allSessions, ...a21Sessions].find((x) => x.id === s.cursor?.id);
   const next = nextSession(s);
   const finished = a11NewSessions.filter((x) => s.results[x.id]).length;
   const pct = progress(s, "A1.1");
@@ -307,7 +308,7 @@ useEffect(() => {
     showCertificate(false);
   }
   function open(item: Session) {
-    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
+    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !a21Sessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
     if (live.current.cursor?.id !== item.id && live.current.results[item.id]) {
       const confirmed = window.confirm(
         t(
@@ -941,6 +942,11 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || pr
       ? `${s.results[item.id].score}% · Završeno`
       : `${item.items.length} zadataka · Dostupno`,
   }))}
+    a21Sublessons={a21Sessions.map(item => ({
+      id: item.id,
+      title: item.title[k],
+      subtitle: s.results[item.id] ? `${s.results[item.id].score}% · Završeno` : `${item.items.length} zadataka · Dostupno`,
+    }))}
     a12Sublessons={a12Sessions.map((item, index) => ({
       id: item.id,
       title: item.title[k],
@@ -949,7 +955,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || pr
         : `${item.items.length} zadataka · ${index === a12Sessions.findIndex(x => !s.results[x.id]) ? "U toku" : "Nezapočeto"}`,
     }))}
   onOpenSublesson={(id) => {
-    const item = [...forestSessions, ...a12Sessions].find(
+    const item = [...forestSessions, ...a12Sessions, ...a21Sessions].find(
         (session) => session.id === id
       );
 
