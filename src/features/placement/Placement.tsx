@@ -27,7 +27,7 @@ export default function Placement({onDone}:{onDone:(r:PlacementResult)=>void}){
    <p className="callout">
      {result.recommended === 'A1.1'
        ? 'Možeš odmah započeti A1.1 lekcije.'
-       : 'Tvoj rezultat ukazuje na viši nivo. Lekcije A1.2–A2.2 su još u pripremi, zato trenutno možeš da pregledaš njihov plan i vežbaš A1.1. Test ne označava lekcije kao završene.'}
+       : 'Tvoj rezultat ukazuje na viši nivo. Dostupne lekcije A1.2–A2.2 sada možeš pregledati i otvoriti prema planu. Test ne označava lekcije kao završene.'}
    </p>
    <button type="button" className="secondary" aria-expanded={showReview}
      onClick={() => setShowReview(v => !v)}>

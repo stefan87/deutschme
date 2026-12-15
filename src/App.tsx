@@ -71,6 +71,7 @@ import BeginnerBasics from "./features/BeginnerBasics";
 import Exercise, { Sound } from "./features/Exercise";
 import { a21Sessions } from "./data/a21-sessions";
 import { a22Sessions } from "./data/a22-sessions";
+import { a22RemainingSessions } from "./data/a22-sessions-remaining";
 import { a12Unit1 } from "./data/a12-unit1";
 import Vocabulary from "./features/Vocabulary";
 import ProfileForm from "./features/Profile";
@@ -78,6 +79,7 @@ import AccountSettings from "./features/AccountSettings";
 import Speaking from "./features/Speaking";
 import MojNastavnik from "./features/MojNastavnik";
 import Listening from "./features/Listening";
+const a22AllSessions = [...a22Sessions, ...a22RemainingSessions];
 const nav = [
     ["learn", "Učenje", "Lernen", Route],
   ["vocab", "Vokabular", "Wortschatz", Layers3],
@@ -194,7 +196,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const de = lang === "de";
   const k = de ? 1 : 0;
   const t = (a: string, b: string) => choose(lang, a, b);
-  const current = [...allSessions, ...a21Sessions, ...a22Sessions].find((x) => x.id === s.cursor?.id);
+  const current = [...allSessions, ...a21Sessions, ...a22AllSessions].find((x) => x.id === s.cursor?.id);
   const next = nextSession(s);
   const finished = a11NewSessions.filter((x) => s.results[x.id]).length;
   const pct = progress(s, "A1.1");
@@ -309,7 +311,7 @@ useEffect(() => {
     showCertificate(false);
   }
   function open(item: Session) {
-    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !a21Sessions.some(session => session.id === item.id) && !a22Sessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
+    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !a21Sessions.some(session => session.id === item.id) && !a22AllSessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
     if (live.current.cursor?.id !== item.id && live.current.results[item.id]) {
       const confirmed = window.confirm(
         t(
@@ -608,7 +610,7 @@ const levelCards = (
         >
           <span className="level-label">
             {l}
-            {l === "A1.1" || l === "A1.2"
+            {l === "A1.1" || l === "A1.2" || l === "A2.1" || l === "A2.2"
               ? <BookOpen size={15} />
               : <LockKeyhole size={14} />}
           </span>
@@ -621,7 +623,11 @@ const levelCards = (
                   ? t("Dostupno", "Verfügbar")
                   : l === "A1.2"
                     ? t("Dostupno · 1. celina", "Verfügbar · Einheit 1")
-                    : t("Plan · u pripremi", "Plan · in Vorbereitung")}
+                        : l === "A2.1"
+                          ? t("Dostupno", "Verfügbar")
+                          : l === "A2.2"
+                            ? t("Dostupno", "Verfügbar")
+                            : t("Plan · u pripremi", "Plan · in Vorbereitung")}
               </small>
             </>
           )}
@@ -943,7 +949,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || pr
       ? `${s.results[item.id].score}% · Završeno`
       : `${item.items.length} zadataka · Dostupno`,
   }))}
-    a22Sublessons={a22Sessions.map(item => ({
+    a22Sublessons={a22AllSessions.map(item => ({
       id: item.id,
       title: item.title[k],
       subtitle: s.results[item.id] ? `${s.results[item.id].score}% · Završeno` : `${item.items.length} zadataka · Dostupno`,
@@ -961,7 +967,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || pr
         : `${item.items.length} zadataka · ${index === a12Sessions.findIndex(x => !s.results[x.id]) ? "U toku" : "Nezapočeto"}`,
     }))}
   onOpenSublesson={(id) => {
-    const item = [...forestSessions, ...a12Sessions, ...a21Sessions, ...a22Sessions].find(
+    const item = [...forestSessions, ...a12Sessions, ...a21Sessions, ...a22AllSessions].find(
         (session) => session.id === id
       );
 
@@ -1162,7 +1168,59 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || pr
                   );
                 })}
 
-                {level !== "A1.1" && level !== "A1.2" &&
+                {level === "A2.1" && Array.from({length:10}, (_, i) => {
+                  const group = a21Sessions.slice(i*10, i*10+10);
+                  const completedCount = group.filter(x => !!s.results[x.id]).length;
+                  const titles = [
+                    "Komunikacija i digitalni život","Putovanja i organizacija puta","Stanovanje i preseljenje","Obrazovanje i učenje","Posao i radno iskustvo",
+                    "Administracija i dokumenti","Svakodnevne usluge","Zdravlje i osiguranje","Slobodno vreme i društvo","Gramatika i komunikativna sigurnost"
+                  ];
+                  return (
+                    <div className="dm-map-stop" key={`a21-${i}`}>
+                      <div className={`dm-map-node ${completedCount === 10 ? "done" : completedCount > 0 ? "active" : ""}`} aria-hidden="true">{completedCount === 10 ? "✓" : "📖"}</div>
+                      <details className="dm-map-unit dm-map-unit-active">
+                        <summary>
+                          <span className="dm-map-book" aria-hidden="true">📖</span>
+                          <span className="dm-map-unit-info">
+                            <small>A2.1 · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
+                            <strong>{titles[i]}</strong>
+                            <small>{completedCount}/10 {t("završeno", "abgeschlossen")}</small>
+                          </span>
+                          <span className="dm-map-status">{completedCount === 10 ? "✓" : t("Dostupno", "Verfügbar")}</span>
+                        </summary>
+                        <div className="dm-map-unit-body">{group.map(renderObj)}</div>
+                      </details>
+                    </div>
+                  );
+                })}
+
+                {level === "A2.2" && Array.from({length:10}, (_, i) => {
+                  const group = a22AllSessions.slice(i*10, i*10+10);
+                  const completedCount = group.filter(x => !!s.results[x.id]).length;
+                  const titles = [
+                    "Kupovina i potrošačka prava","Posao i timska saradnja","Obrazovanje i razvoj","Finansije i svakodnevna administracija","Zdravlje i ishrana",
+                    "Kultura i mediji","Odnosi i rešavanje problema","Priroda i životna sredina","Pripovedanje i izražavanje mišljenja","Gramatika i priprema za A2"
+                  ];
+                  return (
+                    <div className="dm-map-stop" key={`a22-${i}`}>
+                      <div className={`dm-map-node ${completedCount === 10 ? "done" : completedCount > 0 ? "active" : ""}`} aria-hidden="true">{completedCount === 10 ? "✓" : "📖"}</div>
+                      <details className="dm-map-unit dm-map-unit-active">
+                        <summary>
+                          <span className="dm-map-book" aria-hidden="true">📖</span>
+                          <span className="dm-map-unit-info">
+                            <small>A2.2 · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
+                            <strong>{titles[i]}</strong>
+                            <small>{completedCount}/10 {t("završeno", "abgeschlossen")}</small>
+                          </span>
+                          <span className="dm-map-status">{completedCount === 10 ? "✓" : t("Dostupno", "Verfügbar")}</span>
+                        </summary>
+                        <div className="dm-map-unit-body">{group.map(renderObj)}</div>
+                      </details>
+                    </div>
+                  );
+                })}
+
+                {level !== "A1.1" && level !== "A1.2" && level !== "A2.1" && level !== "A2.2" &&
                   roadmap[levels.indexOf(level)-1]?.map((u,i) => (
                     <div className="dm-map-stop" key={`${level}-${i}`}>
                       <div className="dm-map-node locked" aria-hidden="true">🔒</div>
