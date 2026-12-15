@@ -13,6 +13,13 @@ import {
 } from "../src/core/engine";
 import { fresh } from "../src/services/repository";
 import type { Question, Session, Study } from "../src/core/types";
+import { b11Sessions } from "../src/data/b11-sessions";
+import { b12Sessions } from "../src/data/b12-sessions";
+import { a22RemainingSessions } from "../src/data/a22-sessions-remaining";
+import {
+  contextualizeA22TopicQuestions,
+  contextualizeLessonVocabulary,
+} from "../src/data/lesson-vocabulary-prompts";
 const question: Question = {
   id: "q0",
   kind: "translate",
@@ -93,4 +100,49 @@ test("Streak, lokalni datum i granularni dnevni cilj", () => {
   assert.equal(localDay(new Date(2026, 1, 8, 12)), "2026-02-08");
   assert.equal(s.xp, 310);
   assert.equal(tick(s, 100, new Date(2026, 1, 8, 12)).xp, 310);
+});
+test("B1 vocab pitanja opisuju pojam umesto da otkrivaju naziv lekcije", () => {
+  for (const sessions of [b11Sessions, b12Sessions]) {
+    const revised = contextualizeLessonVocabulary(sessions);
+    assert.equal(revised.length, sessions.length);
+    for (const session of revised) {
+      for (const question of session.items) {
+        const visibleText = [
+          question.prompt,
+          question.text ?? "",
+          ...question.explain,
+          ...(question.accept ?? []),
+          ...(question.options ?? []),
+          ...(question.tokens ?? []),
+        ];
+        assert.ok(!visibleText.some((value) => value.includes(session.title[0])), `${session.id}:${question.id}`);
+      }
+    }
+  }
+
+  const firstB11 = contextualizeLessonVocabulary(b11Sessions)[0];
+  assert.deepEqual(firstB11.items[7].accept, [
+    "Wir müssen die Situation sorgfältig prüfen und einen passenden nächsten Schritt vereinbaren.",
+    "Wir sollten die Situation sorgfältig prüfen und den nächsten Schritt vereinbaren.",
+  ]);
+  const sustainableMobility = contextualizeLessonVocabulary(b11Sessions).find(
+    (session) => session.id === "b11-m07-l05",
+  );
+  assert.equal(
+    sustainableMobility?.items[0].prompt,
+    "Welcher Begriff beschreibt eine Mobilität, die umweltfreundlich ist und Ressourcen für zukünftige Generationen schont?",
+  );
+  assert.deepEqual(sustainableMobility?.items[0].accept, ["die Nachhaltigkeit"]);
+});
+test("A2.2 situacije ne otkrivaju naslov koji je tačan odgovor", () => {
+  const revised = contextualizeA22TopicQuestions(a22RemainingSessions);
+  const titleClues = revised.filter((session, index) =>
+    a22RemainingSessions[index].items[0].accept?.[0] === a22RemainingSessions[index].title[0],
+  );
+  assert.equal(titleClues.length, 90);
+  for (const session of titleClues) {
+    const question = session.items[0];
+    assert.ok(!question.prompt.includes(session.title[0]), session.id);
+    assert.ok(question.options?.includes(session.title[0]), session.id);
+  }
 });

@@ -74,6 +74,10 @@ import { a22Sessions } from "./data/a22-sessions";
 import { a22RemainingSessions } from "./data/a22-sessions-remaining";
 import { b11Sessions } from "./data/b11-sessions";
 import { b12Sessions } from "./data/b12-sessions";
+import {
+  contextualizeA22TopicQuestions,
+  contextualizeLessonVocabulary,
+} from "./data/lesson-vocabulary-prompts";
 import { a12Unit1 } from "./data/a12-unit1";
 import Vocabulary from "./features/Vocabulary";
 import ProfileForm from "./features/Profile";
@@ -81,9 +85,9 @@ import AccountSettings from "./features/AccountSettings";
 import Speaking from "./features/Speaking";
 import MojNastavnik from "./features/MojNastavnik";
 import Listening from "./features/Listening";
-const a22AllSessions = [...a22Sessions, ...a22RemainingSessions];
-const b11AllSessions = b11Sessions;
-const b12AllSessions = b12Sessions;
+const a22AllSessions = contextualizeA22TopicQuestions([...a22Sessions, ...a22RemainingSessions]);
+const b11AllSessions = contextualizeLessonVocabulary(b11Sessions);
+const b12AllSessions = contextualizeLessonVocabulary(b12Sessions);
 const nav = [
     ["learn", "Učenje", "Lernen", Route],
   ["vocab", "Vokabular", "Wortschatz", Layers3],
