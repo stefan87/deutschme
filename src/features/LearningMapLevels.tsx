@@ -95,7 +95,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
 
 
   const showingA12 = level === "A1" && openedModule === 1;
-  const showingA21 = level === "A2" && openedModule === 0;
+  const showingA21 = level === "A2" && (openedModule === null || openedModule === 0);
   const showingAdvanced = level !== null && level !== "A1" && !showingA21;
   const a21TreeLessons = a21Sublessons;
   const treeLessons = showingA21 ? a21TreeLessons : showingAdvanced ? [] : showingA12 ? a12Sublessons : sublessons;
