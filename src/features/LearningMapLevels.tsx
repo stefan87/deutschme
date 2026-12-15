@@ -36,9 +36,10 @@ type Props = {
   sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
   a12Sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
   a21Sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
+  a22Sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
   onOpenSublesson?: (id: string) => void;
 };
-export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],a12Sublessons=[],a21Sublessons=[],onOpenSublesson,activeModulePercent,mapStats}:Props) {
+export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],a12Sublessons=[],a21Sublessons=[],a22Sublessons=[],onOpenSublesson,activeModulePercent,mapStats}:Props) {
   const [level,setLevel] = useState<Level|null>(null);
   const [blocked,setBlocked] = useState<number|null>(null);
   const [openedModule,setOpenedModule] = useState<number|null>(null);
@@ -99,7 +100,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   const showingA22 = level === "A2" && openedModule === 1;
   const showingAdvanced = level !== null && level !== "A1" && !showingA21 && !showingA22;
   const a21TreeLessons = a21Sublessons;
-  const treeLessons = showingA22 ? [] : showingA21 ? a21TreeLessons : showingAdvanced ? [] : showingA12 ? a12Sublessons : sublessons;
+  const treeLessons = showingA22 ? a22Sublessons : showingA21 ? a21TreeLessons : showingAdvanced ? [] : showingA12 ? a12Sublessons : sublessons;
   const treeTitles = showingA22 ? ["Kupovina i potrošačka prava", "Posao i timska saradnja", "Obrazovanje i razvoj", "Finansije i svakodnevna administracija", "Zdravlje i ishrana", "Kultura i mediji", "Odnosi i rešavanje problema", "Priroda i životna sredina", "Pripovedanje i izražavanje mišljenja", "Gramatika i priprema za A2"] : showingA21 ? ["Komunikacija i digitalni život","Putovanja i organizacija puta","Stanovanje i preseljenje","Obrazovanje i učenje","Posao i radno iskustvo","Administracija i dokumenti","Svakodnevne usluge","Zdravlje i osiguranje","Slobodno vreme i društvo","Gramatika i komunikativna sigurnost"] : showingAdvanced ? Array.from({length:10},(_,i)=>`Modul ${i+1}`) : showingA12 ? [
     "Kupovina i odeća", "Hrana i naručivanje", "Grad i snalaženje", "Putovanja i prevoz",
     "Zdravlje i telo", "Vreme i priroda", "Prošlost i iskustva", "Pozivi i društveni život",
