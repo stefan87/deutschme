@@ -13,8 +13,8 @@ const modules: Record<Level, Module[]> = {
     {title:"Drugi modul",icon:"deutschme-map-a12-plant.webp",subtitle:"Nastavak učenja"},
   ],
   A2: [
-    {title:"A2.1",icon:"📘",subtitle:"Prvi deo A2"},
-    {title:"A2.2",icon:"📙",subtitle:"Drugi deo A2"},
+    {title:"A2.1",icon:"deutschme-a21-icon.webp",subtitle:"Prvi deo A2"},
+    {title:"A2.2",icon:"deutschme-a22-icon.webp",subtitle:"Drugi deo A2"},
   ],
   B1: [
     {title:"B1.1",icon:"🎯",subtitle:"Prvi deo B1"},
