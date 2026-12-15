@@ -200,7 +200,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
               return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
                 <button type="button" onClick={()=>{ pendingUnitScroll.current = expanded ? null : unitIndex; setExpandedUnit(expanded?-1:unitIndex); }} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
                   <span style={{display:"grid",placeItems:"center",minWidth:42,height:42,background:"transparent",border:"none",boxShadow:"none",fontSize:30,lineHeight:1}}>{completedCount === 10 ? "✅" : completedCount > 0 || (showingA12 && items.some(item => item.subtitle?.includes("U toku"))) ? "🕜" : "⌛"}</span>
-                  <span style={{flex:1,minWidth:0}}><strong style={{display:"block",fontSize:16}}>{titles[unitIndex]}</strong><small style={{display:"block",marginTop:4,opacity:.7}}>{(showingA22 || (showingA21 && unitIndex>0)) ? "Sadržaj u pripremi" : `${completedCount} / ${items.length} završeno`}</small></span>
+                  <span style={{flex:1,minWidth:0}}><strong style={{display:"block",fontSize:16}}>{titles[unitIndex]}</strong><small style={{display:"block",marginTop:4,opacity:.7}}>{items.length === 0 ? "Sadržaj u pripremi" : `${completedCount} / ${items.length} završeno`}</small></span>
                   <span aria-hidden="true" style={{fontSize:20,color:"#6be9ff"}}>{expanded?"⌃":"⌄"}</span>
                 </button>
                 {expanded && <div className="lm-sublesson-list" style={{padding:"0 12px 14px"}}>
