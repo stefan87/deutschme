@@ -27,7 +27,7 @@ export default function A21LessonPlayer({lessonIndex,onBack,onComplete}:Props){
       .a21-player .a21-question p{background:#174a74;border:1px solid #2bbce8;border-radius:15px;padding:13px;margin:0;overflow-wrap:anywhere}
       .a21-player .a21-choices{display:grid;gap:9px}.a21-player .a21-choices button{padding:14px;text-align:left;border:1px solid #397bb4;border-radius:13px;background:#10365d;color:#fff;font:inherit;cursor:pointer}.a21-player .a21-choices button[aria-pressed=true]{border-color:#6beaff;background:#1362a0}
       .a21-player input{width:100%;min-height:52px;border:1px solid #39c7ed;border-radius:12px;background:#071e39;color:#fff;padding:12px;font:inherit;font-size:16px}
-      .a21-player .a21-feedback{margin:16px 0;padding:15px;border:1px solid #2cb7e6;border-radius:13px;background:#103657;line-height:1.5}.a21-player .a21-feedback.ok{border-color:#4ce6a3;background:#0b493d}
+      .a21-player .a21-feedback{margin:16px 0;padding:15px;border:1px solid #66e9ef;border-radius:13px;background:linear-gradient(135deg,#0a4b57,#092c54);line-height:1.5;color:#cffff8}.a21-player .a21-feedback.ok{border-color:#66e9ef;background:linear-gradient(135deg,#0a4b57,#092c54)}
       .a21-player .a21-next{display:block;width:100%;margin-top:18px;min-height:53px;border:0;border-radius:14px;background:linear-gradient(105deg,#087ed3,#31baf3);color:#fff;font:inherit;font-weight:900;cursor:pointer}.a21-player .a21-next:disabled{opacity:.45;cursor:not-allowed}
       .a21-player .a21-note{font-size:13px;color:#bad8ed;margin:12px 0}
     `}</style>

@@ -85,10 +85,9 @@ const tokens = typeMode && isAssistedTranslation
   const feedbackBox = (value: string) => (
     <span
       lang="de"
+      className={`dm-answer-feedback-box ${cursor.graded?.ok ? "ok" : "miss"}`}
       style={{
         display: "inline-block",
-        background: "#ffffff",
-        color: cursor.graded?.ok ? "#167a43" : "#c62828",
         borderRadius: 8,
         padding: "4px 10px",
         margin: "0 4px",
@@ -267,7 +266,6 @@ lang={
                   <span
                     lang="de"
                     className="dm-reading-answer-box"
-                    style={{ color: isCorrect ? "#167a43" : "#c62828" }}
                   >
                     {chosen}
                   </span>
