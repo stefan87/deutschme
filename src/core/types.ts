@@ -1,5 +1,13 @@
 export type Lang = "sr" | "de";
-export type LevelId = "A1.1" | "A1.2" | "A2.1" | "A2.2" | "B1.1" | "B1.2";
+export type LevelId =
+  | "A1.1"
+  | "A1.2"
+  | "A2.1"
+  | "A2.2"
+  | "B1.1"
+  | "B1.2"
+  | "B2.1"
+  | "B2.2";
 export type Kind =
   | "fill"
   | "image"
@@ -35,6 +43,12 @@ export type Question = {
   text?: string;
   audio?: string;
   questions?: { prompt: string; options: string[]; answer: string }[];
+  rubric?: {
+    minWords: number;
+    maxWords: number;
+    requiredTerms: string[];
+    criteria: string[];
+  };
   hard?: boolean;
 };
 export type Session = {

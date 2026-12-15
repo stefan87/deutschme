@@ -74,6 +74,7 @@ import { a22Sessions } from "./data/a22-sessions";
 import { a22RemainingSessions } from "./data/a22-sessions-remaining";
 import { b11Sessions } from "./data/b11-sessions";
 import { b12Sessions } from "./data/b12-sessions";
+import { b21Module1Sessions } from "./data/b21-module1-sessions";
 import {
   contextualizeA22TopicQuestions,
   contextualizeLessonVocabulary,
@@ -88,6 +89,7 @@ import Listening from "./features/Listening";
 const a22AllSessions = contextualizeA22TopicQuestions([...a22Sessions, ...a22RemainingSessions]);
 const b11AllSessions = contextualizeLessonVocabulary(b11Sessions);
 const b12AllSessions = contextualizeLessonVocabulary(b12Sessions);
+const b21AllSessions = b21Module1Sessions;
 const nav = [
     ["learn", "Učenje", "Lernen", Route],
   ["vocab", "Vokabular", "Wortschatz", Layers3],
@@ -319,7 +321,7 @@ useEffect(() => {
     showCertificate(false);
   }
   function open(item: Session) {
-    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !a21Sessions.some(session => session.id === item.id) && !a22AllSessions.some(session => session.id === item.id) && !b11AllSessions.some(session => session.id === item.id) && !b12AllSessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
+    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !a21Sessions.some(session => session.id === item.id) && !a22AllSessions.some(session => session.id === item.id) && !b11AllSessions.some(session => session.id === item.id) && !b12AllSessions.some(session => session.id === item.id) && !b21AllSessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
     if (live.current.cursor?.id !== item.id && live.current.results[item.id]) {
       const confirmed = window.confirm(
         t(
@@ -986,8 +988,13 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || pr
         ? `${s.results[item.id].score}% · Završeno`
         : `${item.items.length} zadataka · ${index === a12Sessions.findIndex(x => !s.results[x.id]) ? "U toku" : "Nezapočeto"}`,
     }))}
+    b21Sublessons={b21AllSessions.map(item => ({
+      id: item.id,
+      title: item.title[k],
+      subtitle: s.results[item.id] ? `${s.results[item.id].score}% · Završeno` : `${item.items.length} zadataka · Dostupno`,
+    }))}
   onOpenSublesson={(id) => {
-    const item = [...forestSessions, ...a12Sessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions].find(
+    const item = [...forestSessions, ...a12Sessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions].find(
         (session) => session.id === id
       );
 

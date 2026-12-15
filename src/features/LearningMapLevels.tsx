@@ -2,6 +2,7 @@ import GrammarLevelScreen from "./GrammarLevelScreen";
 import { useScrollFocus } from "../hooks/useScrollFocus";
 import type { GrammarLevel } from "./GrammarLevelsShared";
 import { useState, useLayoutEffect, useRef, type CSSProperties } from "react";
+import { b21ModuleTitles, b22ModuleTitles } from "../data/b21-module1-sessions";
 import "./LearningMapLevels.css";
 
 type Level = "A1" | "A2" | "B1" | "B2";
@@ -39,9 +40,11 @@ type Props = {
   a22Sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
   b11Sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
   b12Sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
+  b21Sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
+  b22Sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
   onOpenSublesson?: (id: string) => void;
 };
-export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],a12Sublessons=[],a21Sublessons=[],a22Sublessons=[],b11Sublessons=[],b12Sublessons=[],onOpenSublesson,activeModulePercent,mapStats}:Props) {
+export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],a12Sublessons=[],a21Sublessons=[],a22Sublessons=[],b11Sublessons=[],b12Sublessons=[],b21Sublessons=[],b22Sublessons=[],onOpenSublesson,activeModulePercent,mapStats}:Props) {
   const [level,setLevel] = useState<Level|null>(null);
   const [blocked,setBlocked] = useState<number|null>(null);
   const [openedModule,setOpenedModule] = useState<number|null>(null);
@@ -94,7 +97,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
     tree.querySelectorAll(".lm-unit-card").forEach(card => observer.observe(card));
     updateLine();
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
-  }, [level, openedModule, expandedUnit, sublessons.length, a12Sublessons.length, grammarLevel]);
+  }, [level, openedModule, expandedUnit, sublessons.length, a12Sublessons.length, b21Sublessons.length, b22Sublessons.length, grammarLevel]);
 
 
   const showingA12 = level === "A1" && openedModule === 1;
@@ -102,10 +105,12 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   const showingA22 = level === "A2" && openedModule === 1;
   const showingB11 = level === "B1" && (openedModule === null || openedModule === 0);
   const showingB12 = level === "B1" && openedModule === 1;
+  const showingB21 = level === "B2" && (openedModule === null || openedModule === 0);
+  const showingB22 = level === "B2" && openedModule === 1;
   const showingAdvanced = level !== null && level !== "A1" && level !== "A2" && level !== "B1" && level !== "B2";
   const a21TreeLessons = a21Sublessons;
-  const treeLessons = showingB12 ? b12Sublessons : showingB11 ? b11Sublessons : showingA22 ? a22Sublessons : showingA21 ? a21TreeLessons : showingAdvanced ? [] : showingA12 ? a12Sublessons : sublessons;
-  const treeTitles = showingB12 ? ["Život u Nemačkoj i integracija","Profesionalna komunikacija","Zdravlje, sistem i osiguranje","Nauka, tehnologija i svakodnevica","Društvo i međuljudski odnosi","Obrazovanje i profesionalno usavršavanje","Statistike, grafikoni i informacije","Mišljenje, argumentacija i debata","Pisanje i razumevanje tekstova","Priprema za B1 ispit"] : showingB11 ? ["Putovanja i iskustva","Porodica, odnosi i zajednica","Stanovanje i društveni život","Rad i karijera","Potrošači i usluge","Mediji i informacije","Životna sredina i održivost","Prošlost, biografije i priče","Kultura, slobodno vreme i put razvoja","Gramatika i komunikacija B1.1"] : showingA22 ? ["Kupovina i potrošačka prava", "Posao i timska saradnja", "Obrazovanje i razvoj", "Finansije i svakodnevna administracija", "Zdravlje i ishrana", "Kultura i mediji", "Odnosi i rešavanje problema", "Priroda i životna sredina", "Pripovedanje i izražavanje mišljenja", "Gramatika i priprema za A2"] : showingA21 ? ["Komunikacija i digitalni život","Putovanja i organizacija puta","Stanovanje i preseljenje","Obrazovanje i učenje","Posao i radno iskustvo","Administracija i dokumenti","Svakodnevne usluge","Zdravlje i osiguranje","Slobodno vreme i društvo","Gramatika i komunikativna sigurnost"] : showingAdvanced ? Array.from({length:10},(_,i)=>`Modul ${i+1}`) : showingA12 ? [
+  const treeLessons = showingB22 ? b22Sublessons : showingB21 ? b21Sublessons : showingB12 ? b12Sublessons : showingB11 ? b11Sublessons : showingA22 ? a22Sublessons : showingA21 ? a21TreeLessons : showingAdvanced ? [] : showingA12 ? a12Sublessons : sublessons;
+  const treeTitles = showingB22 ? b22ModuleTitles : showingB21 ? b21ModuleTitles : showingB12 ? ["Život u Nemačkoj i integracija","Profesionalna komunikacija","Zdravlje, sistem i osiguranje","Nauka, tehnologija i svakodnevica","Društvo i međuljudski odnosi","Obrazovanje i profesionalno usavršavanje","Statistike, grafikoni i informacije","Mišljenje, argumentacija i debata","Pisanje i razumevanje tekstova","Priprema za B1 ispit"] : showingB11 ? ["Putovanja i iskustva","Porodica, odnosi i zajednica","Stanovanje i društveni život","Rad i karijera","Potrošači i usluge","Mediji i informacije","Životna sredina i održivost","Prošlost, biografije i priče","Kultura, slobodno vreme i put razvoja","Gramatika i komunikacija B1.1"] : showingA22 ? ["Kupovina i potrošačka prava", "Posao i timska saradnja", "Obrazovanje i razvoj", "Finansije i svakodnevna administracija", "Zdravlje i ishrana", "Kultura i mediji", "Odnosi i rešavanje problema", "Priroda i životna sredina", "Pripovedanje i izražavanje mišljenja", "Gramatika i priprema za A2"] : showingA21 ? ["Komunikacija i digitalni život","Putovanja i organizacija puta","Stanovanje i preseljenje","Obrazovanje i učenje","Posao i radno iskustvo","Administracija i dokumenti","Svakodnevne usluge","Zdravlje i osiguranje","Slobodno vreme i društvo","Gramatika i komunikativna sigurnost"] : showingAdvanced ? Array.from({length:10},(_,i)=>`Modul ${i+1}`) : showingA12 ? [
     "Kupovina i odeća", "Hrana i naručivanje", "Grad i snalaženje", "Putovanja i prevoz",
     "Zdravlje i telo", "Vreme i priroda", "Prošlost i iskustva", "Pozivi i društveni život",
     "Stan i svakodnevni problemi", "Ponavljanje i praktične situacije"
@@ -117,6 +122,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   ];
   const treeFinished = treeLessons.filter(item => item.subtitle?.includes("Završeno")).length;
   const treePercent = treeLessons.length ? Math.round(treeFinished / treeLessons.length * 100) : 0;
+  const visibleModulePercent = showingB21 || showingB22 ? treeFinished : activeModulePercent;
   const progressKnown = completed[level ?? "A1"] !== undefined;
   const moduleCount = modules[level ?? "A1"].length;
   const done = Math.max(0,Math.min(moduleCount,Math.floor(completed[level ?? "A1"] ?? 0)));
@@ -153,17 +159,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
       {level && <button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
       <div><h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1></div>
     </header>}
-    {openedModule!==null && level === "B2" ? <div className="lm-sublesson-screen lm-advanced-placeholder">
-      <h2>Podlekcije · {level}.{openedModule+1}</h2>
-      <div className="lm-advanced-unit-grid">
-        {Array.from({length:10},(_,i)=><div className="lm-advanced-unit" key={i}>
-          <span className="lm-advanced-unit-number">{String(i+1).padStart(2,"0")}</span>
-          <strong>Modul {i+1}</strong>
-          <small>Sadržaj još nije dodat</small>
-        </div>)}
-      </div>
-      <p className="lm-sublesson-empty">Ovo je pripremljena struktura za {level}.{openedModule+1}. Lekcije i vežbe će se prikazati kada ih povežemo sa stvarnom bazom sadržaja.</p>
-    </div> : !level ? <div className="lm-levels">
+    {!level ? <div className="lm-levels">
       {levels.map((l,i)=>{
         const active=i===0;
         const known=completed.A1 !== undefined;
@@ -188,11 +184,11 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
           return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${i < 2 && !active ? "lm-featured-inactive" : ""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} disabled={false} aria-label={`${level}.${i+1} ${m.title}`}>
             <span className="lm-module-icon-wrap">
               {m.icon.endsWith(".webp") ? <img className="lm-module-icon-img" src={`${import.meta.env.BASE_URL}${m.icon}`} alt="" aria-hidden="true" /> : <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>}
-            </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong>{level !== "A1" && <small>{active && activeModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,activeModulePercent)))}% završeno` : m.subtitle}</small>}{i<2&&<span className="lm-mini-track"><i style={{width:`${pct}%`}} /></span>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
+            </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong>{level !== "A1" && <small>{active && visibleModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,visibleModulePercent)))}% završeno` : m.subtitle}</small>}{i<2&&<span className="lm-mini-track"><i style={{width:`${pct}%`}} /></span>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
           </button>
         })}
       </div>
-      {(level === "A1" || showingA21 || showingA22 || showingB11 || showingB12) && (
+      {(level === "A1" || showingA21 || showingA22 || showingB11 || showingB12 || showingB21 || showingB22) && (
           <div ref={unitTreeRef} className={`lm-sublesson-screen lm-a11-units ${expandedUnit >= 0 ? "lm-detail-open" : ""}`}>
             
             
@@ -201,7 +197,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
               const completedCount = items.filter(item=>item.subtitle?.includes("Završeno")).length;
               const titles = treeTitles;
               const expanded = expandedUnit === unitIndex;
-              const statusClass = items.length === 10 && completedCount === 10 ? "lm-unit-complete" : completedCount > 0 || (showingA21 && unitIndex===0) ? "lm-unit-progress" : "lm-unit-idle";
+              const statusClass = items.length === 10 && completedCount === 10 ? "lm-unit-complete" : completedCount > 0 || ((showingA21 || showingB21) && unitIndex===0) ? "lm-unit-progress" : "lm-unit-idle";
               return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
                 <button type="button" onClick={()=>{ pendingUnitScroll.current = expanded ? null : unitIndex; setExpandedUnit(expanded?-1:unitIndex); }} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
                   <span style={{display:"grid",placeItems:"center",minWidth:42,height:42,background:"transparent",border:"none",boxShadow:"none",fontSize:30,lineHeight:1}}>{completedCount === 10 ? "✅" : completedCount > 0 || (showingA12 && items.some(item => item.subtitle?.includes("U toku"))) ? "🕜" : "⌛"}</span>
@@ -209,7 +205,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
                   <span aria-hidden="true" style={{fontSize:20,color:"#6be9ff"}}>{expanded?"⌃":"⌄"}</span>
                 </button>
                 {expanded && <div className="lm-sublesson-list" style={{padding:"0 12px 14px"}}>
-                  {(showingA21 || showingA22 || showingB11 || showingB12) && items.length===0 && <p className="lm-sublesson-empty">Lekcije ovog modula još nisu dodate.</p>}
+                  {(showingA21 || showingA22 || showingB11 || showingB12 || showingB21 || showingB22) && items.length===0 && <p className="lm-sublesson-empty">Lekcije ovog modula još nisu dodate.</p>}
                   {items.map((item,itemIndex)=>{
                     const locked = item.subtitle?.includes("Zaključano") ?? false;
                     const finished = item.subtitle?.includes("Završeno") ?? false;

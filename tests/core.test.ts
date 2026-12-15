@@ -16,6 +16,7 @@ import type { Question, Session, Study } from "../src/core/types";
 import { b11Sessions } from "../src/data/b11-sessions";
 import { b12Sessions } from "../src/data/b12-sessions";
 import { a22RemainingSessions } from "../src/data/a22-sessions-remaining";
+import { b21Module1Sessions } from "../src/data/b21-module1-sessions";
 import {
   contextualizeA22TopicQuestions,
   contextualizeLessonVocabulary,
@@ -144,5 +145,40 @@ test("A2.2 situacije ne otkrivaju naslov koji je tačan odgovor", () => {
     const question = session.items[0];
     assert.ok(!question.prompt.includes(session.title[0]), session.id);
     assert.ok(question.options?.includes(session.title[0]), session.id);
+  }
+});
+test("B2.1 modul 1 ima deset potpunih, tematskih lekcija sa rubriciranjem pisanja", () => {
+  assert.equal(b21Module1Sessions.length, 10);
+  const ids = new Set<string>();
+
+  for (const session of b21Module1Sessions) {
+    assert.equal(session.items.length, 10, session.id);
+    for (const question of session.items) {
+      assert.ok(!ids.has(question.id), `Dupliran ID: ${question.id}`);
+      ids.add(question.id);
+      assert.ok(!question.prompt.includes(session.title[0]), `${session.id}: naslov u pitanju`);
+      if (question.options) {
+        assert.ok(question.accept?.some((answer) => question.options?.includes(answer)), question.id);
+      }
+    }
+
+    const writing = session.items[8];
+    assert.ok(writing.rubric, session.id);
+    const sample = writing.accept?.[0] ?? "";
+    const wordCount = sample.trim().split(/\s+/u).length;
+    assert.ok(wordCount >= 120 && wordCount <= 150, `${session.id}: ${wordCount} words`);
+    assert.equal(grade(writing, [sample]).ok, true, session.id);
+    const missingTermSample = sample.replace(
+      new RegExp(writing.rubric.requiredTerms[0], "giu"),
+      "Beispiel",
+    );
+    assert.equal(
+      grade(writing, [missingTermSample]).ok,
+      false,
+      session.id,
+    );
+    for (const term of writing.rubric.requiredTerms) {
+      assert.ok(sample.toLocaleLowerCase("de").includes(term.toLocaleLowerCase("de")), `${session.id}: ${term}`);
+    }
   }
 });

@@ -48,6 +48,21 @@ export const normalize = (v: string) =>
     .replace(/[\s.!?]+$/u, "")
     .replace(/\s+/g, " ");
 export function grade(q: Question, answers: string[]) {
+  if (q.rubric) {
+    const response = answers[0]?.trim() ?? "";
+    const wordCount = response ? response.split(/\s+/u).length : 0;
+    const normalizedResponse = normalize(response);
+    const includesRequiredTerms = q.rubric.requiredTerms.every((term) =>
+      normalizedResponse.includes(normalize(term)),
+    );
+    return {
+      ok:
+        wordCount >= q.rubric.minWords &&
+        wordCount <= q.rubric.maxWords &&
+        includesRequiredTerms,
+      answer: q.accept?.[0] ?? "",
+    };
+  }
   const expected =
     q.questions?.map((x) => x.answer) ||
     q.pairs?.map((x) => x.de) ||

@@ -48,7 +48,8 @@ const tokens = typeMode && isAssistedTranslation
   ? []
   : shuffle(q.tokens || wordTiles, q.id);
   const isWrite =
-    (q.kind === "translate" && (!isAssistedTranslation || typeMode)) ||
+  !!q.rubric ||
+  (q.kind === "translate" && (!isAssistedTranslation || typeMode)) ||
     q.kind === "correct" ||
     (typeMode && ["conversation", "dialog"].includes(q.kind));
   const target = q.pairs?.length || q.questions?.length || tokens.length;
@@ -127,8 +128,10 @@ const tokens = typeMode && isAssistedTranslation
   function speakRabbitInstruction() {
     if (typeof window === "undefined" || !window.speechSynthesis || !prompt.trim()) return;
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(prompt);
-    utterance.lang = de ? "de-DE" : "sr-RS";
+    const utterance = new SpeechSynthesisUtterance(
+      q.kind === "listen" && q.text ? q.text : prompt,
+    );
+    utterance.lang = q.kind === "listen" && q.text ? "de-DE" : de ? "de-DE" : "sr-RS";
     utterance.rate = 0.92;
     window.speechSynthesis.speak(utterance);
   }
@@ -205,7 +208,9 @@ const tokens = typeMode && isAssistedTranslation
     <div
       className={`prompt ${["conversation", "dialog"].includes(q.kind) ? "bubble" : ""}`}
 lang={
-  q.id.startsWith("a22-")
+  q.rubric
+    ? "sr"
+    : q.id.startsWith("a22-")
     ? /^(?:Ich |Wir |Sie |Der |Die |Das |Bitte |Kunde:)/.test(prompt)
       ? "de"
       : "sr"
@@ -246,7 +251,17 @@ lang={
         <Sound clip={q.audio || q.word!.audio} lang={lang} />
       )}
       {q.kind === "flash" && de && <p>Wähle die serbische Bedeutung.</p>}
-      {q.text && <blockquote lang="de">{q.text}</blockquote>}
+      {q.text && (q.kind !== "listen" || disabled) && <blockquote lang="de">{q.text}</blockquote>}
+      {q.rubric && (
+        <div className="callout" lang="sr">
+          <strong>Procena pisanog odgovora</strong>
+          <p>
+            {q.rubric.minWords}–{q.rubric.maxWords} reči; obavezni izrazi:{" "}
+            {q.rubric.requiredTerms.join(", ")}.
+          </p>
+          <p>{q.rubric.criteria.join(" ")}</p>
+        </div>
+      )}
 
       <fieldset disabled={disabled}>
         {q.questions?.map((sub, i) => {
@@ -338,7 +353,7 @@ lang={
         {hintShown && !disabled && (
           <p className="callout" role="status">{hintText}</p>
         )}
-      {["conversation", "dialog"].includes(q.kind) && !disabled && (
+      {["conversation", "dialog"].includes(q.kind) && !disabled && !q.rubric && (
   <button type="button" className="quiet"
     onClick={() => {
       setTypeMode(old => !old);
@@ -354,9 +369,21 @@ lang={
         {isWrite ? (
           <>
             <label className="inputlabel" htmlFor="reply">{t("Tvoj odgovor", "Deine Antwort")}</label>
-            <input autoComplete="off" autoCapitalize="sentences" lang="de"
-              id="reply" value={text} maxLength={240}
-              onChange={e => setText(e.target.value)} placeholder="…" />
+            {q.rubric ? (
+              <textarea
+                className="dm-essay-input"
+                id="reply"
+                value={text}
+                maxLength={2000}
+                lang="de"
+                onChange={e => setText(e.target.value)}
+                placeholder="…"
+              />
+            ) : (
+              <input autoComplete="off" autoCapitalize="sentences" lang="de"
+                id="reply" value={text} maxLength={240}
+                onChange={e => setText(e.target.value)} placeholder="…" />
+            )}
             <div className="tilebank special">
               {["ä", "ö", "ü", "ß", "Ä", "Ö", "Ü"].map(c => (
                 <button type="button" key={c} className="tile" onClick={() => setText(old => old + c)}>{c}</button>
