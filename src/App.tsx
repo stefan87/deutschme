@@ -75,6 +75,7 @@ import { a22RemainingSessions } from "./data/a22-sessions-remaining";
 import { b11Sessions } from "./data/b11-sessions";
 import { b12Sessions } from "./data/b12-sessions";
 import { b21Module1Sessions } from "./data/b21-module1-sessions";
+import { b21Module2Sessions } from "./data/b21-module2-sessions";
 import {
   contextualizeA22TopicQuestions,
   contextualizeLessonVocabulary,
@@ -89,7 +90,7 @@ import Listening from "./features/Listening";
 const a22AllSessions = contextualizeA22TopicQuestions([...a22Sessions, ...a22RemainingSessions]);
 const b11AllSessions = contextualizeLessonVocabulary(b11Sessions);
 const b12AllSessions = contextualizeLessonVocabulary(b12Sessions);
-const b21AllSessions = b21Module1Sessions;
+const b21AllSessions = [...b21Module1Sessions, ...b21Module2Sessions];
 const nav = [
     ["learn", "Učenje", "Lernen", Route],
   ["vocab", "Vokabular", "Wortschatz", Layers3],

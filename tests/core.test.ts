@@ -17,6 +17,7 @@ import { b11Sessions } from "../src/data/b11-sessions";
 import { b12Sessions } from "../src/data/b12-sessions";
 import { a22RemainingSessions } from "../src/data/a22-sessions-remaining";
 import { b21Module1Sessions } from "../src/data/b21-module1-sessions";
+import { b21Module2Sessions } from "../src/data/b21-module2-sessions";
 import {
   contextualizeA22TopicQuestions,
   contextualizeLessonVocabulary,
@@ -179,6 +180,37 @@ test("B2.1 modul 1 ima deset potpunih, tematskih lekcija sa rubriciranjem pisanj
     );
     for (const term of writing.rubric.requiredTerms) {
       assert.ok(sample.toLocaleLowerCase("de").includes(term.toLocaleLowerCase("de")), `${session.id}: ${term}`);
+    }
+  }
+});
+
+test("B2.1 modul 2 ima deset rešivih lekcija bez ponovljenih odgovora", () => {
+  assert.equal(b21Module2Sessions.length, 10);
+  const ids = new Set<string>();
+  const answers = new Set<string>();
+  for (const [index, session] of b21Module2Sessions.entries()) {
+    assert.equal(session.id, `B2.1-M02-L${String(index + 1).padStart(2, "0")}`);
+    assert.equal(session.items.length, 10, session.id);
+    for (const question of session.items) {
+      assert.ok(!ids.has(question.id), question.id);
+      ids.add(question.id);
+      assert.ok(question.prompt && question.explain[0], question.id);
+      assert.ok(question.accept?.length, question.id);
+      assert.ok(!question.prompt.includes(session.title[0]), question.id);
+      const answer = question.accept[0];
+      assert.ok(!answers.has(answer), question.id);
+      answers.add(answer);
+      assert.equal(grade(question, [answer]).ok, true, question.id);
+      if (question.options) {
+        assert.equal(new Set(question.options).size, question.options.length, question.id);
+        assert.ok(question.options.includes(answer), question.id);
+        for (const wrong of question.options.filter((option) => option !== answer)) {
+          assert.equal(grade(question, [wrong]).ok, false, question.id);
+        }
+      }
+      if (question.tokens) {
+        assert.equal(question.tokens.join(" "), answer, question.id);
+      }
     }
   }
 });
