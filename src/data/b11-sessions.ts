@@ -67,22 +67,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m01-l01-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Neobična putovanja“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Neobična putovanja“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich möchte meine Reise und die Reservierung."
+          "Ich möchte meine Reise planen und die Reservierung prüfen."
         ],
         "tokens": [
           "Ich",
           "möchte",
           "meine",
           "Reise",
+          "planen",
           "und",
           "die",
-          "Reservierung."
+          "Reservierung",
+          "prüfen",
+          "."
         ]
       },
       {
@@ -252,22 +255,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m01-l02-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Planiranje samostalnog puta“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Planiranje samostalnog puta“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich möchte meine Reise und die Reservierung."
+          "Ich möchte meine Reise planen und die Reservierung prüfen."
         ],
         "tokens": [
           "Ich",
           "möchte",
           "meine",
           "Reise",
+          "planen",
           "und",
           "die",
-          "Reservierung."
+          "Reservierung",
+          "prüfen",
+          "."
         ]
       },
       {
@@ -437,22 +443,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m01-l03-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Problemi tokom putovanja“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Problemi tokom putovanja“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich möchte meine Reise und die Reservierung."
+          "Ich möchte meine Reise planen und die Reservierung prüfen."
         ],
         "tokens": [
           "Ich",
           "möchte",
           "meine",
           "Reise",
+          "planen",
           "und",
           "die",
-          "Reservierung."
+          "Reservierung",
+          "prüfen",
+          "."
         ]
       },
       {
@@ -622,22 +631,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m01-l04-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Promena plana“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Promena plana“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich möchte meine Reise und die Reservierung."
+          "Ich möchte meine Reise planen und die Reservierung prüfen."
         ],
         "tokens": [
           "Ich",
           "möchte",
           "meine",
           "Reise",
+          "planen",
           "und",
           "die",
-          "Reservierung."
+          "Reservierung",
+          "prüfen",
+          "."
         ]
       },
       {
@@ -807,22 +819,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m01-l05-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Putovanja vozom i avionom“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Putovanja vozom i avionom“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich möchte meine Reise und die Reservierung."
+          "Ich möchte meine Reise planen und die Reservierung prüfen."
         ],
         "tokens": [
           "Ich",
           "möchte",
           "meine",
           "Reise",
+          "planen",
           "und",
           "die",
-          "Reservierung."
+          "Reservierung",
+          "prüfen",
+          "."
         ]
       },
       {
@@ -992,22 +1007,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m01-l06-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Smeštaj i pritužbe“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Smeštaj i pritužbe“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich möchte meine Reise und die Reservierung."
+          "Ich möchte meine Reise planen und die Reservierung prüfen."
         ],
         "tokens": [
           "Ich",
           "möchte",
           "meine",
           "Reise",
+          "planen",
           "und",
           "die",
-          "Reservierung."
+          "Reservierung",
+          "prüfen",
+          "."
         ]
       },
       {
@@ -1177,22 +1195,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m01-l07-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Kulturni običaji“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Kulturni običaji“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich möchte meine Reise und die Reservierung."
+          "Ich möchte meine Reise planen und die Reservierung prüfen."
         ],
         "tokens": [
           "Ich",
           "möchte",
           "meine",
           "Reise",
+          "planen",
           "und",
           "die",
-          "Reservierung."
+          "Reservierung",
+          "prüfen",
+          "."
         ]
       },
       {
@@ -1362,22 +1383,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m01-l08-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Opis nezaboravnog iskustva“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Opis nezaboravnog iskustva“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich möchte meine Reise und die Reservierung."
+          "Ich möchte meine Reise planen und die Reservierung prüfen."
         ],
         "tokens": [
           "Ich",
           "möchte",
           "meine",
           "Reise",
+          "planen",
           "und",
           "die",
-          "Reservierung."
+          "Reservierung",
+          "prüfen",
+          "."
         ]
       },
       {
@@ -1547,22 +1571,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m01-l09-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Preporuka destinacije“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Preporuka destinacije“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich möchte meine Reise und die Reservierung."
+          "Ich möchte meine Reise planen und die Reservierung prüfen."
         ],
         "tokens": [
           "Ich",
           "möchte",
           "meine",
           "Reise",
+          "planen",
           "und",
           "die",
-          "Reservierung."
+          "Reservierung",
+          "prüfen",
+          "."
         ]
       },
       {
@@ -1732,22 +1759,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m01-l10-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Prepričavanje putovanja“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Prepričavanje putovanja“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich möchte meine Reise und die Reservierung."
+          "Ich möchte meine Reise planen und die Reservierung prüfen."
         ],
         "tokens": [
           "Ich",
           "möchte",
           "meine",
           "Reise",
+          "planen",
           "und",
           "die",
-          "Reservierung."
+          "Reservierung",
+          "prüfen",
+          "."
         ]
       },
       {
@@ -1917,22 +1947,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m02-l01-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Porodične uloge“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Porodične uloge“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir können das Problem und einen Kompromiss."
+          "Wir sollten den Konflikt besprechen und einen Kompromiss finden."
         ],
         "tokens": [
           "Wir",
-          "können",
-          "das",
-          "Problem",
+          "sollten",
+          "den",
+          "Konflikt",
+          "besprechen",
           "und",
           "einen",
-          "Kompromiss."
+          "Kompromiss",
+          "finden",
+          "."
         ]
       },
       {
@@ -2102,22 +2135,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m02-l02-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Međugeneracijski odnosi“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Međugeneracijski odnosi“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir können das Problem und einen Kompromiss."
+          "Wir sollten den Konflikt besprechen und einen Kompromiss finden."
         ],
         "tokens": [
           "Wir",
-          "können",
-          "das",
-          "Problem",
+          "sollten",
+          "den",
+          "Konflikt",
+          "besprechen",
           "und",
           "einen",
-          "Kompromiss."
+          "Kompromiss",
+          "finden",
+          "."
         ]
       },
       {
@@ -2287,22 +2323,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m02-l03-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Vaspitanje i pravila“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Vaspitanje i pravila“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir können das Problem und einen Kompromiss."
+          "Wir sollten den Konflikt besprechen und einen Kompromiss finden."
         ],
         "tokens": [
           "Wir",
-          "können",
-          "das",
-          "Problem",
+          "sollten",
+          "den",
+          "Konflikt",
+          "besprechen",
           "und",
           "einen",
-          "Kompromiss."
+          "Kompromiss",
+          "finden",
+          "."
         ]
       },
       {
@@ -2472,22 +2511,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m02-l04-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Prijateljstvo i poverenje“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Prijateljstvo i poverenje“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir können das Problem und einen Kompromiss."
+          "Wir sollten den Konflikt besprechen und einen Kompromiss finden."
         ],
         "tokens": [
           "Wir",
-          "können",
-          "das",
-          "Problem",
+          "sollten",
+          "den",
+          "Konflikt",
+          "besprechen",
           "und",
           "einen",
-          "Kompromiss."
+          "Kompromiss",
+          "finden",
+          "."
         ]
       },
       {
@@ -2657,22 +2699,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m02-l05-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Komšijska zajednica“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Komšijska zajednica“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir können das Problem und einen Kompromiss."
+          "Wir sollten den Konflikt besprechen und einen Kompromiss finden."
         ],
         "tokens": [
           "Wir",
-          "können",
-          "das",
-          "Problem",
+          "sollten",
+          "den",
+          "Konflikt",
+          "besprechen",
           "und",
           "einen",
-          "Kompromiss."
+          "Kompromiss",
+          "finden",
+          "."
         ]
       },
       {
@@ -2842,22 +2887,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m02-l06-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Život u gradu i selu“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Život u gradu i selu“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir können das Problem und einen Kompromiss."
+          "Wir sollten den Konflikt besprechen und einen Kompromiss finden."
         ],
         "tokens": [
           "Wir",
-          "können",
-          "das",
-          "Problem",
+          "sollten",
+          "den",
+          "Konflikt",
+          "besprechen",
           "und",
           "einen",
-          "Kompromiss."
+          "Kompromiss",
+          "finden",
+          "."
         ]
       },
       {
@@ -3027,22 +3075,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m02-l07-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Sukobi i nesporazumi“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Sukobi i nesporazumi“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir können das Problem und einen Kompromiss."
+          "Wir sollten den Konflikt besprechen und einen Kompromiss finden."
         ],
         "tokens": [
           "Wir",
-          "können",
-          "das",
-          "Problem",
+          "sollten",
+          "den",
+          "Konflikt",
+          "besprechen",
           "und",
           "einen",
-          "Kompromiss."
+          "Kompromiss",
+          "finden",
+          "."
         ]
       },
       {
@@ -3212,22 +3263,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m02-l08-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Traženje i pružanje podrške“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Traženje i pružanje podrške“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir können das Problem und einen Kompromiss."
+          "Wir sollten den Konflikt besprechen und einen Kompromiss finden."
         ],
         "tokens": [
           "Wir",
-          "können",
-          "das",
-          "Problem",
+          "sollten",
+          "den",
+          "Konflikt",
+          "besprechen",
           "und",
           "einen",
-          "Kompromiss."
+          "Kompromiss",
+          "finden",
+          "."
         ]
       },
       {
@@ -3397,22 +3451,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m02-l09-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Dogovor u porodici“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Dogovor u porodici“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir können das Problem und einen Kompromiss."
+          "Wir sollten den Konflikt besprechen und einen Kompromiss finden."
         ],
         "tokens": [
           "Wir",
-          "können",
-          "das",
-          "Problem",
+          "sollten",
+          "den",
+          "Konflikt",
+          "besprechen",
           "und",
           "einen",
-          "Kompromiss."
+          "Kompromiss",
+          "finden",
+          "."
         ]
       },
       {
@@ -3582,22 +3639,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m02-l10-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Iznošenje stava o odnosima“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Iznošenje stava o odnosima“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir können das Problem und einen Kompromiss."
+          "Wir sollten den Konflikt besprechen und einen Kompromiss finden."
         ],
         "tokens": [
           "Wir",
-          "können",
-          "das",
-          "Problem",
+          "sollten",
+          "den",
+          "Konflikt",
+          "besprechen",
           "und",
           "einen",
-          "Kompromiss."
+          "Kompromiss",
+          "finden",
+          "."
         ]
       },
       {
@@ -3767,23 +3827,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m03-l01-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Traženje odgovarajućeg stana“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Traženje odgovarajućeg stana“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich bitte um einen Termin für die Reparatur."
+          "Ich möchte den Mangel melden und einen Reparaturtermin vereinbaren."
         ],
         "tokens": [
           "Ich",
-          "bitte",
-          "um",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "einen",
-          "Termin",
-          "für",
-          "die",
-          "Reparatur."
+          "Reparaturtermin",
+          "vereinbaren",
+          "."
         ]
       },
       {
@@ -3953,23 +4015,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m03-l02-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Život u zajedničkom prostoru“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Život u zajedničkom prostoru“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich bitte um einen Termin für die Reparatur."
+          "Ich möchte den Mangel melden und einen Reparaturtermin vereinbaren."
         ],
         "tokens": [
           "Ich",
-          "bitte",
-          "um",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "einen",
-          "Termin",
-          "für",
-          "die",
-          "Reparatur."
+          "Reparaturtermin",
+          "vereinbaren",
+          "."
         ]
       },
       {
@@ -4139,23 +4203,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m03-l03-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Kućni red“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Kućni red“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich bitte um einen Termin für die Reparatur."
+          "Ich möchte den Mangel melden und einen Reparaturtermin vereinbaren."
         ],
         "tokens": [
           "Ich",
-          "bitte",
-          "um",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "einen",
-          "Termin",
-          "für",
-          "die",
-          "Reparatur."
+          "Reparaturtermin",
+          "vereinbaren",
+          "."
         ]
       },
       {
@@ -4325,23 +4391,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m03-l04-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Stanarska prava – vokabular“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Stanarska prava – vokabular“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich bitte um einen Termin für die Reparatur."
+          "Ich möchte den Mangel melden und einen Reparaturtermin vereinbaren."
         ],
         "tokens": [
           "Ich",
-          "bitte",
-          "um",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "einen",
-          "Termin",
-          "für",
-          "die",
-          "Reparatur."
+          "Reparaturtermin",
+          "vereinbaren",
+          "."
         ]
       },
       {
@@ -4511,23 +4579,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m03-l05-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Buka i komšijski problemi“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Buka i komšijski problemi“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich bitte um einen Termin für die Reparatur."
+          "Ich möchte den Mangel melden und einen Reparaturtermin vereinbaren."
         ],
         "tokens": [
           "Ich",
-          "bitte",
-          "um",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "einen",
-          "Termin",
-          "für",
-          "die",
-          "Reparatur."
+          "Reparaturtermin",
+          "vereinbaren",
+          "."
         ]
       },
       {
@@ -4697,23 +4767,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m03-l06-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Popravke i odgovornost“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Popravke i odgovornost“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich bitte um einen Termin für die Reparatur."
+          "Ich möchte den Mangel melden und einen Reparaturtermin vereinbaren."
         ],
         "tokens": [
           "Ich",
-          "bitte",
-          "um",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "einen",
-          "Termin",
-          "für",
-          "die",
-          "Reparatur."
+          "Reparaturtermin",
+          "vereinbaren",
+          "."
         ]
       },
       {
@@ -4883,23 +4955,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m03-l07-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Urbanizam i infrastruktura“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Urbanizam i infrastruktura“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich bitte um einen Termin für die Reparatur."
+          "Ich möchte den Mangel melden und einen Reparaturtermin vereinbaren."
         ],
         "tokens": [
           "Ich",
-          "bitte",
-          "um",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "einen",
-          "Termin",
-          "für",
-          "die",
-          "Reparatur."
+          "Reparaturtermin",
+          "vereinbaren",
+          "."
         ]
       },
       {
@@ -5069,23 +5143,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m03-l08-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Prednosti različitih tipova stanovanja“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Prednosti različitih tipova stanovanja“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich bitte um einen Termin für die Reparatur."
+          "Ich möchte den Mangel melden und einen Reparaturtermin vereinbaren."
         ],
         "tokens": [
           "Ich",
-          "bitte",
-          "um",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "einen",
-          "Termin",
-          "für",
-          "die",
-          "Reparatur."
+          "Reparaturtermin",
+          "vereinbaren",
+          "."
         ]
       },
       {
@@ -5255,23 +5331,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m03-l09-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Pritužba i predlog rešenja“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Pritužba i predlog rešenja“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich bitte um einen Termin für die Reparatur."
+          "Ich möchte den Mangel melden und einen Reparaturtermin vereinbaren."
         ],
         "tokens": [
           "Ich",
-          "bitte",
-          "um",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "einen",
-          "Termin",
-          "für",
-          "die",
-          "Reparatur."
+          "Reparaturtermin",
+          "vereinbaren",
+          "."
         ]
       },
       {
@@ -5441,23 +5519,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m03-l10-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Pisanje formalne žalbe“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Pisanje formalne žalbe“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich bitte um einen Termin für die Reparatur."
+          "Ich möchte den Mangel melden und einen Reparaturtermin vereinbaren."
         ],
         "tokens": [
           "Ich",
-          "bitte",
-          "um",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "einen",
-          "Termin",
-          "für",
-          "die",
-          "Reparatur."
+          "Reparaturtermin",
+          "vereinbaren",
+          "."
         ]
       },
       {
@@ -5627,13 +5707,13 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m04-l01-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Profesionalni životopis“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Profesionalni životopis“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erkläre meine Erfahrung und meine Qualifikation."
+          "Ich erkläre meine Erfahrung und beziehe sie auf die offene Stelle."
         ],
         "tokens": [
           "Ich",
@@ -5641,8 +5721,13 @@ export const b11Sessions: Session[] = [
           "meine",
           "Erfahrung",
           "und",
-          "meine",
-          "Qualifikation."
+          "beziehe",
+          "sie",
+          "auf",
+          "die",
+          "offene",
+          "Stelle",
+          "."
         ]
       },
       {
@@ -5812,13 +5897,13 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m04-l02-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Prijava za posao“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Prijava za posao“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erkläre meine Erfahrung und meine Qualifikation."
+          "Ich erkläre meine Erfahrung und beziehe sie auf die offene Stelle."
         ],
         "tokens": [
           "Ich",
@@ -5826,8 +5911,13 @@ export const b11Sessions: Session[] = [
           "meine",
           "Erfahrung",
           "und",
-          "meine",
-          "Qualifikation."
+          "beziehe",
+          "sie",
+          "auf",
+          "die",
+          "offene",
+          "Stelle",
+          "."
         ]
       },
       {
@@ -5997,13 +6087,13 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m04-l03-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Motivaciono pismo“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Motivaciono pismo“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erkläre meine Erfahrung und meine Qualifikation."
+          "Ich erkläre meine Erfahrung und beziehe sie auf die offene Stelle."
         ],
         "tokens": [
           "Ich",
@@ -6011,8 +6101,13 @@ export const b11Sessions: Session[] = [
           "meine",
           "Erfahrung",
           "und",
-          "meine",
-          "Qualifikation."
+          "beziehe",
+          "sie",
+          "auf",
+          "die",
+          "offene",
+          "Stelle",
+          "."
         ]
       },
       {
@@ -6182,13 +6277,13 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m04-l04-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Intervju za posao“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Intervju za posao“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erkläre meine Erfahrung und meine Qualifikation."
+          "Ich erkläre meine Erfahrung und beziehe sie auf die offene Stelle."
         ],
         "tokens": [
           "Ich",
@@ -6196,8 +6291,13 @@ export const b11Sessions: Session[] = [
           "meine",
           "Erfahrung",
           "und",
-          "meine",
-          "Qualifikation."
+          "beziehe",
+          "sie",
+          "auf",
+          "die",
+          "offene",
+          "Stelle",
+          "."
         ]
       },
       {
@@ -6367,13 +6467,13 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m04-l05-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Radno iskustvo i veštine“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Radno iskustvo i veštine“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erkläre meine Erfahrung und meine Qualifikation."
+          "Ich erkläre meine Erfahrung und beziehe sie auf die offene Stelle."
         ],
         "tokens": [
           "Ich",
@@ -6381,8 +6481,13 @@ export const b11Sessions: Session[] = [
           "meine",
           "Erfahrung",
           "und",
-          "meine",
-          "Qualifikation."
+          "beziehe",
+          "sie",
+          "auf",
+          "die",
+          "offene",
+          "Stelle",
+          "."
         ]
       },
       {
@@ -6552,13 +6657,13 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m04-l06-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Rad u timu“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Rad u timu“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erkläre meine Erfahrung und meine Qualifikation."
+          "Ich erkläre meine Erfahrung und beziehe sie auf die offene Stelle."
         ],
         "tokens": [
           "Ich",
@@ -6566,8 +6671,13 @@ export const b11Sessions: Session[] = [
           "meine",
           "Erfahrung",
           "und",
-          "meine",
-          "Qualifikation."
+          "beziehe",
+          "sie",
+          "auf",
+          "die",
+          "offene",
+          "Stelle",
+          "."
         ]
       },
       {
@@ -6737,13 +6847,13 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m04-l07-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Rad od kuće“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Rad od kuće“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erkläre meine Erfahrung und meine Qualifikation."
+          "Ich erkläre meine Erfahrung und beziehe sie auf die offene Stelle."
         ],
         "tokens": [
           "Ich",
@@ -6751,8 +6861,13 @@ export const b11Sessions: Session[] = [
           "meine",
           "Erfahrung",
           "und",
-          "meine",
-          "Qualifikation."
+          "beziehe",
+          "sie",
+          "auf",
+          "die",
+          "offene",
+          "Stelle",
+          "."
         ]
       },
       {
@@ -6922,13 +7037,13 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m04-l08-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Radno-pravni pojmovi“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Radno-pravni pojmovi“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erkläre meine Erfahrung und meine Qualifikation."
+          "Ich erkläre meine Erfahrung und beziehe sie auf die offene Stelle."
         ],
         "tokens": [
           "Ich",
@@ -6936,8 +7051,13 @@ export const b11Sessions: Session[] = [
           "meine",
           "Erfahrung",
           "und",
-          "meine",
-          "Qualifikation."
+          "beziehe",
+          "sie",
+          "auf",
+          "die",
+          "offene",
+          "Stelle",
+          "."
         ]
       },
       {
@@ -7107,13 +7227,13 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m04-l09-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Stres na poslu“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Stres na poslu“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erkläre meine Erfahrung und meine Qualifikation."
+          "Ich erkläre meine Erfahrung und beziehe sie auf die offene Stelle."
         ],
         "tokens": [
           "Ich",
@@ -7121,8 +7241,13 @@ export const b11Sessions: Session[] = [
           "meine",
           "Erfahrung",
           "und",
-          "meine",
-          "Qualifikation."
+          "beziehe",
+          "sie",
+          "auf",
+          "die",
+          "offene",
+          "Stelle",
+          "."
         ]
       },
       {
@@ -7292,13 +7417,13 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m04-l10-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Planiranje karijere“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Planiranje karijere“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erkläre meine Erfahrung und meine Qualifikation."
+          "Ich erkläre meine Erfahrung und beziehe sie auf die offene Stelle."
         ],
         "tokens": [
           "Ich",
@@ -7306,8 +7431,13 @@ export const b11Sessions: Session[] = [
           "meine",
           "Erfahrung",
           "und",
-          "meine",
-          "Qualifikation."
+          "beziehe",
+          "sie",
+          "auf",
+          "die",
+          "offene",
+          "Stelle",
+          "."
         ]
       },
       {
@@ -7477,23 +7607,26 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m05-l01-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Prava potrošača“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Prava potrošača“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich fordere eine schnelle Lösung für den Mangel."
+          "Ich möchte den Mangel melden und eine schnelle Lösung verlangen."
         ],
         "tokens": [
           "Ich",
-          "fordere",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "eine",
           "schnelle",
           "Lösung",
-          "für",
-          "den",
-          "Mangel."
+          "verlangen",
+          "."
         ]
       },
       {
@@ -7663,23 +7796,26 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m05-l02-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Reklamacije i povraćaj“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Reklamacije i povraćaj“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich fordere eine schnelle Lösung für den Mangel."
+          "Ich möchte den Mangel melden und eine schnelle Lösung verlangen."
         ],
         "tokens": [
           "Ich",
-          "fordere",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "eine",
           "schnelle",
           "Lösung",
-          "für",
-          "den",
-          "Mangel."
+          "verlangen",
+          "."
         ]
       },
       {
@@ -7849,23 +7985,26 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m05-l03-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Poređenje usluga“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Poređenje usluga“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich fordere eine schnelle Lösung für den Mangel."
+          "Ich möchte den Mangel melden und eine schnelle Lösung verlangen."
         ],
         "tokens": [
           "Ich",
-          "fordere",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "eine",
           "schnelle",
           "Lösung",
-          "für",
-          "den",
-          "Mangel."
+          "verlangen",
+          "."
         ]
       },
       {
@@ -8035,23 +8174,26 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m05-l04-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Ugovori i uslovi“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Ugovori i uslovi“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich fordere eine schnelle Lösung für den Mangel."
+          "Ich möchte den Mangel melden und eine schnelle Lösung verlangen."
         ],
         "tokens": [
           "Ich",
-          "fordere",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "eine",
           "schnelle",
           "Lösung",
-          "für",
-          "den",
-          "Mangel."
+          "verlangen",
+          "."
         ]
       },
       {
@@ -8221,23 +8363,26 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m05-l05-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Online recenzije“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Online recenzije“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich fordere eine schnelle Lösung für den Mangel."
+          "Ich möchte den Mangel melden und eine schnelle Lösung verlangen."
         ],
         "tokens": [
           "Ich",
-          "fordere",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "eine",
           "schnelle",
           "Lösung",
-          "für",
-          "den",
-          "Mangel."
+          "verlangen",
+          "."
         ]
       },
       {
@@ -8407,23 +8552,26 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m05-l06-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Prevara i bezbedna kupovina“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Prevara i bezbedna kupovina“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich fordere eine schnelle Lösung für den Mangel."
+          "Ich möchte den Mangel melden und eine schnelle Lösung verlangen."
         ],
         "tokens": [
           "Ich",
-          "fordere",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "eine",
           "schnelle",
           "Lösung",
-          "für",
-          "den",
-          "Mangel."
+          "verlangen",
+          "."
         ]
       },
       {
@@ -8593,23 +8741,26 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m05-l07-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Korisnička podrška“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Korisnička podrška“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich fordere eine schnelle Lösung für den Mangel."
+          "Ich möchte den Mangel melden und eine schnelle Lösung verlangen."
         ],
         "tokens": [
           "Ich",
-          "fordere",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "eine",
           "schnelle",
           "Lösung",
-          "für",
-          "den",
-          "Mangel."
+          "verlangen",
+          "."
         ]
       },
       {
@@ -8779,23 +8930,26 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m05-l08-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Pregovaranje o ceni“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Pregovaranje o ceni“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich fordere eine schnelle Lösung für den Mangel."
+          "Ich möchte den Mangel melden und eine schnelle Lösung verlangen."
         ],
         "tokens": [
           "Ich",
-          "fordere",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "eine",
           "schnelle",
           "Lösung",
-          "für",
-          "den",
-          "Mangel."
+          "verlangen",
+          "."
         ]
       },
       {
@@ -8965,23 +9119,26 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m05-l09-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Opis lošeg iskustva“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Opis lošeg iskustva“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich fordere eine schnelle Lösung für den Mangel."
+          "Ich möchte den Mangel melden und eine schnelle Lösung verlangen."
         ],
         "tokens": [
           "Ich",
-          "fordere",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "eine",
           "schnelle",
           "Lösung",
-          "für",
-          "den",
-          "Mangel."
+          "verlangen",
+          "."
         ]
       },
       {
@@ -9151,23 +9308,26 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m05-l10-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Pisanje argumentovane reklamacije“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Pisanje argumentovane reklamacije“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich fordere eine schnelle Lösung für den Mangel."
+          "Ich möchte den Mangel melden und eine schnelle Lösung verlangen."
         ],
         "tokens": [
           "Ich",
-          "fordere",
+          "möchte",
+          "den",
+          "Mangel",
+          "melden",
+          "und",
           "eine",
           "schnelle",
           "Lösung",
-          "für",
-          "den",
-          "Mangel."
+          "verlangen",
+          "."
         ]
       },
       {
@@ -9337,22 +9497,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m06-l01-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Razumevanje vesti“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Razumevanje vesti“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich prüfe die Nachricht und ihre Quelle."
+          "Ich prüfe die Quelle und vergleiche weitere Meldungen."
         ],
         "tokens": [
           "Ich",
           "prüfe",
           "die",
-          "Nachricht",
+          "Quelle",
           "und",
-          "ihre",
-          "Quelle."
+          "vergleiche",
+          "weitere",
+          "Meldungen",
+          "."
         ]
       },
       {
@@ -9522,22 +9684,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m06-l02-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Naslovi i ključne informacije“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Naslovi i ključne informacije“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich prüfe die Nachricht und ihre Quelle."
+          "Ich prüfe die Quelle und vergleiche weitere Meldungen."
         ],
         "tokens": [
           "Ich",
           "prüfe",
           "die",
-          "Nachricht",
+          "Quelle",
           "und",
-          "ihre",
-          "Quelle."
+          "vergleiche",
+          "weitere",
+          "Meldungen",
+          "."
         ]
       },
       {
@@ -9707,22 +9871,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m06-l03-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Televizija i streaming“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Televizija i streaming“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich prüfe die Nachricht und ihre Quelle."
+          "Ich prüfe die Quelle und vergleiche weitere Meldungen."
         ],
         "tokens": [
           "Ich",
           "prüfe",
           "die",
-          "Nachricht",
+          "Quelle",
           "und",
-          "ihre",
-          "Quelle."
+          "vergleiche",
+          "weitere",
+          "Meldungen",
+          "."
         ]
       },
       {
@@ -9892,22 +10058,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m06-l04-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Društvene mreže“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Društvene mreže“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich prüfe die Nachricht und ihre Quelle."
+          "Ich prüfe die Quelle und vergleiche weitere Meldungen."
         ],
         "tokens": [
           "Ich",
           "prüfe",
           "die",
-          "Nachricht",
+          "Quelle",
           "und",
-          "ihre",
-          "Quelle."
+          "vergleiche",
+          "weitere",
+          "Meldungen",
+          "."
         ]
       },
       {
@@ -10077,22 +10245,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m06-l05-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Uticaj medija“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Uticaj medija“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich prüfe die Nachricht und ihre Quelle."
+          "Ich prüfe die Quelle und vergleiche weitere Meldungen."
         ],
         "tokens": [
           "Ich",
           "prüfe",
           "die",
-          "Nachricht",
+          "Quelle",
           "und",
-          "ihre",
-          "Quelle."
+          "vergleiche",
+          "weitere",
+          "Meldungen",
+          "."
         ]
       },
       {
@@ -10262,22 +10432,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m06-l06-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Pouzdanost izvora“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Pouzdanost izvora“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich prüfe die Nachricht und ihre Quelle."
+          "Ich prüfe die Quelle und vergleiche weitere Meldungen."
         ],
         "tokens": [
           "Ich",
           "prüfe",
           "die",
-          "Nachricht",
+          "Quelle",
           "und",
-          "ihre",
-          "Quelle."
+          "vergleiche",
+          "weitere",
+          "Meldungen",
+          "."
         ]
       },
       {
@@ -10447,22 +10619,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m06-l07-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Komentarisanje objava“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Komentarisanje objava“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich prüfe die Nachricht und ihre Quelle."
+          "Ich prüfe die Quelle und vergleiche weitere Meldungen."
         ],
         "tokens": [
           "Ich",
           "prüfe",
           "die",
-          "Nachricht",
+          "Quelle",
           "und",
-          "ihre",
-          "Quelle."
+          "vergleiche",
+          "weitere",
+          "Meldungen",
+          "."
         ]
       },
       {
@@ -10632,22 +10806,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m06-l08-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Mediji i privatnost“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Mediji i privatnost“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich prüfe die Nachricht und ihre Quelle."
+          "Ich prüfe die Quelle und vergleiche weitere Meldungen."
         ],
         "tokens": [
           "Ich",
           "prüfe",
           "die",
-          "Nachricht",
+          "Quelle",
           "und",
-          "ihre",
-          "Quelle."
+          "vergleiche",
+          "weitere",
+          "Meldungen",
+          "."
         ]
       },
       {
@@ -10817,22 +10993,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m06-l09-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Sažimanje članka“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Sažimanje članka“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich prüfe die Nachricht und ihre Quelle."
+          "Ich prüfe die Quelle und vergleiche weitere Meldungen."
         ],
         "tokens": [
           "Ich",
           "prüfe",
           "die",
-          "Nachricht",
+          "Quelle",
           "und",
-          "ihre",
-          "Quelle."
+          "vergleiche",
+          "weitere",
+          "Meldungen",
+          "."
         ]
       },
       {
@@ -11002,22 +11180,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m06-l10-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Iznošenje mišljenja o medijima“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Iznošenje mišljenja o medijima“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich prüfe die Nachricht und ihre Quelle."
+          "Ich prüfe die Quelle und vergleiche weitere Meldungen."
         ],
         "tokens": [
           "Ich",
           "prüfe",
           "die",
-          "Nachricht",
+          "Quelle",
           "und",
-          "ihre",
-          "Quelle."
+          "vergleiche",
+          "weitere",
+          "Meldungen",
+          "."
         ]
       },
       {
@@ -11187,20 +11367,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m07-l01-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Klimatske promene“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Klimatske promene“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir organisieren eine praktische Umweltaktion."
+          "Wir organisieren eine Umweltaktion und verteilen die Aufgaben."
         ],
         "tokens": [
           "Wir",
           "organisieren",
           "eine",
-          "praktische",
-          "Umweltaktion."
+          "Umweltaktion",
+          "und",
+          "verteilen",
+          "die",
+          "Aufgaben",
+          "."
         ]
       },
       {
@@ -11370,20 +11554,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m07-l02-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Lična odgovornost“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Lična odgovornost“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir organisieren eine praktische Umweltaktion."
+          "Wir organisieren eine Umweltaktion und verteilen die Aufgaben."
         ],
         "tokens": [
           "Wir",
           "organisieren",
           "eine",
-          "praktische",
-          "Umweltaktion."
+          "Umweltaktion",
+          "und",
+          "verteilen",
+          "die",
+          "Aufgaben",
+          "."
         ]
       },
       {
@@ -11553,20 +11741,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m07-l03-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Reciklaža i otpad“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Reciklaža i otpad“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir organisieren eine praktische Umweltaktion."
+          "Wir organisieren eine Umweltaktion und verteilen die Aufgaben."
         ],
         "tokens": [
           "Wir",
           "organisieren",
           "eine",
-          "praktische",
-          "Umweltaktion."
+          "Umweltaktion",
+          "und",
+          "verteilen",
+          "die",
+          "Aufgaben",
+          "."
         ]
       },
       {
@@ -11736,20 +11928,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m07-l04-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Potrošnja energije“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Potrošnja energije“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir organisieren eine praktische Umweltaktion."
+          "Wir organisieren eine Umweltaktion und verteilen die Aufgaben."
         ],
         "tokens": [
           "Wir",
           "organisieren",
           "eine",
-          "praktische",
-          "Umweltaktion."
+          "Umweltaktion",
+          "und",
+          "verteilen",
+          "die",
+          "Aufgaben",
+          "."
         ]
       },
       {
@@ -11919,20 +12115,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m07-l05-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Održiva mobilnost“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Održiva mobilnost“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir organisieren eine praktische Umweltaktion."
+          "Wir organisieren eine Umweltaktion und verteilen die Aufgaben."
         ],
         "tokens": [
           "Wir",
           "organisieren",
           "eine",
-          "praktische",
-          "Umweltaktion."
+          "Umweltaktion",
+          "und",
+          "verteilen",
+          "die",
+          "Aufgaben",
+          "."
         ]
       },
       {
@@ -12102,20 +12302,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m07-l06-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Zaštita životinjskog sveta“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Zaštita životinjskog sveta“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir organisieren eine praktische Umweltaktion."
+          "Wir organisieren eine Umweltaktion und verteilen die Aufgaben."
         ],
         "tokens": [
           "Wir",
           "organisieren",
           "eine",
-          "praktische",
-          "Umweltaktion."
+          "Umweltaktion",
+          "und",
+          "verteilen",
+          "die",
+          "Aufgaben",
+          "."
         ]
       },
       {
@@ -12285,20 +12489,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m07-l07-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Ekološke inicijative“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Ekološke inicijative“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir organisieren eine praktische Umweltaktion."
+          "Wir organisieren eine Umweltaktion und verteilen die Aufgaben."
         ],
         "tokens": [
           "Wir",
           "organisieren",
           "eine",
-          "praktische",
-          "Umweltaktion."
+          "Umweltaktion",
+          "und",
+          "verteilen",
+          "die",
+          "Aufgaben",
+          "."
         ]
       },
       {
@@ -12468,20 +12676,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m07-l08-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Ekološka politika – osnovni pojmovi“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Ekološka politika – osnovni pojmovi“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir organisieren eine praktische Umweltaktion."
+          "Wir organisieren eine Umweltaktion und verteilen die Aufgaben."
         ],
         "tokens": [
           "Wir",
           "organisieren",
           "eine",
-          "praktische",
-          "Umweltaktion."
+          "Umweltaktion",
+          "und",
+          "verteilen",
+          "die",
+          "Aufgaben",
+          "."
         ]
       },
       {
@@ -12651,20 +12863,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m07-l09-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Predlaganje održivih rešenja“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Predlaganje održivih rešenja“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir organisieren eine praktische Umweltaktion."
+          "Wir organisieren eine Umweltaktion und verteilen die Aufgaben."
         ],
         "tokens": [
           "Wir",
           "organisieren",
           "eine",
-          "praktische",
-          "Umweltaktion."
+          "Umweltaktion",
+          "und",
+          "verteilen",
+          "die",
+          "Aufgaben",
+          "."
         ]
       },
       {
@@ -12834,20 +13050,24 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m07-l10-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Prezentacija malog projekta“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Prezentacija malog projekta“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir organisieren eine praktische Umweltaktion."
+          "Wir organisieren eine Umweltaktion und verteilen die Aufgaben."
         ],
         "tokens": [
           "Wir",
           "organisieren",
           "eine",
-          "praktische",
-          "Umweltaktion."
+          "Umweltaktion",
+          "und",
+          "verteilen",
+          "die",
+          "Aufgaben",
+          "."
         ]
       },
       {
@@ -13017,22 +13237,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m08-l01-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Detinjstvo i odrastanje“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Detinjstvo i odrastanje“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erinnere das Ereignis und seine Bedeutung."
+          "Ich erzähle ein wichtiges Ereignis und erkläre seine Bedeutung."
         ],
         "tokens": [
           "Ich",
-          "erinnere",
-          "das",
+          "erzähle",
+          "ein",
+          "wichtiges",
           "Ereignis",
           "und",
+          "erkläre",
           "seine",
-          "Bedeutung."
+          "Bedeutung",
+          "."
         ]
       },
       {
@@ -13202,22 +13425,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m08-l02-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Važni životni događaji“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Važni životni događaji“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erinnere das Ereignis und seine Bedeutung."
+          "Ich erzähle ein wichtiges Ereignis und erkläre seine Bedeutung."
         ],
         "tokens": [
           "Ich",
-          "erinnere",
-          "das",
+          "erzähle",
+          "ein",
+          "wichtiges",
           "Ereignis",
           "und",
+          "erkläre",
           "seine",
-          "Bedeutung."
+          "Bedeutung",
+          "."
         ]
       },
       {
@@ -13387,22 +13613,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m08-l03-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Biografije poznatih ljudi“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Biografije poznatih ljudi“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erinnere das Ereignis und seine Bedeutung."
+          "Ich erzähle ein wichtiges Ereignis und erkläre seine Bedeutung."
         ],
         "tokens": [
           "Ich",
-          "erinnere",
-          "das",
+          "erzähle",
+          "ein",
+          "wichtiges",
           "Ereignis",
           "und",
+          "erkläre",
           "seine",
-          "Bedeutung."
+          "Bedeutung",
+          "."
         ]
       },
       {
@@ -13572,22 +13801,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m08-l04-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Sećanja i uspomene“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Sećanja i uspomene“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erinnere das Ereignis und seine Bedeutung."
+          "Ich erzähle ein wichtiges Ereignis und erkläre seine Bedeutung."
         ],
         "tokens": [
           "Ich",
-          "erinnere",
-          "das",
+          "erzähle",
+          "ein",
+          "wichtiges",
           "Ereignis",
           "und",
+          "erkläre",
           "seine",
-          "Bedeutung."
+          "Bedeutung",
+          "."
         ]
       },
       {
@@ -13757,22 +13989,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m08-l05-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Život nekada i danas“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Život nekada i danas“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erinnere das Ereignis und seine Bedeutung."
+          "Ich erzähle ein wichtiges Ereignis und erkläre seine Bedeutung."
         ],
         "tokens": [
           "Ich",
-          "erinnere",
-          "das",
+          "erzähle",
+          "ein",
+          "wichtiges",
           "Ereignis",
           "und",
+          "erkläre",
           "seine",
-          "Bedeutung."
+          "Bedeutung",
+          "."
         ]
       },
       {
@@ -13942,22 +14177,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m08-l06-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Hronološko pripovedanje“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Hronološko pripovedanje“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erinnere das Ereignis und seine Bedeutung."
+          "Ich erzähle ein wichtiges Ereignis und erkläre seine Bedeutung."
         ],
         "tokens": [
           "Ich",
-          "erinnere",
-          "das",
+          "erzähle",
+          "ein",
+          "wichtiges",
           "Ereignis",
           "und",
+          "erkläre",
           "seine",
-          "Bedeutung."
+          "Bedeutung",
+          "."
         ]
       },
       {
@@ -14127,22 +14365,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m08-l07-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Opis osobe iz prošlosti“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Opis osobe iz prošlosti“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erinnere das Ereignis und seine Bedeutung."
+          "Ich erzähle ein wichtiges Ereignis und erkläre seine Bedeutung."
         ],
         "tokens": [
           "Ich",
-          "erinnere",
-          "das",
+          "erzähle",
+          "ein",
+          "wichtiges",
           "Ereignis",
           "und",
+          "erkläre",
           "seine",
-          "Bedeutung."
+          "Bedeutung",
+          "."
         ]
       },
       {
@@ -14312,22 +14553,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m08-l08-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Neočekivani događaji“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Neočekivani događaji“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erinnere das Ereignis und seine Bedeutung."
+          "Ich erzähle ein wichtiges Ereignis und erkläre seine Bedeutung."
         ],
         "tokens": [
           "Ich",
-          "erinnere",
-          "das",
+          "erzähle",
+          "ein",
+          "wichtiges",
           "Ereignis",
           "und",
+          "erkläre",
           "seine",
-          "Bedeutung."
+          "Bedeutung",
+          "."
         ]
       },
       {
@@ -14497,22 +14741,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m08-l09-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Pripovedanje uz detalje“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Pripovedanje uz detalje“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erinnere das Ereignis und seine Bedeutung."
+          "Ich erzähle ein wichtiges Ereignis und erkläre seine Bedeutung."
         ],
         "tokens": [
           "Ich",
-          "erinnere",
-          "das",
+          "erzähle",
+          "ein",
+          "wichtiges",
           "Ereignis",
           "und",
+          "erkläre",
           "seine",
-          "Bedeutung."
+          "Bedeutung",
+          "."
         ]
       },
       {
@@ -14682,22 +14929,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m08-l10-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Pisanje lične priče“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Pisanje lične priče“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich erinnere das Ereignis und seine Bedeutung."
+          "Ich erzähle ein wichtiges Ereignis und erkläre seine Bedeutung."
         ],
         "tokens": [
           "Ich",
-          "erinnere",
-          "das",
+          "erzähle",
+          "ein",
+          "wichtiges",
           "Ereignis",
           "und",
+          "erkläre",
           "seine",
-          "Bedeutung."
+          "Bedeutung",
+          "."
         ]
       },
       {
@@ -14867,22 +15117,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m09-l01-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Kulturne manifestacije“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Kulturne manifestacije“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir legen Ort und Aufgaben gemeinsam fest."
+          "Wir legen gemeinsam Aufgaben und einen passenden Termin fest."
         ],
         "tokens": [
           "Wir",
           "legen",
-          "Ort",
-          "und",
-          "Aufgaben",
           "gemeinsam",
-          "fest."
+          "Aufgaben",
+          "und",
+          "einen",
+          "passenden",
+          "Termin",
+          "fest",
+          "."
         ]
       },
       {
@@ -15052,22 +15305,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m09-l02-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Umetnost i društvo“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Umetnost i društvo“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir legen Ort und Aufgaben gemeinsam fest."
+          "Wir legen gemeinsam Aufgaben und einen passenden Termin fest."
         ],
         "tokens": [
           "Wir",
           "legen",
-          "Ort",
-          "und",
-          "Aufgaben",
           "gemeinsam",
-          "fest."
+          "Aufgaben",
+          "und",
+          "einen",
+          "passenden",
+          "Termin",
+          "fest",
+          "."
         ]
       },
       {
@@ -15237,22 +15493,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m09-l03-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Sport i zajedništvo“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Sport i zajedništvo“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir legen Ort und Aufgaben gemeinsam fest."
+          "Wir legen gemeinsam Aufgaben und einen passenden Termin fest."
         ],
         "tokens": [
           "Wir",
           "legen",
-          "Ort",
-          "und",
-          "Aufgaben",
           "gemeinsam",
-          "fest."
+          "Aufgaben",
+          "und",
+          "einen",
+          "passenden",
+          "Termin",
+          "fest",
+          "."
         ]
       },
       {
@@ -15422,22 +15681,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m09-l04-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Volontiranje“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Volontiranje“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir legen Ort und Aufgaben gemeinsam fest."
+          "Wir legen gemeinsam Aufgaben und einen passenden Termin fest."
         ],
         "tokens": [
           "Wir",
           "legen",
-          "Ort",
-          "und",
-          "Aufgaben",
           "gemeinsam",
-          "fest."
+          "Aufgaben",
+          "und",
+          "einen",
+          "passenden",
+          "Termin",
+          "fest",
+          "."
         ]
       },
       {
@@ -15607,22 +15869,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m09-l05-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Hobiji i identitet“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Hobiji i identitet“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir legen Ort und Aufgaben gemeinsam fest."
+          "Wir legen gemeinsam Aufgaben und einen passenden Termin fest."
         ],
         "tokens": [
           "Wir",
           "legen",
-          "Ort",
-          "und",
-          "Aufgaben",
           "gemeinsam",
-          "fest."
+          "Aufgaben",
+          "und",
+          "einen",
+          "passenden",
+          "Termin",
+          "fest",
+          "."
         ]
       },
       {
@@ -15792,22 +16057,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m09-l06-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Lični ciljevi“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Lični ciljevi“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir legen Ort und Aufgaben gemeinsam fest."
+          "Wir legen gemeinsam Aufgaben und einen passenden Termin fest."
         ],
         "tokens": [
           "Wir",
           "legen",
-          "Ort",
-          "und",
-          "Aufgaben",
           "gemeinsam",
-          "fest."
+          "Aufgaben",
+          "und",
+          "einen",
+          "passenden",
+          "Termin",
+          "fest",
+          "."
         ]
       },
       {
@@ -15977,22 +16245,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m09-l07-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Učenje tokom života“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Učenje tokom života“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir legen Ort und Aufgaben gemeinsam fest."
+          "Wir legen gemeinsam Aufgaben und einen passenden Termin fest."
         ],
         "tokens": [
           "Wir",
           "legen",
-          "Ort",
-          "und",
-          "Aufgaben",
           "gemeinsam",
-          "fest."
+          "Aufgaben",
+          "und",
+          "einen",
+          "passenden",
+          "Termin",
+          "fest",
+          "."
         ]
       },
       {
@@ -16162,22 +16433,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m09-l08-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Preporučivanje aktivnosti“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Preporučivanje aktivnosti“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir legen Ort und Aufgaben gemeinsam fest."
+          "Wir legen gemeinsam Aufgaben und einen passenden Termin fest."
         ],
         "tokens": [
           "Wir",
           "legen",
-          "Ort",
-          "und",
-          "Aufgaben",
           "gemeinsam",
-          "fest."
+          "Aufgaben",
+          "und",
+          "einen",
+          "passenden",
+          "Termin",
+          "fest",
+          "."
         ]
       },
       {
@@ -16347,22 +16621,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m09-l09-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Diskusija o slobodnom vremenu“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Diskusija o slobodnom vremenu“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir legen Ort und Aufgaben gemeinsam fest."
+          "Wir legen gemeinsam Aufgaben und einen passenden Termin fest."
         ],
         "tokens": [
           "Wir",
           "legen",
-          "Ort",
-          "und",
-          "Aufgaben",
           "gemeinsam",
-          "fest."
+          "Aufgaben",
+          "und",
+          "einen",
+          "passenden",
+          "Termin",
+          "fest",
+          "."
         ]
       },
       {
@@ -16532,22 +16809,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m09-l10-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Pisanje preporuke“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Pisanje preporuke“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Wir legen Ort und Aufgaben gemeinsam fest."
+          "Wir legen gemeinsam Aufgaben und einen passenden Termin fest."
         ],
         "tokens": [
           "Wir",
           "legen",
-          "Ort",
-          "und",
-          "Aufgaben",
           "gemeinsam",
-          "fest."
+          "Aufgaben",
+          "und",
+          "einen",
+          "passenden",
+          "Termin",
+          "fest",
+          "."
         ]
       },
       {
@@ -16717,22 +16997,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m10-l01-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Perfekt i Präteritum u naraciji“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Perfekt i Präteritum u naraciji“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich begründe meine Meinung mit klaren Gründen."
+          "Ich begründe meine Meinung klar und prüfe den Satzbau."
         ],
         "tokens": [
           "Ich",
           "begründe",
           "meine",
           "Meinung",
-          "mit",
-          "klaren",
-          "Gründen."
+          "klar",
+          "und",
+          "prüfe",
+          "den",
+          "Satzbau",
+          "."
         ]
       },
       {
@@ -16902,22 +17185,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m10-l02-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Plusquamperfekt – uvod“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Plusquamperfekt – uvod“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich begründe meine Meinung mit klaren Gründen."
+          "Ich begründe meine Meinung klar und prüfe den Satzbau."
         ],
         "tokens": [
           "Ich",
           "begründe",
           "meine",
           "Meinung",
-          "mit",
-          "klaren",
-          "Gründen."
+          "klar",
+          "und",
+          "prüfe",
+          "den",
+          "Satzbau",
+          "."
         ]
       },
       {
@@ -17087,22 +17373,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m10-l03-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Pasiv – uvod“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Pasiv – uvod“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich begründe meine Meinung mit klaren Gründen."
+          "Ich begründe meine Meinung klar und prüfe den Satzbau."
         ],
         "tokens": [
           "Ich",
           "begründe",
           "meine",
           "Meinung",
-          "mit",
-          "klaren",
-          "Gründen."
+          "klar",
+          "und",
+          "prüfe",
+          "den",
+          "Satzbau",
+          "."
         ]
       },
       {
@@ -17272,22 +17561,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m10-l04-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Relativne rečenice“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Relativne rečenice“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich begründe meine Meinung mit klaren Gründen."
+          "Ich begründe meine Meinung klar und prüfe den Satzbau."
         ],
         "tokens": [
           "Ich",
           "begründe",
           "meine",
           "Meinung",
-          "mit",
-          "klaren",
-          "Gründen."
+          "klar",
+          "und",
+          "prüfe",
+          "den",
+          "Satzbau",
+          "."
         ]
       },
       {
@@ -17457,22 +17749,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m10-l05-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Konjunktiv II za želje“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Konjunktiv II za želje“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich begründe meine Meinung mit klaren Gründen."
+          "Ich begründe meine Meinung klar und prüfe den Satzbau."
         ],
         "tokens": [
           "Ich",
           "begründe",
           "meine",
           "Meinung",
-          "mit",
-          "klaren",
-          "Gründen."
+          "klar",
+          "und",
+          "prüfe",
+          "den",
+          "Satzbau",
+          "."
         ]
       },
       {
@@ -17642,22 +17937,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m10-l06-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Infinitiv sa zu“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Infinitiv sa zu“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich begründe meine Meinung mit klaren Gründen."
+          "Ich begründe meine Meinung klar und prüfe den Satzbau."
         ],
         "tokens": [
           "Ich",
           "begründe",
           "meine",
           "Meinung",
-          "mit",
-          "klaren",
-          "Gründen."
+          "klar",
+          "und",
+          "prüfe",
+          "den",
+          "Satzbau",
+          "."
         ]
       },
       {
@@ -17827,22 +18125,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m10-l07-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Zavisne rečenice i red reči“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Zavisne rečenice i red reči“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich begründe meine Meinung mit klaren Gründen."
+          "Ich begründe meine Meinung klar und prüfe den Satzbau."
         ],
         "tokens": [
           "Ich",
           "begründe",
           "meine",
           "Meinung",
-          "mit",
-          "klaren",
-          "Gründen."
+          "klar",
+          "und",
+          "prüfe",
+          "den",
+          "Satzbau",
+          "."
         ]
       },
       {
@@ -18012,22 +18313,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m10-l08-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Poveznici za argumentaciju“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Poveznici za argumentaciju“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich begründe meine Meinung mit klaren Gründen."
+          "Ich begründe meine Meinung klar und prüfe den Satzbau."
         ],
         "tokens": [
           "Ich",
           "begründe",
           "meine",
           "Meinung",
-          "mit",
-          "klaren",
-          "Gründen."
+          "klar",
+          "und",
+          "prüfe",
+          "den",
+          "Satzbau",
+          "."
         ]
       },
       {
@@ -18197,22 +18501,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m10-l09-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Prilozi i pridevi u opisu“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Prilozi i pridevi u opisu“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich begründe meine Meinung mit klaren Gründen."
+          "Ich begründe meine Meinung klar und prüfe den Satzbau."
         ],
         "tokens": [
           "Ich",
           "begründe",
           "meine",
           "Meinung",
-          "mit",
-          "klaren",
-          "Gründen."
+          "klar",
+          "und",
+          "prüfe",
+          "den",
+          "Satzbau",
+          "."
         ]
       },
       {
@@ -18382,22 +18689,25 @@ export const b11Sessions: Session[] = [
       {
         "id": "b11-m10-l10-q04",
         "kind": "order",
-        "prompt": "Setze die Wörter zu einer vollständigen Aussage zum Thema „Integrisani B1.1 zadatak“ zusammen.",
+        "prompt": "Sastavi odgovarajuću nemačku rečenicu o temi „Integrisani B1.1 zadatak“.",
         "explain": [
-          "Die Aussage beginnt mit dem Satzanfang und nennt anschließend die konkrete Absicht.",
-          "Die Wortstellung entspricht einer normalen deutschen Hauptsatzstruktur."
+          "Pazi na početak rečenice i položaj glagola.",
+          "Glagol u glavnoj rečenici stoji obično na drugom mestu."
         ],
         "accept": [
-          "Ich begründe meine Meinung mit klaren Gründen."
+          "Ich begründe meine Meinung klar und prüfe den Satzbau."
         ],
         "tokens": [
           "Ich",
           "begründe",
           "meine",
           "Meinung",
-          "mit",
-          "klaren",
-          "Gründen."
+          "klar",
+          "und",
+          "prüfe",
+          "den",
+          "Satzbau",
+          "."
         ]
       },
       {
