@@ -4,7 +4,7 @@ import { ArrowRight } from "./icons";
 import { createPortal } from "react-dom";
 import "./GrammarLevelsShared.css";
 import { grammarA11ExcelModules } from "../data/grammar-a11-excel";
-import GrammarExcelLessonView from "./GrammarExcelLessonView";
+import GrammarExcelLessonView, { markGerman } from "./GrammarExcelLessonView";
 import { grammarA12Modules } from "../data/grammar-a12-import";
 import { grammarA21Modules } from "../data/grammar-a21-import";
 import { grammarA22Modules } from "../data/grammar-a22-import";
@@ -47,7 +47,7 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
  const pageCount=paged?4:1;
  const back=()=>{if(lessonIndex!==null){setLessonIndex(null);setPage(0);scrollFocus.restore();}else if(moduleIndex!==null){setModuleIndex(null);scrollFocus.restore();}else onBack();};
  const pronouns=(items:Pronoun[]) => <ul className="gmshared-pronouns">{items.map((x,i)=><li key={i}>• <strong>{x.word}</strong> – {x.description}</li>)}</ul>;
- const examples=(items:Example[]) => items.map((e,i)=><p className="gmshared-example" key={i}>• <strong>{e.highlight && e.de.startsWith(e.highlight)?<><span className="gmshared-neon">{e.highlight}</span>{e.de.slice(e.highlight.length)}</>:e.de}</strong> — {e.sr}</p>);
+ const examples=(items:Example[]) => items.map((e,i)=><p className="gmshared-example" key={i}>• <strong>{e.highlight && e.de.startsWith(e.highlight)?<><span className="gmshared-neon">{e.highlight}</span>{markGerman(e.de.slice(e.highlight.length))}</>:markGerman(e.de)}</strong> — {e.sr}</p>);
  const image=rabbitImage || `${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`;
  return <section className={`gmshared ${lesson?"gmshared-reading":""}`} aria-label={`Gramatika ${level}`}>
  {!importedLesson && <header className="gmshared-head"><button type="button" onClick={back} aria-label="Nazad">←</button><div><h2>{lesson?.title??module?.title??`Gramatika ${level}`}</h2><small>{lesson?`Strana ${page+1} od ${pageCount}`:module?`${module.lessons.length} lekcija`:`${displayModules.length} modula`}</small></div></header>}
