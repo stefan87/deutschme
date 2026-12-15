@@ -1,4 +1,6 @@
 import GrammarLevelScreen from "./GrammarLevelScreen";
+import A21LessonPlayer from "./A21LessonPlayer";
+import { a21Module1 } from "../data/a21-lessons";
 import { useScrollFocus } from "../hooks/useScrollFocus";
 import type { GrammarLevel } from "./GrammarLevelsShared";
 import { useState, useLayoutEffect, useRef, type CSSProperties } from "react";
@@ -39,6 +41,13 @@ type Props = {
 };
 export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],a12Sublessons=[],onOpenSublesson,activeModulePercent,mapStats}:Props) {
   const [level,setLevel] = useState<Level|null>(null);
+  const [a21Lesson,setA21Lesson] = useState<number|null>(null);
+  const [a21Scores,setA21Scores] = useState<Record<string,number>>(()=>{
+    try { const raw=JSON.parse(localStorage.getItem("deutschme-a21-m01-results")||"{}");return raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{}; } catch {return {};}
+  });
+  function completeA21(id:string,score:number){
+    setA21Scores(prev=>{const next={...prev,[id]:Math.max(score,prev[id]??0)};try{localStorage.setItem("deutschme-a21-m01-results",JSON.stringify(next));}catch{}return next;});
+  }
   const [blocked,setBlocked] = useState<number|null>(null);
   const [openedModule,setOpenedModule] = useState<number|null>(null);
   const [grammarLevel,setGrammarLevel] = useState<GrammarLevel|null>(null);
@@ -135,6 +144,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
     setOpenedModule(index);
     onOpenModule?.(level!, index);
   };
+  if(a21Lesson!==null)return <A21LessonPlayer key={a21Lesson} lessonIndex={a21Lesson} onBack={()=>setA21Lesson(null)} onComplete={completeA21}/>;
   if(grammarLevel) return <section className="lm-page"><GrammarLevelScreen level={grammarLevel} onBack={()=>{setGrammarLevel(null);scrollFocus.restore();}} /></section>;
   return <section className="lm-page">
     {!level && <div className="lm-map-banner" role="img" aria-label="Mapa učenja: zec, globus i drvena tabla">
@@ -144,7 +154,20 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
       {level && <button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
       <div>{level && level !== "A1" && <span>DEUTSCHME • MAPA UČENJA</span>}<h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1>{level && level !== "A1" && <p>{openedModule!==null ? modules[level!][openedModule].title : level ? "Izaberi modul i nastavi učenje" : "Izaberi svoj nivo nemačkog"}</p>}</div>
     </header>}
-    {openedModule!==null && level !== "A1" ? <div className="lm-sublesson-screen lm-advanced-placeholder">
+    {openedModule!==null && level === "A2" && openedModule === 0 ? <div className="lm-sublesson-screen lm-a21-lessons">
+        <h2>A2.1 · Komunikacija i digitalni život</h2>
+        <div className="lm-sublesson-list">{Array.from({length:10},(_,i)=>{
+          const id=`a21-m01-l${String(i+1).padStart(2,"0")}`;
+          const titles=["Telefonski razgovori","Ostavljanje govorne poruke","Pisanje imejla","Kratke poslovne poruke","Internet i pretraga informacija","Online formulari","Dogovaranje preko poruka","Ljubazni zahtevi","Povezivanje rečenica","Pisanje praktične poruke"];
+          const score=a21Scores[id];const available=a21Module1.some(t=>t.id.startsWith(id+"-"));
+          return <button type="button" key={id} disabled={!available} onClick={()=>setA21Lesson(i)}>
+            <span className="lm-sublesson-fallback" aria-hidden="true">{score!==undefined?"✅":"🕜"}</span>
+            <span><strong>{titles[i]}</strong><small>{score!==undefined?`${score}% · Završeno`:available?"10 zadataka · Dostupno":"U pripremi"}</small></span>
+            <span className="lm-sublesson-go" aria-hidden="true">›</span>
+          </button>;
+        })}</div>
+        <p className="lm-sublesson-empty">Rezultati ovog modula čuvaju se lokalno u ovom browseru. Audio je trenutno dostupan samo kao transkript.</p>
+      </div> : openedModule!==null && level !== "A1" ? <div className="lm-sublesson-screen lm-advanced-placeholder">
       <h2>Podlekcije · {level}.{openedModule+1}</h2>
       <div className="lm-advanced-unit-grid">
         {Array.from({length:10},(_,i)=><div className="lm-advanced-unit" key={i}>
