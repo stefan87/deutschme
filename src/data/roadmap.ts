@@ -1,6 +1,6 @@
 import type { LevelId } from "../core/types";
-export const levels: LevelId[] = ["A1.1", "A1.2", "A2.1", "A2.2"];
-export const colors = ["#3155d9", "#a43e9c", "#087f70", "#956711"];
+export const levels: LevelId[] = ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2"];
+export const colors = ["#3155d9", "#a43e9c", "#087f70", "#956711", "#315b9a", "#5d477c"];
 // Svaki red: naziv na srpskom, naziv na nemačkom i 5 planiranih lekcija.
 const plans = `
 Svakodnevne aktivnosti|Alltag|Jutarnja rutina;Razdvojivi glagoli;Redosled obaveza;Negacija;Večernja rutina

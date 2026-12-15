@@ -8,6 +8,8 @@ import GrammarExcelLessonView, { markGerman } from "./GrammarExcelLessonView";
 import { grammarA12Modules } from "../data/grammar-a12-import";
 import { grammarA21Modules } from "../data/grammar-a21-import";
 import { grammarA22Modules } from "../data/grammar-a22-import";
+import { grammarB11Modules } from "../data/grammar-b11-import";
+import { grammarB12Modules } from "../data/grammar-b12-import";
 export type GrammarLevel = "A1.1" | "A1.2" | "A2.1" | "A2.2" | "B1.1" | "B1.2" | "B2.1" | "B2.2";
 type Pronoun = {word:string;description:string};
 type Example = {de:string;sr:string;highlight?:string};
@@ -39,10 +41,10 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
    }
    leaveLesson();
  };
- const displayModules = level === "A1.1" ? grammarA11ExcelModules : level === "A2.1" ? grammarA21Modules : level === "A2.2" ? grammarA22Modules : level === "A1.2" ? grammarA12Modules : modules;
+ const displayModules = level === "A1.1" ? grammarA11ExcelModules : level === "A2.1" ? grammarA21Modules : level === "A2.2" ? grammarA22Modules : level === "B1.1" ? grammarB11Modules : level === "B1.2" ? grammarB12Modules : level === "A1.2" ? grammarA12Modules : modules;
  const module=moduleIndex===null?null:displayModules[moduleIndex];
  const lesson=lessonIndex===null?null:modules[moduleIndex??0]?.lessons[lessonIndex];
- const importedLesson = level === "A2.2" && moduleIndex !== null && lessonIndex !== null ? grammarA22Modules[moduleIndex]?.lessons[lessonIndex] : level === "A2.1" && moduleIndex !== null && lessonIndex !== null ? grammarA21Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.2" && moduleIndex !== null && lessonIndex !== null ? grammarA12Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.1" && moduleIndex !== null && lessonIndex !== null ? grammarA11ExcelModules[moduleIndex]?.lessons[lessonIndex] : null;
+ const importedLesson = level === "A2.2" && moduleIndex !== null && lessonIndex !== null ? grammarA22Modules[moduleIndex]?.lessons[lessonIndex] : level === "A2.1" && moduleIndex !== null && lessonIndex !== null ? grammarA21Modules[moduleIndex]?.lessons[lessonIndex] : level === "B1.1" && moduleIndex !== null && lessonIndex !== null ? grammarB11Modules[moduleIndex]?.lessons[lessonIndex] : level === "B1.2" && moduleIndex !== null && lessonIndex !== null ? grammarB12Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.2" && moduleIndex !== null && lessonIndex !== null ? grammarA12Modules[moduleIndex]?.lessons[lessonIndex] : level === "A1.1" && moduleIndex !== null && lessonIndex !== null ? grammarA11ExcelModules[moduleIndex]?.lessons[lessonIndex] : null;
  const paged=!!lesson && (Boolean(lesson.pronouns?.length) || (level === "A1.1" && moduleIndex === 0 && lessonIndex === 0));
  const pageCount=paged?4:1;
  const back=()=>{if(lessonIndex!==null){setLessonIndex(null);setPage(0);scrollFocus.restore();}else if(moduleIndex!==null){setModuleIndex(null);scrollFocus.restore();}else onBack();};

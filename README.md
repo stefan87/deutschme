@@ -1,6 +1,6 @@
 # DeutschMe · Lernstudio
 
-Web aplikacija za svakodnevno učenje nemačkog. A1.1 uključuje 10 celina × 10 lekcija × 10 interaktivnih zadataka, testove i završni ispit. A1.2 i A2.1 imaju aktivne lekcije po tematskim modulima, a A2.2 uključuje svih 10 modula × 10 lekcija × 10 interaktivnih zadataka. A1.1–A2.2 su interne podele nastavnog plana.
+Web aplikacija za svakodnevno učenje nemačkog. A1.1 uključuje 10 celina × 10 lekcija × 10 interaktivnih zadataka, testove i završni ispit. A1.2, A2.1 i A2.2 imaju aktivne lekcije po tematskim modulima. B1.1 i B1.2 takođe uključuju po 10 modula × 10 lekcija × 10 interaktivnih zadataka sa istom mapom, napretkom i vizuelnim sistemom. A1.1–B2.2 su interne podele nastavnog plana.
 
 ## Pokretanje
 
