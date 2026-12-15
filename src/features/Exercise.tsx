@@ -205,8 +205,15 @@ const tokens = typeMode && isAssistedTranslation
   ) : (
     <div
       className={`prompt ${["conversation", "dialog"].includes(q.kind) ? "bubble" : ""}`}
-      lang={["translate", "order"].includes(q.kind) ? "sr" : "de"}
-    >
+lang={
+  q.id.startsWith("a22-")
+    ? /^(?:Ich |Wir |Sie |Der |Die |Das |Bitte |Kunde:)/.test(prompt)
+      ? "de"
+      : "sr"
+    : ["translate", "order"].includes(q.kind)
+      ? "sr"
+      : "de"
+}    >
       {["conversation", "dialog"].includes(q.kind) && (
         <MessageCircle size={19} />
       )}{" "}
