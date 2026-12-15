@@ -206,7 +206,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const de = lang === "de";
   const k = de ? 1 : 0;
   const t = (a: string, b: string) => choose(lang, a, b);
-  const current = [...allSessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions].find((x) => x.id === s.cursor?.id);
+  const current = [...allSessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions].find((x) => x.id === s.cursor?.id);
   const next = nextSession(s);
   const finished = a11NewSessions.filter((x) => s.results[x.id]).length;
   const pct = progress(s, "A1.1");

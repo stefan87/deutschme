@@ -197,7 +197,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
               const completedCount = items.filter(item=>item.subtitle?.includes("Završeno")).length;
               const titles = treeTitles;
               const expanded = expandedUnit === unitIndex;
-              const statusClass = items.length === 10 && completedCount === 10 ? "lm-unit-complete" : completedCount > 0 || ((showingA21 || showingB21) && unitIndex===0) ? "lm-unit-progress" : "lm-unit-idle";
+              const statusClass = items.length === 10 && completedCount === 10 ? "lm-unit-complete" : completedCount > 0 || (showingA21 && unitIndex===0) ? "lm-unit-progress" : "lm-unit-idle";
               return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
                 <button type="button" onClick={()=>{ pendingUnitScroll.current = expanded ? null : unitIndex; setExpandedUnit(expanded?-1:unitIndex); }} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
                   <span style={{display:"grid",placeItems:"center",minWidth:42,height:42,background:"transparent",border:"none",boxShadow:"none",fontSize:30,lineHeight:1}}>{completedCount === 10 ? "✅" : completedCount > 0 || (showingA12 && items.some(item => item.subtitle?.includes("U toku"))) ? "🕜" : "⌛"}</span>
