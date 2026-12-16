@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12812,3 +12811,4 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .shell:not(.dm-session-fullscreen):has(:is(.lm-page-detail[class*="lm-level-"], .lm-grammar-level, .dm-grammar)) > .main-shell > .top .top-right > button.dm-top-premium {
   display: none !important;
 }
+.dm-loading-state{display:grid;place-items:center;min-height:min(40vh,220px);padding:24px;color:#c7eaff;text-align:center}

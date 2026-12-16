@@ -1,7 +1,7 @@
 import { a11NewSessions } from "./features/a11-all-modules";
-import { useCallback, useEffect, useRef, useState } from "react";
-import LearningAdventureMap, { type WorldId, type MapLesson } from "./features/LearningAdventureMap";
-import LearningMapLevels, { type LearningMapView } from "./features/LearningMapLevels";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import type { WorldId, MapLesson } from "./features/LearningAdventureMap";
+import type { LearningMapView } from "./features/LearningMapLevels";
 import { createPortal } from "react-dom";
 import {
   ArrowRight,
@@ -72,8 +72,6 @@ import {
   unlocked,
 } from "./data/content";
 import { colors, levels, roadmap } from "./data/roadmap";
-import BeginnerBasics from "./features/BeginnerBasics";
-import Exercise, { Sound } from "./features/Exercise";
 import { a21Sessions } from "./data/a21-sessions";
 import { a22Sessions } from "./data/a22-sessions";
 import { a22RemainingSessions } from "./data/a22-sessions-remaining";
@@ -86,13 +84,17 @@ import {
   contextualizeLessonVocabulary,
 } from "./data/lesson-vocabulary-prompts";
 import { a12Unit1 } from "./data/a12-unit1";
-import Vocabulary from "./features/Vocabulary";
 import ProfileForm from "./features/Profile";
-import AccountSettings from "./features/AccountSettings";
-import Speaking from "./features/Speaking";
-import MojNastavnik from "./features/MojNastavnik";
-import Listening from "./features/Listening";
-import Premium from "./features/Premium";
+const LearningAdventureMap = lazy(() => import("./features/LearningAdventureMap"));
+const LearningMapLevels = lazy(() => import("./features/LearningMapLevels"));
+const BeginnerBasics = lazy(() => import("./features/BeginnerBasics"));
+const Exercise = lazy(() => import("./features/Exercise"));
+const Vocabulary = lazy(() => import("./features/Vocabulary"));
+const AccountSettings = lazy(() => import("./features/AccountSettings"));
+const Speaking = lazy(() => import("./features/Speaking"));
+const MojNastavnik = lazy(() => import("./features/MojNastavnik"));
+const Listening = lazy(() => import("./features/Listening"));
+const Premium = lazy(() => import("./features/Premium"));
 const a22AllSessions = contextualizeA22TopicQuestions([...a22Sessions, ...a22RemainingSessions]);
 const b11AllSessions = contextualizeLessonVocabulary(b11Sessions);
 const b12AllSessions = contextualizeLessonVocabulary(b12Sessions);
@@ -809,6 +811,7 @@ const levelCards = (
             if (sidebar) setSidebar(false);
           }}
         >
+          <Suspense fallback={<div className="dm-loading-state" role="status">{t("Učitavanje stranice…", "Seite wird geladen…")}</div>}>
           {cloudError && (
   <p className="callout" role="alert">
     {cloudError}
@@ -1882,9 +1885,10 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                 </div>
               </section>
             )}
+          </Suspense>
         </main>
       </div>
-     {premiumOpen && createPortal(<Premium lang={lang} onBack={closePremium} />, document.body)}
+     {premiumOpen && createPortal(<Suspense fallback={<div className="dm-loading-state" role="status">{t("Učitavanje stranice…", "Seite wird geladen…")}</div>}><Premium lang={lang} onBack={closePremium} /></Suspense>, document.body)}
      {!active && grammarTopicIndex === null && basicsUnitId === null && (
           <nav className={`dm-bottom-nav ${exerciseMenu ? "dm-bottom-nav-open" : ""} ${navCompact && !exerciseMenu ? "dm-bottom-nav-compact" : ""}`} aria-label={t("Glavna navigacija", "Hauptnavigation")}>
   <button type="button" className={page === "vocab" && !exerciseMenu ? "selected" : ""}

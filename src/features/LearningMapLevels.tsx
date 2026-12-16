@@ -187,7 +187,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
   return <section className={`lm-page ${level ? `lm-page-detail lm-level-${level.toLowerCase()}` : ""}`}>
     {!level && <>
       <div className="lm-map-banner">
-      <img src={`${import.meta.env.BASE_URL}deutschly-mapa-ucenja-rabbit-banner-sharp.webp`} alt="Mapa učenja" decoding="async" />
+      <img src={`${import.meta.env.BASE_URL}deutschly-mapa-ucenja-rabbit-banner-sharp.webp`} alt="Mapa učenja" fetchPriority="high" decoding="async" />
       </div>
       <button type="button" className="lm-continue" onClick={onContinue} disabled={!onContinue}>
         <span className="lm-continue-play" aria-hidden="true">▶</span>
@@ -251,7 +251,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
               const statusClass = items.length === 10 && completedCount === 10 ? "lm-unit-complete" : started ? "lm-unit-started" : "lm-unit-idle";
               return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
                 <button type="button" onClick={()=>{ pendingUnitScroll.current = expanded ? null : unitIndex; setExpandedUnit(expanded?-1:unitIndex); }} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
-                  <img className="lm-topic-art" src={`${import.meta.env.BASE_URL}icons/dm-icon-${topicIcon}.webp`} alt="" aria-hidden="true" />
+                  <img className="lm-topic-art" src={`${import.meta.env.BASE_URL}icons/dm-icon-${topicIcon}.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
                   <span style={{flex:1,minWidth:0}}>
                     <strong style={{display:"block",fontSize:16}}>{titles[unitIndex]}</strong>
                     <span className="lm-unit-progress-row" role="progressbar" aria-label={`${items.length ? Math.round(completedCount / items.length * 100) : 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={items.length ? Math.round(completedCount / items.length * 100) : 0}>

@@ -21,6 +21,23 @@ test("početne slike se učitavaju uz mali prenos podataka", async ({ page }) =>
   expect(bytes).toBeLessThan(1_000_000);
 });
 
+test("stranice sa vežbama učitavaju se tek kada se otvore", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("deutschme:v1", JSON.stringify({
+    profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
+    xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
+  })));
+  const requests: string[] = [];
+  page.on("request", request => requests.push(request.url()));
+  await page.goto("/");
+  await expect(page.locator(".lm-levels")).toBeVisible();
+  expect(requests.some(url => url.includes("/features/Vocabulary.tsx"))).toBe(false);
+  await Promise.all([
+    page.waitForRequest(request => request.url().includes("/features/Vocabulary.tsx")),
+    page.locator(".dm-bottom-nav").getByRole("button", { name: "Reči" }).click(),
+  ]);
+  await expect(page.locator(".dm-vocab")).toBeVisible();
+});
+
 for (const [width, maxBannerHeight] of [[320, 110], [390, 133], [1024, 150]]) {
   test(`kompaktan baner čuva proporcije na širini ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });

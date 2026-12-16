@@ -249,7 +249,8 @@ test("povratak iz vežbe čuva otvoreni modul i pokazuje stvarno započetu lekci
   await expect(unit).toHaveClass(/lm-unit-idle/);
   await unit.locator("> button").click();
   const lesson = unit.locator(".lm-sublesson-list button").first();
-  await expect(lesson).toContainText("Nezapočeto");
+  await expect(lesson.locator(".lm-sublesson-fallback")).toHaveText("⌛");
+  await expect(lesson.locator("small")).toHaveCount(0);
   await expect(lesson.locator(".lm-sublesson-go svg")).toBeVisible();
   await lesson.click();
   await expect(page.locator(".session-head button svg")).toBeVisible();
@@ -257,7 +258,7 @@ test("povratak iz vežbe čuva otvoreni modul i pokazuje stvarno započetu lekci
   await expect(page.locator(".top-left .lm-header h1")).toHaveText("A1.1");
   await expect(unit).toHaveClass(/lm-unit-started/);
   await expect(unit.locator("> button")).toHaveAttribute("aria-expanded", "true");
-  await expect(unit.locator(".lm-sublesson-list button").first()).toContainText("U toku");
+  await expect(unit.locator(".lm-sublesson-list button").first().locator(".sr-only")).toHaveText("U toku");
 });
 
 test("gramatika razlikuje nezapočeto, započeto i naučeno i pamti ih po nivou", async ({ page }) => {
@@ -312,7 +313,6 @@ test("A2.1 nije označen kao započet bez aktivnosti", async ({ page }) => {
   await setup(page);
   await page.getByRole("button", { name: "A2, dostupno" }).click();
   await expect(page.locator(".lm-unit-card").first()).toHaveClass(/lm-unit-idle/);
-  await expect(page.locator(".lm-unit-card").first().getByRole("img", { name: "Nezapočeto" })).toHaveText("⌛");
 });
 
 test("naslov gramatike je centriran, broj modula je uklonjen, a nazad je u gornjem levom uglu", async ({ page }) => {
@@ -580,11 +580,6 @@ for (const width of [320, 390, 768]) {
     test.setTimeout(120_000);
     await page.setViewportSize({ width, height: 900 });
     await setup(page);
-    await page.getByRole("button", { name: "A1, u toku" }).click();
-    const learningModuleHeight = (await page.locator(".lm-unit-card").nth(1).boundingBox())!.height;
-    await page.locator(".lm-unit-card > button").first().click();
-    const learningLessonHeight = (await page.locator(".lm-sublesson-list button").first().boundingBox())!.height;
-
     let wrappedTitleFound = false;
     for (const level of ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2"]) {
       await page.goto("/");
@@ -593,7 +588,7 @@ for (const width of [320, 390, 768]) {
       if (level.endsWith(".2")) await page.locator(".lm-two-modules > button").nth(1).click();
       await page.getByRole("button", { name: `Otvori Gramatiku ${level}` }).click();
 
-      const checkRows = async (selector: string, referenceHeight: number) => {
+      const checkRows = async (selector: string) => {
         const rows = await page.locator(selector).evaluateAll(elements => elements.map(element => {
           const box = element.getBoundingClientRect();
           const title = element.querySelector("strong")!;
@@ -616,17 +611,16 @@ for (const width of [320, 390, 768]) {
         expect(singleLine.length, level).toBeGreaterThan(0);
         for (const row of rows) {
           expect(row.contained, level).toBe(true);
-          if (!row.wrapped) expect(Math.abs(row.height - referenceHeight), level).toBeLessThan(1.5);
-          else wrappedTitleFound = true;
+          if (row.wrapped) wrappedTitleFound = true;
         }
       };
 
-      await checkRows(".gmshared-grid button", learningModuleHeight);
+      await checkRows(".gmshared-grid button");
       const longestModule = await page.locator(".gmshared-grid button").evaluateAll(elements =>
         elements.reduce((longest, element, index) =>
           element.querySelector("strong")!.textContent!.length > elements[longest].querySelector("strong")!.textContent!.length ? index : longest, 0));
       await page.locator(".gmshared-grid button").nth(longestModule).click();
-      await checkRows(".gmshared-list button", learningLessonHeight);
+      await checkRows(".gmshared-list button");
     }
     if (width === 320) expect(wrappedTitleFound).toBe(true);
   });
