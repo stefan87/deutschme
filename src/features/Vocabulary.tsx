@@ -7,13 +7,16 @@ import { words } from "../data/content";
 import { extraVocabulary } from "../data/extra-vocabulary";
 import { expandedVocabulary } from "../data/expanded-vocabulary";
 import { expandedVocabulary2 } from "../data/expanded-vocabulary-2";
-import type { CardStatus, Lang, Study, Word } from "../core/types";
+import { vocabularyAdditions } from "../data/vocabulary-additions";
+import { buildVocabularyCatalog, canonicalVocabularyCategory } from "../data/vocabulary-catalog";
+import type { CardStatus, Lang, Study } from "../core/types";
+import type { CatalogWord } from "../data/vocabulary-catalog";
 import { Visual } from "./Exercise";
 import Sound from "./Sound";
 import PronounceText from "./PronounceText";
 import CarrotConfetti from "./CarrotConfetti";  
 
-type CategorizedWord = Word & { category?: string };
+type CategorizedWord = CatalogWord;
 function normalizeSearch(value: string): string {
   return value
     .toLocaleLowerCase("de")
@@ -22,24 +25,12 @@ function normalizeSearch(value: string): string {
     .replace(/đ/g, "d")
     .replace(/ß/g, "ss");
 }
-const allVocabulary: CategorizedWord[] = (() => {
-  const used = new Set<string>();
-  return [...words, ...extraVocabulary, ...expandedVocabulary, ...expandedVocabulary2].filter(word => {
-    const key = word.de.trim().toLocaleLowerCase("de");
-    if (used.has(key)) return false;
-    used.add(key);
-    return true;
-  });
-})();
+const categorizedVocabulary = [...extraVocabulary, ...expandedVocabulary, ...expandedVocabulary2, ...vocabularyAdditions];
+const allVocabulary = buildVocabularyCatalog(words, categorizedVocabulary);
 
-function canonicalCategory(name: string): string {
-  const c = name.trim().toLocaleLowerCase("sr");
-  if (["piće", "piće i restoran", "pice", "pice i restoran"].includes(c)) return "Piće i restoran";
-  if (["kuća", "kuca", "stanovanje", "kuća i stanovanje", "kuca i stanovanje"].includes(c)) return "Kuća i stanovanje";
-  return name;
-}
 function wordIcon(word: CategorizedWord): string {
-  const c = canonicalCategory(word.category || "").toLocaleLowerCase("sr");
+  if (word.visual && word.visual !== "📘") return word.visual;
+  const c = (word.categories[0] || "").toLocaleLowerCase("sr");
   if (/novac/.test(c)) return "💶";
   if (/sport/.test(c)) return "⚽";
   if (/kultur/.test(c)) return "🎭";
@@ -119,7 +110,7 @@ const [mode, setMode] = useState<"home" | "cards" | "quiz" | "favorites">("home"
     new: t("Nova", "Neu"), learning: t("Učim", "Im Lernprozess"),
     known: t("Naučena", "Gelernt"), hard: t("Teška", "Schwierig"),
   };
-  const categories = useMemo(() => Array.from(new Set([...extraVocabulary, ...expandedVocabulary, ...expandedVocabulary2].map(w => canonicalCategory(w.category)).filter((c): c is string => !!c))), []);
+  const categories = useMemo(() => Array.from(new Set(categorizedVocabulary.map(w => canonicalVocabularyCategory(w.category)))), []);
   const categoryItems = [{ id: "original", label: t("Reči iz lekcija", "Wörter aus Lektionen") },
     ...categories.map(c => ({ id: c, label: c }))];
   const knownCount = allVocabulary.filter(w => state.cards[w.id]?.status === "known").length;
@@ -128,7 +119,7 @@ const [mode, setMode] = useState<"home" | "cards" | "quiz" | "favorites">("home"
     const now = Date.now();
     return allVocabulary.filter(w =>
 normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
-      (category === "all" || (category === "original" ? !w.category : canonicalCategory(w.category || "") === category)) &&
+      (category === "all" || (category === "original" ? w.fromLessons : w.categories.includes(category))) &&
       (filter === "all" || (filter === "due" && (state.cards[w.id]?.due || 0) <= now) ||
         (filter === "favorites" && favorites.includes(w.id)) ||
         filter === (state.cards[w.id]?.status || "new"))

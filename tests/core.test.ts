@@ -12,7 +12,12 @@ import {
   week,
 } from "../src/core/engine";
 import { fresh } from "../src/services/repository";
-import type { Question, Session, Study } from "../src/core/types";
+import type { Question, Session, Study, Word } from "../src/core/types";
+import { buildVocabularyCatalog } from "../src/data/vocabulary-catalog";
+import { vocabularyAdditions } from "../src/data/vocabulary-additions";
+import { extraVocabulary } from "../src/data/extra-vocabulary";
+import { expandedVocabulary } from "../src/data/expanded-vocabulary";
+import { expandedVocabulary2 } from "../src/data/expanded-vocabulary-2";
 import { b11Sessions } from "../src/data/b11-sessions";
 import { b12Sessions } from "../src/data/b12-sessions";
 import { a22RemainingSessions } from "../src/data/a22-sessions-remaining";
@@ -40,6 +45,34 @@ const exam: Session = {
 const inSession = (s: Study = fresh()): Study => ({
   ...s,
   cursor: { id: exam.id, index: 0, correct: 0, earned: 0 },
+});
+test("Katalog spaja duplikate bez gubitka ID-ja i pripadnosti kategorijama", () => {
+  const word: Word = { id: "original", de: "die Tür", sr: "vrata", plural: "die Türen", visual: "🚪", example: "", audio: "" };
+  const result = buildVocabularyCatalog([word], [
+    { ...word, id: "duplicate", de: " DIE TU\u0308R ", category: "Kuća" },
+    { ...word, id: "duplicate2", category: "Stanovanje" },
+    { ...word, id: "other", de: "der See", category: "Priroda" },
+    { ...word, id: "other2", de: "die See", category: "Priroda" },
+  ]);
+  assert.equal(result.length, 3);
+  assert.equal(result[0].id, "original");
+  assert.equal(result[0].fromLessons, true);
+  assert.deepEqual(result[0].categories, ["Kuća i stanovanje"]);
+  assert.deepEqual(result.slice(1).map(w => w.de), ["der See", "die See"]);
+});
+test("Novi vokabular ima jedinstvene ID-jeve i ne duplira postojeće kategorisane reči", () => {
+  const existing = new Set([...extraVocabulary, ...expandedVocabulary, ...expandedVocabulary2].map(w => w.de.trim().normalize("NFC").toLocaleLowerCase("de")));
+  const ids = new Set<string>();
+  const entries = new Set<string>();
+  for (const word of vocabularyAdditions) {
+    const key = word.de.trim().normalize("NFC").toLocaleLowerCase("de");
+    assert.ok(!existing.has(key), word.de);
+    assert.ok(!entries.has(key), word.de);
+    assert.ok(!ids.has(word.id), word.id);
+    assert.ok(word.category && word.sr && word.visual, word.de);
+    entries.add(key);
+    ids.add(word.id);
+  }
 });
 test("Pisani odgovor: varijante, normalizacija i gramatički netačan odgovor", () => {
   assert.equal(grade(question, [" ich  LEBE in Mu\u0308nchen! "]).ok, true);
