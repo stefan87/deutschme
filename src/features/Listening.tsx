@@ -96,8 +96,8 @@ src={`${import.meta.env.BASE_URL}deutschly-listening-rabbit-trimmed.webp`}
                 loading="lazy"
               />
             </span>
-            <strong>{session.title[lang === "de" ? 1 : 0]}</strong>
-            <small className="dm-practice-level">{session.level} · {session.items.length} {t("zadataka", "Aufgaben")}</small>
+            <strong>{session.title[lang === "de" ? 1 : 0].replace(/ · (Slušanje|Hören)$/u, "")}</strong>
+            <small className="dm-practice-count">{session.items.length} {t("zadataka", "Aufgaben")}</small>
             <span className="dm-listening-topic-arrow" aria-hidden="true"><ArrowRight size={17} /></span>
           </button>
         ))}

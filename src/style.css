@@ -12908,14 +12908,89 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   filter: none !important;
 }
 .shell:not(.dm-session-fullscreen) :is(
-  .dm-listening .dm-listening-topic > .dm-practice-level,
-  .dm-germany .dm-germany-topic > .dm-practice-level,
-  .dm-speak .dm-speak-topic > .dm-practice-level
+  .dm-listening .dm-listening-topic > .dm-practice-count,
+  .dm-germany .dm-germany-topic > .dm-practice-count,
+  .dm-speak .dm-speak-topic > .dm-practice-count
 ) {
   color: #a9eaff !important;
   font-size: 11px !important;
   font-weight: 800 !important;
   line-height: 1.2 !important;
+}
+.shell:not(.dm-session-fullscreen) :is(
+  .dm-listening .dm-listening-topic,
+  .dm-germany .dm-germany-topic,
+  .dm-speak .dm-speak-topic
+) > strong {
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) .dm-vocab-category {
+    gap: 2px !important;
+    padding: 4px !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) .dm-vocab-category > .dm-vocab-category-icon {
+    flex: 0 0 clamp(32px, 10vw, 48px) !important;
+    width: clamp(32px, 10vw, 48px) !important;
+    height: clamp(32px, 10vw, 48px) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-vocab:has(.dm-vocab-integrated-hero) .dm-vocab-category > strong {
+    font-size: clamp(10px, 2.8vw, 12px) !important;
+    line-height: 1.1 !important;
+    overflow-wrap: anywhere !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-listening.dm-listening .dm-listening-topics > .dm-listening-topic,
+  .shell:not(.dm-session-fullscreen) .dm-germany.dm-germany .dm-germany-topics > .dm-germany-topic,
+  .shell:not(.dm-session-fullscreen) .dm-speak.dm-speak .dm-speak-topics > .dm-speak-topic {
+    gap: 2px !important;
+    padding: 4px !important;
+  }
+  .shell:not(.dm-session-fullscreen) :is(
+    .dm-listening .dm-listening-topic .dm-listening-topic-icon,
+    .dm-germany .dm-germany-topic .dm-germany-topic-icon,
+    .dm-speak .dm-speak-topic .dm-speak-topic-icon
+  ),
+  .shell:not(.dm-session-fullscreen) :is(
+    .dm-listening .dm-listening-topic .dm-listening-topic-icon img,
+    .dm-germany .dm-germany-topic .dm-germany-topic-icon img,
+    .dm-speak .dm-speak-topic .dm-speak-topic-icon img
+  ) {
+    flex: 0 0 clamp(32px, 10vw, 48px) !important;
+    width: clamp(32px, 10vw, 48px) !important;
+    height: clamp(32px, 10vw, 48px) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+  }
+  .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic > span.dm-speak-topic-icon:not(.dm-speak-topic-arrow) {
+    flex-basis: clamp(32px, 10vw, 48px) !important;
+    width: clamp(32px, 10vw, 48px) !important;
+    height: clamp(32px, 10vw, 48px) !important;
+    max-height: clamp(32px, 10vw, 48px) !important;
+  }
+  .shell:not(.dm-session-fullscreen) :is(
+    .dm-listening .dm-listening-topic,
+    .dm-germany .dm-germany-topic,
+    .dm-speak .dm-speak-topic
+  ) > strong {
+    font-size: clamp(10px, 2.8vw, 12px) !important;
+    line-height: 1.1 !important;
+  }
+  .shell:not(.dm-session-fullscreen) :is(
+    .dm-listening .dm-listening-topic,
+    .dm-germany .dm-germany-topic,
+    .dm-speak .dm-speak-topic
+  ) > .dm-practice-count {
+    font-size: 9px !important;
+    line-height: 1.1 !important;
+  }
 }
 .shell:not(.dm-session-fullscreen) .exercise.dm-neon-learning {
   border: 1px solid rgba(57,213,255,.55) !important;

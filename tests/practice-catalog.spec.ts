@@ -17,7 +17,7 @@ async function openPracticeSection(page: Page, label: string, selector: string) 
   await expect(page.locator(selector)).toBeVisible();
 }
 
-test("Listening, German in Germany i Speaking imaju 20+ kategorija pokrivenih od A1.1 do B2.2", async ({ page }) => {
+test("Listening, German in Germany i Speaking imaju 20+ kategorija bez oznaka nivoa na karticama", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), study);
   await page.goto("/");
@@ -39,12 +39,64 @@ test("Listening, German in Germany i Speaking imaju 20+ kategorija pokrivenih od
     });
     if (sharedArrowStyle) expect(arrowStyle).toEqual(sharedArrowStyle);
     else sharedArrowStyle = arrowStyle;
-    const levels = await page.locator(`${section.topics} .dm-practice-level`).allTextContents();
-    for (const level of ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2"]) {
-      expect(levels.some(text => text.includes(level)), `${section.menu} includes ${level}`).toBe(true);
-    }
+    const labels = await topics.allTextContents();
+    expect(labels.every(label => !/\b[AB][12]\.[12]\b/u.test(label))).toBe(true);
   }
 });
+
+for (const width of [320, 390, 600]) {
+  for (const language of ["sr", "de"] as const) {
+    test(`nazivi svih kategorija ostaju unutar kartica na ${width}px (${language})`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), {
+        ...study,
+        profile: { ...study.profile, language },
+      });
+      await page.goto("/");
+      for (const section of [
+        { menu: language === "sr" ? "Slušanje" : "Hören", root: ".dm-listening", topics: ".dm-listening-topic" },
+        { menu: "German in Germany", root: ".dm-germany", topics: ".dm-germany-topic" },
+        { menu: language === "sr" ? "Govor" : "Sprechen", root: ".dm-speak", topics: ".dm-speak-topic" },
+      ]) {
+        await page.locator(".dm-bottom-nav").getByRole("button", { name: language === "sr" ? "Učenje" : "Lernen" }).click();
+        await page.locator(".dm-bottom-popover").getByRole("button", { name: section.menu, exact: true }).click();
+        await page.locator(section.root).getByRole("button", { name: language === "sr" ? "Sve kategorije" : "Alle Kategorien" }).click();
+        const problems = await page.locator(section.topics).evaluateAll(cards => cards.flatMap(card => {
+          const title = card.querySelector("strong");
+          const icon = card.querySelector("img");
+          const count = card.querySelector(".dm-practice-count");
+          if (!title || !icon || !count) return ["Missing category content"];
+          const box = card.getBoundingClientRect();
+          const text = title.getBoundingClientRect();
+          const image = icon.getBoundingClientRect();
+          const details = count.getBoundingClientRect();
+          const countVisible = getComputedStyle(count).display !== "none";
+          const outside = text.left < box.left - 0.5 || text.right > box.right + 0.5 ||
+            text.top < box.top - 0.5 || text.bottom > box.bottom + 0.5 ||
+            image.bottom > text.top + 0.5 || title.scrollHeight > title.clientHeight + 1 ||
+            (countVisible && (details.bottom > box.bottom + 0.5 || text.bottom > details.top + 0.5));
+          return outside ? [`${title.textContent}: card=${box.top.toFixed(1)}..${box.bottom.toFixed(1)}, image=${image.top.toFixed(1)}..${image.bottom.toFixed(1)}, title=${text.top.toFixed(1)}..${text.bottom.toFixed(1)}, count=${details.top.toFixed(1)}..${details.bottom.toFixed(1)}, scroll=${title.scrollHeight}/${title.clientHeight}`] : [];
+        }));
+        expect(problems, `${section.menu}: ${problems.join("; ")}`).toEqual([]);
+      }
+      await page.locator(".dm-bottom-nav").getByRole("button", { name: language === "sr" ? "Reči" : "Wörter" }).click();
+      await page.locator(".dm-vocab").getByRole("button", { name: language === "sr" ? "Sve kategorije" : "Alle Kategorien" }).click();
+      const vocabularyProblems = await page.locator(".dm-vocab-category").evaluateAll(cards => cards.flatMap(card => {
+        const title = card.querySelector("strong");
+        const icon = card.querySelector("img");
+        if (!title || !icon) return ["Missing category content"];
+        const box = card.getBoundingClientRect();
+        const text = title.getBoundingClientRect();
+        const image = icon.getBoundingClientRect();
+        return text.left < box.left - 0.5 || text.right > box.right + 0.5 ||
+          text.top < box.top - 0.5 || text.bottom > box.bottom + 0.5 ||
+          image.bottom > text.top + 0.5 || title.scrollHeight > title.clientHeight + 1
+          ? [title.textContent || ""] : [];
+      }));
+      expect(vocabularyProblems).toEqual([]);
+    });
+  }
+}
 
 test("ikonice odgovaraju imenima tema i iste su u sve tri sekcije", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
