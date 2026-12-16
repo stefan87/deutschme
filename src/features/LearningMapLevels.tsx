@@ -168,7 +168,6 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
           <span className={`lm-level-corner ${active ? "lm-level-corner-active" : "lm-level-corner-ready"}`} aria-hidden="true">{active ? <><i />Aktivan</> : "Dostupno"}</span>
           <span className="lm-level-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></span>
           <span className={`lm-level-icon-ring ${active ? "lm-level-icon-progress" : ""}`} style={active ? { "--lm-level-percent": `${percent ?? 0}%` } as CSSProperties : undefined}><img className="lm-level-icon lm-level-icon-img" src={`${import.meta.env.BASE_URL}icons/${levelIcons[l]}`} alt="" aria-hidden="true" /></span>
-          <strong>{l}</strong>
           {i===0?<span className="lm-level-status">{percent===null?"U toku":`${percent}% završeno`}</span>
             :<><small>Spremno za pregled</small></>}
         </button>

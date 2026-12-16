@@ -83,8 +83,10 @@ test("glavni nivoi i svih osam podnivoa prikazuju transparentne ilustrisane ikon
     await page.goto("/");
     const levelCard = page.getByRole("button", { name: `${level}, ${status}` });
     const mainIcon = levelCard.locator(".lm-level-icon-img");
+    await expect(levelCard.locator("strong")).toHaveCount(0);
     await expect(mainIcon).toBeVisible();
     await expect(mainIcon).toHaveAttribute("src", new RegExp(`deutschme-level-${suffixes[0]}\\.png$`));
+    expect((await mainIcon.boundingBox())!.height).toBeGreaterThan(80);
     expect(await mainIcon.evaluate(image => {
       const element = image as HTMLImageElement;
       const canvas = document.createElement("canvas");
@@ -101,6 +103,7 @@ test("glavni nivoi i svih osam podnivoa prikazuju transparentne ilustrisane ikon
       const icon = cards.nth(index).locator(".lm-module-icon-img");
       await expect(icon).toBeVisible();
       await expect(icon).toHaveAttribute("src", new RegExp(`deutschme-level-${suffix}\\.png$`));
+      expect((await icon.boundingBox())!.width).toBeGreaterThan(75);
       expect(await icon.evaluate(image => {
         const element = image as HTMLImageElement;
         if (element.naturalWidth === 0) return -1;
