@@ -846,11 +846,9 @@ const levelCards = (
               ) : (
                 <Exercise
                   key={`${current.id}:${s.cursor.index}`}
-neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || practiceScenes.some(scene => scene.id === current.id)}
                   q={current.items[s.cursor.index]}
                   lang={lang}
                   cursor={s.cursor}
-                  checkMode={current.type === "exam" || current.type === "unit"}
                   onAnswer={(values) =>
                     change((old) => {
                       const q = current.items[old.cursor!.index];

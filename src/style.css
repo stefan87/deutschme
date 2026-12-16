@@ -1793,6 +1793,15 @@ background: transparent;}
 .dm-reading-answer.miss > span:last-child { flex-basis: 100%; }
 .dm-reading-answer strong { font-weight: 850; }
 @media (max-width: 445px) { .dm-reading-question .selectrow { grid-template-columns: 1fr; } }
+.exercise .selectrow.match {
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, auto);
+}
+.exercise .selectrow.match select { width: 100%; min-width: 0; }
+.exercise .selectrow.match > .dm-standard-audio-player { width: auto; }
+@media (max-width: 445px) {
+  .exercise .selectrow.match { grid-template-columns: 44px minmax(0, 1fr); }
+  .exercise .selectrow.match > .dm-standard-audio-player { grid-column: 1 / -1; }
+}
 /* Deutschly BeginnerBasics quiz only */
 .dm-basics-quiz { display:grid; grid-template-columns:1fr; gap:12px; margin-top:16px; }
 .dm-basics-answer { display:flex; align-items:center; width:100%; min-height:64px; padding:6px 10px 6px 18px; background:linear-gradient(135deg,#0b5060,#052b3a); border:2px solid #168a93; border-radius:16px; box-shadow:0 4px 12px #0002; transition:background .2s,border-color .2s,box-shadow .2s; }
@@ -12812,3 +12821,21 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   display: none !important;
 }
 .dm-loading-state{display:grid;place-items:center;min-height:min(40vh,220px);padding:24px;color:#c7eaff;text-align:center}
+.dm-standard-audio-player{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;text-align:center}
+.dm-standard-audio-player .dm-neon-audio-player{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,24px);width:100%}
+.dm-standard-audio-player .dm-audio-controls{display:flex;align-items:center;justify-content:center;gap:10px}
+.dm-standard-audio-player .dm-neon-play,.dm-standard-audio-player .dm-neon-replay{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;border:1px solid #4ee4ff;border-radius:50%;color:#fff;background:radial-gradient(circle at 35% 25%,#36d7ff,#008cff 60%,#0754aa);box-shadow:0 0 18px #008cff77;cursor:pointer}
+.dm-standard-audio-player .dm-neon-play{width:64px;height:64px}
+.dm-standard-audio-player .dm-neon-replay{width:48px;height:48px}
+.dm-standard-audio-player .dm-neon-play svg{display:block!important}
+.dm-standard-audio-player .dm-neon-play::after{display:none!important;content:none!important}
+.dm-standard-audio-player .dm-neon-sound-label{display:block;margin:0;color:#a6eaff;font-weight:700}
+.dm-standard-audio-player.is-playing .dm-neon-wave span{animation:dmSoundWave .7s ease-in-out infinite alternate}
+.dm-standard-audio-player.is-playing .dm-neon-wave span:nth-child(2){animation-delay:.2s}
+.dm-standard-audio-player.is-playing .dm-neon-wave span:nth-child(3){animation-delay:.4s}
+.dm-standard-audio-player.is-playing .dm-neon-wave span:nth-child(4){animation-delay:.1s}
+.dm-standard-audio-player.is-playing .dm-neon-wave span:nth-child(5){animation-delay:.3s}
+.exercise.dm-neon-listening .dm-standard-audio-player .dm-neon-sound-label{display:block}
+.dm-speaking-rabbit{cursor:default}
+.dm-speaking-example-audio{margin:8px auto 14px}
+@media(prefers-reduced-motion:reduce){.dm-standard-audio-player .dm-neon-wave span{animation:none!important}}

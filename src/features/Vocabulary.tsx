@@ -3,18 +3,18 @@ import { useScrollFocus } from "../hooks/useScrollFocus";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, RotateCcw } from "./icons";
 import { choose } from "../core/i18n";
+import { grade } from "../core/engine";
 import { words } from "../data/content";
 import { extraVocabulary } from "../data/extra-vocabulary";
 import { expandedVocabulary } from "../data/expanded-vocabulary";
 import { expandedVocabulary2 } from "../data/expanded-vocabulary-2";
 import { vocabularyAdditions } from "../data/vocabulary-additions";
 import { buildVocabularyCatalog, canonicalVocabularyCategory } from "../data/vocabulary-catalog";
-import type { CardStatus, Lang, Study } from "../core/types";
+import type { CardStatus, Cursor, Lang, Question, Study } from "../core/types";
 import type { CatalogWord } from "../data/vocabulary-catalog";
-import { Visual } from "./Exercise";
+import Exercise, { Visual } from "./Exercise";
 import Sound from "./Sound";
 import PronounceText from "./PronounceText";
-import CarrotConfetti from "./CarrotConfetti";  
 
 type CategorizedWord = CatalogWord;
 function normalizeSearch(value: string): string {
@@ -99,8 +99,7 @@ export default function Vocabulary({ state, lang, onMark, onToggleFavorite }: {
   const [face, flip] = useState(false);
 const [mode, setMode] = useState<"home" | "cards" | "quiz" | "favorites">("home");
   const [quizIndex, setQuizIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [checked, setChecked] = useState(false);
+const [quizGraded, setQuizGraded] = useState<Cursor["graded"]>();
   const [showAllCategories, setShowAllCategories] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -134,14 +133,32 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
   const quizWord = quizWords[quizPos];
   const quizOptions = useMemo(() => {
     if (!quizWord) return [] as CategorizedWord[];
-    const pool = allVocabulary.filter(x => x.id !== quizWord.id && x.sr !== quizWord.sr);
+    const pool = allVocabulary
+      .filter(x => x.id !== quizWord.id && x.sr !== quizWord.sr)
+      .filter((word, index, list) => list.findIndex(other => other.sr === word.sr) === index);
     const offset = quizPos % Math.max(1, pool.length);
     const distractors = [...pool.slice(offset), ...pool.slice(0, offset)].slice(0, 3);
     const list = [quizWord, ...distractors];
     const rotate = quizPos % list.length;
     return [...list.slice(rotate), ...list.slice(0, rotate)];
   }, [quizWord, quizPos]);
-  const reset = () => { setIndex(0); setQuizIndex(0); setSelected(null); setChecked(false); flip(false); };
+  const quizQuestion: Question | null = quizWord ? {
+    id: `vocab-quiz-${quizWord.id}`,
+    kind: "flash",
+    prompt: t(`Šta znači reč „${quizWord.de}“?`, `Was bedeutet das Wort „${quizWord.de}“?`),
+    explain: [t(`„${quizWord.de}“ znači „${quizWord.sr}“.`, `„${quizWord.de}“ bedeutet „${quizWord.sr}“.`), t(`„${quizWord.de}“ znači „${quizWord.sr}“.`, `„${quizWord.de}“ bedeutet „${quizWord.sr}“.`)],
+    options: quizOptions.map(option => option.sr),
+    accept: [quizWord.sr],
+    audio: quizWord.audio,
+  } : null;
+  const quizCursor: Cursor = {
+    id: "vocabulary-quiz",
+    index: quizPos,
+    correct: 0,
+    earned: 0,
+    graded: quizGraded,
+  };
+  const reset = () => { setIndex(0); setQuizIndex(0); setQuizGraded(undefined); flip(false); };
   const start = (nextMode: "cards" | "quiz", cat = category, origin?:HTMLElement) => {
     scrollFocus.save(origin);
     setCategory(cat); setFilter("all"); setQuery(""); reset(); setMode(nextMode);
@@ -302,7 +319,7 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
         {w.audio ? (
           <Sound key={w.audio} clip={w.audio} lang={lang} />
         ) : (
-          <PronounceText text={w.de} />
+          <PronounceText text={w.de} lang={lang} />
         )}
       </div>
 
@@ -347,89 +364,35 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
   )
 )}
 
-{mode === "quiz" && (quizWord ? <div className="dm-vocab-quiz dm-unified-exercise-surface">
-      <div className="line"><strong>{t("Pitanje", "Frage")} {quizPos + 1}/{quizWords.length}</strong><button type="button" className="quiet" onClick={() => setMode("home")}>{t("Završi", "Beenden")}</button></div>
-      <progress className="bar" value={quizPos + 1} max={quizWords.length}/>
-      
-<div className="dm-rabbit-question dm-vocab-rabbit-question">
-  <img
- className="dm-rabbit-question-image"
- src={`${import.meta.env.BASE_URL}${
-   !checked
-     ? "deutschly-rabbit-question.webp"
-     : selected !== null && quizOptions[selected]?.id === quizWord.id
-       ? "deutschly-tacan-palac-zastavica-optimized.webp"
-       : "deutschly-no-no-uskladjen-optimized.webp"
- }`}
- alt=""
- aria-hidden="true"
-/>
-  <div className="dm-rabbit-question-bubble">
-    {t("Šta znači reč", "Was bedeutet das Wort")}{" "}
-    <span lang="de">„{quizWord.de}“</span>?
-  </div>
-</div>
-      
-<div className="dm-vocab-quiz-choices">
-  {quizOptions.map((option, idx) => {
-    const isCorrect = option.id === quizWord.id;
-    const isSelected = selected === idx;
-    const stateClass = checked
-      ? isCorrect ? "dm-vocab-answer-correct" : isSelected ? "dm-vocab-answer-wrong" : ""
-      : isSelected ? "chosen" : "";
-    return checked ? (
-      <div key={option.id} className={`dm-vocab-quiz-option ${stateClass}`}>
-        <span className="dm-vocab-option-label">{option.sr}</span>
-        {isCorrect && (
-          <span className="dm-vocab-answer-sound">
-            <PronounceText text={quizWord.de} />
-          </span>
-        )}
+{mode === "quiz" && (quizQuestion ? <div className="dm-vocab-quiz dm-unified-exercise-surface">
+      <div className="line">
+        <strong>{t("Pitanje", "Frage")} {quizPos + 1}/{quizWords.length}</strong>
+        <button type="button" className="quiet" onClick={() => { setMode("home"); reset(); scrollFocus.restore(); }}>
+          {t("Završi", "Beenden")}
+        </button>
       </div>
-    ) : (
-      <button
-        type="button"
-        key={option.id}
-        className={`dm-vocab-quiz-option ${stateClass}`}
-        aria-pressed={isSelected}
-        onClick={() => setSelected(idx)}
-      >
-        <span className="dm-vocab-option-label">{option.sr}</span>
-      </button>
-    );
-  })}
-</div>
-
-
-     <CarrotConfetti active={checked && selected !== null && quizOptions[selected]?.id === quizWord.id} />
-
-      {checked && (
-        <div
-          className={`dm-vocab-neon-result ${selected !== null && quizOptions[selected]?.id === quizWord.id ? "ok" : "miss"}`}
-          role="status"
-        >
-          <span className="dm-vocab-neon-result-icon" aria-hidden="true">
-  {selected !== null && quizOptions[selected]?.id === quizWord.id ? "🏆" : "💡"}
-</span>
-          <div className="dm-vocab-neon-result-copy">
-            <strong>
-              {selected !== null && quizOptions[selected]?.id === quizWord.id
-                ? t("Tačno!", "Richtig!")
-                : t("Nije tačno", "Nicht richtig")}
-            </strong>
-            <span>
-              {t("Tačan odgovor: ", "Richtige Antwort: ")}
-              <u>{quizWord.sr}</u>
-            </span>
-          </div>
-        </div>
-      )}
-
-      <button type="button" className="primary dm-vocab-next" disabled={selected === null} onClick={() => {
-        if (!checked) { setChecked(true); return; }
-        if (quizPos + 1 >= quizWords.length) { setMode("home"); reset(); scrollFocus.restore(); return; }
-        setQuizIndex(quizPos + 1); setSelected(null); setChecked(false);
-      }}>{checked ? (quizPos + 1 === quizWords.length ? t("Završi", "Beenden") : t("Sledeće pitanje", "Nächste Frage")) : t("Proveri odgovor", "Antwort prüfen")} <ArrowRight size={18}/></button>
+      <progress className="bar" value={quizPos + 1} max={quizWords.length} aria-label={t("Napredak vežbe", "Übungsfortschritt")} />
+      <Exercise
+        key={quizQuestion.id}
+        q={quizQuestion}
+        lang={lang}
+        cursor={quizCursor}
+        showPoints={false}
+        onAnswer={answers => {
+          const result = grade(quizQuestion, answers);
+          setQuizGraded({ ok: result.ok, points: 0, answer: result.answer });
+        }}
+        onNext={() => {
+          if (quizPos + 1 >= quizWords.length) {
+            setMode("home");
+            reset();
+            scrollFocus.restore();
+            return;
+          }
+          setQuizIndex(quizPos + 1);
+          setQuizGraded(undefined);
+        }}
+      />
       <small className="muted">{t("Vežba ne menja status naučenih reči. Za označavanje koristi kartice.", "Diese Übung ändert den Lernstatus nicht. Verwende dazu die Karten.")}</small>
     </div> : <p className="card">{t("Nema reči za vežbu.", "Keine Wörter zum Üben.")}</p>)}
 
@@ -470,7 +433,7 @@ if (mode === "favorites") {
                   <small>{t("Množina", "Plural")}: {word.plural}</small>
                 )}
               </div>
-              <PronounceText text={word.de} />
+              <PronounceText text={word.de} lang={lang} />
               <button
                 type="button"
                 className="dm-vocab-favorites-remove"

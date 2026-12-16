@@ -1,5 +1,5 @@
 import type { Question, Session, Kind } from "../core/types";
-import { a21Module1 } from "./a21-lessons";
+import { a21Module1, type A21Task } from "./a21-lessons";
 import { a21Module2 } from "./a21-module2-lessons";
 import { a21Module10 } from "./a21-module10-lessons";
 import { a21Module9 } from "./a21-module9-lessons";
@@ -12,20 +12,45 @@ import { a21Module3 } from "./a21-module3-lessons";
 
 const titles = ["Telefonski razgovori","Ostavljanje govorne poruke","Pisanje imejla","Kratke poslovne poruke","Internet i pretraga informacija","Online formulari","Dogovaranje preko poruka","Ljubazni zahtevi","Povezivanje rečenica","Pisanje praktične poruke"];
 type Task = (typeof a21Module1)[number] | (typeof a21Module2)[number];
+const kindByTaskType: Record<A21Task["type"], Kind> = {
+  vocabulary: "flash",
+  fill: "fill",
+  choice: "choice",
+  reorder: "order",
+  grammar: "grammar",
+  reading: "read",
+  listening: "listen",
+  translation: "translate",
+  reply: "conversation",
+  correction: "correct",
+};
+
+function quotedPassage(question: string) {
+  const match = /^(?:Pročitaj|Lies)[^„“"]*[„"](.+?)[“"]\s*(.*)$/u.exec(question);
+  return match ? { text: match[1].trim(), prompt: match[2].trim() } : undefined;
+}
+
 export function toA21Question(task: Task): Question {
   const choices = task.options;
   if (["fill","grammar","vocabulary","choice","reading","listening"].includes(task.type)) {
     if (!choices || choices.length !== 4 || !choices.includes(task.answer)) throw new Error(`Invalid options for ${task.id}`);
   }
-  const kind: Kind = choices?.length ? "grammar" : task.type === "reorder" ? "order" : task.type === "translation" ? "translate" : task.type === "correction" ? "correct" : "fill";
-  const prompt = task.type === "listening" && task.transcriptDe && !task.question.includes(task.transcriptDe)
-    ? `Pročitaj transkript (audio još nije dostupan): „${task.transcriptDe}“\n\n${task.question.replace(/^Poslušaj[^:]*:\s*/u, "")}`
-    : task.question;
+  const kind = kindByTaskType[task.type];
+  const passage = ["reading", "listening"].includes(task.type)
+    ? quotedPassage(task.question)
+    : undefined;
+  const prompt = task.type === "listening"
+    ? passage?.prompt || task.question.replace(/^(?:Poslušaj[^:]*|Pročitaj obaveštenje)\s*:\s*/u, "").trim()
+    : task.type === "reading"
+      ? passage?.prompt || task.question
+      : task.question;
   return {
     id: task.id, kind, prompt,
     explain: [task.explanationSr,task.explanationSr],
     accept: task.accept?.length ? task.accept : [task.answer],
     ...(choices ? {options:choices} : {}),
+    ...(task.type === "listening" && task.transcriptDe ? {text:task.transcriptDe} : {}),
+    ...(task.type === "reading" && passage ? {text:passage.text} : {}),
     ...(kind === "order" ? {tokens:task.answer.replace(/[.!?]$/u, "").split(/\s+/)} : {}),
   };
 }

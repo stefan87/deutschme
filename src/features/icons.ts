@@ -19,6 +19,7 @@ export {
   LuMessageCircle as MessageCircle,
   LuMic as Mic,
   LuMoon as Moon,
+  LuPause as Pause,
   LuPlay as Play,
   LuRotateCcw as RotateCcw,
   LuRoute as Route,

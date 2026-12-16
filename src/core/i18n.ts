@@ -11,7 +11,9 @@ export const taskNames: Record<Kind, [string, string]> = {
   read: ["Čitanje sa razumevanjem", "Leseverstehen"],
   grammar: ["Izaberi član", "Wähle den Artikel"],
   correct: ["Ispravi celu rečenicu", "Korrigiere den ganzen Satz"],
-  conversation: ["Izaberi odgovor sagovorniku", "Antworte im Gespräch"],
+  conversation: ["Odgovori sagovorniku", "Antworte im Gespräch"],
+  write: ["Pisanje teksta", "Text schreiben"],
+  choice: ["Izaberi najbolji odgovor", "Wähle die beste Antwort"],
   flash: ["Proveri značenje reči", "Prüfe die Wortbedeutung"],
   dialog: ["Dopuni dijalog", "Ergänze den Dialog"],
 };

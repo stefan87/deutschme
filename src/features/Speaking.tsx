@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Mic, Square, ArrowLeft, ArrowRight } from "./icons";
 import { choose } from "../core/i18n";
 import type { Lang } from "../core/types";
+import Sound from "./Sound";
 import { scenes } from "../data/scenes";
 import { extraSceneDialogues } from "../data/germany-extra-dialogues";
 type SpeakingTopic = {
@@ -56,8 +57,6 @@ export default function Speaking({ lang, userId }: { lang: Lang; userId?: string
   const [mode, setMode] = useState<"idle" | "waiting" | "recording">("idle");
   const [audio, setAudio] = useState("");
   const [error, setError] = useState(false);
-  const [isSpeaking, setIsSpeaking] = useState(false);
-  const speechToken = useRef(0);
   const [topicIndex, setTopicIndex] = useState<number | null>(null);
   const [showAllSpeaking, setShowAllSpeaking] = useState(false);
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -113,27 +112,8 @@ export default function Speaking({ lang, userId }: { lang: Lang; userId?: string
         window.speechSynthesis?.cancel();
       };
     }, [topicIndex]);
-    function stopSpeech() {
-      speechToken.current += 1;
-      if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-    }
-    function sayPhrase() {
-      if (!phrase || typeof window === "undefined" || !("speechSynthesis" in window)) return;
-      stopSpeech();
-      const token = speechToken.current;
-      const utterance = new SpeechSynthesisUtterance(phrase);
-      utterance.lang = "de-DE";
-      utterance.rate = 0.88;
-      utterance.onstart = () => { if (speechToken.current === token) setIsSpeaking(true); };
-      const finish = () => { if (speechToken.current === token) setIsSpeaking(false); };
-      utterance.onend = finish;
-      utterance.onerror = finish;
-      window.speechSynthesis.speak(utterance);
-    }
     function closePractice() {
       if (mode !== "idle") return;
-      stopSpeech();
       clearAudio();
       setTopicIndex(null);
     }
@@ -145,14 +125,12 @@ export default function Speaking({ lang, userId }: { lang: Lang; userId?: string
   }
   function openTopic(index: number) {
     if (mode !== "idle") return;
-    stopSpeech();
     clearAudio();
     setPhraseIndex(0);
     setTopicIndex(index);
   }
   function changePhrase(next: number) {
     if (!topic || mode !== "idle") return;
-    stopSpeech();
     clearAudio();
     setPhraseIndex(Math.max(0, Math.min(next, topic.prompts.length - 1)));
   }
@@ -209,19 +187,15 @@ export default function Speaking({ lang, userId }: { lang: Lang; userId?: string
             <progress className="bar dm-speaking-progress" value={phraseIndex + 1} max={topic.prompts.length} aria-label={t("Napredak vežbe", "Übungsfortschritt")}/>
             <p className="dm-speaking-instruction">{t("Poslušaj zeca, pa ponovi rečenicu:", "Höre dem Hasen zu und sprich nach:")}</p>
             <div className="dm-speaking-rabbit-row">
-              <button type="button" className="dm-speaking-rabbit" onClick={sayPhrase} aria-label={t("Zec izgovara rečenicu", "Hase spricht den Satz")}>
+              <span className="dm-speaking-rabbit" aria-hidden="true">
                 <img src={`${import.meta.env.BASE_URL}deutschly-rabbit.webp`} alt=""/>
-              </button>
+              </span>
               <div className="dm-speaking-phrase" lang="de">
                 <strong>{phrase}</strong>
 
               </div>
             </div>
-            <button type="button" className={`dm-speaking-play-main ${isSpeaking ? "is-speaking" : ""}`} onClick={() => isSpeaking ? stopSpeech() : sayPhrase()} aria-label={isSpeaking ? t("Zaustavi izgovor", "Aussprache stoppen") : t("Pusti izgovor", "Aussprache abspielen")}>
-              <span className="dm-speaking-equalizer" aria-hidden="true">{[0,1,2,3,4].map(n => <i key={n} />)}</span>
-              <span className="dm-speaking-play-circle" aria-hidden="true">{isSpeaking ? "■" : "▶"}</span>
-              <span className="dm-speaking-equalizer dm-speaking-equalizer-warm" aria-hidden="true">{[0,1,2,3,4].map(n => <i key={n} />)}</span>
-            </button>
+            <Sound className="dm-speaking-example-audio" key={phrase} text={phrase} lang={lang} />
             <div className="dm-speaking-bottom">
               <div className="dm-speak-pager">
                 <button type="button" className="secondary" disabled={phraseIndex === 0 || mode !== "idle"} onClick={() => changePhrase(phraseIndex - 1)}><ArrowLeft size={17}/>{t("Prethodna", "Zurück")}</button>
@@ -233,7 +207,7 @@ export default function Speaking({ lang, userId }: { lang: Lang; userId?: string
               </button>
               {mode === "recording" && <p className="dm-speak-recording" role="status">● {t("Snimanje je u toku (najviše 30 sekundi)", "Aufnahme läuft (maximal 30 Sekunden)")}</p>}
               {error && <p role="alert" className="callout">{t("Mikrofon nije dostupan. Proveri dozvolu i koristi HTTPS ili localhost.", "Mikrofon nicht verfügbar. Prüfe die Freigabe und verwende HTTPS oder localhost.")}</p>}
-              {audio && <div className="dm-speak-playback"><strong>{t("Poslušaj svoj snimak", "Deine Aufnahme anhören")}</strong><audio controls src={audio} aria-label={t("Tvoj snimak", "Deine Aufnahme")}/></div>}
+              {audio && <div className="dm-speak-playback"><strong>{t("Poslušaj svoj snimak", "Deine Aufnahme anhören")}</strong><Sound src={audio} label={t("Tvoj snimak", "Deine Aufnahme")} lang={lang} /></div>}
               <button type="button" className="dm-speaking-mastered-button" disabled={masteredCurrent || mode !== "idle"} onClick={markMastered}>
                 {masteredCurrent ? t("✓ Savladano", "✓ Gelernt") : t("✓ Savladao sam", "✓ Habe ich gelernt")}
               </button>

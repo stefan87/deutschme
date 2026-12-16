@@ -18,11 +18,16 @@ import { vocabularyAdditions } from "../src/data/vocabulary-additions";
 import { extraVocabulary } from "../src/data/extra-vocabulary";
 import { expandedVocabulary } from "../src/data/expanded-vocabulary";
 import { expandedVocabulary2 } from "../src/data/expanded-vocabulary-2";
+import { a12Unit1 } from "../src/data/a12-unit1";
+import { a12Units2to10 } from "../src/data/a12-units2-10";
+import { a11NewSessions } from "../src/features/a11-all-modules";
 import { b11Sessions } from "../src/data/b11-sessions";
 import { b12Sessions } from "../src/data/b12-sessions";
+import { a22Sessions } from "../src/data/a22-sessions";
 import { a22RemainingSessions } from "../src/data/a22-sessions-remaining";
 import { b21Module1Sessions } from "../src/data/b21-module1-sessions";
 import { b21Module2Sessions } from "../src/data/b21-module2-sessions";
+import { a21Sessions } from "../src/data/a21-sessions";
 import {
   contextualizeA22TopicQuestions,
   contextualizeLessonVocabulary,
@@ -73,6 +78,36 @@ test("Novi vokabular ima jedinstvene ID-jeve i ne duplira postojeće kategorisan
     entries.add(key);
     ids.add(word.id);
   }
+});
+test("A2.1 zadaci čuvaju tip i sadržaj slušanja, čitanja, vokabulara i razgovora", () => {
+  const questions = a21Sessions.flatMap(session => session.items);
+  const listening = questions.filter(question => question.kind === "listen");
+  const reading = questions.filter(question => question.kind === "read");
+  const vocabulary = questions.filter(question => question.kind === "flash");
+  const choices = questions.filter(question => question.kind === "choice");
+  const replies = questions.filter(question => question.kind === "conversation");
+
+  assert.equal(listening.length, 20);
+  assert.ok(listening.every(question =>
+    question.text?.trim() &&
+    question.options?.length === 4 &&
+    question.prompt.trim() &&
+    !question.prompt.includes(question.text),
+  ));
+  assert.equal(reading.length, 100);
+  assert.ok(reading.every(question =>
+    question.text?.trim() &&
+    question.options?.length === 4 &&
+    question.prompt.trim() &&
+    !question.prompt.startsWith("Pročitaj:"),
+  ));
+  assert.ok(vocabulary.length > 0 && vocabulary.every(question =>
+    question.options?.length === 4 && question.accept?.length,
+  ));
+  assert.equal(choices.length, 100);
+  assert.ok(choices.every(question => question.options?.length === 4 && question.accept?.length));
+  assert.equal(replies.length, 100);
+  assert.ok(replies.every(question => !question.options?.length && question.accept?.length));
 });
 test("Pisani odgovor: varijante, normalizacija i gramatički netačan odgovor", () => {
   assert.equal(grade(question, [" ich  LEBE in Mu\u0308nchen! "]).ok, true);
@@ -181,6 +216,31 @@ test("A2.2 situacije ne otkrivaju naslov koji je tačan odgovor", () => {
     assert.ok(question.options?.includes(session.title[0]), session.id);
   }
 });
+test("svi moduli koriste potpune podatke za čitanje i tip pisanja za eseje", () => {
+  const sessions = [
+    ...a11NewSessions,
+    ...a12Unit1,
+    ...a12Units2to10,
+    ...a21Sessions,
+    ...contextualizeA22TopicQuestions([...a22Sessions, ...a22RemainingSessions]),
+    ...contextualizeLessonVocabulary(b11Sessions),
+    ...contextualizeLessonVocabulary(b12Sessions),
+    ...b21Module1Sessions,
+    ...b21Module2Sessions,
+  ];
+  const questions = sessions.flatMap((session) => session.items);
+  const readings = questions.filter((question) => question.kind === "read");
+  const essays = questions.filter((question) => question.rubric);
+
+  assert.ok(readings.length > 400);
+  assert.ok(readings.every((question) =>
+    (question.text?.trim() || question.prompt.includes("\n")) &&
+    (question.options?.length || question.questions?.length) &&
+    (!question.questions || question.questions.every((sub) => sub.options.length > 0)),
+  ));
+  assert.ok(essays.length > 0);
+  assert.ok(essays.every((question) => question.kind === "write"));
+});
 test("B2.1 modul 1 ima deset potpunih, tematskih lekcija sa rubriciranjem pisanja", () => {
   assert.equal(b21Module1Sessions.length, 10);
   const ids = new Set<string>();
@@ -198,6 +258,7 @@ test("B2.1 modul 1 ima deset potpunih, tematskih lekcija sa rubriciranjem pisanj
 
     const writing = session.items[8];
     assert.ok(writing.rubric, session.id);
+    assert.equal(writing.kind, "write", session.id);
     const sample = writing.accept?.[0] ?? "";
     const wordCount = sample.trim().split(/\s+/u).length;
     assert.ok(wordCount >= 120 && wordCount <= 150, `${session.id}: ${wordCount} words`);

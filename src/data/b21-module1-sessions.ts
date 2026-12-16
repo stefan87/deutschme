@@ -112,7 +112,7 @@ function makeSession(content: LessonContent, lessonNumber: number): Session {
     },
     {
       id: `${sessionId}-Q09`,
-      kind: "conversation",
+      kind: "write",
       prompt: content.writing.prompt,
       explain: [
         "Odgovor se procenjuje prema dužini, upotrebi traženih izraza, jasnoj strukturi i obrazloženju stava.",

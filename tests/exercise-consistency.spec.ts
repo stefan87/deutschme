@@ -1,0 +1,169 @@
+import { expect, test, type Page } from "@playwright/test";
+import type { Question } from "../src/core/types";
+
+declare global {
+  interface Window {
+    __soundEvents: string[];
+    mountExercise: (question: Question) => void;
+    mountBasics: () => void;
+    mountSound: () => void;
+  }
+}
+
+async function mountExercise(page: Page, question: Question) {
+  await page.goto("/tests/fixtures/exercise-mount.html");
+  await page.waitForFunction(() => typeof window.mountExercise === "function");
+  await page.evaluate(q => window.mountExercise(q), question);
+  return page.locator("#exercise-consistency-test");
+}
+
+test("jedinstveni govorni plejer podržava reprodukciju, pauzu i ponavljanje", async ({ page }) => {
+  await page.goto("/tests/fixtures/exercise-mount.html");
+  await page.waitForFunction(() => typeof window.mountSound === "function");
+  await page.evaluate(async () => {
+    const events: string[] = [];
+    class MockUtterance {
+      onstart?: () => void;
+      onpause?: () => void;
+      onresume?: () => void;
+      onend?: () => void;
+      onerror?: (event: { error: string }) => void;
+      voice?: unknown;
+      lang = "";
+      rate = 1;
+      pitch = 1;
+      constructor(readonly text: string) {}
+    }
+    const synth: {
+      current: MockUtterance | null;
+      speaking: boolean;
+      pending: boolean;
+      paused: boolean;
+      getVoices: () => { lang: string; name: string }[];
+      addEventListener: () => void;
+      removeEventListener: () => void;
+      cancel: () => void;
+      speak: (utterance: MockUtterance) => void;
+      pause: () => void;
+      resume: () => void;
+    } = {
+      current: null,
+      speaking: false,
+      pending: false,
+      paused: false,
+      getVoices: () => [{ lang: "de-DE", name: "Test German" }],
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      cancel() {
+        events.push("cancel");
+        this.speaking = false;
+        this.pending = false;
+        this.paused = false;
+      },
+      speak(utterance) {
+        events.push(`speak:${utterance.text}`);
+        this.current = utterance;
+        this.speaking = true;
+        this.paused = false;
+        utterance.onstart?.();
+      },
+      pause() {
+        events.push("pause");
+        this.speaking = false;
+        this.paused = true;
+        this.current?.onpause?.();
+      },
+      resume() {
+        events.push("resume");
+        this.speaking = true;
+        this.paused = false;
+        this.current?.onresume?.();
+      },
+    };
+    Object.defineProperty(window, "speechSynthesis", { configurable: true, value: synth });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", { configurable: true, value: MockUtterance });
+    Object.defineProperty(window, "__soundEvents", { configurable: true, value: events });
+
+    window.mountSound();
+  });
+
+  const player = page.locator("#sound-player-test");
+  await player.getByRole("button", { name: "Slušaj nemački" }).click();
+  await expect(player.getByRole("button", { name: "Pauziraj reprodukciju" })).toBeVisible();
+  await player.getByRole("button", { name: "Pauziraj reprodukciju" }).click();
+  await expect(player.getByRole("button", { name: "Nastavi reprodukciju" })).toBeVisible();
+  await player.getByRole("button", { name: "Nastavi reprodukciju" }).click();
+  await player.getByRole("button", { name: "Ponovi od početka" }).click();
+  await expect.poll(() => page.evaluate(() => window.__soundEvents.filter(event => event.startsWith("speak:")).length)).toBe(2);
+});
+
+test("dopunjavanje sa ponuđenim odgovorima ne prikazuje nepovezane tokene", async ({ page }) => {
+  const exercise = await mountExercise(page, {
+    id: "fill-with-options-and-stale-tokens",
+    kind: "fill",
+    prompt: "Šta znači „die Schwester”?",
+    options: ["sestra", "majka", "otac"],
+    tokens: ["Mutter", "die"],
+    accept: ["sestra"],
+    explain: ["Tačan odgovor: sestra", "Richtige Antwort: sestra"],
+  });
+
+  await expect(exercise.getByRole("button", { name: "sestra" })).toBeVisible();
+  await expect(exercise.getByRole("button", { name: "Mutter" })).toHaveCount(0);
+  await expect(exercise.locator(".tilebank")).toHaveCount(0);
+});
+
+test("razgovor sa ponuđenim odgovorima počinje tekstualnim unosom", async ({ page }) => {
+  const exercise = await mountExercise(page, {
+    id: "conversation-with-options",
+    kind: "conversation",
+    prompt: "Šta ćeš odgovoriti?",
+    options: ["Ich komme morgen.", "Ich bin gestern gekommen."],
+    accept: ["Ich komme morgen."],
+    explain: ["", ""],
+  });
+
+  await expect(exercise.getByRole("textbox", { name: "Tvoj odgovor" })).toBeVisible();
+  await exercise.getByRole("button", { name: "Prikaži ponuđene odgovore" }).click();
+  await expect(exercise.getByRole("textbox", { name: "Tvoj odgovor" })).toHaveCount(0);
+  await expect(exercise.getByRole("button", { name: "Ich komme morgen." })).toBeVisible();
+});
+
+test("čitanje deli tekst i pitanje, a višedelni odgovori koriste dugmad", async ({ page }) => {
+  const exercise = await mountExercise(page, {
+    id: "reading-with-subquestions",
+    kind: "read",
+    prompt: "Hallo! Ich heiße Anna.\nKako se zove devojčica?",
+    options: ["Anna", "Lea"],
+    accept: ["Anna"],
+    text: "",
+    questions: [
+      { prompt: "Wie heißt das Mädchen?", options: ["Anna", "Lea"], answer: "Anna" },
+    ],
+    explain: ["", ""],
+  });
+
+  await expect(exercise.locator("blockquote")).toHaveText("Hallo! Ich heiße Anna.");
+  await expect(exercise.getByText("Kako se zove devojčica?")).toBeVisible();
+  await expect(exercise.locator("select")).toHaveCount(0);
+  await expect(exercise.getByRole("button", { name: "Anna" })).toBeVisible();
+});
+
+test("početni kviz i povezivanje koriste zajednički renderer", async ({ page }) => {
+  await page.goto("/tests/fixtures/exercise-mount.html");
+  await page.waitForFunction(() => typeof window.mountBasics === "function");
+  await page.evaluate(() => window.mountBasics());
+  await page.locator("#beginner-basics-test .dm-basics-study-start").click();
+
+  const exercise = page.locator("form.dm-neon-learning");
+  const pairs = ["der Apfel", "die Banane", "das Brot", "das Haus"];
+  const selects = exercise.locator(".selectrow.match select");
+  await expect(selects).toHaveCount(4);
+  for (const [index, pair] of pairs.entries()) {
+    await selects.nth(index).selectOption(pair);
+  }
+  await exercise.getByRole("button", { name: "Proveri odgovor" }).click();
+  await exercise.getByRole("button", { name: "Sledeći zadatak" }).click();
+  await expect(page.getByText("PITANJE 1/12")).toBeVisible();
+  await expect(page.locator("form.dm-neon-learning")).toBeVisible();
+});

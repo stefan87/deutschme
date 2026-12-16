@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Exercise test mount</title>
+  </head>
+  <body>
+    <div id="exercise-consistency-test"></div>
+    <div id="beginner-basics-test"></div>
+    <div id="sound-player-test"></div>
+    <script type="module">
+      import React from "react";
+      import { createRoot } from "react-dom/client";
+      import "/src/style.css";
+      import BeginnerBasics from "/src/features/BeginnerBasics.tsx";
+      import Exercise from "/src/features/Exercise.tsx";
+      import Sound from "/src/features/Sound.tsx";
+
+      window.mountBasics = () => {
+        createRoot(document.getElementById("beginner-basics-test")).render(
+          React.createElement(BeginnerBasics, {
+            state: {
+              profile: null,
+              xp: 0,
+              results: {},
+              awards: {},
+              days: {},
+              activity: "",
+              cards: {},
+              cursor: null,
+            },
+            onComplete: () => {},
+            initialUnitId: "objects",
+          }),
+        );
+      };
+      window.mountExercise = (q) => {
+        createRoot(document.getElementById("exercise-consistency-test")).render(
+          React.createElement(Exercise, {
+            q,
+            lang: "sr",
+            cursor: { id: q.id, index: 0, correct: 0, earned: 0 },
+            onAnswer: () => {},
+            onNext: () => {},
+          }),
+        );
+      };
+      window.mountSound = () => {
+        createRoot(document.getElementById("sound-player-test")).render(
+          React.createElement(Sound, { text: "Guten Tag", lang: "sr" }),
+        );
+      };
+    </script>
+  </body>
+</html>

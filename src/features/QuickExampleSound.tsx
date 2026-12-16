@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import { Volume2 } from "./icons";
+import { useState } from "react";
+import { ArrowRight } from "./icons";
 import { choose } from "../core/i18n";
 import type { Lang } from "../core/types";
+import Sound from "./Sound";
 
 // Curated, correct German A1/A2 sentences. No API key or extra dependency.
 const examples = [
@@ -107,86 +108,21 @@ const examples = [
   "Ich wünsche dir einen schönen Tag!",
 ];
 
-function chooseVoice(voices: SpeechSynthesisVoice[]) {
-  const german = voices.filter((voice) => /^de([-_]|$)/i.test(voice.lang));
-  const priority = (voice: SpeechSynthesisVoice) => {
-    const name = voice.name.toLowerCase();
-    if (/natural|neural|premium|enhanced/.test(name)) return 0;
-    if (/google deutsch|google german|anna|katja|conrad|seraphina|florian/.test(name)) return 1;
-    if (!voice.localService) return 2;
-    return 3;
-  };
-  return [...german].sort((a, b) => priority(a) - priority(b))[0] ?? null;
-}
-
 export default function QuickExampleSound({ lang }: { lang: Lang }) {
-  const [index, setIndex] = useState(-1);
-  const [playing, setPlaying] = useState(false);
-  const [error, setError] = useState("");
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-  const lastIndexRef = useRef(-1);
-  const mountedRef = useRef(true);
+  const [index, setIndex] = useState(0);
   const t = (sr: string, de: string) => choose(lang, sr, de);
 
-  useEffect(() => {
-    mountedRef.current = true;
-    return () => {
-      mountedRef.current = false;
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      utteranceRef.current = null;
-    };
-  }, []);
-
-  function playNew() {
-    setError("");
-    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-      setError(t("Ovaj uređaj ne podržava sintezu govora.", "Dieses Gerät unterstützt keine Sprachausgabe."));
-      return;
-    }
-    const synth = window.speechSynthesis;
-    const voice = chooseVoice(synth.getVoices());
-    if (!voice) {
-      setError(t("Nema nemačkog glasa na uređaju. Instaliraj nemački glas u podešavanjima telefona.", "Keine deutsche Stimme verfügbar. Installiere eine deutsche Stimme in den Geräteeinstellungen."));
-      return;
-    }
-
-    const next = (lastIndexRef.current + 1 + Math.floor(Math.random() * (examples.length - 1))) % examples.length;
-    lastIndexRef.current = next;
-    setIndex(next);
-    synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(examples[next]);
-    utteranceRef.current = utterance;
-    utterance.lang = "de-DE";
-    utterance.voice = voice;
-    utterance.rate = 0.94;
-    utterance.pitch = 1;
-    utterance.volume = 1;
-    utterance.onstart = () => { if (mountedRef.current && utteranceRef.current === utterance) setPlaying(true); };
-    utterance.onend = () => { if (mountedRef.current && utteranceRef.current === utterance) setPlaying(false); };
-    utterance.onerror = (event) => {
-      if (!mountedRef.current || utteranceRef.current !== utterance) return;
-      setPlaying(false);
-      if (event.error !== "canceled" && event.error !== "interrupted") {
-        setError(t("Reprodukcija nije uspela. Pokušaj ponovo.", "Wiedergabe fehlgeschlagen. Bitte erneut versuchen."));
-      }
-    };
-    setPlaying(false);
-    synth.speak(utterance);
+  function nextExample() {
+    setIndex(current => (current + 1 + Math.floor(Math.random() * (examples.length - 1))) % examples.length);
   }
 
   return (
     <div className="dm-quick-audio">
-      <div className="dm-quick-audio-row">
-        <button type="button" className="secondary dm-neon-play dm-quick-audio-play" onClick={playNew}
-          aria-label={t("Pusti novi nemački primer", "Neues deutsches Beispiel anhören")}>
-          <Volume2 size={27} aria-hidden="true" />
-        </button>
-        <span className="dm-quick-audio-label">
-          {playing ? t("Reprodukcija u toku", "Wiedergabe läuft") : t("Slušaj nemački", "Deutsch anhören")}
-        </span>
-      </div>
-      {index >= 0 && <p className="dm-quick-audio-transcript" lang="de">{examples[index]}</p>}
-      {error && <small role="alert">{error}</small>}
+      <Sound key={index} text={examples[index]} lang={lang} />
+      <p className="dm-quick-audio-transcript" lang="de">{examples[index]}</p>
+      <button type="button" className="secondary" onClick={nextExample}>
+        {t("Sledeći primer", "Nächstes Beispiel")} <ArrowRight size={16} aria-hidden="true" />
+      </button>
     </div>
   );
 }

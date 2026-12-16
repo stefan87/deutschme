@@ -3,7 +3,6 @@ import QuickExampleSound from "./QuickExampleSound";
 import { ArrowRight } from "./icons";
 import { choose } from "../core/i18n";
 import type { Lang, Session } from "../core/types";
-import Sound from "./Sound";
 
 export default function Listening({
   lang,

@@ -19,6 +19,8 @@ export type Kind =
   | "grammar"
   | "correct"
   | "conversation"
+  | "write"
+  | "choice"
   | "flash"
   | "dialog";
 export type Word = {

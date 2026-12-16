@@ -1,8 +1,7 @@
 import { grade } from "../core/engine";
-import MiniConfetti from "./MiniConfetti";
 import CarrotConfetti from "./CarrotConfetti";
 import { useState } from "react";
-import { ArrowRight, AudioLines, Check, X, MessageCircle } from "./icons";
+import { ArrowRight, AudioLines, MessageCircle } from "./icons";
 import { shuffle } from "../data/content";
 import { choose, taskNames } from "../core/i18n";
 import type { Cursor, Lang, Question } from "../core/types";
@@ -16,18 +15,16 @@ export function Visual({ value }: { value: string }) {
 }
 
 export default function Exercise({
-  q, lang, cursor, onAnswer, onNext, checkMode, neonLearning = false,
+  q, lang, cursor, onAnswer, onNext, showPoints = true,
 }: {
   q: Question;
   lang: Lang;
   cursor: Cursor;
   onAnswer: (items: string[]) => void;
   onNext: () => void;
-  checkMode: boolean;
-  neonLearning?: boolean;
+  showPoints?: boolean;
 }) {
-  const premium = neonLearning || checkMode;
-    const de = lang === "de";
+  const de = lang === "de";
   const t = (sr: string, german: string) => choose(lang, sr, german);
   const [text, setText] = useState("");
   const [single, setSingle] = useState("");
@@ -37,8 +34,7 @@ export default function Exercise({
   const [drag, setDrag] = useState<number | null>(null);
   const [hintShown, setHintShown] = useState(false);
   const disabled = !!cursor.graded;
-  const isA12 = q.id.startsWith("A1.2-");
-  const germanPrompt = isA12 && ["conversation", "dialog"].includes(q.kind);
+  const isDialogue = ["conversation", "dialog"].includes(q.kind);
   const isAssistedTranslation = q.kind === "translate";
   const expected = q.accept?.[0] || "";
   const wordTiles = isAssistedTranslation
@@ -46,12 +42,15 @@ export default function Exercise({
     : [];
 const tokens = typeMode && isAssistedTranslation
   ? []
-  : shuffle(q.tokens || wordTiles, q.id);
+  : q.options?.length
+    ? []
+    : shuffle(q.tokens || wordTiles, q.id);
   const isWrite =
   !!q.rubric ||
+q.kind === "write" ||
   (q.kind === "translate" && (!isAssistedTranslation || typeMode)) ||
     q.kind === "correct" ||
-    (typeMode && ["conversation", "dialog"].includes(q.kind));
+  (isDialogue && (!q.options?.length || !typeMode));
   const target = q.pairs?.length || q.questions?.length || tokens.length;
   const valid = isWrite
     ? !!text.trim()
@@ -101,19 +100,21 @@ const tokens = typeMode && isAssistedTranslation
     </span>
   );
 
-   const rawPrompt = de && ["translate", "order"].includes(q.kind) ? "" : q.prompt;
-  const prompt = premium
-    ? rawPrompt.replace(/^Welcher bestimmte Artikel passt im Nominativ\?\s*/i, "")
-    : rawPrompt;
+  const rawPrompt = de && ["translate", "order"].includes(q.kind) ? "" : q.prompt;
+  const readingParts = q.kind === "read" && !q.text ? rawPrompt.split(/\r?\n/u, 2) : [];
+  const readingText = q.text || (readingParts.length > 1 ? readingParts[0] : "");
+  const promptSource = readingParts.length > 1 ? readingParts[1] : rawPrompt;
+  const prompt = promptSource.replace(/^Welcher bestimmte Artikel passt im Nominativ\?\s*/i, "");
   const pronunciationText = (() => {
     const answer = cursor.graded?.answer?.trim();
     if (!answer) return "";
     if (q.questions || q.pairs) return "";
-    if (q.kind === "flash" || q.kind === "read") return "";
+    if (q.kind === "flash") return q.word?.de || q.accept?.[0] || "";
+    if (q.kind === "read") return "";
     if (["fill", "grammar"].includes(q.kind)) {
       return q.prompt.replace(/_{3,}/g, answer);
     }
-    if (["translate", "order", "correct", "conversation", "dialog", "listen", "image"].includes(q.kind)) {
+    if (["translate", "order", "correct", "conversation", "dialog", "listen", "image", "choice"].includes(q.kind)) {
       return answer;
     }
     return "";
@@ -124,17 +125,6 @@ const tokens = typeMode && isAssistedTranslation
         `Erstes Wort: ${expected.split(/\s+/)[0] || "?"}. Achte auf die Verbposition.`,
       )
     : t("Pročitaj pitanje još jednom. Obrati pažnju na glagol i ključne reči.", "Lies die Frage noch einmal. Achte auf das Verb und die Schlüsselwörter.");
-
-  function speakRabbitInstruction() {
-    if (typeof window === "undefined" || !window.speechSynthesis || !prompt.trim()) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(
-      q.kind === "listen" && q.text ? q.text : prompt,
-    );
-    utterance.lang = q.kind === "listen" && q.text ? "de-DE" : de ? "de-DE" : "sr-RS";
-    utterance.rate = 0.92;
-    window.speechSynthesis.speak(utterance);
-  }
 
   function playSuccessTone() {
     try {
@@ -164,7 +154,7 @@ const tokens = typeMode && isAssistedTranslation
 
 
     <form
-  className={`exercise card ${q.kind === "listen" ? "dm-neon-listening" : ""} ${premium ? "dm-neon-learning" : ""}`}
+  className={`exercise card dm-neon-learning ${q.kind === "listen" ? "dm-neon-listening" : ""}`}
       data-kind={q.kind}
         onSubmit={(e) => {
         e.preventDefault();
@@ -181,12 +171,11 @@ const tokens = typeMode && isAssistedTranslation
         <AudioLines size={15} /> {t("ZADATAK", "AUFGABE")} {cursor.index + 1}
       </span>
       <h2>{taskNames[q.kind][de ? 1 : 0]}</h2>
-      {germanPrompt && <PronounceText text={q.prompt} />}
       {de && q.kind === "translate" && (
         <p>Formuliere diesen Satz auf Deutsch. Die Vorlage ist auf Serbisch.</p>
       )}
 {prompt && !(q.kind === "listen" && prompt.trim() === "Was hörst du?") && (
-(q.kind === "listen" || checkMode || (premium && (["translate", "order", "image", "correct", "conversation", "dialog", "grammar", "fill"].includes(q.kind) || !!q.options || /_{3,}/.test(prompt)))) ? (    <div className="dm-rabbit-question">
+(q.kind === "listen" || ["translate", "order", "image", "correct", "conversation", "dialog", "grammar", "fill", "choice", "flash", "read", "match"].includes(q.kind) || !!q.options || /_{3,}/.test(prompt)) ? (    <div className="dm-rabbit-question">
       <img
         className="dm-rabbit-question-image"
         src={`${import.meta.env.BASE_URL}${!cursor.graded ? "deutschly-rabbit-question.webp" : cursor.graded.ok ? "deutschly-tacan-palac-zastavica-optimized.webp" : "deutschly-no-no-uskladjen-optimized.webp"}`}
@@ -197,11 +186,7 @@ const tokens = typeMode && isAssistedTranslation
         className="dm-rabbit-question-bubble"
         lang={de ? "de" : "sr"}
       >
-        {q.kind === "listen" ? (
-            <button type="button" onClick={speakRabbitInstruction} aria-label={t("Poslušaj instrukciju", "Anweisung anhören")} style={{ all: "unset", cursor: "pointer", display: "block", width: "100%" }}>
-              {prompt}
-            </button>
-        ) : prompt}
+        {prompt}
       </div>
     </div>
   ) : (
@@ -235,11 +220,6 @@ lang={
 )}
 
 
-{disabled && !q.options && !q.questions && !/_{3,}/.test(prompt) && feedbackValue && !premium && (
-  <div className="prompt" role="status">
-          {feedbackBox(feedbackValue)}
-        </div>
-      )}
       {de && q.kind === "translate" && <div className="prompt" lang="sr">{q.prompt}</div>}
       {de && q.kind === "order" && (
         <details><summary>Hinweis auf Serbisch</summary><p lang="sr">{q.prompt}</p></details>
@@ -247,11 +227,15 @@ lang={
       {q.kind === "image" && q.word && (
         <div className="picture"><Visual value={q.word.visual} /></div>
       )}
-      {(q.audio || (q.kind === "flash" && q.word)) && (
-        <Sound clip={q.audio || q.word!.audio} lang={lang} />
+      {(q.kind === "listen" || q.audio || (q.kind === "flash" && q.word)) && (
+        <Sound
+          clip={q.audio || (q.kind === "flash" ? q.word?.audio : undefined)}
+          text={q.kind === "listen" ? q.text : q.kind === "flash" ? q.word?.de : undefined}
+          lang={lang}
+        />
       )}
       {q.kind === "flash" && de && <p>Wähle die serbische Bedeutung.</p>}
-      {q.text && (q.kind !== "listen" || disabled) && <blockquote lang="de">{q.text}</blockquote>}
+      {readingText && (q.kind !== "listen" || disabled) && <blockquote lang="de">{readingText}</blockquote>}
       {q.rubric && (
         <div className="callout" lang="sr">
           <strong>Procena pisanog odgovora</strong>
@@ -264,47 +248,63 @@ lang={
       )}
 
       <fieldset disabled={disabled}>
-        {q.questions?.map((sub, i) => {
-          const chosen = many[i] || "";
-          const isCorrect = sameAnswer(chosen, sub.answer);
-          return (
-            <div key={`${sub.prompt}-${i}`} className="dm-reading-question">
-              <label className="selectrow">
+          {q.questions?.map((sub, i) => {
+            const chosen = many[i] || "";
+            const isCorrect = sameAnswer(chosen, sub.answer);
+            return (
+              <div key={`${sub.prompt}-${i}`} className="dm-reading-question">
                 <span lang="de">{sub.prompt}</span>
-                <select value={chosen} onChange={e => update(i, e.target.value)}>
-                  <option value="">{t("Izaberi odgovor", "Antwort wählen")}</option>
-                  {shuffle(sub.options, `${q.id}:${i}`).map(v => <option key={v} value={v}>{v}</option>)}
-                </select>
-              </label>
-              {disabled && (
-                <div className={`dm-reading-answer ${isCorrect ? "ok" : "miss"}`} role="status">
-                  <span
-                    lang="de"
-                    className="dm-reading-answer-box"
-                  >
-                    {chosen}
-                  </span>
-                  <span>{isCorrect ? t("Tačno!", "Richtig!") : t("Nije tačno.", "Nicht richtig.")}</span>
-                  {!isCorrect && (
-                    <span>
-                      {t("Tačan odgovor:", "Richtige Antwort:")} <strong lang="de">{sub.answer}</strong>
-                    </span>
-                  )}
+                <div className="choices dm-answer-choices">
+                  {shuffle(sub.options, `${q.id}:${i}`).map(value => {
+                    const correctOption = sameAnswer(value, sub.answer);
+                    const selectedOption = chosen === value;
+                    const resultClass = disabled
+                      ? correctOption ? "dm-answer-correct" : selectedOption ? "dm-answer-wrong" : ""
+                      : selectedOption ? "selected" : "";
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        className={`choice ${resultClass}`}
+                        aria-pressed={selectedOption}
+                        onClick={() => update(i, value)}
+                      >
+                        <span className="dm-neon-choice-label">{value}</span>
+                      </button>
+                    );
+                  })}
                 </div>
-              )}
-            </div>
-          );
-        })}
+                {disabled && (
+                  <div className={`dm-reading-answer ${isCorrect ? "ok" : "miss"}`} role="status">
+                    <span lang="de" className="dm-reading-answer-box">{chosen}</span>
+                    <span>{isCorrect ? t("Tačno!", "Richtig!") : t("Nije tačno.", "Nicht richtig.")}</span>
+                    {!isCorrect && (
+                      <span>
+                        {t("Tačan odgovor:", "Richtige Antwort:")} <strong lang="de">{sub.answer}</strong>
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
 
         {q.pairs?.map((w, i) => (
-          <label className="selectrow match" key={w.id}>
+          <div className="selectrow match" key={w.id}>
             <Visual value={w.visual} />
-            <span className="sr-only">{t("Slika", "Bild")} {i + 1}</span>
-            <select value={many[i] || ""} onChange={e => update(i, e.target.value)}>
+            <label className="sr-only" htmlFor={`match-${q.id}-${i}`}>
+              {t("Slika", "Bild")} {i + 1}
+            </label>
+            <select
+              id={`match-${q.id}-${i}`}
+              value={many[i] || ""}
+              onChange={e => update(i, e.target.value)}
+            >
               <option value="">{t("Poveži sa slikom", "Bild zuordnen")}</option>
-              {shuffle(q.pairs!.map(y => y.de), q.id).map(v => <option key={v}>{v}</option>)}
+              {shuffle(q.pairs!.map(y => y.de), q.id).map(v => <option key={v} lang="de">{v}</option>)}
             </select>
-          </label>
+            <PronounceText text={w.de} lang={lang} />
+          </div>
         ))}
         {!!tokens.length && (
           <>
@@ -345,7 +345,7 @@ lang={
               : t("Želim da napišem samostalno", "Ich möchte selbst schreiben")}
           </button>
         )}
-        {isA12 && !disabled && !hintShown && (
+        {isAssistedTranslation && !disabled && !hintShown && (
           <button type="button" className="quiet" onClick={() => setHintShown(true)}>
             {t("💡 Treba mi nagoveštaj", "💡 Ich brauche einen Tipp")}
           </button>
@@ -353,7 +353,7 @@ lang={
         {hintShown && !disabled && (
           <p className="callout" role="status">{hintText}</p>
         )}
-      {["conversation", "dialog"].includes(q.kind) && !disabled && !q.rubric && (
+      {isDialogue && q.options?.length && !disabled && (
   <button type="button" className="quiet"
     onClick={() => {
       setTypeMode(old => !old);
@@ -362,8 +362,8 @@ lang={
       setPlaced([]);
     }}>
     {typeMode
-      ? t("Prikaži ponuđene odgovore", "Antwortoptionen anzeigen")
-      : t("Upiši svoj odgovor", "Antwort selbst schreiben")}
+      ? t("Upiši svoj odgovor", "Antwort selbst schreiben")
+      : t("Prikaži ponuđene odgovore", "Antwortoptionen anzeigen")}
   </button>
 )}
         {isWrite ? (
@@ -393,15 +393,8 @@ lang={
         ) : null}
       </fieldset>
       {q.options && !isWrite && !tokens.length && !q.questions && !q.pairs && (
-<div
-  className="choices dm-answer-choices"
-  style={premium ? {
-    display: "grid",
-    gridTemplateColumns: "minmax(0, 1fr)",
-    gap: 10,
-    width: "100%",
-  } : undefined}
->          {q.options.map(v => {
+        <div className="choices dm-answer-choices">
+          {q.options.map(v => {
             const correctOption = grade(q, [v]).ok;
             const chosenOption = single === v;
             const resultClass = disabled
@@ -412,7 +405,7 @@ lang={
                 <span className="dm-neon-choice-label">{v}</span>
                 {correctOption && pronunciationText && (
                   <span className="dm-answer-sound">
-                    <PronounceText text={pronunciationText} />
+                    <PronounceText text={pronunciationText} lang={lang} />
                   </span>
                 )}
               </div>
@@ -427,74 +420,32 @@ lang={
           })}
         </div>
       )}
-{q.kind === "listen" || premium ? (
-  <CarrotConfetti active={!!cursor.graded?.ok} />
-) : (
-  <MiniConfetti active={!!cursor.graded?.ok} />
-)}
+      <CarrotConfetti active={!!cursor.graded?.ok} />
       {disabled && (
-  (q.kind === "listen" || premium) ? (
           <div className={`dm-neon-result ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">
             <span className="dm-neon-result-trophy" aria-hidden="true">{cursor.graded?.ok ? "🏆" : "💡"}</span>
             <div className="dm-neon-result-copy">
               <strong>{cursor.graded?.ok ? t("Tačno!", "Richtig!") : t("Nije tačno", "Nicht richtig")}</strong>
               <span lang="de">{cursor.graded?.answer}</span>
+              <small>{q.explain[de ? 1 : 0]}</small>
             </div>
-            <span className="dm-neon-result-points">
-              {cursor.graded?.points
-                ? `🥕 +${cursor.graded.points}`
-                : cursor.graded?.ok
-                  ? t("🥕 Već osvojeno", "🥕 Bereits erhalten")
-                  : ""}
-            </span>
-          </div>
-        ) : (
-          <div className={`feedback ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">
-            {q.options && !isWrite && !tokens.length && !q.questions && !q.pairs ? (
-              <strong className="dm-choice-feedback-text">
-                {cursor.graded?.ok ? t("Tačno!", "Richtig!") : (
-                  <>
-                    {t("Nije tačno. Tačan odgovor je ", "Nicht richtig. Die richtige Antwort ist ")}
-                    <span className="dm-choice-feedback-answer">{(cursor.graded?.answer || "").trim()}</span>
-                    {/[.!?]$/.test((cursor.graded?.answer || "").trim()) ? "" : "."}
-                  </>
-                )}
-              </strong>
-            ) : (
-              <>
-                <strong>
-                  {cursor.graded?.ok ? <Check size={20} /> : <X size={19} />}{" "}
-                  {cursor.graded?.ok ? "Sehr gut!" : "Keine Sorge, weiter üben!"}
-                </strong>
-                <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
-                  <p style={{ margin: 0, flex: "0 1 auto" }}>
-                    {!cursor.graded?.ok && !q.questions && (
-                      <strong>{t("Tačan odgovor: ", "Richtige Antwort: ")}</strong>
-                    )}
-                    {!q.questions && cursor.graded?.answer}
-                  </p>
-                  {pronunciationText && !q.options && <PronounceText text={pronunciationText} />}
-                </div>
-                <small>{q.explain[de ? 1 : 0]}</small>
-              </>
+            {showPoints && (
+              <span className="dm-neon-result-points">
+                {cursor.graded?.points
+                  ? `🥕 +${cursor.graded.points}`
+                  : cursor.graded?.ok
+                    ? t("🥕 Već osvojeno", "🥕 Bereits erhalten")
+                    : ""}
+              </span>
             )}
-            {cursor.graded?.points ? (
-              <small>{`+${cursor.graded.points} 🥕`}</small>
-            ) : cursor.graded?.ok ? (
-              <small>{t("Šargarepice već osvojene", "Karotten bereits erhalten")}</small>
-            ) : null}
           </div>
-        )
       )}
 
 
-<button type="submit" className={`primary exercise-action ${q.kind === "listen" || premium ? "dm-neon-next" : ""}`} disabled={!disabled && !valid}>  {disabled
-          ? (q.kind === "listen" || premium) ? t("Sledeći zadatak", "Nächste Aufgabe") : t("Nastavi", "Weiter")
-
-
-          : checkMode
-            ? t("Potvrdi odgovor", "Antwort bestätigen")
-            : t("Proveri odgovor", "Antwort prüfen")}
+      <button type="submit" className="primary exercise-action dm-neon-next" disabled={!disabled && !valid}>
+        {disabled
+          ? t("Sledeći zadatak", "Nächste Aufgabe")
+          : t("Proveri odgovor", "Antwort prüfen")}
         <ArrowRight size={18} />
       </button>
     </form>

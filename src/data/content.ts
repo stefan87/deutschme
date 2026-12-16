@@ -256,6 +256,13 @@ export const curriculum = units.map((unit, u) => {
         accept: [sceneReply],
         options: choices(sceneReply, sceneOptions, "scene"),
       }),
+      write: make("write", scenePrompt, explanations.scene, {
+        accept: [sceneReply],
+      }),
+      choice: make("choice", scenePrompt, explanations.scene, {
+        accept: [sceneReply],
+        options: choices(sceneReply, sceneOptions, "choice"),
+      }),
       flash: make(
         "flash",
         v.de,
