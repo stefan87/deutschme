@@ -1,5 +1,5 @@
 import { a11NewSessions } from "./features/a11-all-modules";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import LearningAdventureMap, { type WorldId, type MapLesson } from "./features/LearningAdventureMap";
 import LearningMapLevels, { type LearningMapView } from "./features/LearningMapLevels";
 import { createPortal } from "react-dom";
@@ -88,6 +88,7 @@ import AccountSettings from "./features/AccountSettings";
 import Speaking from "./features/Speaking";
 import MojNastavnik from "./features/MojNastavnik";
 import Listening from "./features/Listening";
+import Premium from "./features/Premium";
 const a22AllSessions = contextualizeA22TopicQuestions([...a22Sessions, ...a22RemainingSessions]);
 const b11AllSessions = contextualizeLessonVocabulary(b11Sessions);
 const b12AllSessions = contextualizeLessonVocabulary(b12Sessions);
@@ -180,6 +181,8 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const activeUserId=useRef<string|null>(null);
   const pendingSave=useRef<ReturnType<typeof setTimeout>|null>(null);
   const [page, setPage] = useState<Page>("learn");
+  const [premiumOpen, setPremiumOpen] = useState(false);
+  const closePremium = useCallback(() => setPremiumOpen(false), []);
   const [profileTab, setProfileTab] = useState<"personal" | "achievements" | "settings">("achievements");
   const [activityPeriod, setActivityPeriod] = useState<7 | 15 | 30>(7);
   const [retakePlacement, setRetakePlacement] = useState(false);
@@ -770,6 +773,7 @@ const levelCards = (
 
           </div>
           <div className="top-right">
+            {!active && <button type="button" className="dm-top-premium" onClick={() => setPremiumOpen(true)}><span aria-hidden="true">👑</span> Premium</button>}
             <button
   type="button"
   className="dm-top-settings-circle"
@@ -784,8 +788,6 @@ const levelCards = (
      style={{ width: 25, height: 25, objectFit: "contain", display: "block" }}
    />
 </button>
-            {cloud&&account&&<button className="secondary" type="button" onClick={()=>void cloud?.auth.signOut()}>Odjavi se</button>}
-
           </div>
         </header>
         <main
@@ -1818,7 +1820,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                     <ProfileForm profile={s.profile} onSave={storeProfile} />
                   </> : profileTab === "settings" ? <>
                     <h2>{t("Podešavanja naloga","Kontoeinstellungen")}</h2>
-                    <AccountSettings account={account} />
+                    <AccountSettings account={account} lang={lang} />
                     <div className="dm-profile-new-placement">
                       <h3>{t("Procena znanja nemačkog","Deutsch-Einstufungstest")}</h3>
                       <p>{t("Proveri svoj nivo kroz 24 pitanja. Rezultat ne briše napredak.","Prüfe dein Niveau mit 24 Fragen. Dein Fortschritt bleibt erhalten.")}</p>
@@ -1856,6 +1858,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
             )}
         </main>
       </div>
+     {premiumOpen && createPortal(<Premium lang={lang} onBack={closePremium} />, document.body)}
      {!active && grammarTopicIndex === null && basicsUnitId === null && (
           <nav className={`dm-bottom-nav ${exerciseMenu ? "dm-bottom-nav-open" : ""} ${navCompact && !exerciseMenu ? "dm-bottom-nav-compact" : ""}`} aria-label={t("Glavna navigacija", "Hauptnavigation")}>
   <button type="button" className={page === "vocab" && !exerciseMenu ? "selected" : ""}

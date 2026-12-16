@@ -1,14 +1,31 @@
 import { useState, type FormEvent } from "react";
 import { cloud } from "../services/cloud";
 import type { Account } from "../services/cloud";
+import type { Lang } from "../core/types";
+import { choose } from "../core/i18n";
 
-export default function AccountSettings({ account }: { account: Account | null }) {
+export default function AccountSettings({ account, lang }: { account: Account | null; lang: Lang }) {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
+  const [signOutError, setSignOutError] = useState("");
+
+  async function signOut() {
+    if (!cloud) {
+      setSignOutError("Nalog nije dostupan. Pokušaj ponovo.");
+      return;
+    }
+    setSignOutError("");
+    try {
+      const { error } = await cloud.auth.signOut();
+      if (error) setSignOutError(error.message);
+    } catch (error) {
+      setSignOutError(error instanceof Error ? error.message : choose(lang, "Odjava nije uspela.", "Abmeldung fehlgeschlagen."));
+    }
+  }
 
   async function changePassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -66,6 +83,8 @@ export default function AccountSettings({ account }: { account: Account | null }
         </button>
         {message && <p role={success ? "status" : "alert"} className="callout">{message}</p>}
       </form>
+      <button className="secondary" type="button" onClick={() => void signOut()}>{choose(lang, "Odjavi se", "Abmelden")}</button>
+      {signOutError && <p role="alert" className="callout">{signOutError}</p>}
     </section>
   );
 }
