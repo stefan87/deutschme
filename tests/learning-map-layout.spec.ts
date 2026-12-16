@@ -73,19 +73,19 @@ test("glavni nivoi i svih osam podnivoa prikazuju transparentne ilustrisane ikon
   await page.setViewportSize({ width: 390, height: 844 });
   await setup(page);
   const levels = [
-    ["A1", "u toku", ["a11", "a12"]],
-    ["A2", "dostupno", ["a21", "a22"]],
-    ["B1", "dostupno", ["b11", "b12"]],
-    ["B2", "dostupno", ["b21", "b22"]],
+    ["A1", "u toku", "a1", ["a11", "a12"]],
+    ["A2", "dostupno", "a2", ["a21", "a22"]],
+    ["B1", "dostupno", "b1", ["b11", "b12"]],
+    ["B2", "dostupno", "b2", ["b21", "b22"]],
   ] as const;
 
-  for (const [level, status, suffixes] of levels) {
+  for (const [level, status, mainSuffix, suffixes] of levels) {
     await page.goto("/");
     const levelCard = page.getByRole("button", { name: `${level}, ${status}` });
     const mainIcon = levelCard.locator(".lm-level-icon-img");
     await expect(levelCard.locator("strong")).toHaveCount(0);
     await expect(mainIcon).toBeVisible();
-    await expect(mainIcon).toHaveAttribute("src", new RegExp(`deutschme-level-${suffixes[0]}\\.png$`));
+    await expect(mainIcon).toHaveAttribute("src", new RegExp(`deutschme-main-${mainSuffix}\\.png$`));
     expect((await mainIcon.boundingBox())!.height).toBeGreaterThan(80);
     expect(await mainIcon.evaluate(image => {
       const element = image as HTMLImageElement;

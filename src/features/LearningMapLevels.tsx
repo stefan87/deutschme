@@ -13,10 +13,10 @@ type Sublesson = { id: string; title: string; image?: string; subtitle?: string;
 export type LearningMapView = { level: Level; module: number; unit: number };
 const levels: Level[] = ["A1", "A2", "B1", "B2"];
 const levelIcons: Record<Level, string> = {
-  A1: "deutschme-level-a11.png",
-  A2: "deutschme-level-a21.png",
-  B1: "deutschme-level-b11.png",
-  B2: "deutschme-level-b21.png",
+  A1: "deutschme-main-a1.png",
+  A2: "deutschme-main-a2.png",
+  B1: "deutschme-main-b1.png",
+  B2: "deutschme-main-b2.png",
 };
 const modules: Record<Level, Module[]> = {
   A1: [
