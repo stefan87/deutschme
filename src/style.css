@@ -12858,6 +12858,10 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   --dm-category-border: rgba(57,213,255,.55);
   --dm-category-surface: linear-gradient(145deg,#103760,#071e42);
   --dm-category-glow: inset 0 1px #8cd9ff24,0 0 13px rgba(0,191,255,.16);
+  --dm-a2-card-border: #3987bb;
+  --dm-a2-card-base: linear-gradient(155deg,#2b3c57 0%,#1b2b43 55%,#0e2547 100%);
+  --dm-a2-card-highlights: linear-gradient(148deg,rgba(255,255,255,.075),transparent 39%),radial-gradient(ellipse at 108% 115%,rgba(35,99,172,.26),transparent 65%);
+  --dm-a2-card-shadow: 0 15px 27px rgba(0,0,0,.48),inset 0 2px 2px rgba(255,255,255,.13);
 }
 .shell:not(.dm-session-fullscreen) :is(
   .dm-vocab .dm-vocab-category,
@@ -12870,6 +12874,11 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   border-radius: 16px !important;
   background: var(--dm-category-surface) !important;
   box-shadow: var(--dm-category-glow) !important;
+}
+.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category {
+  --dm-category-border: var(--dm-a2-card-border);
+  --dm-category-surface: var(--dm-a2-card-highlights),var(--dm-a2-card-base);
+  --dm-category-glow: var(--dm-a2-card-shadow);
 }
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow,
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic .dm-listening-topic-arrow,

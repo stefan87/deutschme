@@ -62,6 +62,29 @@ test("Listening, German in Germany i Speaking imaju 20+ kategorija bez oznaka ni
   }
 });
 
+test("vocabulary category cards use the A2 module palette", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), study);
+  await page.goto("/");
+  await page.locator(".dm-bottom-nav").getByRole("button", { name: "Reči" }).click();
+  const category = page.locator(".dm-vocab-category").first();
+  await expect(category).toBeVisible();
+  const style = await category.evaluate(element => {
+    const computed = getComputedStyle(element);
+    return {
+      borderColor: computed.borderTopColor,
+      backgroundImage: computed.backgroundImage,
+      boxShadow: computed.boxShadow,
+    };
+  });
+  expect(style.borderColor).toBe("rgb(57, 135, 187)");
+  expect(style.backgroundImage).toContain("rgba(255, 255, 255, 0.075)");
+  expect(style.backgroundImage).toContain("rgba(35, 99, 172, 0.26)");
+  expect(style.backgroundImage).toContain("rgb(43, 60, 87)");
+  expect(style.backgroundImage).toContain("rgb(14, 37, 71)");
+  expect(style.boxShadow).toContain("rgba(0, 0, 0, 0.48)");
+});
+
 for (const width of [320, 390, 600]) {
   for (const language of ["sr", "de"] as const) {
     test(`nazivi svih kategorija ostaju unutar kartica na ${width}px (${language})`, async ({ page }) => {
