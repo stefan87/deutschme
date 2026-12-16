@@ -31,6 +31,8 @@ for (const width of [320, 390, 1024]) {
     await expect(page.getByText("Preko 8000 vežbi")).toBeVisible();
     await expect(page.getByText("Smart learning plan")).toBeVisible();
     await expect(page.getByText("Bez reklama")).toHaveCount(0);
+    await expect(page.locator(".dm-premium-benefit-icon svg")).toHaveCount(4);
+    for (const icon of await page.locator(".dm-premium-benefit-icon svg").all()) await expect(icon).toBeVisible();
     expect(await page.locator(".dm-premium-hero").evaluate(hero => getComputedStyle(hero, "::after").content)).toBe("none");
     const benefitsFit = await page.locator(".dm-premium-benefits-grid > div").evaluateAll(cards =>
       cards.every(card => card.scrollWidth <= card.clientWidth && card.scrollHeight <= card.clientHeight)

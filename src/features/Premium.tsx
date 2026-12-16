@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FaBrain, FaChartColumn, FaCrown, FaListCheck } from "react-icons/fa6";
 import { choose } from "../core/i18n";
 import type { Lang } from "../core/types";
 import "./Premium.css";
@@ -48,10 +49,10 @@ export default function Premium({ lang, onBack }: { lang: Lang; onBack: () => vo
     };
   }, [onBack]);
   const benefits = [
-    { icon: "👑", label: t("Pristup svim lekcijama od A1 do B2", "Zugang zu allen Lektionen von A1 bis B2") },
-    { icon: "📊", label: t("Napredna statistika", "Erweiterte Statistiken") },
-    { icon: "✏️", label: t("Preko 8000 vežbi", "Über 8000 Übungen") },
-    { icon: "🎯", label: t("Smart learning plan", "Smart Learning Plan") },
+    { icon: FaCrown, label: t("Pristup svim lekcijama od A1 do B2", "Zugang zu allen Lektionen von A1 bis B2") },
+    { icon: FaChartColumn, label: t("Napredna statistika", "Erweiterte Statistiken") },
+    { icon: FaListCheck, label: t("Preko 8000 vežbi", "Über 8000 Übungen") },
+    { icon: FaBrain, label: t("Smart learning plan", "Smart Learning Plan") },
   ];
 
   return (
@@ -86,8 +87,21 @@ export default function Premium({ lang, onBack }: { lang: Lang; onBack: () => vo
 
       <section className="dm-premium-benefits" aria-labelledby="premium-benefits-title">
         <h2 id="premium-benefits-title">{t("Šta dobijaš?", "Was bekommst du?")}</h2>
+        <svg className="dm-premium-icon-gradients" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="dm-premium-icon-gold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#fff4b1" /><stop offset="100%" stopColor="#f4a915" />
+            </linearGradient>
+            <linearGradient id="dm-premium-icon-cyan" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#d2ffff" /><stop offset="100%" stopColor="#0cbdf3" />
+            </linearGradient>
+          </defs>
+        </svg>
         <div className="dm-premium-benefits-grid">
-          {benefits.map(benefit => <div key={benefit.label}><span aria-hidden="true">{benefit.icon}</span><strong>{benefit.label}</strong></div>)}
+          {benefits.map(benefit => {
+            const Icon = benefit.icon;
+            return <div key={benefit.label}><span className="dm-premium-benefit-icon" aria-hidden="true"><Icon /></span><strong>{benefit.label}</strong></div>;
+          })}
         </div>
       </section>
       <button type="button" className="dm-premium-activate" disabled>♛ {t("Aktiviraj Premium", "Premium aktivieren")} ›</button>
