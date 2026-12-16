@@ -7,6 +7,7 @@ import {
   grade,
   localDay,
   mark,
+  sequentiallyUnlocked,
   streak,
   tick,
   week,
@@ -142,6 +143,27 @@ test("Prag je 80%, ne zaokružuje 79% naviše", () => {
   const fail = { ...s, cursor: { ...s.cursor, correct: 3 } };
   assert.equal(finish(fail, e).passed, false);
   assert.equal(finish(fail, e).state.results.exam, undefined);
+});
+test("lekcije se otključavaju redom, a završene i započete ostaju dostupne", () => {
+  const items = [{ id: "first" }, { id: "second" }, { id: "third" }];
+  const state = fresh();
+  assert.equal(sequentiallyUnlocked(state, items, "first"), true);
+  assert.equal(sequentiallyUnlocked(state, items, "second"), false);
+
+  const firstCompleted = {
+    ...state,
+    results: { first: { score: 90, date: "2026-12-16" } },
+  };
+  assert.equal(sequentiallyUnlocked(firstCompleted, items, "second"), true);
+  assert.equal(sequentiallyUnlocked(firstCompleted, items, "third"), false);
+
+  const secondStarted = {
+    ...firstCompleted,
+    cursor: { id: "second", index: 0, correct: 0, earned: 0 },
+  };
+  assert.equal(sequentiallyUnlocked(secondStarted, items, "second"), true);
+  assert.equal(sequentiallyUnlocked(secondStarted, items, "third"), false);
+  assert.equal(sequentiallyUnlocked(firstCompleted, items, "first"), true);
 });
 test("SRS daje teškim karticama kraći interval i širi poznate", () => {
   const s = mark(fresh(), "word", "hard", 0);

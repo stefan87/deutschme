@@ -28,6 +28,20 @@ export const award = (s: Study, id: string, points: number): Study =>
   Object.hasOwn(s.awards, id)
     ? s
     : { ...s, xp: s.xp + points, awards: { ...s.awards, [id]: points } };
+export function sequentiallyUnlocked(
+  s: Pick<Study, "cursor" | "results">,
+  items: readonly Pick<Session, "id">[],
+  id: string,
+) {
+  const index = items.findIndex((item) => item.id === id);
+  return (
+    index >= 0 &&
+    (s.cursor?.id === id ||
+      !!s.results[id] ||
+      index === 0 ||
+      items.slice(0, index).every((item) => !!s.results[item.id]))
+  );
+}
 export function tick(s: Study, seconds: number, at = new Date()): Study {
   const day = localDay(at);
   let n = {

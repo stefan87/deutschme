@@ -6,6 +6,7 @@ declare global {
     __soundEvents: string[];
     mountExercise: (question: Question) => void;
     mountBasics: () => void;
+    mountMap: () => void;
     mountSound: () => void;
   }
 }
@@ -166,4 +167,29 @@ test("početni kviz i povezivanje koriste zajednički renderer", async ({ page }
   await exercise.getByRole("button", { name: "Sledeći zadatak" }).click();
   await expect(page.getByText("PITANJE 1/12")).toBeVisible();
   await expect(page.locator("form.dm-neon-learning")).toBeVisible();
+});
+
+test("mapa prikazuje skor medaljom i zaključava sledeće lekcije redom", async ({ page }) => {
+  await page.goto("/tests/fixtures/exercise-mount.html");
+  await page.waitForFunction(() => typeof window.mountMap === "function");
+  await page.evaluate(() => window.mountMap());
+
+  const module = page.locator(".lm-unit-card").first();
+  await expect(module).toHaveAttribute("data-active", "true");
+  await expect(module.getByText("AKTIVAN")).toBeVisible();
+  await expect(module.getByText("1/3 lekcija")).toBeVisible();
+
+  const lessons = page.locator(".lm-sublesson-list button");
+  await expect(lessons).toHaveCount(3);
+  await expect(lessons.nth(0).locator('[data-state="completed"]')).toBeVisible();
+  await expect(lessons.nth(0).getByText("Skor")).toBeVisible();
+  await expect(lessons.nth(0).getByText("90%")).toBeVisible();
+  await expect(lessons.nth(1).locator('[data-state="started"]')).toBeVisible();
+  await expect(lessons.nth(1).locator(".lm-sublesson-status-text")).toHaveText("U toku");
+  await expect(lessons.nth(2).locator('[data-state="locked"]')).toBeVisible();
+  await expect(lessons.nth(2)).toBeDisabled();
+
+  const connector = page.locator(".lm-level-funnel svg");
+  await expect(connector.locator("path")).toHaveAttribute("d", "M25 1 C25 26 50 25 50 51");
+  await expect(connector.locator("circle")).toHaveCount(2);
 });

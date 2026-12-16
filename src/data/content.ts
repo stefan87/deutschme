@@ -8,6 +8,7 @@ import type {
   Study,
   Word,
 } from "../core/types";
+import { sequentiallyUnlocked } from "../core/engine";
 import { readings } from "./reading";
 import { scenes } from "./scenes";
 import { extraSceneDialogues } from "./germany-extra-dialogues";
@@ -406,13 +407,14 @@ export const sessions = [
   ...practiceScenes,
 ];
 export function unlocked(s: Study, id: string) {
-  if (a11NewSessions.some(x => x.id === id)) return true;
+  if (a11NewSessions.some((session) => session.id === id))
+    return sequentiallyUnlocked(s, a11NewSessions, id);
   if (a12Sessions.some(x => x.id === id)) return false;
   if (practiceScenes.some(x => x.id === id)) return true;
   return false;
 }
 export const nextSession = (s: Study) =>
-  a11NewSessions.find(x => !s.results[x.id]);
+  a11NewSessions.find(x => !s.results[x.id] && unlocked(s, x.id));
 export const progress = (s: Study, l: LevelId) => {
   if (l === "A1.1") {
     const done = a11NewSessions.filter(x => !!s.results[x.id]).length;

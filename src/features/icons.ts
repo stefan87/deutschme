@@ -11,6 +11,7 @@ export {
   LuGraduationCap as GraduationCap,
   LuHeadphones as Headphones,
   LuHouse as House,
+  LuHourglass as Hourglass,
   LuLanguages as Languages,
   LuLayers3 as Layers3,
   LuLockKeyhole as LockKeyhole,

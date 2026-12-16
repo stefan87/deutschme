@@ -386,7 +386,7 @@ useEffect(() => {
       status,
       completed,
       score: s.results[item.id]?.score,
-      subtitle: status === "started" ? "U toku" : completed ? `${s.results[item.id].score}% · Završeno` : "Nezapočeto",
+      subtitle: status === "started" ? t("U toku", "In Bearbeitung") : completed ? t("Završeno", "Abgeschlossen") : "",
     };
   };
   const sessionsByWorld: Partial<Record<WorldId, readonly Session[]>> = {
@@ -977,6 +977,7 @@ const levelCards = (
             <>
               {mapLevelsOpen && !mapOpen ? (
                 <LearningMapLevels
+  lang={lang}
   onBack={() => setMapLevelsOpen(false)}
   initialView={mapReturnView}
   headerTarget={() => topLeft.current}

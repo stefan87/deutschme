@@ -726,6 +726,109 @@
 .lm-page .lm-advanced-unit small{font-size:12px;color:#a7c8dd;text-align:right}
 @media(max-width:420px){.lm-page .lm-advanced-unit{gap:8px;padding:12px}.lm-page .lm-advanced-unit small{max-width:100px}}
 
+/* Active unit, sequential lesson locks, and score badges. */
+.lm-page .lm-unit-summary-meta {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:5px;
+}
+.lm-page .lm-unit-summary-meta > small {
+  color:#b9d8ec;
+  font-size:12px;
+  line-height:1.2;
+}
+.lm-page .lm-unit-active-badge {
+  display:inline-flex;
+  align-items:center;
+  min-height:20px;
+  padding:0 9px;
+  border:1px solid #39dcff;
+  border-radius:999px;
+  background:#073a60;
+  color:#72efff!important;
+  font-size:10px!important;
+  font-weight:900;
+  letter-spacing:.04em;
+  box-shadow:0 0 10px #00cfff33;
+}
+.lm-page .lm-unit-current.lm-unit-expanded {
+  border-color:#39dcff;
+  box-shadow:0 0 14px #00cfff30,inset 0 0 10px #00cfff12;
+}
+.lm-page .lm-unit-locked > button:disabled {
+  opacity:.58;
+  cursor:not-allowed!important;
+}
+.lm-page .lm-sublesson-status-icon {
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  flex:0 0 36px;
+  border:2px solid #39dcff;
+  border-radius:50%;
+  background:linear-gradient(145deg,#123b62,#082746);
+  color:#b9f5ff;
+  box-shadow:0 0 10px #00cfff35,inset 0 1px 3px #ffffff18;
+}
+.lm-page .lm-sublesson-status-icon.is-completed {
+  color:#63f59a;
+}
+.lm-page .lm-sublesson-status-icon.is-locked {
+  color:#9dd6e8;
+}
+.lm-page .lm-sublesson-status-text {
+  color:#a9d8eb;
+  font-size:12px;
+  line-height:1.2;
+}
+.lm-page .lm-sublesson-score {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  flex:0 0 auto;
+  color:#ffd64f;
+}
+.lm-page .lm-sublesson-score > svg {
+  color:#ffca3a;
+  filter:drop-shadow(0 0 5px #ffbd3c55);
+}
+.lm-page .lm-sublesson-score > span {
+  display:grid;
+  gap:1px;
+}
+.lm-page .lm-sublesson-score small {
+  color:#ffe187;
+  font-size:10px;
+  line-height:1;
+}
+.lm-page .lm-sublesson-score b {
+  color:#ffd64f;
+  font-size:15px;
+  line-height:1.1;
+}
+.lm-page .lm-level-funnel {
+  height:34px;
+  margin:0;
+}
+.lm-page .lm-level-funnel .lm-funnel-line {
+  stroke:#48eaff;
+  stroke-width:2;
+}
+.lm-page .lm-level-funnel .lm-funnel-node {
+  fill:#b8ffff;
+  filter:drop-shadow(0 0 4px #00dfff);
+}
+@media(max-width:420px) {
+  .lm-page .lm-sublesson-status-icon {width:32px;height:32px;flex-basis:32px}
+  .lm-page .lm-sublesson-score {gap:3px}
+  .lm-page .lm-sublesson-score > svg {width:19px;height:19px}
+  .lm-page .lm-sublesson-score b {font-size:13px}
+}
+
 .shell:not(.dm-session-fullscreen):has(.lm-page-detail) > .main-shell > .top .top-left > .dm-top-profile {display:none!important}
 .top-left > .lm-header {margin:0;gap:8px}
 .top-left > .lm-header > button {display:grid;place-items:center;cursor:pointer}
@@ -844,3 +947,7 @@
   height:100%;
   object-fit:contain;
 }
+.lm-page .lm-level-funnel{height:34px}
+.lm-page .lm-level-funnel .lm-funnel-line{stroke:#48eaff;filter:drop-shadow(0 0 4px rgba(0,191,255,.8))}
+.lm-page .lm-level-funnel .lm-funnel-node{fill:#b8ffff;filter:drop-shadow(0 0 4px #00dfff)}
+.lm-page .lm-a11-units .lm-unit-card.lm-unit-current.lm-unit-expanded{border-color:#39dcff;box-shadow:0 0 14px #00cfff30,inset 0 0 10px #00cfff12}
