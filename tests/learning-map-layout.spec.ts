@@ -88,6 +88,28 @@ for (const width of [320, 390]) {
   });
 }
 
+for (const width of [320, 390, 1024]) {
+  test(`premium nije prikazan na podnivoima na širini ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await setup(page);
+    const premium = page.locator(".top .dm-top-premium");
+    const settings = page.locator(".top").getByRole("button", { name: "Podešavanja" });
+    for (const [level, status] of [["A1", "u toku"], ["A2", "dostupno"], ["B1", "dostupno"], ["B2", "dostupno"]]) {
+      await expect(premium).toBeVisible();
+      await page.getByRole("button", { name: `${level}, ${status}` }).click();
+      const modules = page.locator(".lm-two-modules > button");
+      for (const index of [0, 1]) {
+        if (index === 1) await modules.nth(index).click();
+        await expect(page.locator(".top-left .lm-header h1")).toHaveText(`${level}.${index + 1}`);
+        await expect(premium).toBeHidden();
+        await expect(settings).toBeVisible();
+      }
+      await page.getByRole("button", { name: "Nazad na nivoe" }).click();
+    }
+    await expect(premium).toBeVisible();
+  });
+}
+
 test("glavni nivoi i svih osam podnivoa prikazuju transparentne ilustrisane ikonice", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await setup(page);

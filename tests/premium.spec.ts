@@ -84,16 +84,14 @@ for (const [width, height] of [[320, 740], [390, 844]]) {
   });
 }
 
-test("premium čuva otvoreni podnivo i vraća fokus pri zatvaranju", async ({ page }) => {
+test("premium čuva mapu i vraća fokus pri zatvaranju", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.addInitScript(() => localStorage.setItem("deutschme:v1", JSON.stringify({
     profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
     xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
   })));
   await page.goto("/");
-  await page.getByRole("button", { name: "A1, u toku" }).click();
-  await page.locator(".lm-two-modules > button").nth(1).click();
-  await expect(page.locator(".top-left .lm-header h1")).toHaveText("A1.2");
+  await expect(page.getByRole("button", { name: "A1, u toku" })).toBeVisible();
   const premium = page.locator(".top").getByRole("button", { name: "Premium" });
   await premium.click();
   await expect(page.getByRole("dialog", { name: "Postani Premium član!" })).toBeVisible();
@@ -104,7 +102,7 @@ test("premium čuva otvoreni podnivo i vraća fokus pri zatvaranju", async ({ pa
   await expect(page.getByRole("button", { name: "Nazad", exact: true })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(premium).toBeFocused();
-  await expect(page.locator(".top-left .lm-header h1")).toHaveText("A1.2");
+  await expect(page.getByRole("button", { name: "A1, u toku" })).toBeVisible();
 });
 
 test("premium se otvara sa jezičkih stranica i vraća na njih", async ({ page }) => {

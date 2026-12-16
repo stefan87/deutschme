@@ -12791,3 +12791,6 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 @media(max-width:360px){
   .shell:not(.dm-session-fullscreen):has(.main) > .main-shell > .top .top-right > button.dm-top-premium{min-width:78px !important;padding:0 5px !important;font-size:12px !important}
 }
+.shell:not(.dm-session-fullscreen):has(.lm-page-detail[class*="lm-level-"]) > .main-shell > .top .top-right > button.dm-top-premium {
+  display: none !important;
+}
