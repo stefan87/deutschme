@@ -355,12 +355,23 @@
   font-size:clamp(20px,6vw,25px);
 }
 
-.shell:not(.dm-session-fullscreen):has(.gmshared:not(.gmshared-reading)) > .main-shell > .top {
+.shell:not(.dm-session-fullscreen):has(.gmshared) > .main-shell > .top {
   position:relative!important;
 }
-.shell:not(.dm-session-fullscreen):has(.gmshared:not(.gmshared-reading)) > .main-shell > .top .dm-top-profile,
-.shell:not(.dm-session-fullscreen):has(.gmshared:not(.gmshared-reading)) > .main-shell > .top .crumb {
+.shell:not(.dm-session-fullscreen):has(.gmshared) > .main-shell > .top .dm-top-profile,
+.shell:not(.dm-session-fullscreen):has(.gmshared) > .main-shell > .top .crumb {
   display:none!important;
+}
+.shell:not(.dm-session-fullscreen):has(.gmshared) > .main-shell > .top .top-right {
+  margin-left:auto!important;
+  justify-content:flex-end!important;
+}
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page),:has(.dm-map-stats)):has(.gmshared) > .main-shell > .top .top-right > button.secondary {
+  display:none!important;
+}
+.shell:not(.dm-session-fullscreen):is(:has(.lm-page),:has(.dm-map-stats)):has(.gmshared) > .main-shell > .top .top-right > button.dm-top-settings-circle {
+  order:1;
+  margin-left:auto!important;
 }
 .gmshared-top-back {
   display:grid!important;place-items:center;box-sizing:border-box;

@@ -163,6 +163,28 @@ test("naslov gramatike je centriran, broj modula je uklonjen, a nazad je u gornj
   }
 });
 
+test("gramatika skriva odjavu i postavlja podešavanja skroz desno", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page);
+  await page.getByRole("button", { name: "A1, u toku" }).click();
+  await page.getByRole("button", { name: "Otvori Gramatiku A1.1" }).click();
+  await page.locator(".top-right").evaluate(top => {
+    const logout=document.createElement("button");
+    logout.type="button";
+    logout.className="secondary";
+    logout.textContent="Odjavi se";
+    top.append(logout);
+  });
+  await expect(page.locator(".top-right").getByRole("button",{name:"Odjavi se"})).toBeHidden();
+  const alignment=await page.locator(".top").evaluate(top=>{
+    const rect=top.getBoundingClientRect();
+    const settings=top.querySelector(".dm-top-settings-circle")!.getBoundingClientRect();
+    return {rightGap:rect.right-settings.right,settingsVisible:getComputedStyle(top.querySelector(".dm-top-settings-circle")!).display!=="none"};
+  });
+  expect(alignment.settingsVisible).toBe(true);
+  expect(alignment.rightGap).toBeLessThanOrEqual(12);
+});
+
 test("neuspešno čuvanje gramatičkog napretka prikazuje upozorenje", async ({ page }) => {
   await setup(page);
   await page.getByRole("button", { name: "A1, u toku" }).click();
