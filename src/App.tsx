@@ -164,6 +164,9 @@ const index = /^s([0-9]+)$/.exec(id);
 const Icon = index ? germanyIcons[Number(index[1])] : undefined;
 return Icon ? <Icon size={19} aria-hidden="true" /> : <GraduationCap size={18} />;
 }
+function TeacherMenuIcon() {
+  return <span className="dm-teacher-nav-icon" aria-hidden="true" style={{backgroundImage:`url("${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp")`}} />;
+}
 export default function App() {
   const [s, setState] = useState<Study>(() => cloud?fresh():repository.load());
   const [grammarTopicIndex, setGrammarTopicIndex] = useState<number | null>(null);
@@ -712,7 +715,7 @@ const levelCards = (
               className={page === id && !active ? "nav active" : "nav"}
               onClick={() => go(id)}
             >
-              <I size={19} />
+              {id === "teacher" ? <TeacherMenuIcon /> : <I size={19} />}
               {t(sr, de)}
             </button>
           ))}
@@ -1883,7 +1886,7 @@ className={exerciseMenu || ["grammar", "speak", "listen", "germany"].includes(pa
   </button>
 
 <button type="button" className={page === "teacher" ? "selected" : ""} onClick={() => go("teacher")} aria-label={t("Moj nastavnik", "Mein Lehrer")}>
-  <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschme-teacher-icon.webp`} alt="" aria-hidden="true" />
+  <TeacherMenuIcon />
   <span className="dm-nav-label">{t("Nastavnik", "Lehrer")}</span>
 </button>
 

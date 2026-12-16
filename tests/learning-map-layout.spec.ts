@@ -12,6 +12,24 @@ async function setup(page: Page) {
   await page.goto("/");
 }
 
+test("ikonica nastavnika prikazuje zeca i otvara nastavnika", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page);
+  const teacher=page.locator(".dm-bottom-nav").getByRole("button",{name:"Moj nastavnik"});
+  const icon=teacher.locator(".dm-teacher-nav-icon");
+  await expect(icon).toBeVisible();
+  await expect(icon).toHaveCSS("background-image",/deutschly-grammar-standing-rabbit\.webp/);
+  expect(await icon.evaluate(async element => {
+    const image=new Image();
+    image.src=getComputedStyle(element).backgroundImage.slice(5,-2);
+    await image.decode();
+    return image.naturalWidth>0;
+  })).toBe(true);
+  await teacher.click();
+  await expect(page.getByRole("heading",{name:"Moj nastavnik"})).toBeVisible();
+  await expect(teacher).toHaveClass(/selected/);
+});
+
 for (const width of [320, 390]) {
   test(`pregled nivoa i lekcija na širini ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });

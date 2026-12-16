@@ -7614,6 +7614,20 @@ background: transparent !important;}
   .dm-bottom-nav { transition: none !important; }
 }
 /* KORAK 52 - PREMIUM 3D BOTTOM NAV ICONS */
+.dm-teacher-nav-icon {
+  display:block;flex:0 0 19px;width:19px;height:19px;
+  border-radius:50%;background-repeat:no-repeat;
+  background-size:185%;background-position:50% 23%;
+}
+.dm-bottom-nav .dm-teacher-nav-icon {
+  flex-basis:38px;width:38px;height:38px;
+}
+@media (max-width:600px) {
+  .dm-bottom-nav .dm-teacher-nav-icon {flex-basis:30px;width:30px;height:30px}
+}
+@media (max-width:700px) {
+  .dm-bottom-nav.dm-bottom-nav-compact .dm-teacher-nav-icon {flex-basis:25px;width:25px;height:25px}
+}
 .dm-bottom-nav .dm-nav-3d-icon {
   display: block !important;
   width: 38px !important;
