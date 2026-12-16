@@ -16,7 +16,7 @@ test("dugme nastavlja započetu lekciju na sačuvanom zadatku", async ({ page })
   const banner = page.locator(".lm-map-banner");
   const bannerImage = banner.locator("img");
   await expect(bannerImage).toBeVisible();
-  await expect(bannerImage).toHaveAttribute("src", /deutschly-mapa-ucenja-rabbit-banner\.png$/);
+  await expect(bannerImage).toHaveAttribute("src", /deutschly-mapa-ucenja-rabbit-banner-sharp\.png$/);
   const imageInfo = await bannerImage.evaluate((image) => {
     const element = image as HTMLImageElement;
     const canvas = document.createElement("canvas");
