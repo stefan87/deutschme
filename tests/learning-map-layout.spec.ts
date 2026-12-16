@@ -489,7 +489,7 @@ for (const width of [320, 390]) {
   });
 }
 
-test("strelice u svim sekcijama koriste zelenu boju", async ({ page }) => {
+test("strelice u svim sekcijama koriste neon-plavu boju", async ({ page }) => {
   await setup(page);
   const colors=await page.evaluate(() => {
     const cases=[
@@ -525,8 +525,8 @@ test("strelice u svim sekcijama koriste zelenu boju", async ({ page }) => {
     });
   });
   for (const arrow of colors) {
-    expect(arrow.color,arrow.className).toBe("rgb(37, 211, 102)");
-    expect(arrow.stroke,arrow.className).toBe("rgb(37, 211, 102)");
+    expect(arrow.color,arrow.className).toBe("rgb(120, 234, 255)");
+    expect(arrow.stroke,arrow.className).toBe("rgb(120, 234, 255)");
     expect(arrow.glow,arrow.className).toContain("drop-shadow");
   }
   const chevrons=await page.evaluate(()=>{
@@ -553,8 +553,8 @@ test("strelice u svim sekcijama koriste zelenu boju", async ({ page }) => {
     grammar.remove();
     return {basicsColor,grammarColor};
   });
-  expect(chevrons.basicsColor).toBe("rgb(37, 211, 102)");
-  expect(chevrons.grammarColor).toBe("rgb(37, 211, 102)");
+  expect(chevrons.basicsColor).toBe("rgb(120, 234, 255)");
+  expect(chevrons.grammarColor).toBe("rgb(120, 234, 255)");
 });
 
 test("neuspešno čuvanje gramatičkog napretka prikazuje upozorenje", async ({ page }) => {

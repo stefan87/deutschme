@@ -4,23 +4,15 @@ import { Mic, Square, ArrowLeft, ArrowRight } from "./icons";
 import { choose } from "../core/i18n";
 import type { Lang } from "../core/types";
 import Sound from "./Sound";
-import { scenes } from "../data/scenes";
-import { extraSceneDialogues } from "../data/germany-extra-dialogues";
+import { practiceSceneIcons, practiceScenes } from "../data/content";
 type SpeakingTopic = {
   icon: string;
   sr: string;
   de: string;
+  level: string;
   prompts: string[];
 };
 
-const topicGroups = [
-  { icon: "👋", sr: "Predstavljanje", de: "Vorstellung", sceneIds: [10], extras: ["Guten Tag! Ich heiße Alex und ich wohne in München."] },
-  { icon: "☕", sr: "U kafiću", de: "Im Café", sceneIds: [11], extras: ["Die Rechnung, bitte. Vielen Dank!"] },
-  { icon: "🛍️", sr: "Kupovina", de: "Einkaufen", sceneIds: [4], extras: ["Ich suche eine Jacke."] },
-  { icon: "🧭", sr: "Snalaženje", de: "Orientierung", sceneIds: [12, 13], extras: [] },
-  { icon: "💼", sr: "Na poslu", de: "Bei der Arbeit", sceneIds: [2, 3], extras: [] },
-  { icon: "🏠", sr: "Svakodnevica", de: "Alltag", sceneIds: [0, 1, 5, 6, 7, 8, 9], extras: [] },
-];
 const speakingIconFiles = [
   "dm-speaking-predstavljanje.webp",
   "dm-speaking-u-kaficu.webp",
@@ -29,23 +21,16 @@ const speakingIconFiles = [
   "dm-speaking-na-poslu.webp",
   "dm-speaking-svakodnevica.webp",
 ];
-const topics: SpeakingTopic[] = topicGroups.map(group => {
-  const sentences: string[] = [...group.extras];
-  for (const sceneId of group.sceneIds) {
-    const scene = scenes[sceneId];
-    if (!scene) continue;
-    sentences.push(...scene.slice(2));
-    for (const [question, answer] of extraSceneDialogues[sceneId] || []) {
-      sentences.push(question, answer);
-    }
-  }
-  return {
-    icon: group.icon,
-    sr: group.sr,
-    de: group.de,
-    prompts: [...new Set(sentences.map(s => s.trim()).filter(Boolean))],
-  };
-});
+const topics: SpeakingTopic[] = practiceScenes.map((session, index) => ({
+  icon: practiceSceneIcons[index] || "💬",
+  sr: session.title[0],
+  de: session.title[1],
+  level: session.level,
+  prompts: [...new Set(session.items.slice(0, 5).flatMap(item => [
+    item.prompt,
+    ...(item.accept || []),
+  ]).map(sentence => sentence.trim()).filter(Boolean))],
+}));
 
 export default function Speaking({ lang, userId }: { lang: Lang; userId?: string }) {
   const t = (sr: string, de: string) => choose(lang, sr, de);
@@ -253,15 +238,18 @@ src={`${import.meta.env.BASE_URL}deutschly-speaking-aligned.webp`}
         {(showAllSpeaking ? topics : topics.slice(0, 6)).map((item, index) =>
  <button type="button" key={item.sr} className="dm-speak-topic" onClick={() => openTopic(index)}>
 <span className="dm-speak-topic-icon" aria-hidden="true">
-  <img
-    src={`${import.meta.env.BASE_URL}icons/${speakingIconFiles[index]}`}
-    alt=""
-    loading={index < 3 ? "eager" : "lazy"}
-    decoding="async"
-    style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
-  />
+  {speakingIconFiles[index] ? (
+    <img
+      src={`${import.meta.env.BASE_URL}icons/${speakingIconFiles[index]}`}
+      alt=""
+      loading={index < 3 ? "eager" : "lazy"}
+      decoding="async"
+      style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
+    />
+  ) : item.icon}
 </span>
           <strong>{t(item.sr, item.de)}</strong>
+          <small className="dm-practice-level">{item.level} · {item.prompts.length} {t("rečenica", "Sätze")}</small>
           <span className="dm-speak-topic-arrow" aria-hidden="true">
   <ArrowRight size={17} />
 </span>  

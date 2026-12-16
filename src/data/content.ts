@@ -13,6 +13,7 @@ import { readings } from "./reading";
 import { scenes } from "./scenes";
 import { extraSceneDialogues } from "./germany-extra-dialogues";
 import { lessonDialogues } from "./lesson-dialogues";
+import { additionalPracticeScenes, practiceAdditionIcons } from "./practice-additions";
 import { roadmap } from "./roadmap";
 import { a12Unit1 } from "./a12-unit1"; 
 import { a12Units2to10 } from "./a12-units2-10";
@@ -117,19 +118,31 @@ const units = groups.map(([header, ...rows], u) => {
   };
 });
 export const words = units.flatMap((u) => u.rows.flatMap((r) => r.words));
-export const practiceScenes: Session[] = scenes.map(
+const originalPracticeLevels: Session["level"][] = [
+  "A1.1", "A1.1", "A1.1", "A1.1", "A1.1",
+  "A1.2", "A1.2", "A1.2",
+  "A2.1", "A2.1", "A2.1",
+  "A2.2", "A2.2", "A2.2",
+];
+const originalPracticeIcons = [
+  "🏛️", "🩺", "💼", "👥", "🛒", "🏠", "🏫",
+  "🏢", "📞", "🏦", "🤝", "☕", "📍", "🚌",
+];
+export const practiceSceneIcons = [...originalPracticeIcons, ...practiceAdditionIcons];
+export const practiceScenes: Session[] = [
+  ...scenes.map(
   ([sr, de, a, b, c, d], i) => ({
     id: `s${i}`,
     title: pair(sr, de),
-    type: "practice",
-    level: "A1.1",
+    type: "practice" as const,
+    level: originalPracticeLevels[i],
     items: ([
       [a, b],
       [c, d],
-      ...extraSceneDialogues[i],
+      ...(extraSceneDialogues[i] || []),
     ] as [string, string][]).map(([prompt, response], j) => ({
       id: `scene:${i}:${j}`,
-      kind: j % 2 ? "dialog" : "conversation",
+      kind: j % 2 ? "dialog" as const : "conversation" as const,
       prompt,
       explain: explanations.scene,
       accept: [response],
@@ -145,7 +158,9 @@ export const practiceScenes: Session[] = scenes.map(
       ),
     })),
   }),
-);
+  ),
+  ...additionalPracticeScenes,
+];
 export const curriculum = units.map((unit, u) => {
   const lessons: Session[] = unit.rows.map((r, j) => {
     const { index: i, cloze, wrong, rule, a, as, b, bs } = r;
@@ -435,4 +450,25 @@ export const drills: Session[] = curriculum.flatMap((u, i) =>
     items: u.lessons.map((l) => l.items.find((q) => q.kind === kind)!),
   })),
 );
+export const listeningSessions: Session[] = [
+  ...drills.filter(session => session.id.endsWith("-listen")),
+  ...practiceScenes.map(session => ({
+    ...session,
+    id: `listening-${session.id}`,
+    title: pair(
+      `${session.title[0]} · Slušanje`,
+      `${session.title[1]} · Hören`,
+    ),
+    items: session.items.map(question => ({
+      id: `listening-${question.id}`,
+      kind: "listen" as const,
+      prompt: "Was hörst du?",
+      explain: question.explain,
+      options: question.options,
+      accept: question.accept,
+      text: question.prompt,
+      audio: question.audio,
+    })),
+  })),
+];
 export const allSessions = [...sessions, ...drills];

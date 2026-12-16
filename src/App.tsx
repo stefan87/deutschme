@@ -65,10 +65,12 @@ import {
   curriculum,
   drills,
   exam,
+  listeningSessions,
   lessons,
   nextSession,
   practiceScenes,
   progress,
+  practiceSceneIcons,
   unlocked,
 } from "./data/content";
 import { colors, levels, roadmap } from "./data/roadmap";
@@ -1393,7 +1395,7 @@ const levelCards = (
               
               <Listening
   lang={lang}
-  sessions={drills.filter(x => x.id.endsWith("-listen"))}
+  sessions={listeningSessions}
   results={s.results}
   onOpen={open}
 />
@@ -1571,7 +1573,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
 
                 <h2 className="dm-germany-section-title">{t("Izaberi situaciju", "Situation auswählen")}</h2>
                 <div className="dm-germany-topics">
-{practiceScenes.slice(0, showAllGermany ? 10 : 6).map((session, i) => (
+{practiceScenes.slice(0, showAllGermany ? practiceScenes.length : 6).map((session, i) => (
                     <button
                       type="button"
                       className="dm-germany-topic"
@@ -1595,7 +1597,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
       loading={i < 6 ? "eager" : "lazy"}
       decoding="async"
     />
- ) : (
+ ) : i < 10 ? (
   <img
     className="dm-germany-topic-webp"
     src={`${import.meta.env.BASE_URL}icons/${[
@@ -1607,11 +1609,12 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
     loading="lazy"
     decoding="async"
   />
-)}
+ ) : practiceSceneIcons[i]}
 
 </span>
 
                       <strong>{session.title[k]}</strong>
+                      <small className="dm-practice-level">{session.level} · {session.items.length} {t("zadataka", "Aufgaben")}</small>
                       <span className="dm-germany-topic-arrow" aria-hidden="true">
   <ArrowRight size={17} />
 </span>

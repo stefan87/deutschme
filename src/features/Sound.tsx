@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw } from "./icons";
+import { Pause, Play } from "./icons";
 import { media } from "../data/content";
 import { speechTexts } from "../data/speech";
 import type { Lang } from "../core/types";
@@ -167,15 +167,6 @@ export default function Sound({ clip, src, text, label, className = "", lang }: 
                 : title}
           >
             {playback === "playing" ? <Pause size={24} aria-hidden="true" /> : <Play size={24} aria-hidden="true" />}
-          </button>
-          <button
-            type="button"
-            className="secondary dm-neon-replay"
-            onClick={() => void play(true)}
-            aria-label={t("Ponovi od početka", "Von Anfang an wiederholen")}
-            title={t("Ponovi od početka", "Von Anfang an wiederholen")}
-          >
-            <RotateCcw size={20} aria-hidden="true" />
           </button>
         </div>
         <div className="dm-neon-wave" aria-hidden="true">

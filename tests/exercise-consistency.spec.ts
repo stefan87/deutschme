@@ -8,6 +8,7 @@ declare global {
     mountBasics: () => void;
     mountMap: () => void;
     mountSound: () => void;
+    __finishSound: () => void;
   }
 }
 
@@ -18,7 +19,7 @@ async function mountExercise(page: Page, question: Question) {
   return page.locator("#exercise-consistency-test");
 }
 
-test("jedinstveni govorni plejer podržava reprodukciju, pauzu i ponavljanje", async ({ page }) => {
+test("jedinstveni govorni plejer ima samo play/pause i može ponovo da pusti završenu rečenicu", async ({ page }) => {
   await page.goto("/tests/fixtures/exercise-mount.html");
   await page.waitForFunction(() => typeof window.mountSound === "function");
   await page.evaluate(async () => {
@@ -84,17 +85,23 @@ test("jedinstveni govorni plejer podržava reprodukciju, pauzu i ponavljanje", a
     Object.defineProperty(window, "speechSynthesis", { configurable: true, value: synth });
     Object.defineProperty(window, "SpeechSynthesisUtterance", { configurable: true, value: MockUtterance });
     Object.defineProperty(window, "__soundEvents", { configurable: true, value: events });
+    Object.defineProperty(window, "__finishSound", {
+      configurable: true,
+      value: () => synth.current?.onend?.(),
+    });
 
     window.mountSound();
   });
 
   const player = page.locator("#sound-player-test");
+  await expect(player.getByRole("button")).toHaveCount(1);
   await player.getByRole("button", { name: "Slušaj nemački" }).click();
   await expect(player.getByRole("button", { name: "Pauziraj reprodukciju" })).toBeVisible();
   await player.getByRole("button", { name: "Pauziraj reprodukciju" }).click();
   await expect(player.getByRole("button", { name: "Nastavi reprodukciju" })).toBeVisible();
   await player.getByRole("button", { name: "Nastavi reprodukciju" }).click();
-  await player.getByRole("button", { name: "Ponovi od početka" }).click();
+  await page.evaluate(() => window.__finishSound());
+  await player.getByRole("button", { name: "Slušaj nemački" }).click();
   await expect.poll(() => page.evaluate(() => window.__soundEvents.filter(event => event.startsWith("speak:")).length)).toBe(2);
 });
 

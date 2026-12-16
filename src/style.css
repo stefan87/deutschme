@@ -10995,16 +10995,22 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player 
 
 /* Prethodna levo, Sledeća desno, u sredini visine kartice */
 body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-navigation {
-  position: absolute !important;
+  position: fixed !important;
   inset: 0 !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(100vw, 620px) !important;
+  height: 100dvh !important;
   margin: 0 !important;
   padding: 0 !important;
   display: block !important;
   pointer-events: none;
+  z-index: 20;
 }
 body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-navigation button {
   position: absolute !important;
-  top: 50% !important;
+  top: 50dvh !important;
   transform: translateY(-50%) !important;
   width: 44px !important;
   height: 44px !important;
@@ -12290,23 +12296,23 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .dm-grammar .dm-grammar-topic-track > span {display:block;height:100%;background:#36b9ff}
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic-launch > .dm-grammar-topic-arrow {position:absolute!important;right:6px!important;top:auto!important;bottom:8px!important;display:grid!important;place-items:center!important;width:25px!important;height:25px!important;border-radius:50%!important;background:linear-gradient(145deg,#1fafff,#0763cf)!important;color:#fff!important}
 
-/* App-wide arrows use fluorescent WhatsApp green without changing their controls. */
+/* Keep shared navigation arrows cyan; component-specific controls keep their layout. */
 :is([class*="arrow"], [class*="chevron"], .lm-sublesson-go) {
-  color:#25D366!important;
-  text-shadow:0 0 5px rgba(37,211,102,.9),0 0 10px rgba(37,211,102,.55)!important;
+  color:#78eaff!important;
+  text-shadow:0 0 5px rgba(0,207,255,.75),0 0 10px rgba(0,207,255,.4)!important;
 }
 :is([class*="arrow"], [class*="chevron"], .lm-sublesson-go) svg {
-  color:#25D366!important;
-  stroke:#25D366!important;
-  filter:drop-shadow(0 0 4px rgba(37,211,102,.9))!important;
+  color:#78eaff!important;
+  stroke:#78eaff!important;
+  filter:drop-shadow(0 0 4px rgba(0,207,255,.75))!important;
 }
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow,
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic .dm-listening-topic-arrow,
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic .dm-speak-topic-arrow,
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic .dm-grammar-topic-arrow,
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic .dm-germany-topic-arrow {
-  color:#25D366!important;
-  text-shadow:0 0 5px rgba(37,211,102,.9),0 0 10px rgba(37,211,102,.55)!important;
+  color:#78eaff!important;
+  text-shadow:0 0 5px rgba(0,207,255,.75),0 0 10px rgba(0,207,255,.4)!important;
 }
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow svg,
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic .dm-listening-topic-arrow svg,
@@ -12314,28 +12320,28 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic .dm-grammar-topic-arrow svg,
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic .dm-germany-topic-arrow svg,
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic-launch > .dm-grammar-topic-arrow svg {
-  color:#25D366!important;
-  stroke:#25D366!important;
-  filter:drop-shadow(0 0 4px rgba(37,211,102,.9))!important;
+  color:#78eaff!important;
+  stroke:#78eaff!important;
+  filter:drop-shadow(0 0 4px rgba(0,207,255,.75))!important;
 }
 .gmshared .gmshared-grid .gmshared-card > .gmshared-arrow,
 .gmshared .gmshared-list > button > .gmshared-arrow,
 .lm-page button.dm-grammar-card-v3 .lm-grammar-arrow {
-  color:#25D366!important;
-  text-shadow:0 0 5px rgba(37,211,102,.9),0 0 10px rgba(37,211,102,.55)!important;
+  color:#78eaff!important;
+  text-shadow:0 0 5px rgba(0,207,255,.75),0 0 10px rgba(0,207,255,.4)!important;
 }
 .gmshared .gmshared-grid .gmshared-card > .gmshared-arrow svg,
 .gmshared .gmshared-list > button > .gmshared-arrow svg,
 .lm-page button.dm-grammar-card-v3 .lm-grammar-arrow svg {
-  color:#25D366!important;
-  stroke:#25D366!important;
-  filter:drop-shadow(0 0 4px rgba(37,211,102,.9))!important;
+  color:#78eaff!important;
+  stroke:#78eaff!important;
+  filter:drop-shadow(0 0 4px rgba(0,207,255,.75))!important;
 }
 .dm-map-basics-stop .dm-basics-chevron::after,
 .dm-grammar .dm-grammar-topic > summary .dm-grammar-chevron::after {
-  border-right-color:#25D366!important;
-  border-bottom-color:#25D366!important;
-  filter:drop-shadow(0 0 4px rgba(37,211,102,.9))!important;
+  border-right-color:#78eaff!important;
+  border-bottom-color:#78eaff!important;
+  filter:drop-shadow(0 0 4px rgba(0,207,255,.75))!important;
 }
 @media(max-width:380px){.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic.dm-grammar-topic-launch{grid-template-columns:42px minmax(0,1fr)!important;padding:6px 24px 6px 4px!important;height:100px!important;min-height:100px!important;max-height:100px!important;column-gap:5px!important}.dm-grammar .dm-grammar-topic-launch > .dm-grammar-topic-number{left:43px;width:20px;height:20px;font-size:10px}.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic-launch > .dm-grammar-topic-icon{height:64px!important}.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic-launch .dm-grammar-topic-copy > strong{font-size:10px!important}.dm-grammar .dm-grammar-topic-copy > small{font-size:9px}.dm-grammar .dm-grammar-topic-progress{font-size:9px}}
 
@@ -12831,10 +12837,9 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .dm-loading-state{display:grid;place-items:center;min-height:min(40vh,220px);padding:24px;color:#c7eaff;text-align:center}
 .dm-standard-audio-player{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;text-align:center}
 .dm-standard-audio-player .dm-neon-audio-player{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,24px);width:100%}
-.dm-standard-audio-player .dm-audio-controls{display:flex;align-items:center;justify-content:center;gap:10px}
-.dm-standard-audio-player .dm-neon-play,.dm-standard-audio-player .dm-neon-replay{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;border:1px solid #4ee4ff;border-radius:50%;color:#fff;background:radial-gradient(circle at 35% 25%,#36d7ff,#008cff 60%,#0754aa);box-shadow:0 0 18px #008cff77;cursor:pointer}
+.dm-standard-audio-player .dm-audio-controls{display:flex;align-items:center;justify-content:center;gap:0}
+.dm-standard-audio-player .dm-neon-play{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;border:1px solid #4ee4ff;border-radius:50%;color:#fff;background:radial-gradient(circle at 35% 25%,#36d7ff,#008cff 60%,#0754aa);box-shadow:0 0 18px #008cff77;cursor:pointer}
 .dm-standard-audio-player .dm-neon-play{width:64px;height:64px}
-.dm-standard-audio-player .dm-neon-replay{width:48px;height:48px}
 .dm-standard-audio-player .dm-neon-play svg{display:block!important}
 .dm-standard-audio-player .dm-neon-play::after{display:none!important;content:none!important}
 .dm-standard-audio-player .dm-neon-sound-label{display:block;margin:0;color:#a6eaff;font-weight:700}
@@ -12847,3 +12852,109 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .dm-speaking-rabbit{cursor:default}
 .dm-speaking-example-audio{margin:8px auto 14px}
 @media(prefers-reduced-motion:reduce){.dm-standard-audio-player .dm-neon-wave span{animation:none!important}}
+
+/* Shared category-card frames and arrow badges across learning sections. */
+:root {
+  --dm-category-border: rgba(57,213,255,.55);
+  --dm-category-surface: linear-gradient(145deg,#103760,#071e42);
+  --dm-category-glow: inset 0 1px #8cd9ff24,0 0 13px rgba(0,191,255,.16);
+}
+.shell:not(.dm-session-fullscreen) :is(
+  .dm-vocab .dm-vocab-category,
+  .dm-listening .dm-listening-topic,
+  .dm-speak .dm-speak-topic,
+  .dm-germany .dm-germany-topic,
+  .dm-grammar .dm-grammar-topic
+) {
+  border: 1px solid var(--dm-category-border) !important;
+  border-radius: 16px !important;
+  background: var(--dm-category-surface) !important;
+  box-shadow: var(--dm-category-glow) !important;
+}
+.shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow,
+.shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic .dm-listening-topic-arrow,
+.shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic .dm-speak-topic-arrow,
+.shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic .dm-germany-topic-arrow,
+.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic .dm-grammar-topic-arrow {
+  position: absolute !important;
+  top: 9px !important;
+  right: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  border: 1px solid rgba(89,224,255,.7) !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg,#147bdb,#06418e) !important;
+  color: #78eaff !important;
+  box-shadow: 0 0 10px rgba(0,191,255,.32) !important;
+  text-shadow: none !important;
+}
+.shell:not(.dm-session-fullscreen) :is(
+  .dm-vocab .dm-vocab-category-arrow svg,
+  .dm-listening .dm-listening-topic-arrow svg,
+  .dm-speak .dm-speak-topic-arrow svg,
+  .dm-germany .dm-germany-topic-arrow svg,
+  .dm-grammar .dm-grammar-topic-arrow svg
+) {
+  width: 16px !important;
+  height: 16px !important;
+  color: currentColor !important;
+  stroke: currentColor !important;
+  filter: none !important;
+}
+.shell:not(.dm-session-fullscreen) :is(
+  .dm-listening .dm-listening-topic > .dm-practice-level,
+  .dm-germany .dm-germany-topic > .dm-practice-level,
+  .dm-speak .dm-speak-topic > .dm-practice-level
+) {
+  color: #a9eaff !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
+.shell:not(.dm-session-fullscreen) .exercise.dm-neon-learning {
+  border: 1px solid rgba(57,213,255,.55) !important;
+  border-radius: 20px !important;
+}
+.shell:not(.dm-session-fullscreen) .exercise.dm-neon-learning .choices > .choice {
+  border: 1px solid rgba(111,184,233,.42) !important;
+  border-radius: 14px !important;
+}
+@media(max-width:600px) {
+  .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow,
+  .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic .dm-listening-topic-arrow,
+  .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic .dm-speak-topic-arrow,
+  .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic .dm-germany-topic-arrow,
+  .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic .dm-grammar-topic-arrow {
+    top: 6px !important;
+    right: 6px !important;
+    width: 23px !important;
+    height: 23px !important;
+    min-width: 23px !important;
+    min-height: 23px !important;
+    border-radius: 8px !important;
+  }
+}
+.shell:not(.dm-session-fullscreen) :is(
+  .dm-listening,
+  .dm-speak,
+  .dm-germany
+) .dm-category-more-row:has(button[aria-expanded="true"]) {
+  position: sticky !important;
+  bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+  z-index: 40 !important;
+  padding-bottom: 0 !important;
+  pointer-events: none;
+}
+.shell:not(.dm-session-fullscreen) :is(
+  .dm-listening,
+  .dm-speak,
+  .dm-germany
+) .dm-category-more-row:has(button[aria-expanded="true"]) .dm-category-more-btn {
+  pointer-events: auto;
+}

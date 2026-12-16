@@ -110,7 +110,7 @@ src={`${import.meta.env.BASE_URL}icons/${icons[index % icons.length]}.webp`}
               />
             </span>
             <strong>{session.title[lang === "de" ? 1 : 0]}</strong>
-            <small>{session.items.length} {t("zadataka", "Aufgaben")}</small>
+            <small className="dm-practice-level">{session.level} · {session.items.length} {t("zadataka", "Aufgaben")}</small>
             <span className="dm-listening-topic-arrow" aria-hidden="true"><ArrowRight size={17} /></span>
           </button>
         ))}

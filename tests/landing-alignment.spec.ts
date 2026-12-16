@@ -139,7 +139,7 @@ test("category buttons open their original exercises", async ({ page }) => {
   await page.getByRole("button", { name: "Nazad na situacije" }).click();
   await navigate(page, "German in Germany");
   await page.getByRole("button", { name: "Sve kategorije" }).click();
-  await expect(page.locator(".dm-germany-topic")).toHaveCount(10);
+  await expect(page.locator(".dm-germany-topic")).toHaveCount(20);
   await page.locator(".dm-germany-topic").first().click();
   await expect(page.locator(".session")).toBeVisible();
 });
