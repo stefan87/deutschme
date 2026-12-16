@@ -18,6 +18,16 @@ const levelIcons: Record<Level, string> = {
   B1: "deutschme-main-b1.png",
   B2: "deutschme-main-b2.png",
 };
+const topicIcons: Record<string, string[]> = {
+  "A1.1": ["phrases", "family", "work", "numbers", "time", "food", "house", "sport", "city", "vocabulary"],
+  "A1.2": ["shopping", "food", "city", "travel", "health", "weather", "time", "family", "house", "vocabulary"],
+  "A2.1": ["technology", "travel", "house", "school", "work", "objects", "shopping", "health", "sport", "vocabulary"],
+  "A2.2": ["shopping", "work", "school", "money", "health", "culture", "family", "nature", "phrases", "vocabulary"],
+  "B1.1": ["travel", "family", "house", "work", "shopping", "technology", "nature", "time", "culture", "vocabulary"],
+  "B1.2": ["family", "work", "health", "technology", "family", "school", "numbers", "phrases", "vocabulary", "vocabulary"],
+  "B2.1": ["work", "phrases", "objects", "money", "nature", "school", "technology", "culture", "travel", "vocabulary"],
+  "B2.2": ["school", "culture", "phrases", "school", "technology", "technology", "money", "phrases", "phrases", "vocabulary"],
+};
 const modules: Record<Level, Module[]> = {
   A1: [
     {title:"Prvi modul",icon:"icons/deutschme-level-a11.png",subtitle:"Početak učenja"},
@@ -204,12 +214,14 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
               const items = treeLessons.slice(unitIndex*10,unitIndex*10+10);
               const completedCount = items.filter(item=>item.subtitle?.includes("Završeno")).length;
               const titles = treeTitles;
+              const sublevel = `${level}.${openedModule === 1 ? 2 : 1}`;
+              const topicIcon = topicIcons[sublevel]?.[unitIndex] ?? "vocabulary";
               const expanded = expandedUnit === unitIndex;
               const started = completedCount > 0 || items.some(item => item.status === "started");
               const statusClass = items.length === 10 && completedCount === 10 ? "lm-unit-complete" : started ? "lm-unit-progress" : "lm-unit-idle";
               return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
                 <button type="button" onClick={()=>{ pendingUnitScroll.current = expanded ? null : unitIndex; setExpandedUnit(expanded?-1:unitIndex); }} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
-                  <span role="img" aria-label={completedCount === 10 ? "Završeno" : started ? "U toku" : "Nezapočeto"} style={{display:"grid",placeItems:"center",minWidth:42,height:42,background:"transparent",border:"none",boxShadow:"none",fontSize:30,lineHeight:1}}>{completedCount === 10 ? "✅" : started ? "🕜" : "⌛"}</span>
+                  <img className="lm-topic-art" src={`${import.meta.env.BASE_URL}icons/dm-icon-${topicIcon}.webp`} alt="" aria-hidden="true" />
                   <span style={{flex:1,minWidth:0}}>
                     <strong style={{display:"block",fontSize:16}}>{titles[unitIndex]}</strong>
                     <span className="lm-unit-progress-row" role="progressbar" aria-label={`${items.length ? Math.round(completedCount / items.length * 100) : 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={items.length ? Math.round(completedCount / items.length * 100) : 0}>

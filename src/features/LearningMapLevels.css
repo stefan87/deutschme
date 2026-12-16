@@ -77,6 +77,7 @@
 .lm-sublesson-list small{color:#b9d9ed}
 .lm-sublesson-go{color:#ffdc6e;font-size:26px}
 .lm-sublesson-empty{padding:18px;border:1px solid #3fbfe8;border-radius:18px;background:#102d55;color:#c4e4f4;line-height:1.6}
+.lm-page .lm-topic-art{display:block;width:clamp(48px,14vw,68px);height:clamp(48px,14vw,68px);flex:0 0 clamp(48px,14vw,68px);object-fit:contain;filter:drop-shadow(0 5px 8px rgba(0,0,0,.38))}
 .lm-sublesson-progress{display:block;width:min(240px,100%);height:8px;margin-top:6px;overflow:hidden;border-radius:999px;background:#09244d;border:1px solid rgba(93,181,211,.28)}
 .lm-sublesson-progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#25d366,#58ef9a);box-shadow:0 0 8px rgba(37,211,102,.48)}
 .lm-unit-progress-row,.lm-sublesson-progress-row{display:flex;align-items:center;gap:8px;margin-top:7px}
