@@ -53,6 +53,10 @@ import {
   LuBuilding2, LuPhone, LuWallet,
   LuHandshake, LuCoffee, LuMapPin, LuBus,
 } from "react-icons/lu";
+import {
+  FaBookOpen, FaBullseye, FaCarrot, FaCertificate, FaChartLine, FaComments,
+  FaFire, FaHeadphones, FaLandmark, FaTrophy,
+} from "react-icons/fa6";
 import Auth from "./features/Auth";
 import Placement from "./features/placement/Placement";
 import {
@@ -1629,17 +1633,21 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
           ) : page === "progress" ? (
             <>
               <div className="dm-progress-head">
-                <h1>{t("Tvoj napredak", "Dein Fortschritt")}</h1>
-                <p>{t("Prati završene lekcije, poene i vreme koje ulažeš u učenje.", "Verfolge Lektionen, Punkte und deine Lernzeit.")}</p>
+                <div className="dm-progress-head-copy">
+                  <span className="dm-progress-eyebrow">{t("TVOJ PUT UČENJA", "DEIN LERNWEG")}</span>
+                  <h1>{t("Tvoj napredak", "Dein Fortschritt")}</h1>
+                  <p>{t("Prati završene lekcije, poene i vreme koje ulažeš u učenje.", "Verfolge Lektionen, Punkte und deine Lernzeit.")}</p>
+                </div>
+                <div className="dm-progress-head-art" aria-hidden="true"><FaChartLine /></div>
               </div>
 <div className="dm-progress-summary">
                 <article className="dm-progress-tile">
-                  <span aria-hidden="true">🔥</span>
+                  <span className="dm-progress-metric-icon dm-progress-metric-warm" aria-hidden="true"><FaFire /></span>
                   <strong>{run}</strong>
                   <small>{t("dana u nizu", "Tage in Folge")}</small>
                 </article>
                 <article className="dm-progress-tile">
-                  <span aria-hidden="true">🥕</span>
+                  <span className="dm-progress-metric-icon dm-progress-metric-gold" aria-hidden="true"><FaCarrot /></span>
                   <strong>{s.xp}</strong>
                   <small>{t("šargarepice", "Karotten")}</small>
                 </article>
@@ -1655,10 +1663,10 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
               <section className="dm-progress-skills" aria-label={t("Napredak po veštinama", "Fortschritt nach Fähigkeiten")}>
                 <h2>{t("Tvoj napredak po veštinama", "Dein Fortschritt nach Fähigkeiten")}</h2>
                 {([
-                  { icon: "📚", sr: "Vokabular", de: "Wortschatz", kind: "vocabulary" },
-                  { icon: "🎧", sr: "Slušanje", de: "Hören", kind: "listen" },
-                  { icon: "🏛️", sr: "Gramatika", de: "Grammatik", kind: "grammar" },
-                  { icon: "💬", sr: "Konverzacija", de: "Konversation", kind: "conversation" },
+                  { icon: FaBookOpen, sr: "Vokabular", de: "Wortschatz", kind: "vocabulary" },
+                  { icon: FaHeadphones, sr: "Slušanje", de: "Hören", kind: "listen" },
+                  { icon: FaLandmark, sr: "Gramatika", de: "Grammatik", kind: "grammar" },
+                  { icon: FaComments, sr: "Konverzacija", de: "Konversation", kind: "conversation" },
                 ] as const).map(skill => {
                   const questions = new globalThis.Map<string, string>();
                   if (skill.kind !== "vocabulary") {
@@ -1678,8 +1686,9 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                     ? Object.values(s.cards).filter(card => card.status === "known").length
                     : Array.from(questions.keys()).filter(id => Object.hasOwn(s.awards, `question:${id}`)).length;
                   const value = total > 0 ? Math.min(100, Math.round(achieved * 100 / total)) : 0;
+                  const Icon = skill.icon;
                   return <div className="dm-progress-skill" key={skill.kind}>
-                    <span aria-hidden="true" className="dm-progress-skill-icon">{skill.icon}</span>
+                    <span aria-hidden="true" className="dm-progress-skill-icon"><Icon /></span>
                     <span className="dm-progress-skill-label">{t(skill.sr, skill.de)}</span>
                     <progress className="bar" value={value} max={100} aria-label={t(skill.sr, skill.de)} />
                     <strong>{value}%</strong>
@@ -1693,7 +1702,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
 
               <div className="home-grid">
                 <article className="card">
-                  <h2>{t("Nedeljni cilj", "Wochenziel")}</h2>
+                  <h2><span className="dm-progress-card-icon" aria-hidden="true"><FaBullseye /></span>{t("Nedeljni cilj", "Wochenziel")}</h2>
                   <p>
                     {Math.floor(weekSec / 60)} / {goal * 5} min
                   </p>
@@ -1709,7 +1718,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   </p>
                 </article>
                 <article className="card">
-                  <h2>{t("Interni sertifikat", "Internes Zertifikat")}</h2>
+                  <h2><span className="dm-progress-card-icon dm-progress-card-icon-gold" aria-hidden="true"><FaCertificate /></span>{t("Interni sertifikat", "Internes Zertifikat")}</h2>
                   {cert ? (
                     <button
                       className="primary"
@@ -1728,7 +1737,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                 </article>
               </div>
               <div className="dm-progress-congrats" role="note">
-                <span className="dm-progress-trophy" aria-hidden="true">🏆</span>
+                <span className="dm-progress-trophy" aria-hidden="true"><FaTrophy /></span>
                 <div className="dm-progress-congrats-copy">
                   <h2>{t("Odličan napredak!", "Toller Fortschritt!")}</h2>
                   <p>{t(
