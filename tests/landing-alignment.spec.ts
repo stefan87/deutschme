@@ -77,6 +77,38 @@ for (const width of [320, 390, 600, 700, 1024, 1440]) {
   });
 }
 
+test("listening rabbit is visually as tall as the other banner artwork", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await prepare(page);
+  const heights: number[] = [];
+  for (const item of [pages[2], pages[3]]) {
+    await navigate(page, item.name);
+    const height = await page.locator(item.image).evaluate(async (element: HTMLImageElement) => {
+      await element.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = element.naturalWidth;
+      canvas.height = element.naturalHeight;
+      const context = canvas.getContext("2d")!;
+      context.drawImage(element, 0, 0);
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let top = canvas.height, bottom = -1;
+      for (let y = 0; y < canvas.height; y++) {
+        for (let x = 0; x < canvas.width; x++) {
+          if (pixels[(y * canvas.width + x) * 4 + 3] > 20) {
+            top = Math.min(top, y);
+            bottom = Math.max(bottom, y);
+          }
+        }
+      }
+      const scale = Math.min(element.clientWidth / canvas.width, element.clientHeight / canvas.height);
+      return (bottom - top + 1) * scale;
+    });
+    heights.push(height);
+  }
+  expect(heights[0] / heights[1]).toBeGreaterThan(0.9);
+  expect(heights[0] / heights[1]).toBeLessThan(1.1);
+});
+
 test("listening example and category expansion remain usable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await prepare(page);
