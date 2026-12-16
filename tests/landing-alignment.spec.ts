@@ -109,6 +109,18 @@ test("listening rabbit is visually as tall as the other banner artwork", async (
   expect(heights[0] / heights[1]).toBeLessThan(1.1);
 });
 
+test("profilna slika je kružna na svim vežbačkim sekcijama", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await prepare(page);
+  const profileImage = page.locator(".dm-top-profile > img");
+  for (const section of ["Slušanje", "Govor", "German in Germany"] as const) {
+    await navigate(page, section);
+    await expect(profileImage).toBeVisible();
+    await expect(profileImage).toHaveCSS("border-radius", "50%");
+    await expect(profileImage).toHaveCSS("clip-path", "circle(50%)");
+  }
+});
+
 test("listening example and category expansion remain usable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await prepare(page);

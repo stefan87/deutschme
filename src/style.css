@@ -13033,3 +13033,11 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 ) .dm-category-more-row:has(button[aria-expanded="true"]) .dm-category-more-btn {
   pointer-events: auto;
 }
+
+/* Keep the profile portrait circular across pages and viewport sizes. */
+.shell:not(.dm-session-fullscreen) > .main-shell > .top .dm-top-profile > img {
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  overflow: hidden !important;
+  clip-path: circle(50%) !important;
+}
