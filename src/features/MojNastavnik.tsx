@@ -87,6 +87,18 @@ const popularEntries = [
   }
 ];
 const norm = (s: string) => s.toLocaleLowerCase("sr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[„“?.,!]/g, "").trim();
+function questionIcon(question: string) {
+ const text = norm(question);
+ if (text.includes("razlika")) return "💬";
+ if (text.includes("akuzativ")) return "📖";
+ if (text.includes("vremena")) return "🕒";
+ if (text.includes("reci")) return "🗓️";
+ if (text.includes("pitanje")) return "✏️";
+ if (text.includes("die der") || text.includes("clan")) return "⭐";
+ if (text.includes("modalni")) return "⚙️";
+ if (text.includes("mnozinu")) return "🔤";
+ return "💡";
+}
 export default function MojNastavnik() {
 const [query,setQuery] = useState("");
 const [selectedEntry,setSelectedEntry] = useState<(typeof allTeacherEntries)[number] | null>(null);
@@ -113,29 +125,39 @@ return <section className="dm-mnt">
 .dm-teacher-v2-fullscreen .dm-teacher-v2-answer-inner{font-family:var(--dm-font,"Nunito",sans-serif)}
 @media(max-width:420px){.dm-mnt-rabbit-answer{gap:7px;padding:8px}.dm-mnt-rabbit-answer img{width:65px}.dm-mnt-speech{padding:10px}}
 
-.dm-mnt{max-width:1050px;margin:0 auto;padding:14px 12px 120px;color:#e8f7ff;font-family:var(--dm-font,"Nunito",sans-serif);background:transparent}
+.dm-mnt{max-width:1050px;margin:0 auto;padding:12px 12px 120px;color:#e8f7ff;font-family:var(--dm-font,"Nunito",sans-serif);background:transparent}
 .dm-mnt *{box-sizing:border-box;font-family:var(--dm-font,"Nunito",sans-serif)}
-.dm-mnt-head{padding:22px 22px 18px 27%;background:transparent;border:0;border-radius:0;box-shadow:none;min-height:218px}
-.dm-mnt-head h1{font-size:clamp(25px,5vw,39px);line-height:1.15;color:#f3fbff;text-shadow:0 0 13px #00cfff70;margin:0 0 14px;font-weight:800}
-.dm-mnt-head p{font-size:clamp(13px,2vw,17px);line-height:1.5;color:#c9eaff;margin:0 0 16px}
-.dm-mnt-head ul{padding:0;margin:0;list-style:none;display:grid;gap:9px;color:#e3f6ff;font-size:14px}
-.dm-mnt-head li:before{content:'✓';display:inline-grid;place-items:center;margin-right:10px;width:23px;height:23px;border-radius:50%;background:#16a77d;color:white;font-weight:bold}
-.dm-mnt-search{display:flex;gap:10px;padding:0;background:transparent;border:0;border-radius:0;margin-top:12px;box-shadow:none}
-.dm-mnt-field{flex:1;display:flex;align-items:center;gap:10px;min-width:0;background:#041c30;border:1px solid #1687c3;border-radius:12px;padding:0 13px}
-.dm-mnt-field:focus-within{outline:2px solid #00cfff}
+.dm-mnt-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 12px 16px;background:transparent;border:0;border-radius:0;box-shadow:none}
+.dm-mnt-hero-art{position:relative;width:102px;height:86px;margin:0 auto 2px;display:grid;place-items:end center}
+.dm-mnt-hero-art:before{content:"";position:absolute;inset:5px 10px 1px;border:2px solid #10d7ff;border-radius:50%;box-shadow:0 0 14px #00cfff9c,inset 0 0 13px #00cfff40}
+.dm-mnt-hero-art img{position:relative;width:84px;height:54px;object-fit:contain;filter:drop-shadow(0 0 8px #00bfff75)}
+.dm-mnt-hero-bulb{position:absolute;z-index:1;top:-2px;font-size:36px;line-height:1;text-shadow:0 0 15px #ffd548}
+.dm-mnt-head h1{position:relative;font-size:clamp(27px,7vw,37px);line-height:1.15;color:#f3fbff;text-shadow:0 0 13px #00cfff70;margin:0 0 13px;font-weight:900;letter-spacing:-.02em}
+.dm-mnt-head h1:after{content:"";position:absolute;left:50%;bottom:-8px;width:min(78vw,430px);height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#00d7ff 18%,#00d7ff 82%,transparent);box-shadow:0 0 9px #00d7ff}
+.dm-mnt-head p{max-width:590px;font-size:clamp(13px,2.4vw,16px);line-height:1.45;color:#c9eaff;margin:0 auto 15px}
+.dm-mnt-head ul{width:min(100%,520px);padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;color:#e3f6ff}
+.dm-mnt-head li{min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 8px;border:1px solid #1c9ec7;border-radius:999px;background:linear-gradient(145deg,#082d4a,#06243e);box-shadow:inset 0 1px #7ceaff20;color:#d9f6ff;font-size:clamp(9px,2.5vw,12px);line-height:1.2}
+.dm-mnt-head li:before{content:'✓';flex:0 0 17px;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#16a77d;color:white;font-size:11px;font-weight:bold}
+.dm-mnt-search{display:flex;gap:9px;max-width:760px;margin:0 auto;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.dm-mnt-field{flex:1;display:flex;align-items:center;gap:10px;min-width:0;background:#041c30;border:2px solid #13c8f2;border-radius:999px;padding:0 14px;box-shadow:0 0 11px #00cfff55,inset 0 0 12px #00cfff15}
+.dm-mnt-field:focus-within{outline:2px solid #8ceaff;outline-offset:2px}
 .dm-mnt-field span{font-size:21px}
 .dm-mnt .dm-mnt-field input:not([type="radio"]):not([type="checkbox"]){box-sizing:border-box;width:100%;min-width:0;min-height:50px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0;color:#f1fbff;font:inherit;font-size:16px!important;padding:0!important}
 .dm-mnt-field input::placeholder{color:#9fc2d6;opacity:1}
-.dm-mnt-ask{border:1px solid #16b9ed;border-radius:12px;background:linear-gradient(140deg,#0578c8,#00b9ef);color:white;font:inherit;font-weight:800;padding:0 23px;cursor:pointer}
+.dm-mnt-ask{min-width:91px;border:1px solid #43ddff;border-radius:999px;background:linear-gradient(140deg,#0578c8,#00b9ef);color:white;font:inherit;font-weight:900;padding:0 20px;box-shadow:0 0 12px #00cfff70;cursor:pointer}
 .dm-mnt-ask:focus-visible,.dm-mnt-card:focus-visible{outline:3px solid #8ceaff;outline-offset:2px}
-.dm-mnt h2{font-size:clamp(21px,3vw,27px);margin:30px 4px 18px;color:#effbff;text-shadow:0 0 12px #00cfff50}
-.dm-mnt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.dm-mnt-card{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:10px 13px;border:1px solid #158ac3;border-radius:16px;background:linear-gradient(140deg,#08355d,#06243f);color:#ecfaff;font:inherit;font-size:15px;line-height:1.45;box-shadow:inset 0 1px #6ad6ff26,0 5px 15px #00162b50;cursor:pointer}
-.dm-mnt-card:hover{border-color:#158ac3;background:linear-gradient(140deg,#08355d,#06243f);box-shadow:inset 0 1px #6ad6ff26,0 5px 15px #00162b50}
-.dm-mnt-card b{font-size:24px;color:#44d8ff}
+.dm-mnt h2{display:flex;align-items:center;gap:10px;font-size:clamp(20px,4.5vw,26px);margin:23px 4px 13px;color:#effbff;text-shadow:0 0 12px #00cfff50}
+.dm-mnt-popular-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border:1px solid #f5c546;border-radius:50%;background:#322c13;color:#ffd84d;font-size:19px;box-shadow:0 0 12px #ffc92862}
+.dm-mnt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dm-mnt-card{min-width:0;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:10px 12px;border:1px solid #158ac3;border-radius:16px;background:linear-gradient(140deg,#08355d,#06243f);color:#ecfaff;font:inherit;font-size:14px;line-height:1.35;box-shadow:inset 0 1px #6ad6ff26,0 5px 15px #00162b50;cursor:pointer}
+.dm-mnt-card:hover{border-color:#20c5f0;background:linear-gradient(140deg,#0a3b66,#072b4a);box-shadow:inset 0 1px #6ad6ff35,0 5px 15px #00162b50}
+.dm-mnt-card-main{min-width:0;display:flex;align-items:center;gap:9px}
+.dm-mnt-card-main>span:last-child{min-width:0}
+.dm-mnt-card-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #1e76a5;border-radius:11px;background:#082a49;font-size:18px}
+.dm-mnt-card b{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border:1px solid #1d86b1;border-radius:50%;background:#082c49;font-size:22px;line-height:1;color:#44d8ff}
 .dm-mnt-empty{color:#b6d8e8;padding:12px}
-@media(max-width:700px){.dm-mnt{padding:8px 8px 115px}.dm-mnt-head{padding:22px 14px 18px 27%;min-height:230px}.dm-mnt-head ul{font-size:12px}.dm-mnt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dm-mnt-card{min-height:72px;padding:10px;font-size:14px}.dm-mnt-search{padding:0;gap:7px}.dm-mnt-field{padding:0 8px}.dm-mnt-field input{font-size:16px!important}.dm-mnt-ask{padding:0 13px}}
-@media(max-width:360px){.dm-mnt-head{padding-left:18px}.dm-mnt-grid{grid-template-columns:1fr}.dm-mnt-field span{display:none}}
+@media(max-width:700px){.dm-mnt{padding:8px 8px 115px}.dm-mnt-card{min-height:72px;padding:9px;font-size:13px}.dm-mnt-search{gap:7px}.dm-mnt-field{padding:0 10px}.dm-mnt-ask{min-width:76px;padding:0 13px}}
+@media(max-width:360px){.dm-mnt-head{padding-left:5px;padding-right:5px}.dm-mnt-head ul{gap:5px}.dm-mnt-head li{padding:6px 4px;font-size:9px}.dm-mnt-grid{grid-template-columns:1fr}.dm-mnt-field>span{display:none}.dm-mnt-card{font-size:14px}}
 
 .dm-teacher-v2-fullscreen{position:fixed!important;inset:0!important;z-index:2147483000!important;overflow-y:auto!important;overscroll-behavior:contain;background:linear-gradient(155deg,#0b3563,#071e3e 40%,#06172f);color:#f6fbff;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(25px + env(safe-area-inset-bottom,0px));font-family:var(--dm-font,"Nunito",sans-serif)}
 .dm-teacher-v2-answer-inner{width:min(100%,680px);margin:auto}
@@ -170,11 +192,11 @@ return <section className="dm-mnt">
 @media(max-width:480px){.dm-teacher-v2-fullscreen{padding-left:15px;padding-right:15px}.dm-teacher-v2-answer-inner .dm-mnt-rabbit-answer{grid-template-columns:100px minmax(0,1fr);padding:11px;gap:9px}.dm-teacher-v2-answer-inner .dm-mnt-speech{padding:13px 12px}.dm-teacher-v2-answer-inner .dm-mnt-speech p{font-size:15px;line-height:1.65}.dm-teacher-v2-answer-inner .dm-mnt-speech strong{font-size:17px}}
 @media(max-width:350px){.dm-teacher-v2-answer-inner .dm-mnt-rabbit-answer{grid-template-columns:70px minmax(0,1fr)}}
 `}</style>
-<header className="dm-mnt-head"><h1>Moj nastavnik</h1><p>Postavi pitanje o nemačkom jeziku i pronađi jasno, stručno objašnjenje!</p><ul><li>Pitanja za nivoe A1–B2</li><li>Detaljna objašnjenja</li><li>Primeri iz prakse</li></ul></header>
+<header className="dm-mnt-head"><div className="dm-mnt-hero-art" aria-hidden="true"><span className="dm-mnt-hero-bulb">💡</span><img src={`${import.meta.env.BASE_URL}deutschme-grammar-3d-book.webp`} alt="" /></div><h1>Moj nastavnik</h1><p>Postavi pitanje o nemačkom jeziku i pronađi jasno, stručno objašnjenje!</p><ul><li>Pitanja za nivoe A1–B2</li><li>Detaljna objašnjenja</li><li>Primeri iz prakse</li></ul></header>
 <form className="dm-mnt-search" onSubmit={e=>{e.preventDefault();ask();}}><label className="dm-mnt-field"><span aria-hidden="true">💬</span><input aria-label="Pitanje za nastavnika" value={query} onChange={e=>{setQuery(e.target.value);setShowAll(false);}} placeholder="Napiši svoje pitanje..." /></label><button type="submit" className="dm-mnt-ask">➤ Pitaj</button></form>
-  <h2>💡 {normalizedQuery ? `Pronađena pitanja (${matches.length})` : "Popularna pitanja"}</h2>
+  <h2><span className="dm-mnt-popular-icon" aria-hidden="true">💡</span><span>{normalizedQuery ? `Pronađena pitanja (${matches.length})` : "Popularna pitanja"}</span></h2>
   {normalizedQuery && <p className="dm-mnt-empty" role="status">Predlozi se ažuriraju dok kucaš. Klikni na pitanje da otvoriš objašnjenje.</p>}
-  <div className="dm-mnt-grid">{normalizedQuery ? (showAll ? matches : matches.slice(0,12)).map(({entry,index})=><button type="button" key={`result-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span>{entry.question}</span><b aria-hidden="true">›</b></button>) : popularEntries.map((entry,index)=><button type="button" key={`popular-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span>{entry.question}</span><b aria-hidden="true">›</b></button>)}</div>
+  <div className="dm-mnt-grid">{normalizedQuery ? (showAll ? matches : matches.slice(0,12)).map(({entry,index})=><button type="button" key={`result-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span className="dm-mnt-card-main"><span className="dm-mnt-card-icon" aria-hidden="true">{questionIcon(entry.question)}</span><span>{entry.question}</span></span><b aria-hidden="true">›</b></button>) : popularEntries.map((entry,index)=><button type="button" key={`popular-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span className="dm-mnt-card-main"><span className="dm-mnt-card-icon" aria-hidden="true">{questionIcon(entry.question)}</span><span>{entry.question}</span></span><b aria-hidden="true">›</b></button>)}</div>
   {normalizedQuery && !showAll && matches.length>12 && <button type="button" className="dm-mnt-more" onClick={()=>setShowAll(true)}>Prikaži sva pitanja ({matches.length})</button>}
   {normalizedQuery && matches.length===0 && <p role="status" className="dm-mnt-empty">Nema pitanja koja sadrže uneti izraz. Probaj kraću reč.</p>}
     {openQuestion && createPortal(<section className="dm-teacher-v2-fullscreen" role="dialog" aria-modal="true" aria-labelledby="dm-teacher-answer-title">

@@ -30,6 +30,21 @@ test("ikonica nastavnika prikazuje zeca i otvara nastavnika", async ({ page }) =
   await expect(teacher).toHaveClass(/selected/);
 });
 
+test("redizajnirani nastavnik zadržava popularna pitanja i pretragu", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page);
+  await page.locator(".dm-bottom-nav").getByRole("button",{name:"Moj nastavnik"}).click();
+
+  await expect(page.locator(".dm-mnt-hero-art")).toBeVisible();
+  await expect(page.locator(".dm-mnt-grid")).toHaveCSS("grid-template-columns",/^\d+px \d+px$/);
+  await page.getByRole("button",{name:/Koja je razlika između sein i haben/}).click();
+  await expect(page.getByRole("dialog").getByRole("heading",{name:"Koja je razlika između sein i haben?"})).toBeVisible();
+  await page.getByRole("button",{name:"Zatvori"}).click();
+
+  await page.getByRole("textbox",{name:"Pitanje za nastavnika"}).fill("Akkusativ");
+  await expect(page.locator(".dm-mnt-grid .dm-mnt-card").first()).toContainText("Akkusativ");
+});
+
 for (const width of [320, 390]) {
   test(`pregled nivoa i lekcija na širini ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
