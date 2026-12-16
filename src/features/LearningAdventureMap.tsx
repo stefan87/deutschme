@@ -173,7 +173,7 @@ export default function LearningAdventureMap({ world, onWorldChange, lessonsByWo
           {visible.map((lesson,i)=><Checkpoint key={lesson.id} lesson={lesson} index={first+i} point={points[i]} isCurrent={lesson.id===current?.id}
             onSelect={() => { if (dragged.current) return; selectedButton.current = document.activeElement as HTMLElement; setSelected(lesson.id); }} german={german} />)}
           {currentPoint && <div className="dm70-rabbit-position" style={{left:`${currentPoint.x}%`,top:`${currentPoint.y}%`}}>
-            <img src={asset("deutschly-map-rabbit.png")} alt=""/><span>{t("Odlično! Nastavi dalje!","Super! Weiter so!")}</span>
+            <img src={asset("deutschly-map-rabbit.webp")} alt=""/><span>{t("Odlično! Nastavi dalje!","Super! Weiter so!")}</span>
           </div>}
           {section===sectionCount-1 && !!all.length && <div className={`dm70-treasure ${completed===all.length?"is-unlocked":""}`} style={{left:`${goal.x}%`,top:`${goal.y}%`}} aria-label={t("Završni izazov","Abschlussaufgabe")}><Trophy size={32}/><span>{t("Završni izazov","Finale")}</span></div>}
         </>}

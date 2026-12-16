@@ -64,7 +64,7 @@ export default function Premium({ lang, onBack }: { lang: Lang; onBack: () => vo
           <h1 id="premium-title">{t("Postani", "Werde")}<br /><span>Premium</span> {t("član!", "Mitglied!")}</h1>
           <p>{t("Uči brže, napreduj više i otključaj sve mogućnosti.", "Lerne schneller, erreiche mehr und entdecke alle Möglichkeiten.")}</p>
         </div>
-        <img src={`${import.meta.env.BASE_URL}deutschly-tacan-palac-zastavica.webp`} alt="" aria-hidden="true" />
+        <img src={`${import.meta.env.BASE_URL}deutschly-tacan-palac-zastavica-optimized.webp`} alt="" aria-hidden="true" />
       </header>
 
       <fieldset className="dm-premium-plans">

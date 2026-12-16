@@ -44,7 +44,7 @@ export default function Listening({
       <div className="dm-listening-hero dm-listening-banner">
         <img
           className="dm-listening-banner-image"
-src={`${import.meta.env.BASE_URL}deutschly-listening-rabbit-trimmed.png`}
+src={`${import.meta.env.BASE_URL}deutschly-listening-rabbit-trimmed.webp`}
           alt=""
           aria-hidden="true"
         />

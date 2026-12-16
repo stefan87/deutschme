@@ -197,7 +197,7 @@ const content = <section
 <div className="dm-rabbit-question dm-basics-rabbit-question">
   <img
       className="dm-rabbit-question-image"
-      src={`${import.meta.env.BASE_URL}${!submitted || selected === null ? "deutschly-rabbit-question.png" : choices[selected].de === question.pair.de ? "deutschly-tacan-palac-zastavica.webp" : "deutschly-no-no-uskladjen.webp"}`}
+      src={`${import.meta.env.BASE_URL}${!submitted || selected === null ? "deutschly-rabbit-question.webp" : choices[selected].de === question.pair.de ? "deutschly-tacan-palac-zastavica-optimized.webp" : "deutschly-no-no-uskladjen-optimized.webp"}`}
       alt=""
       aria-hidden="true"
     />

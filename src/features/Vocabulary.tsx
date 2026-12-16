@@ -356,10 +356,10 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
  className="dm-rabbit-question-image"
  src={`${import.meta.env.BASE_URL}${
    !checked
-     ? "deutschly-rabbit-question.png"
+     ? "deutschly-rabbit-question.webp"
      : selected !== null && quizOptions[selected]?.id === quizWord.id
-       ? "deutschly-tacan-palac-zastavica.webp"
-       : "deutschly-no-no-uskladjen.webp"
+       ? "deutschly-tacan-palac-zastavica-optimized.webp"
+       : "deutschly-no-no-uskladjen-optimized.webp"
  }`}
  alt=""
  aria-hidden="true"

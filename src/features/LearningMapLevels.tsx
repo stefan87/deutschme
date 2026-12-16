@@ -13,10 +13,10 @@ type Sublesson = { id: string; title: string; image?: string; subtitle?: string;
 export type LearningMapView = { level: Level; module: number; unit: number };
 const levels: Level[] = ["A1", "A2", "B1", "B2"];
 const levelIcons: Record<Level, string> = {
-  A1: "deutschme-main-a1.png",
-  A2: "deutschme-main-a2.png",
-  B1: "deutschme-main-b1.png",
-  B2: "deutschme-main-b2.png",
+  A1: "deutschme-main-a1.webp",
+  A2: "deutschme-main-a2.webp",
+  B1: "deutschme-main-b1.webp",
+  B2: "deutschme-main-b2.webp",
 };
 const topicIcons: Record<string, string[]> = {
   "A1.1": ["phrases", "family", "work", "numbers", "time", "food", "house", "sport", "city", "vocabulary"],
@@ -30,20 +30,20 @@ const topicIcons: Record<string, string[]> = {
 };
 const modules: Record<Level, Module[]> = {
   A1: [
-    {title:"Prvi modul",icon:"icons/deutschme-level-a11.png",subtitle:"Početak učenja"},
-    {title:"Drugi modul",icon:"icons/deutschme-level-a12.png",subtitle:"Nastavak učenja"},
+    {title:"Prvi modul",icon:"icons/deutschme-level-a11.webp",subtitle:"Početak učenja"},
+    {title:"Drugi modul",icon:"icons/deutschme-level-a12.webp",subtitle:"Nastavak učenja"},
   ],
   A2: [
-    {title:"A2.1",icon:"icons/deutschme-level-a21.png",subtitle:"Prvi deo A2"},
-    {title:"A2.2",icon:"icons/deutschme-level-a22.png",subtitle:"Drugi deo A2"},
+    {title:"A2.1",icon:"icons/deutschme-level-a21.webp",subtitle:"Prvi deo A2"},
+    {title:"A2.2",icon:"icons/deutschme-level-a22.webp",subtitle:"Drugi deo A2"},
   ],
   B1: [
-    {title:"B1.1",icon:"icons/deutschme-level-b11.png",subtitle:"Prvi deo B1"},
-    {title:"B1.2",icon:"icons/deutschme-level-b12.png",subtitle:"Drugi deo B1"},
+    {title:"B1.1",icon:"icons/deutschme-level-b11.webp",subtitle:"Prvi deo B1"},
+    {title:"B1.2",icon:"icons/deutschme-level-b12.webp",subtitle:"Drugi deo B1"},
   ],
   B2: [
-    {title:"B2.1",icon:"icons/deutschme-level-b21.png",subtitle:"Prvi deo B2"},
-    {title:"B2.2",icon:"icons/deutschme-level-b22.png",subtitle:"Drugi deo B2"},
+    {title:"B2.1",icon:"icons/deutschme-level-b21.webp",subtitle:"Prvi deo B2"},
+    {title:"B2.2",icon:"icons/deutschme-level-b22.webp",subtitle:"Drugi deo B2"},
   ],
 };
 
@@ -168,7 +168,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
   return <section className={`lm-page ${level ? `lm-page-detail lm-level-${level.toLowerCase()}` : ""}`}>
     {!level && <>
       <div className="lm-map-banner">
-      <img src={`${import.meta.env.BASE_URL}deutschly-mapa-ucenja-rabbit-banner-sharp.png`} alt="Mapa učenja" decoding="async" />
+      <img src={`${import.meta.env.BASE_URL}deutschly-mapa-ucenja-rabbit-banner-sharp.webp`} alt="Mapa učenja" decoding="async" />
       </div>
       <button type="button" className="lm-continue" onClick={onContinue} disabled={!onContinue}>
         <span className="lm-continue-play" aria-hidden="true">▶</span>
@@ -201,7 +201,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
           const locked=false;const active=level === "A1" ? (showingA12 ? i === 1 : i === 0) : (openedModule === null ? i === 0 : i === openedModule);const iconPercent=moduleProgress(level,i);const showIconProgress=active||iconPercent>0;
           return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${i < 2 && !active ? "lm-featured-inactive" : ""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} disabled={false} aria-label={`${level}.${i+1} ${m.title}`}>
             <span className={`lm-module-icon-wrap lm-level-icon-ring ${showIconProgress ? "lm-level-icon-progress" : ""}`} style={showIconProgress ? { "--lm-level-percent": `${iconPercent}%` } as CSSProperties : undefined}>
-              {m.icon.endsWith(".png") ? <img className="lm-module-icon-img" src={`${import.meta.env.BASE_URL}${m.icon}`} alt="" aria-hidden="true" /> : <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>}
+              {/\.(png|webp)$/.test(m.icon) ? <img className="lm-module-icon-img" src={`${import.meta.env.BASE_URL}${m.icon}`} alt="" aria-hidden="true" /> : <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>}
             </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong>{level !== "A1" && <small>{active && visibleModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,visibleModulePercent)))}% završeno` : m.subtitle}</small>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
           </button>
         })}

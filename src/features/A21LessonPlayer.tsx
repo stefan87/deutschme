@@ -35,7 +35,7 @@ export default function A21LessonPlayer({lessonIndex,onBack,onComplete}:Props){
     <h2>{titles[lessonIndex]}</h2>
     {done?<div className="a21-card" role="status"><h2>Vežba završena!</h2><p>Tačno: {correct}/{tasks.length}</p><button type="button" className="a21-next" onClick={finish}>Sačuvaj rezultat i vrati se na lekcije</button></div>:
     task?<div className="a21-card"><strong>Zadatak {index+1} / {tasks.length}</strong><div className="a21-progress"><span style={{width:`${(index+1)/tasks.length*100}%`}} /></div>
-      <div className="a21-question"><img src={`${import.meta.env.BASE_URL}deutschly-rabbit-question.png`} alt=""/><p>{task.question}</p></div>
+      <div className="a21-question"><img src={`${import.meta.env.BASE_URL}deutschly-rabbit-question.webp`} alt=""/><p>{task.question}</p></div>
       {task.type==="listening"&&<p className="a21-note">Audio još nije dodat. Transkript: <span lang="de">{task.transcriptDe}</span></p>}
       {task.options?.length?<div className="a21-choices">{task.options.map(opt=><button type="button" key={opt} disabled={graded!==null} aria-pressed={value===opt} onClick={()=>setValue(opt)}>{opt}</button>)}</div>:<label>Odgovor na nemačkom<input autoComplete="off" lang="de" disabled={graded!==null} value={value} onChange={e=>setValue(e.target.value)} placeholder="Upiši odgovor" /></label>}
       {graded!==null&&<div className={`a21-feedback ${graded?"ok":""}`} role="status"><strong>{graded?"Tačno!":"Nije tačno."}</strong><p>Tačan odgovor: {task.answer}</p><p>{task.explanationSr}</p></div>}

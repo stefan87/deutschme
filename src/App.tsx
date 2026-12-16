@@ -125,7 +125,7 @@ const brand = (
   <div className="brand">
   <span className="brandmark">
   <img
-    src={`${import.meta.env.BASE_URL}deutschly-logo.png`}
+    src={`${import.meta.env.BASE_URL}deutschly-logo.webp`}
     alt="Deutschly logo"
     style={{
       width: "42px",
@@ -760,12 +760,12 @@ const levelCards = (
       src={
         (s.profile as Profile & { avatarUrl?: string; photoURL?: string }).avatarUrl ||
         (s.profile as Profile & { avatarUrl?: string; photoURL?: string }).photoURL ||
-        `${import.meta.env.BASE_URL}deutschly-map-rabbit.png`
+        `${import.meta.env.BASE_URL}deutschly-map-rabbit.webp`
       }
       alt=""
       onError={(event) => {
         event.currentTarget.onerror = null;
-        event.currentTarget.src = `${import.meta.env.BASE_URL}deutschly-map-rabbit.png`;
+        event.currentTarget.src = `${import.meta.env.BASE_URL}deutschly-map-rabbit.webp`;
       }}
     />
     <span className="dm-top-profile-text">
@@ -1763,7 +1763,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                 <div className="dm-awards-hero">
                   <img
                     className="dm-awards-hero-image"
-                    src={`${import.meta.env.BASE_URL}deutschly-awards-rabbit.png`}
+                    src={`${import.meta.env.BASE_URL}deutschly-awards-rabbit.webp`}
                     alt=""
                     aria-hidden="true"
                   />
@@ -1819,7 +1819,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                 <div className="dm-profile-avatar-edit">
                   <button type="button" className="dm-profile-avatar-button" onClick={() => avatarInput.current?.click()} aria-label={t("Promeni profilnu sliku", "Profilbild ändern")}>
                     <span className="dm-profile-new-avatar">
-                  <img src={(s.profile as Profile & { avatarUrl?: string; photoURL?: string }).avatarUrl || (s.profile as Profile & { avatarUrl?: string; photoURL?: string }).photoURL || `${import.meta.env.BASE_URL}deutschly-profile-rabbit.png`} alt={t("Profilna slika", "Profilbild")} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = `${import.meta.env.BASE_URL}deutschly-profile-rabbit.png`; }} />
+                  <img src={(s.profile as Profile & { avatarUrl?: string; photoURL?: string }).avatarUrl || (s.profile as Profile & { avatarUrl?: string; photoURL?: string }).photoURL || `${import.meta.env.BASE_URL}deutschly-profile-rabbit.webp`} alt={t("Profilna slika", "Profilbild")} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = `${import.meta.env.BASE_URL}deutschly-profile-rabbit.webp`; }} />
                     </span>
                     <span className="dm-profile-avatar-camera" aria-hidden="true"><FaCamera /></span>
                   </button>
@@ -1887,7 +1887,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
           <nav className={`dm-bottom-nav ${exerciseMenu ? "dm-bottom-nav-open" : ""} ${navCompact && !exerciseMenu ? "dm-bottom-nav-compact" : ""}`} aria-label={t("Glavna navigacija", "Hauptnavigation")}>
   <button type="button" className={page === "vocab" && !exerciseMenu ? "selected" : ""}
  onClick={() => go("vocab")} aria-label={t("Reči", "Wörter")}>
-    <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-vocab.png`} alt="" aria-hidden="true" />
+    <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-vocab.webp`} alt="" aria-hidden="true" />
     <span className="dm-nav-label">{t("Reči", "Wörter")}</span>
   </button>
 
@@ -1896,19 +1896,19 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
       aria-label={t("Učenje", "Lernen")}
 className={exerciseMenu || ["grammar", "speak", "listen", "germany"].includes(page) ? "selected" : ""}
       onClick={() => setExerciseMenu(v => !v)}>
-      <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-exercises.png`} alt="" aria-hidden="true" />
+      <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-exercises.webp`} alt="" aria-hidden="true" />
       <span className="dm-nav-label">{t("Učenje", "Lernen")}</span>
     </button>
   </div>
 
   <button type="button" className={`dm-bottom-map ${page === "learn" ? "selected" : ""}`}
     onClick={() => { go("learn"); setMapLevelsOpen(true); }} aria-label={t("Mapa učenja", "Lernkarte")}>
-    <img src={`${import.meta.env.BASE_URL}deutschly-map-rabbit.png?v=2`} alt="" />
+    <img src={`${import.meta.env.BASE_URL}deutschly-map-rabbit.webp`} alt="" />
     <span>{t("Mapa", "Karte")}</span>
   </button>
 
   <button type="button" className={page === "progress" ? "selected" : ""} onClick={() => go("progress")} aria-label={t("Napredak", "Fortschritt")}>
-    <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-progress.png`} alt="" aria-hidden="true" />
+    <img className="dm-nav-3d-icon" src={`${import.meta.env.BASE_URL}deutschly-nav-progress.webp`} alt="" aria-hidden="true" />
     <span className="dm-nav-label">{t("Napredak", "Fortschritt")}</span>
   </button>
 

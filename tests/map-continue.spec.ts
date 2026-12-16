@@ -2,6 +2,25 @@ import { expect, test } from "@playwright/test";
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
+test("početne slike se učitavaju uz mali prenos podataka", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("deutschme:v1", JSON.stringify({
+    profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
+    xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
+  })));
+  await page.goto("/");
+  const images = page.locator(".lm-map-banner img, .lm-level-icon-img, .dm-bottom-nav img");
+  await expect(images).not.toHaveCount(0);
+  await images.evaluateAll(async elements => {
+    await Promise.all(elements.map(element => (element as HTMLImageElement).decode()));
+  });
+  const bytes = await page.evaluate(() => performance.getEntriesByType("resource")
+    .filter((entry): entry is PerformanceResourceTiming =>
+      entry instanceof PerformanceResourceTiming && entry.initiatorType === "img" && new URL(entry.name).origin === location.origin)
+    .reduce((sum, entry) => sum + entry.encodedBodySize, 0));
+  expect(bytes).toBeGreaterThan(0);
+  expect(bytes).toBeLessThan(1_000_000);
+});
+
 for (const [width, maxBannerHeight] of [[320, 110], [390, 133], [1024, 150]]) {
   test(`kompaktan baner čuva proporcije na širini ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
@@ -47,7 +66,7 @@ test("dugme nastavlja započetu lekciju na sačuvanom zadatku", async ({ page })
   const banner = page.locator(".lm-map-banner");
   const bannerImage = banner.locator("img");
   await expect(bannerImage).toBeVisible();
-  await expect(bannerImage).toHaveAttribute("src", /deutschly-mapa-ucenja-rabbit-banner-sharp\.png$/);
+  await expect(bannerImage).toHaveAttribute("src", /deutschly-mapa-ucenja-rabbit-banner-sharp\.webp$/);
   const imageInfo = await bannerImage.evaluate((image) => {
     const element = image as HTMLImageElement;
     const canvas = document.createElement("canvas");

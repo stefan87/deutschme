@@ -151,7 +151,7 @@ test("glavni nivoi i svih osam podnivoa prikazuju transparentne ilustrisane ikon
     const mainIcon = levelCard.locator(".lm-level-icon-img");
     await expect(levelCard.locator("strong")).toHaveCount(0);
     await expect(mainIcon).toBeVisible();
-    await expect(mainIcon).toHaveAttribute("src", new RegExp(`deutschme-main-${mainSuffix}\\.png$`));
+    await expect(mainIcon).toHaveAttribute("src", new RegExp(`deutschme-main-${mainSuffix}\\.webp$`));
     expect((await mainIcon.boundingBox())!.height).toBeGreaterThan(80);
     expect(await mainIcon.evaluate(image => {
       const element = image as HTMLImageElement;
@@ -178,7 +178,7 @@ test("glavni nivoi i svih osam podnivoa prikazuju transparentne ilustrisane ikon
         await expect(progressRing).not.toHaveClass(/lm-level-icon-progress/);
         expect(await progressRing.evaluate(element => getComputedStyle(element).borderTopWidth)).toBe("3px");
       }
-      await expect(icon).toHaveAttribute("src", new RegExp(`deutschme-level-${suffix}\\.png$`));
+      await expect(icon).toHaveAttribute("src", new RegExp(`deutschme-level-${suffix}\\.webp$`));
       expect((await icon.boundingBox())!.width).toBeGreaterThan(80);
       expect(await icon.evaluate(image => {
         const element = image as HTMLImageElement;
@@ -208,7 +208,7 @@ test("povratak iz vežbe čuva otvoreni modul i pokazuje stvarno započetu lekci
   await expect(page.locator(".session-head button svg")).toBeVisible();
   await page.getByRole("button", { name: "Pauziraj sesiju" }).click();
   await expect(page.locator(".top-left .lm-header h1")).toHaveText("A1.1");
-  await expect(unit).toHaveClass(/lm-unit-progress/);
+  await expect(unit).toHaveClass(/lm-unit-started/);
   await expect(unit.locator("> button")).toHaveAttribute("aria-expanded", "true");
   await expect(unit.locator(".lm-sublesson-list button").first()).toContainText("U toku");
 });

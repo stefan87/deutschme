@@ -189,7 +189,7 @@ const tokens = typeMode && isAssistedTranslation
 (q.kind === "listen" || checkMode || (premium && (["translate", "order", "image", "correct", "conversation", "dialog", "grammar", "fill"].includes(q.kind) || !!q.options || /_{3,}/.test(prompt)))) ? (    <div className="dm-rabbit-question">
       <img
         className="dm-rabbit-question-image"
-        src={`${import.meta.env.BASE_URL}${!cursor.graded ? "deutschly-rabbit-question.png" : cursor.graded.ok ? "deutschly-tacan-palac-zastavica.webp" : "deutschly-no-no-uskladjen.webp"}`}
+        src={`${import.meta.env.BASE_URL}${!cursor.graded ? "deutschly-rabbit-question.webp" : cursor.graded.ok ? "deutschly-tacan-palac-zastavica-optimized.webp" : "deutschly-no-no-uskladjen-optimized.webp"}`}
         alt=""
         aria-hidden="true"
       />

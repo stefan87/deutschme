@@ -210,7 +210,7 @@ export default function Speaking({ lang, userId }: { lang: Lang; userId?: string
             <p className="dm-speaking-instruction">{t("Poslušaj zeca, pa ponovi rečenicu:", "Höre dem Hasen zu und sprich nach:")}</p>
             <div className="dm-speaking-rabbit-row">
               <button type="button" className="dm-speaking-rabbit" onClick={sayPhrase} aria-label={t("Zec izgovara rečenicu", "Hase spricht den Satz")}>
-                <img src={`${import.meta.env.BASE_URL}deutschly-rabbit.png`} alt=""/>
+                <img src={`${import.meta.env.BASE_URL}deutschly-rabbit.webp`} alt=""/>
               </button>
               <div className="dm-speaking-phrase" lang="de">
                 <strong>{phrase}</strong>
