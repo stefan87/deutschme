@@ -803,14 +803,25 @@
 
 /* Illustrated level badges include their own labels. */
 .lm-page .lm-two-modules .lm-module .lm-module-icon-wrap {
-  width:clamp(62px,20vw,78px);
-  height:clamp(62px,20vw,78px);
-  flex:0 0 clamp(62px,20vw,78px);
+  width:clamp(68px,23vw,90px);
+  height:clamp(68px,23vw,90px);
+  flex:0 0 clamp(68px,23vw,90px);
+}
+.lm-page .lm-two-modules .lm-module .lm-module-icon-wrap.lm-module-icon-progress {
+  box-sizing:border-box;
+  padding:4px;
+  border:0;
+  border-radius:50%;
+  background:conic-gradient(#51efff 0 var(--lm-percent,0%),#16446d var(--lm-percent,0%) 100%);
+  box-shadow:0 0 9px #00cfff60;
 }
 .lm-page .lm-two-modules .lm-module .lm-module-icon-img {
   width:100%;
   height:100%;
   object-fit:contain;
+}
+.lm-page .lm-two-modules .lm-module .lm-module-icon-progress .lm-module-icon-img {
+  border-radius:50%;
 }
 .lm-page .lm-two-modules .lm-module .lm-module-text {
   position:absolute;

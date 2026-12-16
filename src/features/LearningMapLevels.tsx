@@ -96,6 +96,17 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
   const showingB21 = level === "B2" && (openedModule === null || openedModule === 0);
   const showingB22 = level === "B2" && openedModule === 1;
   const showingAdvanced = level !== null && level !== "A1" && level !== "A2" && level !== "B1" && level !== "B2";
+  const moduleLessons: Record<Level, [Sublesson[], Sublesson[]]> = {
+    A1: [sublessons, a12Sublessons],
+    A2: [a21Sublessons, a22Sublessons],
+    B1: [b11Sublessons, b12Sublessons],
+    B2: [b21Sublessons, b22Sublessons],
+  };
+  const moduleProgress = (moduleLevel: Level, index: number) => {
+    const lessons = moduleLessons[moduleLevel][index];
+    const finished = lessons.filter(item => item.status === "completed" || item.subtitle?.includes("Završeno")).length;
+    return lessons.length ? Math.round(finished / lessons.length * 100) : 0;
+  };
   const a21TreeLessons = a21Sublessons;
   const treeLessons = showingB22 ? b22Sublessons : showingB21 ? b21Sublessons : showingB12 ? b12Sublessons : showingB11 ? b11Sublessons : showingA22 ? a22Sublessons : showingA21 ? a21TreeLessons : showingAdvanced ? [] : showingA12 ? a12Sublessons : sublessons;
   const treeTitles = showingB22 ? b22ModuleTitles : showingB21 ? b21ModuleTitles : showingB12 ? ["Život u Nemačkoj i integracija","Profesionalna komunikacija","Zdravlje, sistem i osiguranje","Nauka, tehnologija i svakodnevica","Društvo i međuljudski odnosi","Obrazovanje i profesionalno usavršavanje","Statistike, grafikoni i informacije","Mišljenje, argumentacija i debata","Pisanje i razumevanje tekstova","Priprema za B1 ispit"] : showingB11 ? ["Putovanja i iskustva","Porodica, odnosi i zajednica","Stanovanje i društveni život","Rad i karijera","Potrošači i usluge","Mediji i informacije","Životna sredina i održivost","Prošlost, biografije i priče","Kultura, slobodno vreme i put razvoja","Gramatika i komunikacija B1.1"] : showingA22 ? ["Kupovina i potrošačka prava", "Posao i timska saradnja", "Obrazovanje i razvoj", "Finansije i svakodnevna administracija", "Zdravlje i ishrana", "Kultura i mediji", "Odnosi i rešavanje problema", "Priroda i životna sredina", "Pripovedanje i izražavanje mišljenja", "Gramatika i priprema za A2"] : showingA21 ? ["Komunikacija i digitalni život","Putovanja i organizacija puta","Stanovanje i preseljenje","Obrazovanje i učenje","Posao i radno iskustvo","Administracija i dokumenti","Svakodnevne usluge","Zdravlje i osiguranje","Slobodno vreme i društvo","Gramatika i komunikativna sigurnost"] : showingAdvanced ? Array.from({length:10},(_,i)=>`Modul ${i+1}`) : showingA12 ? [
@@ -177,9 +188,9 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
 
       <div className={`lm-modules ${"lm-two-modules"}`}>
         {modules[level].map((m,i)=>{
-          const locked=false;const active=level === "A1" ? (showingA12 ? i === 1 : i === 0) : (openedModule === null ? i === 0 : i === openedModule);const pct=i<done?100:0;
+          const locked=false;const active=level === "A1" ? (showingA12 ? i === 1 : i === 0) : (openedModule === null ? i === 0 : i === openedModule);const pct=i<done?100:0;const iconPercent=moduleProgress(level,i);
           return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${i < 2 && !active ? "lm-featured-inactive" : ""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} disabled={false} aria-label={`${level}.${i+1} ${m.title}`}>
-            <span className="lm-module-icon-wrap">
+            <span className="lm-module-icon-wrap lm-module-icon-progress" style={{ "--lm-percent": `${iconPercent}%` } as CSSProperties}>
               {m.icon.endsWith(".png") ? <img className="lm-module-icon-img" src={`${import.meta.env.BASE_URL}${m.icon}`} alt="" aria-hidden="true" /> : <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>}
             </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong>{level !== "A1" && <small>{active && visibleModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,visibleModulePercent)))}% završeno` : m.subtitle}</small>}{i<2&&<span className="lm-mini-track"><i style={{width:`${pct}%`}} /></span>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
           </button>

@@ -101,9 +101,13 @@ test("glavni nivoi i svih osam podnivoa prikazuju transparentne ilustrisane ikon
     await expect(cards).toHaveCount(2);
     for (const [index, suffix] of suffixes.entries()) {
       const icon = cards.nth(index).locator(".lm-module-icon-img");
+      const progressRing = cards.nth(index).locator(".lm-module-icon-wrap");
       await expect(icon).toBeVisible();
+      await expect(progressRing).toHaveClass(/lm-module-icon-progress/);
+      expect(await progressRing.evaluate(element => getComputedStyle(element).backgroundImage)).toContain("conic-gradient");
+      expect(await progressRing.evaluate(element => getComputedStyle(element).getPropertyValue("--lm-percent").trim())).toBe("0%");
       await expect(icon).toHaveAttribute("src", new RegExp(`deutschme-level-${suffix}\\.png$`));
-      expect((await icon.boundingBox())!.width).toBeGreaterThan(75);
+      expect((await icon.boundingBox())!.width).toBeGreaterThan(80);
       expect(await icon.evaluate(image => {
         const element = image as HTMLImageElement;
         if (element.naturalWidth === 0) return -1;
