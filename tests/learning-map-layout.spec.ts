@@ -163,6 +163,30 @@ test("naslov gramatike je centriran, broj modula je uklonjen, a nazad je u gornj
   }
 });
 
+test("A1.1/A1.2 zaglavlje skriva odjavu, centrira nivo i drži podešavanja desno", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await setup(page);
+  await page.getByRole("button", { name: "A1, u toku" }).click();
+  for (const [index,title] of [[0,"A1.1"],[1,"A1.2"]] as const) {
+    if (index === 1) await page.locator(".lm-two-modules > button").nth(index).click();
+    await expect(page.locator(".top-left .lm-header h1")).toHaveText(title);
+    await page.locator(".top-right").evaluate(top => {
+      const logout=document.createElement("button");
+      logout.type="button";logout.className="secondary";logout.textContent="Odjavi se";
+      top.append(logout);
+    });
+    await expect(page.locator(".top-right").getByRole("button",{name:"Odjavi se"})).toBeHidden();
+    const bounds=await page.locator(".top").evaluate(top=>{
+      const rect=top.getBoundingClientRect();
+      const heading=top.querySelector(".lm-header h1")!.getBoundingClientRect();
+      const settings=top.querySelector(".dm-top-settings-circle")!.getBoundingClientRect();
+      return {centerDelta:Math.abs((heading.left+heading.width/2)-(rect.left+rect.width/2)),rightGap:rect.right-settings.right};
+    });
+    expect(bounds.centerDelta).toBeLessThan(1);
+    expect(bounds.rightGap).toBeLessThanOrEqual(12);
+  }
+});
+
 test("gramatika skriva odjavu i postavlja podešavanja skroz desno", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await setup(page);

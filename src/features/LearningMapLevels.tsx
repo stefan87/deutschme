@@ -138,7 +138,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
     <h1>{`${level}.${openedModule === 1 ? 2 : 1}`}</h1>
   </div>;
   const target = level ? headerTarget?.() : null;
-  return <section className={`lm-page ${level ? "lm-page-detail" : ""}`}>
+  return <section className={`lm-page ${level ? `lm-page-detail lm-level-${level.toLowerCase()}` : ""}`}>
     {!level && <>
       <div className="lm-map-banner">
         <img src={`${import.meta.env.BASE_URL}deutschly-mapa-ucenja-banner.webp`} alt="Mapa učenja" decoding="async" />
