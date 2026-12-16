@@ -209,21 +209,14 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
       <div className={`lm-level-funnel ${openedModule === 1 ? "from-right" : "from-left"}`} aria-hidden="true">
         <svg viewBox="0 0 100 52" preserveAspectRatio="none">
           <defs>
-            <linearGradient id="lm-funnel-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#38caff" stopOpacity=".5" />
-              <stop offset="1" stopColor="#3deca0" stopOpacity=".1" />
-            </linearGradient>
             <linearGradient id="lm-funnel-stroke" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#55dcff" />
               <stop offset="1" stopColor="#52f5ae" />
             </linearGradient>
           </defs>
-          <path className="lm-funnel-shape" d={openedModule === 1
-            ? "M71 0 C71 20 50 19 50 42 L46 42 L50 50 L54 42 L50 42 C50 23 75 20 75 0 Z"
-            : "M21 0 C21 20 50 19 50 42 L46 42 L50 50 L54 42 L50 42 C50 23 25 20 25 0 Z"} />
           <path className="lm-funnel-line" d={openedModule === 1
-            ? "M73 0 C73 20 50 19 50 42"
-            : "M23 0 C23 20 50 19 50 42"} />
+            ? "M73 0 C73 20 50 19 50 42 M46 42 L50 50 L54 42"
+            : "M23 0 C23 20 50 19 50 42 M46 42 L50 50 L54 42"} />
         </svg>
       </div>
       {(level === "A1" || showingA21 || showingA22 || showingB11 || showingB12 || showingB21 || showingB22) && (
