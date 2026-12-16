@@ -600,7 +600,7 @@ export const a11M01L05: Session = {
       "options": [
         "Ich spreche Deutsch.",
         "Ich sprichst Deutsch.",
-        "Ich spreche deutsch."
+        "Ich spreche Englisch."
       ]
     },
     {
@@ -737,7 +737,7 @@ export const a11M01L05: Session = {
       ],
       "options": [
         "Deutsch",
-        "deutsch",
+        "Englisch",
         "Deutsh"
       ]
     },

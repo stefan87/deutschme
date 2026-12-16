@@ -103,9 +103,8 @@ export const a21Module5: A21Task[] = [
     "answer": "Ist die Stelle noch frei?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ist die Stelle noch frei?",
     "accept": [
-      "Ist die Stelle noch frei?",
-      "Ist die Stelle noch frei"
-    ]
+        "Ist die Stelle noch frei?"
+      ]
   },
   {
     "id": "a21-m05-l01-q10",
@@ -221,9 +220,8 @@ export const a21Module5: A21Task[] = [
     "answer": "Ich habe zwei Jahre Berufserfahrung.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich habe zwei Jahre Berufserfahrung.",
     "accept": [
-      "Ich habe zwei Jahre Berufserfahrung.",
-      "Ich habe zwei Jahre Berufserfahrung"
-    ]
+        "Ich habe zwei Jahre Berufserfahrung."
+      ]
   },
   {
     "id": "a21-m05-l02-q10",
@@ -339,9 +337,8 @@ export const a21Module5: A21Task[] = [
     "answer": "Welche Aufgaben gehören zu dieser Stelle?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Welche Aufgaben gehören zu dieser Stelle?",
     "accept": [
-      "Welche Aufgaben gehören zu dieser Stelle?",
-      "Welche Aufgaben gehören zu dieser Stelle"
-    ]
+        "Welche Aufgaben gehören zu dieser Stelle?"
+      ]
   },
   {
     "id": "a21-m05-l03-q10",
@@ -457,9 +454,8 @@ export const a21Module5: A21Task[] = [
     "answer": "Kannst du meine Schicht übernehmen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Kannst du meine Schicht übernehmen?",
     "accept": [
-      "Kannst du meine Schicht übernehmen?",
-      "Kannst du meine Schicht übernehmen"
-    ]
+        "Kannst du meine Schicht übernehmen?"
+      ]
   },
   {
     "id": "a21-m05-l04-q10",
@@ -575,9 +571,8 @@ export const a21Module5: A21Task[] = [
     "answer": "Wann beginnt die Teambesprechung?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wann beginnt die Teambesprechung?",
     "accept": [
-      "Wann beginnt die Teambesprechung?",
-      "Wann beginnt die Teambesprechung"
-    ]
+        "Wann beginnt die Teambesprechung?"
+      ]
   },
   {
     "id": "a21-m05-l05-q10",
@@ -693,9 +688,8 @@ export const a21Module5: A21Task[] = [
     "answer": "Könnten Sie mir bitte Feedback geben?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Könnten Sie mir bitte Feedback geben?",
     "accept": [
-      "Könnten Sie mir bitte Feedback geben?",
-      "Könnten Sie mir bitte Feedback geben"
-    ]
+        "Könnten Sie mir bitte Feedback geben?"
+      ]
   },
   {
     "id": "a21-m05-l06-q10",
@@ -811,9 +805,8 @@ export const a21Module5: A21Task[] = [
     "answer": "Wohin soll ich meine Bewerbung schicken?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wohin soll ich meine Bewerbung schicken?",
     "accept": [
-      "Wohin soll ich meine Bewerbung schicken?",
-      "Wohin soll ich meine Bewerbung schicken"
-    ]
+        "Wohin soll ich meine Bewerbung schicken?"
+      ]
   },
   {
     "id": "a21-m05-l07-q10",
@@ -929,9 +922,8 @@ export const a21Module5: A21Task[] = [
     "answer": "Soll ich meinen Lebenslauf beifügen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Soll ich meinen Lebenslauf beifügen?",
     "accept": [
-      "Soll ich meinen Lebenslauf beifügen?",
-      "Soll ich meinen Lebenslauf beifügen"
-    ]
+        "Soll ich meinen Lebenslauf beifügen?"
+      ]
   },
   {
     "id": "a21-m05-l08-q10",
@@ -1047,9 +1039,8 @@ export const a21Module5: A21Task[] = [
     "answer": "Wie lange dauert das Vorstellungsgespräch?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wie lange dauert das Vorstellungsgespräch?",
     "accept": [
-      "Wie lange dauert das Vorstellungsgespräch?",
-      "Wie lange dauert das Vorstellungsgespräch"
-    ]
+        "Wie lange dauert das Vorstellungsgespräch?"
+      ]
   },
   {
     "id": "a21-m05-l09-q10",
@@ -1165,9 +1156,8 @@ export const a21Module5: A21Task[] = [
     "answer": "Ich möchte mich um die Stelle bewerben.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich möchte mich um die Stelle bewerben.",
     "accept": [
-      "Ich möchte mich um die Stelle bewerben.",
-      "Ich möchte mich um die Stelle bewerben"
-    ]
+        "Ich möchte mich um die Stelle bewerben."
+      ]
   },
   {
     "id": "a21-m05-l10-q10",

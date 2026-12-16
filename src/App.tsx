@@ -381,7 +381,8 @@ useEffect(() => {
       id: item.id,
       title: item.title[k],
       status,
-      subtitle: status === "completed" ? `${s.results[item.id].score}% · Završeno` : `${item.items.length} zadataka · ${status === "started" ? "U toku" : "Nezapočeto"}`,
+      score: status === "completed" ? s.results[item.id].score : 0,
+      subtitle: status === "completed" ? `${s.results[item.id].score}% · Završeno` : status === "started" ? "U toku" : "Nezapočeto",
     };
   };
   const sessionsByWorld: Partial<Record<WorldId, readonly Session[]>> = {
@@ -606,11 +607,16 @@ useEffect(() => {
       </span>
       <span>
         {item.title[k]}
-        <small>
-          {s.results[item.id]
-            ? `${s.results[item.id].score}% · ${t("Uradi ponovo", "Erneut machen")}`
-            : `${item.items.length} ${t("zadataka", "Aufgaben")}`}
-        </small>
+        <span
+          className="lesson-progress"
+          role="progressbar"
+          aria-label={`${s.results[item.id]?.score ?? 0}%`}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={s.results[item.id]?.score ?? 0}
+        >
+          <i style={{ width: `${s.results[item.id]?.score ?? 0}%` }} />
+        </span>
       </span>
       <ChevronRight size={18} />
     </button>

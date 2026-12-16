@@ -228,7 +228,7 @@ export const b12Sessions: Session[] = [
         ],
         "options": [
           "organisieren",
-          "organisieren",
+          "begründen",
           "besprechen",
           "empfehlen"
         ]
@@ -417,7 +417,7 @@ export const b12Sessions: Session[] = [
           "ändern",
           "organisieren",
           "empfehlen",
-          "organisieren"
+          "begründen"
         ]
       },
       {
@@ -604,7 +604,7 @@ export const b12Sessions: Session[] = [
           "planen",
           "ändern",
           "begründen",
-          "planen"
+          "erklären"
         ]
       },
       {
@@ -1165,7 +1165,7 @@ export const b12Sessions: Session[] = [
           "ändern",
           "erklären",
           "vergleichen",
-          "vergleichen"
+          "begründen"
         ]
       },
       {
@@ -1537,7 +1537,7 @@ export const b12Sessions: Session[] = [
         ],
         "options": [
           "vergleichen",
-          "vergleichen",
+          "begründen",
           "erklären",
           "planen"
         ]
@@ -2847,7 +2847,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "vergleichen",
           "organisieren",
-          "vergleichen",
+          "begründen",
           "planen"
         ]
       },
@@ -3221,7 +3221,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "erklären",
           "organisieren",
-          "organisieren",
+          "begründen",
           "planen"
         ]
       },
@@ -3409,7 +3409,7 @@ export const b12Sessions: Session[] = [
           "prüfen",
           "begründen",
           "empfehlen",
-          "begründen"
+          "erklären"
         ]
       },
       {
@@ -3596,7 +3596,7 @@ export const b12Sessions: Session[] = [
           "prüfen",
           "organisieren",
           "empfehlen",
-          "empfehlen"
+          "begründen"
         ]
       },
       {
@@ -3782,7 +3782,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "erklären",
           "organisieren",
-          "erklären",
+          "begründen",
           "prüfen"
         ]
       },
@@ -3970,7 +3970,7 @@ export const b12Sessions: Session[] = [
           "begründen",
           "beschreiben",
           "empfehlen",
-          "beschreiben"
+          "erklären"
         ]
       },
       {
@@ -4155,7 +4155,7 @@ export const b12Sessions: Session[] = [
         ],
         "options": [
           "organisieren",
-          "organisieren",
+          "begründen",
           "beschreiben",
           "ändern"
         ]
@@ -4344,7 +4344,7 @@ export const b12Sessions: Session[] = [
           "prüfen",
           "beschreiben",
           "empfehlen",
-          "empfehlen"
+          "begründen"
         ]
       },
       {
@@ -4531,7 +4531,7 @@ export const b12Sessions: Session[] = [
           "prüfen",
           "empfehlen",
           "ändern",
-          "ändern"
+          "begründen"
         ]
       },
       {
@@ -4905,7 +4905,7 @@ export const b12Sessions: Session[] = [
           "organisieren",
           "ändern",
           "vergleichen",
-          "vergleichen"
+          "begründen"
         ]
       },
       {
@@ -5091,7 +5091,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "planen",
           "besprechen",
-          "besprechen",
+          "begründen",
           "vergleichen"
         ]
       },
@@ -5278,7 +5278,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "empfehlen",
           "vergleichen",
-          "vergleichen",
+          "begründen",
           "organisieren"
         ]
       },
@@ -5464,7 +5464,7 @@ export const b12Sessions: Session[] = [
         ],
         "options": [
           "erklären",
-          "erklären",
+          "begründen",
           "ändern",
           "besprechen"
         ]
@@ -5839,7 +5839,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "begründen",
           "besprechen",
-          "besprechen",
+          "erklären",
           "planen"
         ]
       },
@@ -6026,8 +6026,8 @@ export const b12Sessions: Session[] = [
         "options": [
           "erklären",
           "prüfen",
-          "erklären",
-          "erklären"
+          "begründen",
+          "beschreiben"
         ]
       },
       {
@@ -6213,8 +6213,8 @@ export const b12Sessions: Session[] = [
         "options": [
           "vergleichen",
           "planen",
-          "planen",
-          "vergleichen"
+          "begründen",
+          "erklären"
         ]
       },
       {
@@ -6399,7 +6399,7 @@ export const b12Sessions: Session[] = [
         ],
         "options": [
           "beschreiben",
-          "beschreiben",
+          "begründen",
           "besprechen",
           "prüfen"
         ]
@@ -6775,7 +6775,7 @@ export const b12Sessions: Session[] = [
           "erklären",
           "empfehlen",
           "beschreiben",
-          "empfehlen"
+          "begründen"
         ]
       },
       {
@@ -7336,7 +7336,7 @@ export const b12Sessions: Session[] = [
           "beschreiben",
           "begründen",
           "prüfen",
-          "beschreiben"
+          "erklären"
         ]
       },
       {
@@ -7896,7 +7896,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "ändern",
           "besprechen",
-          "besprechen",
+          "begründen",
           "prüfen"
         ]
       },
@@ -8458,7 +8458,7 @@ export const b12Sessions: Session[] = [
           "organisieren",
           "beschreiben",
           "planen",
-          "beschreiben"
+          "begründen"
         ]
       },
       {
@@ -8830,8 +8830,8 @@ export const b12Sessions: Session[] = [
         ],
         "options": [
           "begründen",
-          "begründen",
           "erklären",
+          "beschreiben",
           "besprechen"
         ]
       },
@@ -9018,8 +9018,8 @@ export const b12Sessions: Session[] = [
         "options": [
           "empfehlen",
           "erklären",
-          "empfehlen",
-          "begründen"
+          "begründen",
+          "beschreiben"
         ]
       },
       {
@@ -9205,8 +9205,8 @@ export const b12Sessions: Session[] = [
         "options": [
           "ändern",
           "organisieren",
-          "ändern",
-          "ändern"
+          "begründen",
+          "erklären"
         ]
       },
       {
@@ -9393,7 +9393,7 @@ export const b12Sessions: Session[] = [
           "vergleichen",
           "prüfen",
           "planen",
-          "planen"
+          "begründen"
         ]
       },
       {
@@ -9767,7 +9767,7 @@ export const b12Sessions: Session[] = [
           "ändern",
           "planen",
           "vergleichen",
-          "planen"
+          "begründen"
         ]
       },
       {
@@ -10327,8 +10327,8 @@ export const b12Sessions: Session[] = [
         "options": [
           "vergleichen",
           "begründen",
-          "vergleichen",
-          "begründen"
+          "erklären",
+          "beschreiben"
         ]
       },
       {
@@ -11262,7 +11262,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "vergleichen",
           "empfehlen",
-          "vergleichen",
+          "begründen",
           "besprechen"
         ]
       },
@@ -11635,9 +11635,9 @@ export const b12Sessions: Session[] = [
         ],
         "options": [
           "erklären",
-          "erklären",
+          "begründen",
           "empfehlen",
-          "empfehlen"
+          "beschreiben"
         ]
       },
       {
@@ -11823,8 +11823,8 @@ export const b12Sessions: Session[] = [
         "options": [
           "prüfen",
           "organisieren",
-          "organisieren",
-          "begründen"
+          "begründen",
+          "erklären"
         ]
       },
       {
@@ -12010,8 +12010,8 @@ export const b12Sessions: Session[] = [
         "options": [
           "erklären",
           "empfehlen",
-          "empfehlen",
-          "empfehlen"
+          "begründen",
+          "beschreiben"
         ]
       },
       {
@@ -13319,7 +13319,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "organisieren",
           "besprechen",
-          "organisieren",
+          "begründen",
           "prüfen"
         ]
       },
@@ -13507,7 +13507,7 @@ export const b12Sessions: Session[] = [
           "ändern",
           "empfehlen",
           "organisieren",
-          "organisieren"
+          "begründen"
         ]
       },
       {
@@ -13693,8 +13693,8 @@ export const b12Sessions: Session[] = [
         "options": [
           "beschreiben",
           "prüfen",
-          "beschreiben",
-          "prüfen"
+          "begründen",
+          "erklären"
         ]
       },
       {
@@ -14068,7 +14068,7 @@ export const b12Sessions: Session[] = [
           "vergleichen",
           "beschreiben",
           "organisieren",
-          "vergleichen"
+          "begründen"
         ]
       },
       {
@@ -14253,8 +14253,8 @@ export const b12Sessions: Session[] = [
         ],
         "options": [
           "prüfen",
-          "prüfen",
-          "prüfen",
+          "begründen",
+          "erklären",
           "organisieren"
         ]
       },
@@ -14442,7 +14442,7 @@ export const b12Sessions: Session[] = [
           "begründen",
           "beschreiben",
           "besprechen",
-          "besprechen"
+          "erklären"
         ]
       },
       {
@@ -14628,7 +14628,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "erklären",
           "ändern",
-          "erklären",
+          "begründen",
           "beschreiben"
         ]
       },
@@ -15751,7 +15751,7 @@ export const b12Sessions: Session[] = [
           "ändern",
           "empfehlen",
           "begründen",
-          "begründen"
+          "erklären"
         ]
       },
       {
@@ -16498,7 +16498,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "planen",
           "beschreiben",
-          "planen",
+          "begründen",
           "besprechen"
         ]
       },
@@ -16872,7 +16872,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "prüfen",
           "vergleichen",
-          "prüfen",
+          "begründen",
           "planen"
         ]
       },
@@ -17058,7 +17058,7 @@ export const b12Sessions: Session[] = [
         ],
         "options": [
           "planen",
-          "planen",
+          "begründen",
           "besprechen",
           "prüfen"
         ]
@@ -17620,7 +17620,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "ändern",
           "erklären",
-          "erklären",
+          "begründen",
           "vergleichen"
         ]
       },
@@ -17808,7 +17808,7 @@ export const b12Sessions: Session[] = [
           "erklären",
           "prüfen",
           "planen",
-          "prüfen"
+          "begründen"
         ]
       },
       {
@@ -17993,7 +17993,7 @@ export const b12Sessions: Session[] = [
         ],
         "options": [
           "vergleichen",
-          "vergleichen",
+          "begründen",
           "planen",
           "besprechen"
         ]
@@ -18181,7 +18181,7 @@ export const b12Sessions: Session[] = [
         "options": [
           "beschreiben",
           "organisieren",
-          "beschreiben",
+          "begründen",
           "erklären"
         ]
       },
@@ -18368,8 +18368,8 @@ export const b12Sessions: Session[] = [
         "options": [
           "begründen",
           "empfehlen",
-          "empfehlen",
-          "begründen"
+          "erklären",
+          "beschreiben"
         ]
       },
       {

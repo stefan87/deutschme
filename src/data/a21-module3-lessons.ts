@@ -103,9 +103,8 @@ export const a21Module3: A21Task[] = [
     "answer": "Könnte ich die Wohnung morgen besichtigen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Könnte ich die Wohnung morgen besichtigen?",
     "accept": [
-      "Könnte ich die Wohnung morgen besichtigen?",
-      "Könnte ich die Wohnung morgen besichtigen"
-    ]
+        "Könnte ich die Wohnung morgen besichtigen?"
+      ]
   },
   {
     "id": "a21-m03-l01-q10",
@@ -221,9 +220,8 @@ export const a21Module3: A21Task[] = [
     "answer": "Wo befindet sich die Küche?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wo befindet sich die Küche?",
     "accept": [
-      "Wo befindet sich die Küche?",
-      "Wo befindet sich die Küche"
-    ]
+        "Wo befindet sich die Küche?"
+      ]
   },
   {
     "id": "a21-m03-l02-q10",
@@ -339,9 +337,8 @@ export const a21Module3: A21Task[] = [
     "answer": "Ich suche eine Wohnung in der Nähe des Bahnhofs.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich suche eine Wohnung in der Nähe des Bahnhofs.",
     "accept": [
-      "Ich suche eine Wohnung in der Nähe des Bahnhofs.",
-      "Ich suche eine Wohnung in der Nähe des Bahnhofs"
-    ]
+        "Ich suche eine Wohnung in der Nähe des Bahnhofs."
+      ]
   },
   {
     "id": "a21-m03-l03-q10",
@@ -457,9 +454,8 @@ export const a21Module3: A21Task[] = [
     "answer": "Ist die Wohnung noch frei?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ist die Wohnung noch frei?",
     "accept": [
-      "Ist die Wohnung noch frei?",
-      "Ist die Wohnung noch frei"
-    ]
+        "Ist die Wohnung noch frei?"
+      ]
   },
   {
     "id": "a21-m03-l04-q10",
@@ -575,9 +571,8 @@ export const a21Module3: A21Task[] = [
     "answer": "Könnten Sie bitte die Hausordnung beachten?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Könnten Sie bitte die Hausordnung beachten?",
     "accept": [
-      "Könnten Sie bitte die Hausordnung beachten?",
-      "Könnten Sie bitte die Hausordnung beachten"
-    ]
+        "Könnten Sie bitte die Hausordnung beachten?"
+      ]
   },
   {
     "id": "a21-m03-l05-q10",
@@ -693,9 +688,8 @@ export const a21Module3: A21Task[] = [
     "answer": "Kannst du mir am Samstag beim Umzug helfen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Kannst du mir am Samstag beim Umzug helfen?",
     "accept": [
-      "Kannst du mir am Samstag beim Umzug helfen?",
-      "Kannst du mir am Samstag beim Umzug helfen"
-    ]
+        "Kannst du mir am Samstag beim Umzug helfen?"
+      ]
   },
   {
     "id": "a21-m03-l06-q10",
@@ -811,9 +805,8 @@ export const a21Module3: A21Task[] = [
     "answer": "Passt das Regal neben das Fenster?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Passt das Regal neben das Fenster?",
     "accept": [
-      "Passt das Regal neben das Fenster?",
-      "Passt das Regal neben das Fenster"
-    ]
+        "Passt das Regal neben das Fenster?"
+      ]
   },
   {
     "id": "a21-m03-l07-q10",
@@ -929,9 +922,8 @@ export const a21Module3: A21Task[] = [
     "answer": "Könnten Sie mir die hohe Stromrechnung erklären?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Könnten Sie mir die hohe Stromrechnung erklären?",
     "accept": [
-      "Könnten Sie mir die hohe Stromrechnung erklären?",
-      "Könnten Sie mir die hohe Stromrechnung erklären"
-    ]
+        "Könnten Sie mir die hohe Stromrechnung erklären?"
+      ]
   },
   {
     "id": "a21-m03-l08-q10",
@@ -1047,9 +1039,8 @@ export const a21Module3: A21Task[] = [
     "answer": "Könnten Sie bitte etwas leiser sein?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Könnten Sie bitte etwas leiser sein?",
     "accept": [
-      "Könnten Sie bitte etwas leiser sein?",
-      "Könnten Sie bitte etwas leiser sein"
-    ]
+        "Könnten Sie bitte etwas leiser sein?"
+      ]
   },
   {
     "id": "a21-m03-l09-q10",
@@ -1165,9 +1156,8 @@ export const a21Module3: A21Task[] = [
     "answer": "Im Badezimmer gibt es einen Wasserschaden.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Im Badezimmer gibt es einen Wasserschaden.",
     "accept": [
-      "Im Badezimmer gibt es einen Wasserschaden.",
-      "Im Badezimmer gibt es einen Wasserschaden"
-    ]
+        "Im Badezimmer gibt es einen Wasserschaden."
+      ]
   },
   {
     "id": "a21-m03-l10-q10",

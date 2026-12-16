@@ -103,9 +103,8 @@ export const a21Module6: A21Task[] = [
     "answer": "Brauche ich meinen Reisepass?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Brauche ich meinen Reisepass?",
     "accept": [
-      "Brauche ich meinen Reisepass?",
-      "Brauche ich meinen Reisepass"
-    ]
+        "Brauche ich meinen Reisepass?"
+      ]
   },
   {
     "id": "a21-m06-l01-q10",
@@ -221,9 +220,8 @@ export const a21Module6: A21Task[] = [
     "answer": "Könnten Sie mir beim Ausfüllen helfen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Könnten Sie mir beim Ausfüllen helfen?",
     "accept": [
-      "Könnten Sie mir beim Ausfüllen helfen?",
-      "Könnten Sie mir beim Ausfüllen helfen"
-    ]
+        "Könnten Sie mir beim Ausfüllen helfen?"
+      ]
   },
   {
     "id": "a21-m06-l02-q10",
@@ -339,9 +337,8 @@ export const a21Module6: A21Task[] = [
     "answer": "Kann ich meinen Termin verschieben?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Kann ich meinen Termin verschieben?",
     "accept": [
-      "Kann ich meinen Termin verschieben?",
-      "Kann ich meinen Termin verschieben"
-    ]
+        "Kann ich meinen Termin verschieben?"
+      ]
   },
   {
     "id": "a21-m06-l03-q10",
@@ -457,9 +454,8 @@ export const a21Module6: A21Task[] = [
     "answer": "Ich möchte meine neue Adresse anmelden.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich möchte meine neue Adresse anmelden.",
     "accept": [
-      "Ich möchte meine neue Adresse anmelden.",
-      "Ich möchte meine neue Adresse anmelden"
-    ]
+        "Ich möchte meine neue Adresse anmelden."
+      ]
   },
   {
     "id": "a21-m06-l04-q10",
@@ -575,9 +571,8 @@ export const a21Module6: A21Task[] = [
     "answer": "Wann kann ich die Bescheinigung abholen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wann kann ich die Bescheinigung abholen?",
     "accept": [
-      "Wann kann ich die Bescheinigung abholen?",
-      "Wann kann ich die Bescheinigung abholen"
-    ]
+        "Wann kann ich die Bescheinigung abholen?"
+      ]
   },
   {
     "id": "a21-m06-l05-q10",
@@ -693,9 +688,8 @@ export const a21Module6: A21Task[] = [
     "answer": "Wo bekomme ich eine Wartenummer?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wo bekomme ich eine Wartenummer?",
     "accept": [
-      "Wo bekomme ich eine Wartenummer?",
-      "Wo bekomme ich eine Wartenummer"
-    ]
+        "Wo bekomme ich eine Wartenummer?"
+      ]
   },
   {
     "id": "a21-m06-l06-q10",
@@ -811,9 +805,8 @@ export const a21Module6: A21Task[] = [
     "answer": "Welche Unterlagen fehlen noch?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Welche Unterlagen fehlen noch?",
     "accept": [
-      "Welche Unterlagen fehlen noch?",
-      "Welche Unterlagen fehlen noch"
-    ]
+        "Welche Unterlagen fehlen noch?"
+      ]
   },
   {
     "id": "a21-m06-l07-q10",
@@ -929,9 +922,8 @@ export const a21Module6: A21Task[] = [
     "answer": "Könnten Sie die Frist bitte verlängern?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Könnten Sie die Frist bitte verlängern?",
     "accept": [
-      "Könnten Sie die Frist bitte verlängern?",
-      "Könnten Sie die Frist bitte verlängern"
-    ]
+        "Könnten Sie die Frist bitte verlängern?"
+      ]
   },
   {
     "id": "a21-m06-l08-q10",
@@ -1047,9 +1039,8 @@ export const a21Module6: A21Task[] = [
     "answer": "Könnten Sie bitte langsamer sprechen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Könnten Sie bitte langsamer sprechen?",
     "accept": [
-      "Könnten Sie bitte langsamer sprechen?",
-      "Könnten Sie bitte langsamer sprechen"
-    ]
+        "Könnten Sie bitte langsamer sprechen?"
+      ]
   },
   {
     "id": "a21-m06-l09-q10",
@@ -1165,9 +1156,8 @@ export const a21Module6: A21Task[] = [
     "answer": "Wie ist der Stand meines Antrags?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wie ist der Stand meines Antrags?",
     "accept": [
-      "Wie ist der Stand meines Antrags?",
-      "Wie ist der Stand meines Antrags"
-    ]
+        "Wie ist der Stand meines Antrags?"
+      ]
   },
   {
     "id": "a21-m06-l10-q10",

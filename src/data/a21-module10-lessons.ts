@@ -103,9 +103,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Gestern habe ich einen Freund getroffen.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Gestern habe ich einen Freund getroffen.",
     "accept": [
-      "Gestern habe ich einen Freund getroffen.",
-      "Gestern habe ich einen Freund getroffen"
-    ]
+        "Gestern habe ich einen Freund getroffen."
+      ]
   },
   {
     "id": "a21-m10-l01-q10",
@@ -221,9 +220,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Früher war das Büro kleiner.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Früher war das Büro kleiner.",
     "accept": [
-      "Früher war das Büro kleiner.",
-      "Früher war das Büro kleiner"
-    ]
+        "Früher war das Büro kleiner."
+      ]
   },
   {
     "id": "a21-m10-l02-q10",
@@ -339,9 +337,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Als Kind musste ich früh aufstehen.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Als Kind musste ich früh aufstehen.",
     "accept": [
-      "Als Kind musste ich früh aufstehen.",
-      "Als Kind musste ich früh aufstehen"
-    ]
+        "Als Kind musste ich früh aufstehen."
+      ]
   },
   {
     "id": "a21-m10-l03-q10",
@@ -426,9 +423,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Der Bus ist langsamer als die Bahn.",
     "explanationSr": "Komparativ + als služi za poređenje dve stvari.",
     "accept": [
-      "Der Bus ist langsamer als die Bahn.",
-      "Der Bus ist langsamer als die Bahn"
-    ]
+        "Der Bus ist langsamer als die Bahn."
+      ]
   },
   {
     "id": "a21-m10-l04-q07",
@@ -450,9 +446,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Dieser Weg ist länger als der andere.",
     "explanationSr": "Komparativ länger + als označava poređenje.",
     "accept": [
-      "Dieser Weg ist länger als der andere.",
-      "Dieser Weg ist länger als der andere"
-    ]
+        "Dieser Weg ist länger als der andere."
+      ]
   },
   {
     "id": "a21-m10-l04-q09",
@@ -461,9 +456,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Die zweite Strecke ist kürzer.",
     "explanationSr": "Kürzer je komparativ prideva kurz.",
     "accept": [
-      "Die zweite Strecke ist kürzer.",
-      "Die zweite Strecke ist kürzer"
-    ]
+        "Die zweite Strecke ist kürzer."
+      ]
   },
   {
     "id": "a21-m10-l04-q10",
@@ -472,9 +466,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Der Bus ist schneller als die Straßenbahn.",
     "explanationSr": "Ispravan nemački oblik i red reči odgovaraju kontekstu zadatka.",
     "accept": [
-      "Der Bus ist schneller als die Straßenbahn.",
-      "Der Bus ist schneller als die Straßenbahn"
-    ]
+        "Der Bus ist schneller als die Straßenbahn."
+      ]
   },
   {
     "id": "a21-m10-l05-q01",
@@ -579,9 +572,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Lara spricht am deutlichsten.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Lara spricht am deutlichsten.",
     "accept": [
-      "Lara spricht am deutlichsten.",
-      "Lara spricht am deutlichsten"
-    ]
+        "Lara spricht am deutlichsten."
+      ]
   },
   {
     "id": "a21-m10-l05-q10",
@@ -697,9 +689,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Ich gebe ihr den Stift.",
     "explanationSr": "Ihr je dativ, a den Stift akuzativ.",
     "accept": [
-      "Ich gebe ihr den Stift.",
-      "Ich gebe ihr den Stift"
-    ]
+        "Ich gebe ihr den Stift."
+      ]
   },
   {
     "id": "a21-m10-l06-q10",
@@ -815,9 +806,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Wir treffen uns vor dem Rathaus.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wir treffen uns vor dem Rathaus.",
     "accept": [
-      "Wir treffen uns vor dem Rathaus.",
-      "Wir treffen uns vor dem Rathaus"
-    ]
+        "Wir treffen uns vor dem Rathaus."
+      ]
   },
   {
     "id": "a21-m10-l07-q10",
@@ -933,9 +923,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Ich bleibe zu Hause, weil ich krank bin.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich bleibe zu Hause, weil ich krank bin.",
     "accept": [
-      "Ich bleibe zu Hause, weil ich krank bin.",
-      "Ich bleibe zu Hause, weil ich krank bin"
-    ]
+        "Ich bleibe zu Hause, weil ich krank bin."
+      ]
   },
   {
     "id": "a21-m10-l08-q10",
@@ -1051,9 +1040,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Wenn ich morgen Zeit habe, besuche ich meine Oma.",
     "explanationSr": "Posle zavisne rečenice sa wenn sledi glagol glavne rečenice.",
     "accept": [
-      "Wenn ich morgen Zeit habe, besuche ich meine Oma.",
-      "Wenn ich morgen Zeit habe, besuche ich meine Oma"
-    ]
+        "Wenn ich morgen Zeit habe, besuche ich meine Oma."
+      ]
   },
   {
     "id": "a21-m10-l09-q10",
@@ -1169,9 +1157,8 @@ export const a21Module10: A21Task[] = [
     "answer": "Obwohl es regnet, gehe ich spazieren.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Obwohl es regnet, gehe ich spazieren.",
     "accept": [
-      "Obwohl es regnet, gehe ich spazieren.",
-      "Obwohl es regnet, gehe ich spazieren"
-    ]
+        "Obwohl es regnet, gehe ich spazieren."
+      ]
   },
   {
     "id": "a21-m10-l10-q10",

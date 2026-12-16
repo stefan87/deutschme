@@ -9,7 +9,7 @@ import "./LearningMapLevels.css";
 
 type Level = "A1" | "A2" | "B1" | "B2";
 type Module = { title: string; icon: string; subtitle: string };
-type Sublesson = { id: string; title: string; image?: string; subtitle?: string; status?: "idle" | "started" | "completed" };
+type Sublesson = { id: string; title: string; image?: string; subtitle?: string; status?: "idle" | "started" | "completed"; score?: number };
 export type LearningMapView = { level: Level; module: number; unit: number };
 const levels: Level[] = ["A1", "A2", "B1", "B2"];
 const levelIcons: Record<Level, string> = {
@@ -221,7 +221,10 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
                     
                     return <button type="button" key={item.id} onClick={()=>{if(!locked && level)onOpenSublesson?.(item.id,{level,module:openedModule ?? 0,unit:unitIndex})}} disabled={locked||!onOpenSublesson} style={{opacity:locked?.55:1}}>
                       <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{finished ? "✅" : item.status === "started" ? "🕜" : "⌛"}</span>
-                      <span><strong>{item.title}</strong><small>{item.subtitle ?? "Lekcija"}</small></span>
+                      <span>
+                        <strong>{item.title}</strong>
+                        <span className="lm-sublesson-progress" role="progressbar" aria-label={`${item.score ?? 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score ?? 0}><i style={{width:`${item.score ?? 0}%`}} /></span>
+                      </span>
                       <span className="lm-sublesson-go" aria-hidden="true">{locked?"🔒":<ArrowRight size={17} />}</span>
                     </button>;
                   })}
@@ -232,7 +235,12 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
               {treeLessons.slice(100).map(item=>{
                 const locked = item.subtitle?.includes("Zaključano") ?? false;
                 return <button type="button" key={item.id} disabled={locked||!onOpenSublesson} onClick={()=>{if(level) onOpenSublesson?.(item.id,{level,module:openedModule ?? 0,unit:-1})}}>
-                  <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{item.subtitle?.includes("Završeno") ? "✅" : item.status === "started" ? "🕜" : "⌛"}</span><span><strong>{item.title}</strong><small>{item.subtitle}</small></span><span className="lm-sublesson-go" aria-hidden="true">{locked?"🔒":<ArrowRight size={17} />}</span>
+                  <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{item.subtitle?.includes("Završeno") ? "✅" : item.status === "started" ? "🕜" : "⌛"}</span>
+                  <span>
+                    <strong>{item.title}</strong>
+                    <span className="lm-sublesson-progress" role="progressbar" aria-label={`${item.score ?? 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score ?? 0}><i style={{width:`${item.score ?? 0}%`}} /></span>
+                  </span>
+                  <span className="lm-sublesson-go" aria-hidden="true">{locked?"🔒":<ArrowRight size={17} />}</span>
                 </button>;
               })}
             </div>}

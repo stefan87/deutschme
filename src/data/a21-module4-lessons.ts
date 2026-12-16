@@ -103,9 +103,8 @@ export const a21Module4: A21Task[] = [
     "answer": "Wann beginnt der Unterricht?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wann beginnt der Unterricht?",
     "accept": [
-      "Wann beginnt der Unterricht?",
-      "Wann beginnt der Unterricht"
-    ]
+        "Wann beginnt der Unterricht?"
+      ]
   },
   {
     "id": "a21-m04-l01-q10",
@@ -221,9 +220,8 @@ export const a21Module4: A21Task[] = [
     "answer": "Welches Fach haben wir nach Biologie?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Welches Fach haben wir nach Biologie?",
     "accept": [
-      "Welches Fach haben wir nach Biologie?",
-      "Welches Fach haben wir nach Biologie"
-    ]
+        "Welches Fach haben wir nach Biologie?"
+      ]
   },
   {
     "id": "a21-m04-l02-q10",
@@ -339,9 +337,8 @@ export const a21Module4: A21Task[] = [
     "answer": "Wie lange dauert der Kurs?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wie lange dauert der Kurs?",
     "accept": [
-      "Wie lange dauert der Kurs?",
-      "Wie lange dauert der Kurs"
-    ]
+        "Wie lange dauert der Kurs?"
+      ]
   },
   {
     "id": "a21-m04-l03-q10",
@@ -457,9 +454,8 @@ export const a21Module4: A21Task[] = [
     "answer": "Könnten Sie das Wort bitte wiederholen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Könnten Sie das Wort bitte wiederholen?",
     "accept": [
-      "Könnten Sie das Wort bitte wiederholen?",
-      "Könnten Sie das Wort bitte wiederholen"
-    ]
+        "Könnten Sie das Wort bitte wiederholen?"
+      ]
   },
   {
     "id": "a21-m04-l04-q10",
@@ -575,9 +571,8 @@ export const a21Module4: A21Task[] = [
     "answer": "Ich wiederhole jeden Tag neue Wörter.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich wiederhole jeden Tag neue Wörter.",
     "accept": [
-      "Ich wiederhole jeden Tag neue Wörter.",
-      "Ich wiederhole jeden Tag neue Wörter"
-    ]
+        "Ich wiederhole jeden Tag neue Wörter."
+      ]
   },
   {
     "id": "a21-m04-l05-q10",
@@ -693,9 +688,8 @@ export const a21Module4: A21Task[] = [
     "answer": "Bis wann kann ich mich für den Kurs anmelden?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Bis wann kann ich mich für den Kurs anmelden?",
     "accept": [
-      "Bis wann kann ich mich für den Kurs anmelden?",
-      "Bis wann kann ich mich für den Kurs anmelden"
-    ]
+        "Bis wann kann ich mich für den Kurs anmelden?"
+      ]
   },
   {
     "id": "a21-m04-l06-q10",
@@ -811,9 +805,8 @@ export const a21Module4: A21Task[] = [
     "answer": "Wann bekommen wir die Prüfungsergebnisse?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wann bekommen wir die Prüfungsergebnisse?",
     "accept": [
-      "Wann bekommen wir die Prüfungsergebnisse?",
-      "Wann bekommen wir die Prüfungsergebnisse"
-    ]
+        "Wann bekommen wir die Prüfungsergebnisse?"
+      ]
   },
   {
     "id": "a21-m04-l07-q10",
@@ -929,9 +922,8 @@ export const a21Module4: A21Task[] = [
     "answer": "Könnten Sie die Regel bitte noch einmal erklären?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Könnten Sie die Regel bitte noch einmal erklären?",
     "accept": [
-      "Könnten Sie die Regel bitte noch einmal erklären?",
-      "Könnten Sie die Regel bitte noch einmal erklären"
-    ]
+        "Könnten Sie die Regel bitte noch einmal erklären?"
+      ]
   },
   {
     "id": "a21-m04-l08-q10",
@@ -1047,9 +1039,8 @@ export const a21Module4: A21Task[] = [
     "answer": "Ich möchte den Stoff bis Freitag wiederholen.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich möchte den Stoff bis Freitag wiederholen.",
     "accept": [
-      "Ich möchte den Stoff bis Freitag wiederholen.",
-      "Ich möchte den Stoff bis Freitag wiederholen"
-    ]
+        "Ich möchte den Stoff bis Freitag wiederholen."
+      ]
   },
   {
     "id": "a21-m04-l09-q10",
@@ -1165,9 +1156,8 @@ export const a21Module4: A21Task[] = [
     "answer": "Bietet die Schule ein Praktikum an?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Bietet die Schule ein Praktikum an?",
     "accept": [
-      "Bietet die Schule ein Praktikum an?",
-      "Bietet die Schule ein Praktikum an"
-    ]
+        "Bietet die Schule ein Praktikum an?"
+      ]
   },
   {
     "id": "a21-m04-l10-q10",

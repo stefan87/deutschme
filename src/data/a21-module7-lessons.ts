@@ -103,9 +103,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Wie viel kostet der Versand des Pakets?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wie viel kostet der Versand des Pakets?",
     "accept": [
-      "Wie viel kostet der Versand des Pakets?",
-      "Wie viel kostet der Versand des Pakets"
-    ]
+        "Wie viel kostet der Versand des Pakets?"
+      ]
   },
   {
     "id": "a21-m07-l01-q10",
@@ -221,9 +220,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Welche Unterlagen brauche ich für ein Konto?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Welche Unterlagen brauche ich für ein Konto?",
     "accept": [
-      "Welche Unterlagen brauche ich für ein Konto?",
-      "Welche Unterlagen brauche ich für ein Konto"
-    ]
+        "Welche Unterlagen brauche ich für ein Konto?"
+      ]
   },
   {
     "id": "a21-m07-l02-q10",
@@ -339,9 +337,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Bis wann muss ich die Rechnung bezahlen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Bis wann muss ich die Rechnung bezahlen?",
     "accept": [
-      "Bis wann muss ich die Rechnung bezahlen?",
-      "Bis wann muss ich die Rechnung bezahlen"
-    ]
+        "Bis wann muss ich die Rechnung bezahlen?"
+      ]
   },
   {
     "id": "a21-m07-l03-q10",
@@ -426,9 +423,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Wie lang ist die Kündigungsfrist?",
     "explanationSr": "Ispravan nemački oblik i red reči odgovaraju kontekstu zadatka.",
     "accept": [
-      "Wie lang ist die Kündigungsfrist?",
-      "Wie lang ist die Kündigungsfrist"
-    ]
+        "Wie lang ist die Kündigungsfrist?"
+      ]
   },
   {
     "id": "a21-m07-l04-q07",
@@ -450,9 +446,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Ich möchte meinen Internetvertrag zum Monatsende kündigen.",
     "explanationSr": "Zum Monatsende označava kraj meseca; kündigen znači otkazati ugovor.",
     "accept": [
-      "Ich möchte meinen Internetvertrag zum Monatsende kündigen.",
-      "Ich möchte meinen Internetvertrag zum Monatsende kündigen"
-    ]
+        "Ich möchte meinen Internetvertrag zum Monatsende kündigen."
+      ]
   },
   {
     "id": "a21-m07-l04-q09",
@@ -461,9 +456,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Ich möchte meinen Internetvertrag kündigen.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich möchte meinen Internetvertrag kündigen.",
     "accept": [
-      "Ich möchte meinen Internetvertrag kündigen.",
-      "Ich möchte meinen Internetvertrag kündigen"
-    ]
+        "Ich möchte meinen Internetvertrag kündigen."
+      ]
   },
   {
     "id": "a21-m07-l04-q10",
@@ -472,9 +466,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Der Vertrag läuft nächsten Monat aus.",
     "explanationSr": "Ispravan nemački oblik i red reči odgovaraju kontekstu zadatka.",
     "accept": [
-      "Der Vertrag läuft nächsten Monat aus.",
-      "Der Vertrag läuft nächsten Monat aus"
-    ]
+        "Der Vertrag läuft nächsten Monat aus."
+      ]
   },
   {
     "id": "a21-m07-l05-q01",
@@ -579,9 +572,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Wann kann der Techniker kommen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wann kann der Techniker kommen?",
     "accept": [
-      "Wann kann der Techniker kommen?",
-      "Wann kann der Techniker kommen"
-    ]
+        "Wann kann der Techniker kommen?"
+      ]
   },
   {
     "id": "a21-m07-l05-q10",
@@ -697,9 +689,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Ich hätte gern einen Termin am Freitag.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich hätte gern einen Termin am Freitag.",
     "accept": [
-      "Ich hätte gern einen Termin am Freitag.",
-      "Ich hätte gern einen Termin am Freitag"
-    ]
+        "Ich hätte gern einen Termin am Freitag."
+      ]
   },
   {
     "id": "a21-m07-l06-q10",
@@ -815,9 +806,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Kann ich meine Mitgliedschaft pausieren?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Kann ich meine Mitgliedschaft pausieren?",
     "accept": [
-      "Kann ich meine Mitgliedschaft pausieren?",
-      "Kann ich meine Mitgliedschaft pausieren"
-    ]
+        "Kann ich meine Mitgliedschaft pausieren?"
+      ]
   },
   {
     "id": "a21-m07-l07-q10",
@@ -933,9 +923,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Ich möchte eine Erstattung beantragen.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich möchte eine Erstattung beantragen.",
     "accept": [
-      "Ich möchte eine Erstattung beantragen.",
-      "Ich möchte eine Erstattung beantragen"
-    ]
+        "Ich möchte eine Erstattung beantragen."
+      ]
   },
   {
     "id": "a21-m07-l08-q10",
@@ -1051,9 +1040,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Welches Angebot ist günstiger?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Welches Angebot ist günstiger?",
     "accept": [
-      "Welches Angebot ist günstiger?",
-      "Welches Angebot ist günstiger"
-    ]
+        "Welches Angebot ist günstiger?"
+      ]
   },
   {
     "id": "a21-m07-l09-q10",
@@ -1169,9 +1157,8 @@ export const a21Module7: A21Task[] = [
     "answer": "Ich möchte eine Störung melden.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich möchte eine Störung melden.",
     "accept": [
-      "Ich möchte eine Störung melden.",
-      "Ich möchte eine Störung melden"
-    ]
+        "Ich möchte eine Störung melden."
+      ]
   },
   {
     "id": "a21-m07-l10-q10",

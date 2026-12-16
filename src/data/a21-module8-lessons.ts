@@ -103,9 +103,8 @@ export const a21Module8: A21Task[] = [
     "answer": "Ich habe seit gestern Fieber.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich habe seit gestern Fieber.",
     "accept": [
-      "Ich habe seit gestern Fieber.",
-      "Ich habe seit gestern Fieber"
-    ]
+        "Ich habe seit gestern Fieber."
+      ]
   },
   {
     "id": "a21-m08-l01-q10",
@@ -221,9 +220,8 @@ export const a21Module8: A21Task[] = [
     "answer": "Ich brauche möglichst bald einen Termin.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich brauche möglichst bald einen Termin.",
     "accept": [
-      "Ich brauche möglichst bald einen Termin.",
-      "Ich brauche möglichst bald einen Termin"
-    ]
+        "Ich brauche möglichst bald einen Termin."
+      ]
   },
   {
     "id": "a21-m08-l02-q10",
@@ -339,9 +337,8 @@ export const a21Module8: A21Task[] = [
     "answer": "Brauche ich eine Überweisung?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Brauche ich eine Überweisung?",
     "accept": [
-      "Brauche ich eine Überweisung?",
-      "Brauche ich eine Überweisung"
-    ]
+        "Brauche ich eine Überweisung?"
+      ]
   },
   {
     "id": "a21-m08-l03-q10",
@@ -457,9 +454,8 @@ export const a21Module8: A21Task[] = [
     "answer": "Wie oft soll ich das Medikament nehmen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wie oft soll ich das Medikament nehmen?",
     "accept": [
-      "Wie oft soll ich das Medikament nehmen?",
-      "Wie oft soll ich das Medikament nehmen"
-    ]
+        "Wie oft soll ich das Medikament nehmen?"
+      ]
   },
   {
     "id": "a21-m08-l04-q10",
@@ -575,9 +571,8 @@ export const a21Module8: A21Task[] = [
     "answer": "Übernimmt die Krankenkasse die Behandlung?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Übernimmt die Krankenkasse die Behandlung?",
     "accept": [
-      "Übernimmt die Krankenkasse die Behandlung?",
-      "Übernimmt die Krankenkasse die Behandlung"
-    ]
+        "Übernimmt die Krankenkasse die Behandlung?"
+      ]
   },
   {
     "id": "a21-m08-l05-q10",
@@ -693,9 +688,8 @@ export const a21Module8: A21Task[] = [
     "answer": "Meine Brille ist beschädigt.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Meine Brille ist beschädigt.",
     "accept": [
-      "Meine Brille ist beschädigt.",
-      "Meine Brille ist beschädigt"
-    ]
+        "Meine Brille ist beschädigt."
+      ]
   },
   {
     "id": "a21-m08-l06-q10",
@@ -811,9 +805,8 @@ export const a21Module8: A21Task[] = [
     "answer": "Welche Nummer soll ich im Notfall anrufen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Welche Nummer soll ich im Notfall anrufen?",
     "accept": [
-      "Welche Nummer soll ich im Notfall anrufen?",
-      "Welche Nummer soll ich im Notfall anrufen"
-    ]
+        "Welche Nummer soll ich im Notfall anrufen?"
+      ]
   },
   {
     "id": "a21-m08-l07-q10",
@@ -929,9 +922,8 @@ export const a21Module8: A21Task[] = [
     "answer": "Ich versuche, mich mehr zu bewegen.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich versuche, mich mehr zu bewegen.",
     "accept": [
-      "Ich versuche, mich mehr zu bewegen.",
-      "Ich versuche, mich mehr zu bewegen"
-    ]
+        "Ich versuche, mich mehr zu bewegen."
+      ]
   },
   {
     "id": "a21-m08-l08-q10",
@@ -1047,9 +1039,8 @@ export const a21Module8: A21Task[] = [
     "answer": "Hat das Medikament Nebenwirkungen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Hat das Medikament Nebenwirkungen?",
     "accept": [
-      "Hat das Medikament Nebenwirkungen?",
-      "Hat das Medikament Nebenwirkungen"
-    ]
+        "Hat das Medikament Nebenwirkungen?"
+      ]
   },
   {
     "id": "a21-m08-l09-q10",
@@ -1165,9 +1156,8 @@ export const a21Module8: A21Task[] = [
     "answer": "Ich muss meinen Termin morgen leider absagen.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich muss meinen Termin morgen leider absagen.",
     "accept": [
-      "Ich muss meinen Termin morgen leider absagen.",
-      "Ich muss meinen Termin morgen leider absagen"
-    ]
+        "Ich muss meinen Termin morgen leider absagen."
+      ]
   },
   {
     "id": "a21-m08-l10-q10",

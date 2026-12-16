@@ -10648,6 +10648,24 @@ z-index: 1;
 .dm-basics-neon-quiz .dm-basics-rabbit-question .dm-rabbit-question-image {
   transform: translateY(12px);
 }
+.lesson-progress{
+  display:block;
+  width:min(260px,100%);
+  height:8px;
+  margin-top:6px;
+  overflow:hidden;
+  border-radius:999px;
+  background:#09244d;
+  border:1px solid rgba(93,181,211,.28);
+}
+.lesson-progress i{
+  display:block;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#25d366,#58ef9a);
+  box-shadow:0 0 8px rgba(37,211,102,.48);
+}
+
 /* DEUTSCHLY MAP - ZAVRSENO ZELENO, NEZAVRSENO PLAVO */
 .dm-map-path .dm-map-unit-body .lesson-row .lesson-icon:not(.done) {
   background: linear-gradient(145deg, #1556a8 0%, #087bc8 52%, #063a85 100%) !important;

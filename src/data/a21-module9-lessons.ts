@@ -103,9 +103,8 @@ export const a21Module9: A21Task[] = [
     "answer": "Wo findet das Konzert statt?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wo findet das Konzert statt?",
     "accept": [
-      "Wo findet das Konzert statt?",
-      "Wo findet das Konzert statt"
-    ]
+        "Wo findet das Konzert statt?"
+      ]
   },
   {
     "id": "a21-m09-l01-q10",
@@ -221,9 +220,8 @@ export const a21Module9: A21Task[] = [
     "answer": "Möchtest du am Mittwoch Badminton spielen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Möchtest du am Mittwoch Badminton spielen?",
     "accept": [
-      "Möchtest du am Mittwoch Badminton spielen?",
-      "Möchtest du am Mittwoch Badminton spielen"
-    ]
+        "Möchtest du am Mittwoch Badminton spielen?"
+      ]
   },
   {
     "id": "a21-m09-l02-q10",
@@ -339,9 +337,8 @@ export const a21Module9: A21Task[] = [
     "answer": "Wollen wir am Sonntag an den See fahren?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wollen wir am Sonntag an den See fahren?",
     "accept": [
-      "Wollen wir am Sonntag an den See fahren?",
-      "Wollen wir am Sonntag an den See fahren"
-    ]
+        "Wollen wir am Sonntag an den See fahren?"
+      ]
   },
   {
     "id": "a21-m09-l03-q10",
@@ -457,9 +454,8 @@ export const a21Module9: A21Task[] = [
     "answer": "Wie kann ich Mitglied im Verein werden?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wie kann ich Mitglied im Verein werden?",
     "accept": [
-      "Wie kann ich Mitglied im Verein werden?",
-      "Wie kann ich Mitglied im Verein werden"
-    ]
+        "Wie kann ich Mitglied im Verein werden?"
+      ]
   },
   {
     "id": "a21-m09-l04-q10",
@@ -575,9 +571,8 @@ export const a21Module9: A21Task[] = [
     "answer": "Wollen wir gemeinsam einen Treffpunkt auswählen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Wollen wir gemeinsam einen Treffpunkt auswählen?",
     "accept": [
-      "Wollen wir gemeinsam einen Treffpunkt auswählen?",
-      "Wollen wir gemeinsam einen Treffpunkt auswählen"
-    ]
+        "Wollen wir gemeinsam einen Treffpunkt auswählen?"
+      ]
   },
   {
     "id": "a21-m09-l05-q10",
@@ -693,9 +688,8 @@ export const a21Module9: A21Task[] = [
     "answer": "Ist die Ausstellung noch geöffnet?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ist die Ausstellung noch geöffnet?",
     "accept": [
-      "Ist die Ausstellung noch geöffnet?",
-      "Ist die Ausstellung noch geöffnet"
-    ]
+        "Ist die Ausstellung noch geöffnet?"
+      ]
   },
   {
     "id": "a21-m09-l06-q10",
@@ -811,9 +805,8 @@ export const a21Module9: A21Task[] = [
     "answer": "Ich kann dir die Stadtbibliothek empfehlen.",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Ich kann dir die Stadtbibliothek empfehlen.",
     "accept": [
-      "Ich kann dir die Stadtbibliothek empfehlen.",
-      "Ich kann dir die Stadtbibliothek empfehlen"
-    ]
+        "Ich kann dir die Stadtbibliothek empfehlen."
+      ]
   },
   {
     "id": "a21-m09-l07-q10",
@@ -929,9 +922,8 @@ export const a21Module9: A21Task[] = [
     "answer": "Ich würde lieber ins Theater gehen.",
     "explanationSr": "Lieber izražava prednost jedne aktivnosti u odnosu na drugu.",
     "accept": [
-      "Ich würde lieber ins Theater gehen.",
-      "Ich würde lieber ins Theater gehen"
-    ]
+        "Ich würde lieber ins Theater gehen."
+      ]
   },
   {
     "id": "a21-m09-l08-q10",
@@ -1047,9 +1039,8 @@ export const a21Module9: A21Task[] = [
     "answer": "Welche Eintrittskarte ist günstiger?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Welche Eintrittskarte ist günstiger?",
     "accept": [
-      "Welche Eintrittskarte ist günstiger?",
-      "Welche Eintrittskarte ist günstiger"
-    ]
+        "Welche Eintrittskarte ist günstiger?"
+      ]
   },
   {
     "id": "a21-m09-l09-q10",
@@ -1165,9 +1156,8 @@ export const a21Module9: A21Task[] = [
     "answer": "Möchtest du am Samstag zum Filmabend kommen?",
     "explanationSr": "Primer odgovarajuće nemačke rečenice: Möchtest du am Samstag zum Filmabend kommen?",
     "accept": [
-      "Möchtest du am Samstag zum Filmabend kommen?",
-      "Möchtest du am Samstag zum Filmabend kommen"
-    ]
+        "Möchtest du am Samstag zum Filmabend kommen?"
+      ]
   },
   {
     "id": "a21-m09-l10-q10",
