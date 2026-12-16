@@ -185,6 +185,73 @@ test("gramatika skriva odjavu i postavlja podešavanja skroz desno", async ({ pa
   expect(alignment.rightGap).toBeLessThanOrEqual(12);
 });
 
+test("strelice u svim sekcijama koriste zelenu boju", async ({ page }) => {
+  await setup(page);
+  const colors=await page.evaluate(() => {
+    const cases=[
+      {className:"lm-module-arrow",parents:["lm-page"]},
+      {className:"lm-level-arrow",parents:["lm-page"]},
+      {className:"lm-unit-arrow",parents:["lm-page"]},
+      {className:"lm-sublesson-go",parents:["lm-page","lm-sublesson-list","button"]},
+      {className:"gmshared-arrow",parents:["gmshared","gmshared-grid","gmshared-card"]},
+      {className:"gm11-arrow",parents:[]},
+      {className:"lm-grammar-arrow",parents:["lm-page","button","dm-grammar-card-v3"]},
+      {className:"dm-vocab-category-arrow",parents:["shell","dm-vocab","dm-vocab-category"]},
+      {className:"dm-listening-topic-arrow",parents:["shell","dm-listening","dm-listening-topic"]},
+      {className:"dm-speak-topic-arrow",parents:["shell","dm-speak","dm-speak-topic"]},
+      {className:"dm-grammar-topic-arrow",parents:["shell","dm-grammar","dm-grammar-topic"]},
+      {className:"dm-germany-topic-arrow",parents:["shell","dm-germany","dm-germany-topic"]},
+    ];
+    return cases.map(({className,parents})=>{
+      const wrapper=document.createElement("span");
+      wrapper.className=className;
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      wrapper.append(svg);
+      let mount:HTMLElement=wrapper;
+      for (const parentClass of [...parents].reverse()) {
+        const parent=document.createElement("div");
+        parent.className=parentClass;
+        parent.append(mount);
+        mount=parent;
+      }
+      document.body.append(mount);
+      const result={className,color:getComputedStyle(wrapper).color,stroke:getComputedStyle(svg).stroke};
+      mount.remove();
+      return result;
+    });
+  });
+  for (const arrow of colors) {
+    expect(arrow.color,arrow.className).toBe("rgb(57, 217, 157)");
+    expect(arrow.stroke,arrow.className).toBe("rgb(57, 217, 157)");
+  }
+  const chevrons=await page.evaluate(()=>{
+    const parent=document.createElement("div");
+    parent.className="dm-map-basics-stop";
+    const chevron=document.createElement("span");
+    chevron.className="dm-basics-chevron";
+    parent.append(chevron);
+    document.body.append(parent);
+    const basicsColor=getComputedStyle(chevron,"::after").borderRightColor;
+    parent.remove();
+    const grammar=document.createElement("div");
+    grammar.className="dm-grammar";
+    const topic=document.createElement("button");
+    topic.className="dm-grammar-topic";
+    const summary=document.createElement("summary");
+    const grammarChevron=document.createElement("span");
+    grammarChevron.className="dm-grammar-chevron";
+    summary.append(grammarChevron);
+    topic.append(summary);
+    grammar.append(topic);
+    document.body.append(grammar);
+    const grammarColor=getComputedStyle(grammarChevron,"::after").borderRightColor;
+    grammar.remove();
+    return {basicsColor,grammarColor};
+  });
+  expect(chevrons.basicsColor).toBe("rgb(57, 217, 157)");
+  expect(chevrons.grammarColor).toBe("rgb(57, 217, 157)");
+});
+
 test("neuspešno čuvanje gramatičkog napretka prikazuje upozorenje", async ({ page }) => {
   await setup(page);
   await page.getByRole("button", { name: "A1, u toku" }).click();
