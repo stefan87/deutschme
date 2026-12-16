@@ -50,9 +50,10 @@ for (const width of [320, 390, 600, 700, 1024, 1440]) {
           }));
       }, item);
       expect(rects.hero[3], `${item.name}: compact hero height`).toBeCloseTo(
-        width <= 600 ? 200 : Math.max(280, Math.min(width * 0.30, 420)), 1
+        width <= 600 ? 192 : Math.max(272, Math.min(width * 0.30 - 8, 412)), 1
       );
       expect(rects.image[3], `${item.name}: compact image height`).toBe(width <= 600 ? 135 : 170);
+      expect(rects.image[1] - rects.hero[1], `${item.name}: raised image`).toBe(width <= 600 ? 48 : 59);
       expect(rects.image[1], `${item.name}: image inside banner`).toBeGreaterThanOrEqual(rects.hero[1]);
       expect(rects.image[1] + rects.image[3], `${item.name}: image inside banner`).toBeLessThanOrEqual(rects.hero[1] + rects.hero[3]);
       expect(rects.title[1] + rects.title[3], `${item.name}: title inside banner`).toBeLessThanOrEqual(rects.hero[1] + rects.hero[3]);
