@@ -31,7 +31,7 @@ async function navigate(page: Page, name: typeof pages[number]["name"]) {
   await page.evaluate(() => window.scrollTo(0, 0));
 }
 
-for (const width of [320, 390, 600, 700, 1024]) {
+for (const width of [320, 390, 600, 700, 1024, 1440]) {
   test(`landing pages align with Vocabulary at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await prepare(page);
@@ -49,6 +49,10 @@ for (const width of [320, 390, 600, 700, 1024]) {
             return [key, [r.x, r.y + window.scrollY, r.width, r.height]];
           }));
       }, item);
+      expect(rects.hero[3], `${item.name}: compact hero height`).toBeCloseTo(
+        width <= 600 ? 230 : Math.max(320, Math.min(width * 0.34, 480)), 1
+      );
+      expect(rects.title[1] + rects.title[3], `${item.name}: title above progress`).toBeLessThanOrEqual(rects.progress[1]);
       if (!reference) {
         reference = rects;
         continue;
