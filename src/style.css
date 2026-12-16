@@ -12820,6 +12820,14 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .shell:not(.dm-session-fullscreen):has(:is(.lm-page-detail[class*="lm-level-"], .lm-grammar-level, .dm-grammar)) > .main-shell > .top .top-right > button.dm-top-premium {
   display: none !important;
 }
+.shell:not(.dm-session-fullscreen):has(.main) > .main-shell > .top .top-left > button.dm-top-profile,
+.shell:not(.dm-session-fullscreen):has(.main) > .main-shell > .top .top-right > button.dm-top-premium,
+.shell:not(.dm-session-fullscreen):has(.main) > .main-shell > .top .top-right > button.dm-top-settings-circle {
+  border: 2px solid transparent !important;
+  border-radius: 999px !important;
+  background: linear-gradient(#083668,#041735) padding-box, linear-gradient(110deg,#0659fb,#00e9ed) border-box !important;
+  box-shadow: inset 0 1px #bdefff40, 0 0 9px #00bfff55 !important;
+}
 .dm-loading-state{display:grid;place-items:center;min-height:min(40vh,220px);padding:24px;color:#c7eaff;text-align:center}
 .dm-standard-audio-player{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;text-align:center}
 .dm-standard-audio-player .dm-neon-audio-player{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,24px);width:100%}

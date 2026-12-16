@@ -10,6 +10,31 @@ async function localProfile(page: Page) {
 }
 
 for (const width of [320, 390, 1024]) {
+  test(`okviri kontrola zaglavlja su usklađeni na širini ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), study);
+    await page.goto("/");
+
+    const buttons = page.locator(".top").locator(".dm-top-profile, .dm-top-premium, .dm-top-settings-circle");
+    await expect(buttons).toHaveCount(3);
+    for (const button of await buttons.all()) await expect(button).toBeVisible();
+    const frames = await buttons.evaluateAll(elements => elements.map(element => {
+      const style = getComputedStyle(element);
+      return [style.borderWidth, style.borderStyle, style.borderRadius, style.backgroundImage, style.boxShadow];
+    }));
+    expect(frames[1]).toEqual(frames[0]);
+    expect(frames[2]).toEqual(frames[0]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+
+    await page.getByRole("button", { name: /Premium/ }).first().click();
+    await expect(page.getByRole("dialog", { name: "Postani Premium član!" })).toBeVisible();
+    await page.getByRole("button", { name: "Nazad", exact: true }).click();
+    await page.getByRole("button", { name: "Otvori profil" }).click();
+    await expect(page.getByRole("heading", { name: "Test" })).toBeVisible();
+  });
+}
+
+for (const width of [320, 390, 1024]) {
   test(`profil i informativni Premium plan na širini ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await localProfile(page);
