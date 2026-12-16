@@ -69,7 +69,7 @@ for (const width of [320, 390]) {
   });
 }
 
-test("svih osam podnivoa prikazuju odgovarajuće ilustrisane ikonice", async ({ page }) => {
+test("glavni nivoi i svih osam podnivoa prikazuju transparentne ilustrisane ikonice", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await setup(page);
   const levels = [
@@ -81,14 +81,36 @@ test("svih osam podnivoa prikazuju odgovarajuće ilustrisane ikonice", async ({ 
 
   for (const [level, status, suffixes] of levels) {
     await page.goto("/");
-    await page.getByRole("button", { name: `${level}, ${status}` }).click();
+    const levelCard = page.getByRole("button", { name: `${level}, ${status}` });
+    const mainIcon = levelCard.locator(".lm-level-icon-img");
+    await expect(mainIcon).toBeVisible();
+    await expect(mainIcon).toHaveAttribute("src", new RegExp(`deutschme-level-${suffixes[0]}\\.png$`));
+    expect(await mainIcon.evaluate(image => {
+      const element = image as HTMLImageElement;
+      const canvas = document.createElement("canvas");
+      canvas.width = element.naturalWidth;
+      canvas.height = element.naturalHeight;
+      const context = canvas.getContext("2d")!;
+      context.drawImage(element, 0, 0);
+      return context.getImageData(0, 0, 1, 1).data[3];
+    })).toBe(0);
+    await levelCard.click();
     const cards = page.locator(".lm-two-modules > button");
     await expect(cards).toHaveCount(2);
     for (const [index, suffix] of suffixes.entries()) {
       const icon = cards.nth(index).locator(".lm-module-icon-img");
       await expect(icon).toBeVisible();
-      await expect(icon).toHaveAttribute("src", new RegExp(`deutschme-level-${suffix}\\.webp$`));
-      expect(await icon.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await expect(icon).toHaveAttribute("src", new RegExp(`deutschme-level-${suffix}\\.png$`));
+      expect(await icon.evaluate(image => {
+        const element = image as HTMLImageElement;
+        if (element.naturalWidth === 0) return -1;
+        const canvas = document.createElement("canvas");
+        canvas.width = element.naturalWidth;
+        canvas.height = element.naturalHeight;
+        const context = canvas.getContext("2d")!;
+        context.drawImage(element, 0, 0);
+        return context.getImageData(0, 0, 1, 1).data[3];
+      })).toBe(0);
     }
   }
 });
