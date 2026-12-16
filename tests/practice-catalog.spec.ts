@@ -28,6 +28,7 @@ test("Listening, German in Germany i Speaking imaju 20+ kategorija bez oznaka ni
     { menu: "Govor", root: ".dm-speak", topics: ".dm-speak-topic" },
   ];
   let sharedArrowStyle: string[] | undefined;
+  let sharedCategoryStyle: { borderColor: string; backgroundImage: string; boxShadow: string } | undefined;
   for (const section of sections) {
     await openPracticeSection(page, section.menu, section.root);
     await page.locator(section.root).getByRole("button", { name: /Sve kategorije/ }).click();
@@ -42,22 +43,33 @@ test("Listening, German in Germany i Speaking imaju 20+ kategorija bez oznaka ni
     const labels = await topics.allTextContents();
     expect(labels.every(label => !/\b[AB][12]\.[12]\b/u.test(label))).toBe(true);
     if (section.menu !== "Slušanje") await expect(topics.locator(".dm-practice-count")).toHaveCount(0);
-    const levelColors = await topics.evaluateAll(cards => cards.map(card => ({
-      level: card.getAttribute("data-cefr-level"),
-      color: getComputedStyle(card).getPropertyValue("--dm-category-level-color").trim(),
-    })));
-    const expectedColors: Record<string, string> = {
-      a1: "#3155d9",
-      a2: "#087f70",
-      b1: "#315b9a",
-      b2: "#5d477c",
-    };
-    for (const item of levelColors) {
-      expect(item.level).toBeTruthy();
-      expect(item.color).toBe(expectedColors[item.level!]);
+    const categoryStyles = await topics.evaluateAll(cards => cards.map(card => {
+      const style = getComputedStyle(card);
+      return {
+        borderColor: style.borderTopColor,
+        backgroundImage: style.backgroundImage,
+        boxShadow: style.boxShadow,
+      };
+    }));
+    for (const style of categoryStyles) {
+      expect(style.borderColor).toBe("rgb(57, 135, 187)");
+      expect(style.backgroundImage).toContain("rgba(255, 255, 255, 0.075)");
+      expect(style.backgroundImage).toContain("rgba(35, 99, 172, 0.26)");
+      expect(style.backgroundImage).toContain("rgb(43, 60, 87)");
+      expect(style.backgroundImage).toContain("rgb(14, 37, 71)");
+      expect(style.boxShadow).toContain("rgba(0, 0, 0, 0.48)");
+      if (sharedCategoryStyle) expect(style).toEqual(sharedCategoryStyle);
+      else sharedCategoryStyle = style;
     }
-    for (const level of Object.keys(expectedColors)) {
-      expect(levelColors.some(item => item.level === level), `${section.menu} has ${level} categories`).toBe(true);
+    const levels = await topics.evaluateAll(cards => cards.map(card =>
+      card.getAttribute("data-cefr-level"),
+    ));
+    for (const level of levels) {
+      expect(level).toBeTruthy();
+    }
+    const expectedLevels = ["a1", "a2", "b1", "b2"];
+    for (const level of expectedLevels) {
+      expect(levels.some(item => item === level), `${section.menu} has ${level} categories`).toBe(true);
     }
   }
 });
