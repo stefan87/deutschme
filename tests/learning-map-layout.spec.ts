@@ -187,6 +187,34 @@ test("A1.1/A1.2 zaglavlje skriva odjavu, centrira nivo i drži podešavanja desn
   }
 });
 
+test("A2, B1 i B2 podnivoi koriste isto zaglavlje kao A1", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page);
+  for (const [level,label] of [["A2","dostupno"],["B1","dostupno"],["B2","dostupno"]] as const) {
+    for (const sublevel of [`${level}.1`,`${level}.2`]) {
+      await page.goto("/");
+      await page.getByRole("button",{name:`${level}, ${label}`}).click();
+      if (sublevel.endsWith(".2")) await page.locator(".lm-two-modules > button").nth(1).click();
+      const heading=page.locator(".top-left .lm-header h1");
+      await expect(heading).toHaveText(sublevel);
+      await page.locator(".top-right").evaluate(top=>{
+        const logout=document.createElement("button");
+        logout.type="button";logout.className="secondary";logout.textContent="Odjavi se";
+        top.append(logout);
+      });
+      await expect(page.locator(".top-right").getByRole("button",{name:"Odjavi se"})).toBeHidden();
+      const bounds=await page.locator(".top").evaluate(top=>{
+        const rect=top.getBoundingClientRect();
+        const title=top.querySelector(".lm-header h1")!.getBoundingClientRect();
+        const settings=top.querySelector(".dm-top-settings-circle")!.getBoundingClientRect();
+        return {centerDelta:Math.abs(title.left+title.width/2-(rect.left+rect.width/2)),rightGap:rect.right-settings.right};
+      });
+      expect(bounds.centerDelta).toBeLessThan(1);
+      expect(bounds.rightGap).toBeLessThanOrEqual(12);
+    }
+  }
+});
+
 test("gramatika skriva odjavu i postavlja podešavanja skroz desno", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await setup(page);
