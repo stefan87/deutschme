@@ -86,6 +86,7 @@ src={`${import.meta.env.BASE_URL}deutschly-listening-rabbit-trimmed.webp`}
           <button
             type="button"
             className="dm-listening-topic"
+            data-cefr-level={session.level.slice(0, 2).toLowerCase()}
             key={session.id}
             onClick={() => onOpen(session)}
           >

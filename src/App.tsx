@@ -1577,6 +1577,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                     <button
                       type="button"
                       className="dm-germany-topic"
+                      data-cefr-level={session.level.slice(0, 2).toLowerCase()}
                       key={session.id}
                       onClick={() => open(session)}
                     >

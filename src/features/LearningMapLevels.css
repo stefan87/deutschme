@@ -887,6 +887,13 @@
   background:linear-gradient(145deg,#32618a,#1b436f);
   box-shadow:0 7px 14px rgba(0,0,0,.24),inset 0 1px 1px rgba(255,255,255,.08);
 }
+.lm-page.lm-level-a1 .lm-a11-units .lm-unit-card,
+.lm-page.lm-level-a1 .lm-a11-units .lm-sublesson-list > button {
+  border:1px solid rgba(75,207,255,.7)!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,rgba(20,64,115,.94),rgba(5,22,54,.96))!important;
+  box-shadow:inset 0 1px 0 rgba(210,245,255,.25),0 10px 26px rgba(0,7,27,.35),0 0 16px rgba(0,190,255,.16)!important;
+}
 .lm-page .lm-modules .lm-module.lm-featured-inactive {opacity:1}
 .lm-page .lm-modules .lm-module.lm-featured-inactive .lm-module-icon-wrap,
 .lm-page .lm-modules .lm-module.lm-featured-inactive .lm-module-text,

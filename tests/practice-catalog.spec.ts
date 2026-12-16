@@ -42,6 +42,23 @@ test("Listening, German in Germany i Speaking imaju 20+ kategorija bez oznaka ni
     const labels = await topics.allTextContents();
     expect(labels.every(label => !/\b[AB][12]\.[12]\b/u.test(label))).toBe(true);
     if (section.menu !== "Slušanje") await expect(topics.locator(".dm-practice-count")).toHaveCount(0);
+    const levelColors = await topics.evaluateAll(cards => cards.map(card => ({
+      level: card.getAttribute("data-cefr-level"),
+      color: getComputedStyle(card).getPropertyValue("--dm-category-level-color").trim(),
+    })));
+    const expectedColors: Record<string, string> = {
+      a1: "#3155d9",
+      a2: "#087f70",
+      b1: "#315b9a",
+      b2: "#5d477c",
+    };
+    for (const item of levelColors) {
+      expect(item.level).toBeTruthy();
+      expect(item.color).toBe(expectedColors[item.level!]);
+    }
+    for (const level of Object.keys(expectedColors)) {
+      expect(levelColors.some(item => item.level === level), `${section.menu} has ${level} categories`).toBe(true);
+    }
   }
 });
 

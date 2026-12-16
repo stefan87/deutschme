@@ -227,7 +227,7 @@ src={`${import.meta.env.BASE_URL}deutschly-speaking-aligned.webp`}
       <div className="dm-speak-section-head"><h2>{t("Izaberi situaciju", "Situation auswählen")}</h2></div>
       <div className="dm-speak-topics">
         {(showAllSpeaking ? topics : topics.slice(0, 6)).map((item, index) =>
- <button type="button" key={item.id} className="dm-speak-topic" onClick={() => openTopic(index)}>
+ <button type="button" key={item.id} className="dm-speak-topic" data-cefr-level={practiceScenes[index].level.slice(0, 2).toLowerCase()} onClick={() => openTopic(index)}>
 <span className="dm-speak-topic-icon" aria-hidden="true">
     <img
       src={practiceIcon(item.id)}
