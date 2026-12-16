@@ -228,8 +228,6 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
       </div>
       {(level === "A1" || showingA21 || showingA22 || showingB11 || showingB12 || showingB21 || showingB22) && (
           <div ref={unitTreeRef} className={`lm-sublesson-screen lm-a11-units ${expandedUnit >= 0 ? "lm-detail-open" : ""}`}>
-            <h2 className="lm-unit-heading"><span aria-hidden="true">⭐</span> Teme za učenje</h2>
-            
             {Array.from({length:10},(_,unitIndex)=>{
               const items = treeLessons.slice(unitIndex*10,unitIndex*10+10);
               const completedCount = items.filter(item=>item.subtitle?.includes("Završeno")).length;
