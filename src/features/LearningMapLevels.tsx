@@ -210,8 +210,8 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
         <svg viewBox="0 0 100 52" preserveAspectRatio="none">
           <defs>
             <linearGradient id="lm-funnel-stroke" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#55dcff" />
-              <stop offset="1" stopColor="#52f5ae" />
+              <stop offset="0" stopColor="#00bfff" />
+              <stop offset="1" stopColor="#55eaff" />
             </linearGradient>
           </defs>
           <path className="lm-funnel-line" d={openedModule === 1
