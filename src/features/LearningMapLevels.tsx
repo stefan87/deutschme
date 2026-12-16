@@ -149,7 +149,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
     setOpenedModule(index);
     onOpenModule?.(level!, index);
   };
-  if(grammarLevel) return <section className="lm-page"><GrammarLevelScreen level={grammarLevel} onBack={()=>{setGrammarLevel(null);scrollFocus.restore();}} headerTarget={headerTarget} titleTarget={titleTarget} /></section>;
+  if(grammarLevel) return <section className="lm-page lm-grammar-level"><GrammarLevelScreen level={grammarLevel} onBack={()=>{setGrammarLevel(null);scrollFocus.restore();}} headerTarget={headerTarget} titleTarget={titleTarget} /></section>;
   const header = level && <div className="lm-header">
     <button type="button" onClick={()=>{setLevel(null);setOpenedModule(null);setExpandedUnit(-1);setNotice("");setBlocked(null)}} aria-label="Nazad na nivoe"><ArrowLeft size={22} aria-hidden="true" /></button>
     <h1>{`${level}.${openedModule === 1 ? 2 : 1}`}</h1>

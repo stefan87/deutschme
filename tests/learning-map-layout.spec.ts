@@ -250,7 +250,11 @@ test("naslov gramatike je centriran, broj modula je uklonjen, a nazad je u gornj
   await page.getByRole("button", { name: "A1, u toku" }).click();
   await page.getByRole("button", { name: "Otvori Gramatiku A1.1" }).click();
   const title = page.locator(".gmshared-top-title");
+  const premium = page.locator(".top .dm-top-premium");
+  const settings = page.locator(".top").getByRole("button", { name: "Podešavanja" });
   await expect(title).toHaveText("Gramatika A1.1");
+  await expect(premium).toBeHidden();
+  await expect(settings).toBeVisible();
   await expect(page.getByText("10 modula", { exact: false })).toHaveCount(0);
   const bounds = await page.locator(".top").evaluate(top => {
     const titleRect=top.querySelector(".gmshared-top-title")!.getBoundingClientRect();
@@ -264,6 +268,11 @@ test("naslov gramatike je centriran, broj modula je uklonjen, a nazad je u gornj
   expect(bounds.profileVisible).toBe(false);
   await page.locator(".gmshared-grid button").first().click();
   await expect(title).toContainText("Lične zamenice");
+  await expect(premium).toBeHidden();
+  await page.locator(".gmshared-list button").first().click();
+  await expect(page.locator(".gmexcel-reader")).toBeVisible();
+  await expect(premium).toBeHidden();
+  await page.locator(".gmexcel-header button").click();
   await page.locator(".gmshared-top-back").click();
   await expect(title).toHaveText("Gramatika A1.1");
 
@@ -276,9 +285,21 @@ test("naslov gramatike je centriran, broj modula je uklonjen, a nazad je u gornj
     if (level.endsWith(".2")) await page.locator(".lm-two-modules > button").nth(1).click();
     await page.getByRole("button", {name:`Otvori Gramatiku ${level}`}).click();
     await expect(title).toHaveText(`Gramatika ${level}`);
+    await expect(premium).toBeHidden();
+    await expect(settings).toBeVisible();
     await expect(page.getByText("10 modula",{exact:false})).toHaveCount(0);
     await expect(page.locator(".gmshared-top-back")).toBeVisible();
+    await page.locator(".gmshared-grid button").first().click();
+    await expect(premium).toBeHidden();
+    await page.locator(".gmshared-list button").first().click();
+    await expect(page.locator(".gmexcel-reader")).toBeVisible();
+    await expect(premium).toBeHidden();
+    await page.locator(".gmexcel-header button").click();
+    await page.locator(".gmshared-top-back").click();
   }
+  await page.locator(".gmshared-top-back").click();
+  await page.locator(".lm-header button").click();
+  await expect(premium).toBeVisible();
 });
 
 test("A1.1/A1.2 zaglavlje skriva odjavu, centrira nivo i drži podešavanja desno", async ({ page }) => {
