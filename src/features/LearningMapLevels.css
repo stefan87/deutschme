@@ -889,9 +889,9 @@
 }
 .lm-page.lm-level-a1 .lm-a11-units .lm-unit-card,
 .lm-page.lm-level-a1 .lm-a11-units .lm-sublesson-list > button {
-  border:1px solid rgba(169,197,232,.24)!important;
+  border:1px solid #3987bb!important;
   border-radius:22px!important;
-  background:linear-gradient(155deg,#2b3c57 0%,#1b2b43 55%,#0e2547 100%)!important;
+  background:linear-gradient(148deg,rgba(255,255,255,.075),transparent 39%),radial-gradient(ellipse at 108% 115%,rgba(35,99,172,.26),transparent 65%),linear-gradient(155deg,#2b3c57 0%,#1b2b43 55%,#0e2547 100%)!important;
   box-shadow:0 15px 27px rgba(0,0,0,.48),inset 0 2px 2px rgba(255,255,255,.13)!important;
 }
 .lm-page .lm-modules .lm-module.lm-featured-inactive {opacity:1}

@@ -44,29 +44,28 @@ test("započete teme ostaju cele kartice na A1.1 i A1.2", async ({ page }) => {
   }
 });
 
-test("glavne A1 lekcije koriste izgled kartice napretka vokabulara", async ({ page }) => {
+test("glavne A1 lekcije koriste boje dostupnog A2 modula", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await setup(page);
+  const a2Style = await page.locator(".lm-level-ready").first().evaluate(element => {
+    const style = getComputedStyle(element);
+    return {
+      borderColor: style.borderTopColor,
+      backgroundImage: style.backgroundImage,
+      boxShadow: style.boxShadow,
+    };
+  });
   await page.getByRole("button", { name: "A1, u toku" }).click();
   const unit = page.locator(".lm-unit-card").first();
   const lesson = unit.locator("> button");
   await unit.locator("> button").click();
   const firstLesson = unit.locator(".lm-sublesson-list > button").first();
   const styles = await page.evaluate(() => {
-    const shell = document.querySelector(".shell")!;
-    const vocabulary = document.createElement("div");
-    vocabulary.className = "dm-vocab";
-    vocabulary.style.cssText = "position:absolute;left:-10000px;visibility:hidden";
-    const reference = document.createElement("div");
-    reference.className = "dm-vocab-progress dm-vocab-progress-premium";
-    vocabulary.append(reference);
-    shell.append(vocabulary);
     const elements = [
       document.querySelector(".lm-unit-card"),
       document.querySelector(".lm-sublesson-list > button"),
-      reference,
     ];
-    const result = elements.map(element => {
+    return elements.map(element => {
       const style = getComputedStyle(element!);
       return {
         borderColor: style.borderTopColor,
@@ -75,17 +74,14 @@ test("glavne A1 lekcije koriste izgled kartice napretka vokabulara", async ({ pa
         boxShadow: style.boxShadow,
       };
     });
-    vocabulary.remove();
-    return result;
   });
   expect(styles[0]).toEqual(styles[1]);
-  expect(styles[0]).toEqual(styles[2]);
-  expect(styles[0].borderColor).toBe("rgba(169, 197, 232, 0.24)");
+  expect(styles[0].borderColor).toBe(a2Style.borderColor);
+  expect(styles[0].boxShadow).toBe(a2Style.boxShadow);
   expect(styles[0].borderRadius).toBe("22px");
-  expect(styles[0].backgroundImage).toContain("rgb(43, 60, 87)");
-  expect(styles[0].backgroundImage).toContain("rgb(14, 37, 71)");
-  expect(styles[0].boxShadow).toContain("rgba(0, 0, 0, 0.48)");
-  expect(styles[0].boxShadow).toContain("rgba(255, 255, 255, 0.13)");
+  expect(styles[0].backgroundImage).toContain(a2Style.backgroundImage);
+  expect(styles[0].backgroundImage).toContain("rgba(255, 255, 255, 0.075)");
+  expect(styles[0].backgroundImage).toContain("rgba(35, 99, 172, 0.26)");
   await expect(lesson).toHaveAttribute("aria-expanded", "true");
   await expect(firstLesson).toBeVisible();
 });
