@@ -325,7 +325,8 @@
 .lm-page .lm-level-corner-locked{font-size:24px;line-height:32px;filter:grayscale(1);opacity:.8}
 
 /* Overview only: transparent image replaces heading and statistics. */
-.lm-page .lm-map-banner{width:100%;height:clamp(125px,36vw,175px);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;line-height:0;background:transparent;border:0;box-shadow:none;overflow:visible}
+.lm-page .lm-map-banner{position:relative;isolation:isolate;width:100%;height:clamp(125px,36vw,175px);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;line-height:0;background:transparent;border:0;box-shadow:none;overflow:visible}
+.lm-page .lm-map-banner::before{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:16%;height:32%;border:3px solid #21d8ff;border-bottom-color:#ffae16;border-radius:50%;transform:rotate(-4deg);box-shadow:0 0 10px #00cfff,inset 0 0 8px #00cfff;pointer-events:none}
 .lm-page .lm-map-banner img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;background:transparent}
 @media(max-width:420px){.lm-page .lm-map-banner{height:clamp(120px,36vw,150px);margin-bottom:7px}}
 
@@ -343,7 +344,47 @@
 }
 .lm-page .lm-level-corner-active i{background:#bdff76}
 .lm-page .lm-map-banner{transform:none!important}
-.lm-page .lm-map-banner img{transform:translateY(-15px)}
+.lm-page .lm-map-banner img{transform:none}
+
+.lm-page .lm-continue{
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:min(80%, 360px);
+  min-height:58px;
+  margin:2px auto 18px;
+  padding:6px 10px 6px 16px;
+  border:3px solid #ffe46b;
+  border-radius:999px;
+  background:linear-gradient(#ffbd16 0%,#ff9200 48%,#ed5000 100%);
+  box-shadow:0 0 0 5px #087cb6,0 0 19px 7px #00cfff99,inset 0 2px 3px #fff8a0,inset 0 -4px 0 #c93c00;
+  color:#fff;
+  font-size:clamp(17px,5vw,25px);
+  font-weight:900;
+  text-shadow:0 2px 2px #a32c00;
+  cursor:pointer;
+}
+.lm-page .lm-continue:disabled{opacity:.55;cursor:not-allowed}
+.lm-page .lm-continue-notice{margin:-8px auto 16px;max-width:360px;text-align:center;color:#c7dcf0;font-size:13px}
+.lm-continue-play{font-size:.9em;color:#fff4d3;filter:drop-shadow(0 2px 1px #a82d00)}
+.lm-continue-arrow{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#da4900;color:#fff;font-size:23px}
+.lm-page .lm-levels{max-width:560px;margin:0 auto}
+.lm-page .lm-levels .lm-level{
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  min-height:clamp(162px,45vw,235px);
+  aspect-ratio:1.07;
+  gap:clamp(4px,1.5vw,10px);
+  padding:36px 6px 10px;
+}
+.lm-page .lm-levels .lm-level-icon-ring{width:clamp(58px,16vw,104px);height:clamp(58px,16vw,104px);box-sizing:border-box}
+.lm-page .lm-levels .lm-level-icon{font-size:clamp(37px,11vw,55px)}
+.lm-page .lm-levels .lm-level strong{font-size:clamp(30px,8vw,40px)}
+.lm-page .lm-levels .lm-level small{font-size:clamp(11px,3vw,14px)}
+.lm-page .lm-levels .lm-level-status{font-size:clamp(10px,2.7vw,13px);padding:4px 9px}
 
 /* A1.1 and A1.2: same solid surface as progress card; active neon retained. */
 .lm-page .lm-two-modules .lm-module-arrow:not(.lm-module-padlock){

@@ -43,8 +43,11 @@ type Props = {
   b21Sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
   b22Sublessons?: { id: string; title: string; image?: string; subtitle?: string }[];
   onOpenSublesson?: (id: string) => void;
+  onContinue?: () => void;
+  continueLabel?: string;
+  continueUnavailableLabel?: string;
 };
-export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],a12Sublessons=[],a21Sublessons=[],a22Sublessons=[],b11Sublessons=[],b12Sublessons=[],b21Sublessons=[],b22Sublessons=[],onOpenSublesson,activeModulePercent,mapStats}:Props) {
+export default function LearningMapLevels({completed = {},onOpenModule,onBack,sublessons=[],a12Sublessons=[],a21Sublessons=[],a22Sublessons=[],b11Sublessons=[],b12Sublessons=[],b21Sublessons=[],b22Sublessons=[],onOpenSublesson,onContinue,continueLabel="Nastavi učenje",continueUnavailableLabel="Nema dostupnih novih lekcija za tvoj početni nivo.",activeModulePercent,mapStats}:Props) {
   const [level,setLevel] = useState<Level|null>(null);
   const [blocked,setBlocked] = useState<number|null>(null);
   const [openedModule,setOpenedModule] = useState<number|null>(null);
@@ -152,9 +155,17 @@ export default function LearningMapLevels({completed = {},onOpenModule,onBack,su
   };
   if(grammarLevel) return <section className="lm-page"><GrammarLevelScreen level={grammarLevel} onBack={()=>{setGrammarLevel(null);scrollFocus.restore();}} /></section>;
   return <section className="lm-page">
-    {!level && <div className="lm-map-banner" role="img" aria-label="Mapa učenja: zec, globus i drvena tabla">
-      <img src="/deutschme/deutschly-mapa-ucenja-banner.webp" alt="Mapa učenja" decoding="async" />
-    </div>}
+    {!level && <>
+      <div className="lm-map-banner">
+        <img src={`${import.meta.env.BASE_URL}deutschly-mapa-ucenja-banner.webp`} alt="Mapa učenja" decoding="async" />
+      </div>
+      <button type="button" className="lm-continue" onClick={onContinue} disabled={!onContinue}>
+        <span className="lm-continue-play" aria-hidden="true">▶</span>
+        <span>{continueLabel}</span>
+        <span className="lm-continue-arrow" aria-hidden="true">➜</span>
+      </button>
+      {!onContinue && <p className="lm-continue-notice">{continueUnavailableLabel}</p>}
+    </>}
     {level && <header className={`lm-header ${!level ? "lm-header-home" : ""}`}>
       {level && <button type="button" onClick={()=>{if(openedModule!==null){setOpenedModule(null);setNotice("")}else if(level){setLevel(null);setNotice("");setBlocked(null)}else onBack?.()}} aria-label={openedModule!==null ? "Nazad na module" : level ? "Nazad na nivoe" : "Nazad na pregled"}>←</button>}
       <div><h1>{openedModule!==null ? `${level}.${openedModule+1}` : level ? `Nivo ${level}` : "Mapa učenja"}</h1></div>

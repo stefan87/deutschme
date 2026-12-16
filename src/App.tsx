@@ -207,7 +207,11 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const de = lang === "de";
   const k = de ? 1 : 0;
   const t = (a: string, b: string) => choose(lang, a, b);
-  const current = [...allSessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions].find((x) => x.id === s.cursor?.id);
+  const availableSessions = [...allSessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions];
+  const current = availableSessions.find((x) => x.id === s.cursor?.id);
+  const continueSession = current && s.cursor && s.cursor.index >= 0 && s.cursor.index < current.items.length
+    ? current
+    : availableSessions.find((session) => session.type === "lesson" && session.level === s.profile?.start && !s.results[session.id]);
   const next = nextSession(s);
   const finished = a11NewSessions.filter((x) => s.results[x.id]).length;
   const pct = progress(s, "A1.1");
@@ -942,6 +946,9 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || pr
               {mapLevelsOpen && !mapOpen ? (
                 <LearningMapLevels
   onBack={() => setMapLevelsOpen(false)}
+  onContinue={continueSession ? () => open(continueSession) : undefined}
+  continueLabel={t("Nastavi učenje", "Weiterlernen")}
+  continueUnavailableLabel={t("Nema dostupnih novih lekcija za tvoj početni nivo.", "Für dein Anfangsniveau sind keine neuen Lektionen verfügbar.")}
   completed={{
     A1: 0,
   }}
