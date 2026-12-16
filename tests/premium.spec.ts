@@ -48,7 +48,15 @@ for (const width of [320, 390, 1024]) {
     await page.locator(".dm-premium-plan").nth(1).click();
     await expect(plans.nth(1)).toBeChecked();
     await expect(page.getByRole("button", { name: /Aktiviraj Premium/ })).toBeDisabled();
-    await expect(page.getByText("Cene su ilustrativne · Aktivacija nije dostupna")).toBeVisible();
+    await expect(page.locator(".dm-premium-activate + *")).toHaveCount(0);
+    const spacing = await page.locator(".dm-premium-benefits").evaluate(benefits => {
+      const plans = benefits.previousElementSibling!.getBoundingClientRect();
+      const button = benefits.nextElementSibling!.getBoundingClientRect();
+      const box = benefits.getBoundingClientRect();
+      return { above: box.top - plans.bottom, below: button.top - box.bottom };
+    });
+    expect(spacing.above).toBeGreaterThanOrEqual(12);
+    expect(spacing.below).toBeGreaterThanOrEqual(12);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
     await page.getByRole("button", { name: "Nazad", exact: true }).click();

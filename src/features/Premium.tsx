@@ -104,7 +104,6 @@ export default function Premium({ lang, onBack }: { lang: Lang; onBack: () => vo
         </div>
       </section>
       <button type="button" className="dm-premium-activate" disabled>♛ {t("Aktiviraj Premium", "Premium aktivieren")} ›</button>
-      <p className="dm-premium-notice">{t("Cene su ilustrativne · Aktivacija nije dostupna", "Beispielpreise · Aktivierung nicht verfügbar")}</p>
     </section>
     </div>
   );
