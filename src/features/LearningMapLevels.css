@@ -325,6 +325,7 @@
 .lm-page .lm-level-corner-locked{font-size:24px;line-height:32px;filter:grayscale(1);opacity:.8}
 
 /* Overview only: transparent image replaces heading and statistics. */
+.lm-page:has(> .lm-map-banner){margin-top:-16px}
 .lm-page .lm-map-banner{position:relative;isolation:isolate;width:100%;height:clamp(125px,36vw,175px);margin:0 auto 8px;display:flex;align-items:center;justify-content:center;line-height:0;background:transparent;border:0;box-shadow:none;overflow:visible}
 .lm-page .lm-map-banner::before{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:16%;height:32%;border:3px solid #21d8ff;border-bottom-color:#ffae16;border-radius:50%;transform:rotate(-4deg);box-shadow:0 0 10px #00cfff,inset 0 0 8px #00cfff;pointer-events:none}
 .lm-page .lm-map-banner img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;background:transparent}
