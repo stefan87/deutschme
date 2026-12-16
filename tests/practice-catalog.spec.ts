@@ -41,6 +41,7 @@ test("Listening, German in Germany i Speaking imaju 20+ kategorija bez oznaka ni
     else sharedArrowStyle = arrowStyle;
     const labels = await topics.allTextContents();
     expect(labels.every(label => !/\b[AB][12]\.[12]\b/u.test(label))).toBe(true);
+    if (section.menu !== "Slušanje") await expect(topics.locator(".dm-practice-count")).toHaveCount(0);
   }
 });
 
@@ -65,19 +66,23 @@ for (const width of [320, 390, 600]) {
           const title = card.querySelector("strong");
           const icon = card.querySelector("img");
           const count = card.querySelector(".dm-practice-count");
-          if (!title || !icon || !count) return ["Missing category content"];
+          if (!title || !icon) return ["Missing category content"];
           const box = card.getBoundingClientRect();
           const text = title.getBoundingClientRect();
           const image = icon.getBoundingClientRect();
-          const details = count.getBoundingClientRect();
-          const countVisible = getComputedStyle(count).display !== "none";
+          const details = count?.getBoundingClientRect();
+          const countVisible = count && getComputedStyle(count).display !== "none";
           const outside = text.left < box.left - 0.5 || text.right > box.right + 0.5 ||
             text.top < box.top - 0.5 || text.bottom > box.bottom + 0.5 ||
+            image.left < box.left - 0.5 || image.right > box.right + 0.5 ||
+            image.top < box.top - 0.5 || image.bottom > box.bottom + 0.5 ||
             image.bottom > text.top + 0.5 || title.scrollHeight > title.clientHeight + 1 ||
-            (countVisible && (details.bottom > box.bottom + 0.5 || text.bottom > details.top + 0.5));
-          return outside ? [`${title.textContent}: card=${box.top.toFixed(1)}..${box.bottom.toFixed(1)}, image=${image.top.toFixed(1)}..${image.bottom.toFixed(1)}, title=${text.top.toFixed(1)}..${text.bottom.toFixed(1)}, count=${details.top.toFixed(1)}..${details.bottom.toFixed(1)}, scroll=${title.scrollHeight}/${title.clientHeight}`] : [];
+            Boolean(countVisible && details && (details.bottom > box.bottom + 0.5 || text.bottom > details.top + 0.5));
+          return outside ? [`${title.textContent}: card=${box.top.toFixed(1)}..${box.bottom.toFixed(1)}, image=${image.top.toFixed(1)}..${image.bottom.toFixed(1)}, title=${text.top.toFixed(1)}..${text.bottom.toFixed(1)}, scroll=${title.scrollHeight}/${title.clientHeight}`] : [];
         }));
         expect(problems, `${section.menu}: ${problems.join("; ")}`).toEqual([]);
+        const sizes = await page.locator(`${section.topics} img`).evaluateAll(images => images.map(image => image.getBoundingClientRect().height));
+        expect(Math.max(...sizes)).toBeGreaterThan(Math.min(width * 0.12, 60));
       }
       await page.locator(".dm-bottom-nav").getByRole("button", { name: language === "sr" ? "Reči" : "Wörter" }).click();
       await page.locator(".dm-vocab").getByRole("button", { name: language === "sr" ? "Sve kategorije" : "Alle Kategorien" }).click();
@@ -90,10 +95,14 @@ for (const width of [320, 390, 600]) {
         const image = icon.getBoundingClientRect();
         return text.left < box.left - 0.5 || text.right > box.right + 0.5 ||
           text.top < box.top - 0.5 || text.bottom > box.bottom + 0.5 ||
+          image.left < box.left - 0.5 || image.right > box.right + 0.5 ||
+          image.top < box.top - 0.5 || image.bottom > box.bottom + 0.5 ||
           image.bottom > text.top + 0.5 || title.scrollHeight > title.clientHeight + 1
           ? [title.textContent || ""] : [];
       }));
       expect(vocabularyProblems).toEqual([]);
+      const vocabularySizes = await page.locator(".dm-vocab-category img").evaluateAll(images => images.map(image => image.getBoundingClientRect().height));
+      expect(Math.max(...vocabularySizes)).toBeGreaterThan(Math.min(width * 0.12, 60));
     });
   }
 }

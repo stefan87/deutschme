@@ -1591,7 +1591,6 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
 </span>
 
                       <strong>{session.title[k]}</strong>
-                      <small className="dm-practice-count">{session.items.length} {t("zadataka", "Aufgaben")}</small>
                       <span className="dm-germany-topic-arrow" aria-hidden="true">
   <ArrowRight size={17} />
 </span>

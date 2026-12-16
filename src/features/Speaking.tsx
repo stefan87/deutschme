@@ -238,7 +238,6 @@ src={`${import.meta.env.BASE_URL}deutschly-speaking-aligned.webp`}
     />
 </span>
           <strong>{t(item.sr, item.de)}</strong>
-          <small className="dm-practice-count">{item.prompts.length} {t("rečenica", "Sätze")}</small>
           <span className="dm-speak-topic-arrow" aria-hidden="true">
   <ArrowRight size={17} />
 </span>  
