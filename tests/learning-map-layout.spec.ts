@@ -103,9 +103,15 @@ test("glavni nivoi i svih osam podnivoa prikazuju transparentne ilustrisane ikon
       const icon = cards.nth(index).locator(".lm-module-icon-img");
       const progressRing = cards.nth(index).locator(".lm-module-icon-wrap");
       await expect(icon).toBeVisible();
-      await expect(progressRing).toHaveClass(/lm-module-icon-progress/);
-      expect(await progressRing.evaluate(element => getComputedStyle(element).backgroundImage)).toContain("conic-gradient");
-      expect(await progressRing.evaluate(element => getComputedStyle(element).getPropertyValue("--lm-percent").trim())).toBe("0%");
+      await expect(progressRing).toHaveClass(/lm-level-icon-ring/);
+      if (index === 0) {
+        await expect(progressRing).toHaveClass(/lm-level-icon-progress/);
+        expect(await progressRing.evaluate(element => getComputedStyle(element).backgroundImage)).toContain("conic-gradient");
+        expect(await progressRing.evaluate(element => getComputedStyle(element).getPropertyValue("--lm-level-percent").trim())).toBe("0%");
+      } else {
+        await expect(progressRing).not.toHaveClass(/lm-level-icon-progress/);
+        expect(await progressRing.evaluate(element => getComputedStyle(element).borderTopWidth)).toBe("3px");
+      }
       await expect(icon).toHaveAttribute("src", new RegExp(`deutschme-level-${suffix}\\.png$`));
       expect((await icon.boundingBox())!.width).toBeGreaterThan(80);
       expect(await icon.evaluate(image => {

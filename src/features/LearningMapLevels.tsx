@@ -188,9 +188,9 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
 
       <div className={`lm-modules ${"lm-two-modules"}`}>
         {modules[level].map((m,i)=>{
-          const locked=false;const active=level === "A1" ? (showingA12 ? i === 1 : i === 0) : (openedModule === null ? i === 0 : i === openedModule);const pct=i<done?100:0;const iconPercent=moduleProgress(level,i);
+          const locked=false;const active=level === "A1" ? (showingA12 ? i === 1 : i === 0) : (openedModule === null ? i === 0 : i === openedModule);const pct=i<done?100:0;const iconPercent=moduleProgress(level,i);const showIconProgress=active||iconPercent>0;
           return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${i < 2 && !active ? "lm-featured-inactive" : ""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} disabled={false} aria-label={`${level}.${i+1} ${m.title}`}>
-            <span className="lm-module-icon-wrap lm-module-icon-progress" style={{ "--lm-percent": `${iconPercent}%` } as CSSProperties}>
+            <span className={`lm-module-icon-wrap lm-level-icon-ring ${showIconProgress ? "lm-level-icon-progress" : ""}`} style={showIconProgress ? { "--lm-level-percent": `${iconPercent}%` } as CSSProperties : undefined}>
               {m.icon.endsWith(".png") ? <img className="lm-module-icon-img" src={`${import.meta.env.BASE_URL}${m.icon}`} alt="" aria-hidden="true" /> : <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>}
             </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong>{level !== "A1" && <small>{active && visibleModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,visibleModulePercent)))}% završeno` : m.subtitle}</small>}{i<2&&<span className="lm-mini-track"><i style={{width:`${pct}%`}} /></span>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
           </button>

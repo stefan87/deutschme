@@ -807,21 +807,27 @@
   height:clamp(68px,23vw,90px);
   flex:0 0 clamp(68px,23vw,90px);
 }
-.lm-page .lm-two-modules .lm-module .lm-module-icon-wrap.lm-module-icon-progress {
+.lm-page .lm-two-modules .lm-module .lm-module-icon-wrap.lm-level-icon-ring {
   box-sizing:border-box;
-  padding:4px;
-  border:0;
   border-radius:50%;
-  background:conic-gradient(#51efff 0 var(--lm-percent,0%),#16446d var(--lm-percent,0%) 100%);
-  box-shadow:0 0 9px #00cfff60;
+  border:3px solid rgba(180,199,218,.68);
+  background:rgba(8,24,46,.24);
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.22);
+}
+.lm-page .lm-two-modules .lm-module .lm-module-icon-wrap.lm-level-icon-progress {
+  border:0;
+  padding:4px;
+  background:conic-gradient(#5beeff 0 var(--lm-level-percent,0%),#103b66 var(--lm-level-percent,0%) 100%);
+  box-shadow:0 6px 13px rgba(0,0,0,.28);
 }
 .lm-page .lm-two-modules .lm-module .lm-module-icon-img {
   width:100%;
   height:100%;
   object-fit:contain;
 }
-.lm-page .lm-two-modules .lm-module .lm-module-icon-progress .lm-module-icon-img {
+.lm-page .lm-two-modules .lm-module .lm-level-icon-progress .lm-module-icon-img {
   border-radius:50%;
+  background:#08294f;
 }
 .lm-page .lm-two-modules .lm-module .lm-module-text {
   position:absolute;
