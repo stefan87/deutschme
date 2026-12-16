@@ -4,25 +4,18 @@ import { Mic, Square, ArrowLeft, ArrowRight } from "./icons";
 import { choose } from "../core/i18n";
 import type { Lang } from "../core/types";
 import Sound from "./Sound";
-import { practiceSceneIcons, practiceScenes } from "../data/content";
+import { practiceScenes } from "../data/content";
+import { practiceIcon } from "../data/practice-icons";
 type SpeakingTopic = {
-  icon: string;
+  id: string;
   sr: string;
   de: string;
   level: string;
   prompts: string[];
 };
 
-const speakingIconFiles = [
-  "dm-speaking-predstavljanje.webp",
-  "dm-speaking-u-kaficu.webp",
-  "dm-speaking-kupovina.webp",
-  "dm-speaking-snalazenje.webp",
-  "dm-speaking-na-poslu.webp",
-  "dm-speaking-svakodnevica.webp",
-];
-const topics: SpeakingTopic[] = practiceScenes.map((session, index) => ({
-  icon: practiceSceneIcons[index] || "💬",
+const topics: SpeakingTopic[] = practiceScenes.map(session => ({
+  id: session.id,
   sr: session.title[0],
   de: session.title[1],
   level: session.level,
@@ -236,17 +229,15 @@ src={`${import.meta.env.BASE_URL}deutschly-speaking-aligned.webp`}
       <div className="dm-speak-section-head"><h2>{t("Izaberi situaciju", "Situation auswählen")}</h2></div>
       <div className="dm-speak-topics">
         {(showAllSpeaking ? topics : topics.slice(0, 6)).map((item, index) =>
- <button type="button" key={item.sr} className="dm-speak-topic" onClick={() => openTopic(index)}>
+ <button type="button" key={item.id} className="dm-speak-topic" onClick={() => openTopic(index)}>
 <span className="dm-speak-topic-icon" aria-hidden="true">
-  {speakingIconFiles[index] ? (
     <img
-      src={`${import.meta.env.BASE_URL}icons/${speakingIconFiles[index]}`}
+      src={practiceIcon(item.id)}
       alt=""
       loading={index < 3 ? "eager" : "lazy"}
       decoding="async"
       style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
     />
-  ) : item.icon}
 </span>
           <strong>{t(item.sr, item.de)}</strong>
           <small className="dm-practice-level">{item.level} · {item.prompts.length} {t("rečenica", "Sätze")}</small>

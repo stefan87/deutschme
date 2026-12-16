@@ -13,7 +13,7 @@ import { readings } from "./reading";
 import { scenes } from "./scenes";
 import { extraSceneDialogues } from "./germany-extra-dialogues";
 import { lessonDialogues } from "./lesson-dialogues";
-import { additionalPracticeScenes, practiceAdditionIcons } from "./practice-additions";
+import { additionalPracticeScenes } from "./practice-additions";
 import { roadmap } from "./roadmap";
 import { a12Unit1 } from "./a12-unit1"; 
 import { a12Units2to10 } from "./a12-units2-10";
@@ -124,11 +124,6 @@ const originalPracticeLevels: Session["level"][] = [
   "A2.1", "A2.1", "A2.1",
   "A2.2", "A2.2", "A2.2",
 ];
-const originalPracticeIcons = [
-  "🏛️", "🩺", "💼", "👥", "🛒", "🏠", "🏫",
-  "🏢", "📞", "🏦", "🤝", "☕", "📍", "🚌",
-];
-export const practiceSceneIcons = [...originalPracticeIcons, ...practiceAdditionIcons];
 export const practiceScenes: Session[] = [
   ...scenes.map(
   ([sr, de, a, b, c, d], i) => ({

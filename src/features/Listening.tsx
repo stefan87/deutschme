@@ -3,6 +3,7 @@ import QuickExampleSound from "./QuickExampleSound";
 import { ArrowRight } from "./icons";
 import { choose } from "../core/i18n";
 import type { Lang, Session } from "../core/types";
+import { practiceIcon } from "../data/practice-icons";
 
 export default function Listening({
   lang,
@@ -23,20 +24,6 @@ export default function Listening({
   const percent = total ? Math.round(completed * 100 / total) : 0;
 
 
-
-  // Same 3D PNG icon names used by Grammar.
- const icons = [
-  "listen-abeceda-izgovor",
-  "listen-pozdravi-predstavljanje",
-  "listen-brojevi",
-  "listen-drzave-nacionalnosti",
-  "listen-licni-podaci",
-  "listen-porodica",
-  "listen-osnovni-glagoli",
-  "listen-dani-meseci",
-  "listen-hrana-pice",
-  "listen-osnovno-formiranje-recenica",
-];
 
   return (
     <section className="dm-listening">
@@ -95,7 +82,7 @@ src={`${import.meta.env.BASE_URL}deutschly-listening-rabbit-trimmed.webp`}
       )}
 
       <div className="dm-listening-topics">
-{(showAllListening ? sessions : sessions.slice(0, 6)).map((session, index) => (
+{(showAllListening ? sessions : sessions.slice(0, 6)).map(session => (
           <button
             type="button"
             className="dm-listening-topic"
@@ -104,7 +91,7 @@ src={`${import.meta.env.BASE_URL}deutschly-listening-rabbit-trimmed.webp`}
           >
             <span className="dm-listening-topic-icon" aria-hidden="true">
               <img
-src={`${import.meta.env.BASE_URL}icons/${icons[index % icons.length]}.webp`}
+                src={practiceIcon(session.id)}
                 alt=""
                 loading="lazy"
               />

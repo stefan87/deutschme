@@ -3,7 +3,6 @@ import type { Session } from "../core/types";
 type Scenario = {
   title: [string, string];
   level: Session["level"];
-  icon: string;
   pairs: [string, string][];
 };
 
@@ -11,7 +10,6 @@ const scenarios: Scenario[] = [
   {
     title: ["Promena plana putovanja", "Änderung der Reiseplanung"],
     level: "A2.2",
-    icon: "🚆",
     pairs: [
       ["Der Zug nach Hamburg fällt heute aus.", "Dann nehme ich den nächsten Zug."],
       ["Der nächste Zug fährt erst um elf Uhr.", "Gibt es eine Verbindung mit Umstieg?"],
@@ -23,7 +21,6 @@ const scenarios: Scenario[] = [
   {
     title: ["Popravka u iznajmljenom stanu", "Reparatur in der Mietwohnung"],
     level: "B1.1",
-    icon: "🛠️",
     pairs: [
       ["Seit gestern funktioniert die Heizung im Schlafzimmer nicht.", "Könnten Sie mir bitte die genaue Wohnungsnummer nennen?"],
       ["Es ist Wohnung 14 im dritten Stock.", "Haben Sie den Thermostat bereits überprüft?"],
@@ -35,7 +32,6 @@ const scenarios: Scenario[] = [
   {
     title: ["Razgovor za posao", "Vorstellungsgespräch"],
     level: "B1.1",
-    icon: "💼",
     pairs: [
       ["Was interessiert Sie besonders an dieser Stelle?", "Ich möchte meine Erfahrung im Kundenservice einbringen."],
       ["Wie gehen Sie mit schwierigen Situationen um?", "Ich höre zuerst aufmerksam zu und suche dann eine Lösung."],
@@ -47,7 +43,6 @@ const scenarios: Scenario[] = [
   {
     title: ["Prijava štete osiguranju", "Schadensmeldung bei der Versicherung"],
     level: "B1.2",
-    icon: "🛡️",
     pairs: [
       ["Ich möchte einen Wasserschaden in meiner Küche melden.", "Wann haben Sie den Schaden zum ersten Mal bemerkt?"],
       ["Am Montagabend, nachdem ich nach Hause gekommen war.", "Haben Sie Fotos gemacht und die Wasserzufuhr abgestellt?"],
@@ -59,7 +54,6 @@ const scenarios: Scenario[] = [
   {
     title: ["Priznavanje stručne kvalifikacije", "Anerkennung eines Berufsabschlusses"],
     level: "B2.1",
-    icon: "🎓",
     pairs: [
       ["Ich möchte meinen ausländischen Berufsabschluss anerkennen lassen.", "Haben Sie bereits einen Antrag bei der zuständigen Stelle eingereicht?"],
       ["Ja, vor drei Wochen, aber mir fehlt noch eine Rückmeldung.", "Die Bearbeitung kann derzeit bis zu zwölf Wochen dauern."],
@@ -71,7 +65,6 @@ const scenarios: Scenario[] = [
   {
     title: ["Učešće u lokalnom klimatskom planu", "Beteiligung am kommunalen Klimaplan"],
     level: "B2.2",
-    icon: "🌱",
     pairs: [
       ["Wie können Bürgerinnen und Bürger den Entwurf des Klimaplans kommentieren?", "Bis Ende des Monats können Stellungnahmen online eingereicht werden."],
       ["Werden die Rückmeldungen vor der endgültigen Abstimmung veröffentlicht?", "Eine zusammenfassende Auswertung wird dem Gemeinderat vorgelegt."],
@@ -83,8 +76,6 @@ const scenarios: Scenario[] = [
 ];
 
 const allAnswers = scenarios.flatMap(scenario => scenario.pairs.map(([, answer]) => answer));
-
-export const practiceAdditionIcons = scenarios.map(scenario => scenario.icon);
 
 export const additionalPracticeScenes: Session[] = scenarios.map((scenario, scenarioIndex) => ({
   id: `s${scenarioIndex + 14}`,

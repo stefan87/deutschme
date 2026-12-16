@@ -70,9 +70,9 @@ import {
   nextSession,
   practiceScenes,
   progress,
-  practiceSceneIcons,
   unlocked,
 } from "./data/content";
+import { practiceIcon } from "./data/practice-icons";
 import { colors, levels, roadmap } from "./data/roadmap";
 import { a21Sessions } from "./data/a21-sessions";
 import { a22Sessions } from "./data/a22-sessions";
@@ -1581,36 +1581,13 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                       onClick={() => open(session)}
                     >
                       <span className="dm-germany-topic-icon" aria-hidden="true">
-  {i < 7 ? (
     <img
       className="dm-germany-topic-webp"
-      src={`${import.meta.env.BASE_URL}icons/${[
-        "dm-germany-s0-auslaenderbehoerde.webp",
-        "dm-germany-s1-lekar.webp",
-        "dm-germany-s2-poslodavac.webp",
-        "dm-germany-s3-kolege.webp",
-        "dm-germany-s4-supermarket.webp",
-        "dm-germany-s5-stan.webp",
-        "dm-germany-s6-skola.webp",
-      ][i]}`}
+      src={practiceIcon(session.id)}
       alt=""
       loading={i < 6 ? "eager" : "lazy"}
       decoding="async"
     />
- ) : i < 10 ? (
-  <img
-    className="dm-germany-topic-webp"
-    src={`${import.meta.env.BASE_URL}icons/${[
-      "dm-germany-s7-institucija.webp",
-      "dm-germany-s8-telefon.webp",
-      "dm-germany-s9-banka.webp",
-    ][i - 7]}`}
-    alt=""
-    loading="lazy"
-    decoding="async"
-  />
- ) : practiceSceneIcons[i]}
-
 </span>
 
                       <strong>{session.title[k]}</strong>
