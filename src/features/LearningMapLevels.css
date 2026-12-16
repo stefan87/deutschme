@@ -107,8 +107,8 @@
 /* Otvorena celina uvek ima standardnu tamnoplavu pozadinu */
 .lm-unit-card.lm-unit-expanded{border-color:rgba(85,207,242,.48);background:linear-gradient(145deg,#1c3658,#0d2546);box-shadow:0 7px 14px rgba(0,0,0,.24)}
 /* Celina u toku: narandzasta samo kada je zatvorena */
-.lm-unit-card.lm-unit-progress.lm-unit-collapsed{border-color:#ffad36;background:linear-gradient(135deg,#674017,#302414);box-shadow:0 0 9px #ffad363d}
-.lm-unit-card.lm-unit-progress.lm-unit-collapsed > button > span:first-child{background:transparent!important;color:inherit!important}
+.lm-unit-card.lm-unit-started.lm-unit-collapsed{border-color:#ffad36;background:linear-gradient(135deg,#674017,#302414);box-shadow:0 0 9px #ffad363d}
+.lm-unit-card.lm-unit-started.lm-unit-collapsed > button > span:first-child{background:transparent!important;color:inherit!important}
 
 /* A1 moduli: dve kompaktne kartice, centralna 3D ikonica */
 .lm-two-modules{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -760,7 +760,6 @@
 .lm-page .lm-two-modules .lm-module.lm-active:is(:first-child,:nth-child(2))::after {content:none!important;display:none!important}
 .lm-page .lm-two-modules .lm-module::after {content:none!important;display:none!important}
 .lm-page .lm-level-funnel{position:relative;width:100%;height:26px;margin:0;pointer-events:none}
-.lm-page .lm-level-funnel-hidden{display:none!important}
 .lm-page .lm-level-funnel svg{display:block;width:100%;height:100%;overflow:visible}
 .lm-page .lm-level-funnel .lm-funnel-line{fill:none;stroke:url(#lm-funnel-stroke);stroke-width:1.2;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(58,241,185,.65))}
 .lm-page .lm-a11-units,.lm-page .lm-a11-units.lm-detail-open {
@@ -774,7 +773,7 @@
 }
 .lm-page .lm-a11-units .lm-unit-heading {margin:0 0 12px;font-size:19px;color:#b9d8ec}
 .lm-page .lm-a11-units .lm-unit-card,
-.lm-page .lm-a11-units .lm-unit-card.lm-unit-progress.lm-unit-collapsed,
+.lm-page .lm-a11-units .lm-unit-card.lm-unit-started.lm-unit-collapsed,
 .lm-page .lm-a11-units .lm-unit-card.lm-unit-complete.lm-unit-collapsed {
   overflow:hidden;border:1px solid rgba(145,187,230,.27);
   background:linear-gradient(145deg,#1c3658,#0d2546);

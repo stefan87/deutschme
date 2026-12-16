@@ -206,7 +206,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
           </button>
         })}
       </div>
-      <div className={`lm-level-funnel ${level === "A1" && !showingA12 ? "lm-level-funnel-hidden" : ""} ${openedModule === 1 ? "from-right" : "from-left"}`} aria-hidden="true">
+      <div className={`lm-level-funnel ${openedModule === 1 ? "from-right" : "from-left"}`} aria-hidden="true">
         <svg viewBox="0 0 100 52" preserveAspectRatio="none">
           <defs>
             <linearGradient id="lm-funnel-stroke" x1="0" y1="0" x2="0" y2="1">
@@ -229,7 +229,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
               const topicIcon = topicIcons[sublevel]?.[unitIndex] ?? "vocabulary";
               const expanded = expandedUnit === unitIndex;
               const started = completedCount > 0 || items.some(item => item.status === "started");
-              const statusClass = items.length === 10 && completedCount === 10 ? "lm-unit-complete" : started ? "lm-unit-progress" : "lm-unit-idle";
+              const statusClass = items.length === 10 && completedCount === 10 ? "lm-unit-complete" : started ? "lm-unit-started" : "lm-unit-idle";
               return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
                 <button type="button" onClick={()=>{ pendingUnitScroll.current = expanded ? null : unitIndex; setExpandedUnit(expanded?-1:unitIndex); }} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
                   <img className="lm-topic-art" src={`${import.meta.env.BASE_URL}icons/dm-icon-${topicIcon}.webp`} alt="" aria-hidden="true" />
