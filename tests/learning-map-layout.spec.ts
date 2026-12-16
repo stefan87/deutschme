@@ -37,6 +37,37 @@ test("započete teme ostaju cele kartice na A1.1 i A1.2", async ({ page }) => {
   }
 });
 
+for (const [level, topic] of [["A1.1", "Upoznavanje i predstavljanje"], ["A1.2", "Kupovina i odeća"]] as const) {
+  test(`rezultat i ponavljanje lekcije su jasno razdvojeni na ${level}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.addInitScript(level => localStorage.setItem("deutschme:v1", JSON.stringify({
+      profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
+      xp: 0,
+      results: {
+        [`${level}-M01-L01`]: { score: 90, date: "2026-01-01" },
+        [`${level}-M01-L02`]: { score: 80, date: "2026-01-01" },
+      },
+      awards: {}, days: {}, activity: "", cards: {},
+      cursor: { id: `${level}-M01-L01`, index: 2, correct: 1, earned: 10 },
+    })), level);
+    await setup(page);
+    await page.getByRole("button", { name: "A1, u toku" }).click();
+    if (level === "A1.2") await page.locator(".lm-two-modules > button").nth(1).click();
+    const card = page.locator(".lm-unit-card").first();
+    await expect(card.locator("> button").getByRole("progressbar")).toHaveAttribute("aria-valuenow", "20");
+    await card.getByRole("button", { name: new RegExp(topic) }).click();
+    const lessons = card.locator(".lm-sublesson-list > button");
+    await expect(lessons.nth(0)).toContainText("Ponavljanje u toku · Najbolji rezultat");
+    await expect(lessons.nth(0).locator(".lm-sublesson-fallback")).toHaveText("🕜");
+    await expect(lessons.nth(0).getByRole("progressbar")).toHaveAttribute("aria-label", "Najbolji rezultat: 90%");
+    await expect(lessons.nth(1)).toContainText("Završeno · Najbolji rezultat");
+    await expect(lessons.nth(1).locator(".lm-sublesson-fallback")).toHaveText("✅");
+    await expect(lessons.nth(1).getByRole("progressbar")).toHaveAttribute("aria-valuenow", "80");
+    await expect(lessons.nth(2).locator(".lm-sublesson-fallback")).toHaveText("⌛");
+    await expect(lessons.nth(2)).not.toContainText("Najbolji rezultat");
+  });
+}
+
 test("ikonica nastavnika prikazuje zeca i otvara nastavnika", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await setup(page);

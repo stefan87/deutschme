@@ -376,13 +376,15 @@ useEffect(() => {
   }
   const forestSessions = a11NewSessions;
   const mapSublesson = (item: Session) => {
-    const status: "completed" | "started" | "idle" = s.results[item.id] ? "completed" : s.cursor?.id === item.id ? "started" : "idle";
+    const completed = !!s.results[item.id];
+    const status: "completed" | "started" | "idle" = s.cursor?.id === item.id ? "started" : completed ? "completed" : "idle";
     return {
       id: item.id,
       title: item.title[k],
       status,
-      score: status === "completed" ? s.results[item.id].score : 0,
-      subtitle: status === "completed" ? `${s.results[item.id].score}% · Završeno` : status === "started" ? "U toku" : "Nezapočeto",
+      completed,
+      score: s.results[item.id]?.score,
+      subtitle: status === "started" ? "U toku" : completed ? `${s.results[item.id].score}% · Završeno` : "Nezapočeto",
     };
   };
   const sessionsByWorld: Partial<Record<WorldId, readonly Session[]>> = {

@@ -9,7 +9,8 @@ import "./LearningMapLevels.css";
 
 type Level = "A1" | "A2" | "B1" | "B2";
 type Module = { title: string; icon: string; subtitle: string };
-type Sublesson = { id: string; title: string; image?: string; subtitle?: string; status?: "idle" | "started" | "completed"; score?: number };
+type Sublesson = { id: string; title: string; image?: string; subtitle?: string; status?: "idle" | "started" | "completed"; completed?: boolean; score?: number };
+const hasCompletedLesson = (item: Sublesson) => item.completed === true || item.status === "completed";
 export type LearningMapView = { level: Level; module: number; unit: number };
 const levels: Level[] = ["A1", "A2", "B1", "B2"];
 const levelIcons: Record<Level, string> = {
@@ -114,7 +115,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
   };
   const moduleProgress = (moduleLevel: Level, index: number) => {
     const lessons = moduleLessons[moduleLevel][index];
-    const finished = lessons.filter(item => item.status === "completed" || item.subtitle?.includes("Završeno")).length;
+    const finished = lessons.filter(hasCompletedLesson).length;
     return lessons.length ? Math.round(finished / lessons.length * 100) : 0;
   };
   const a21TreeLessons = a21Sublessons;
@@ -129,14 +130,14 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
     "Stanovanje i prostorije", "Slobodno vreme i hobiji", "Grad i osnovna mesta",
     "Osnovna komunikacija i ponavljanje"
   ];
-  const treeFinished = treeLessons.filter(item => item.subtitle?.includes("Završeno")).length;
+  const treeFinished = treeLessons.filter(hasCompletedLesson).length;
   const treePercent = treeLessons.length ? Math.round(treeFinished / treeLessons.length * 100) : 0;
   const visibleModulePercent = showingB21 || showingB22 ? treeFinished : activeModulePercent;
   const progressKnown = completed[level ?? "A1"] !== undefined;
   const moduleCount = modules[level ?? "A1"].length;
   const done = Math.max(0,Math.min(moduleCount,Math.floor(completed[level ?? "A1"] ?? 0)));
   const current = Math.min(done,moduleCount-1);
-  const a11Finished = sublessons.filter(item=>item.subtitle?.includes("Završeno")).length;
+  const a11Finished = sublessons.filter(hasCompletedLesson).length;
   const a11Percent = sublessons.length ? Math.round(a11Finished/sublessons.length*100) : 0;
   const selectModule = (index:number) => {
     // A1.1 and A1.2 are selectable tabs, not sequential locked levels.
@@ -165,6 +166,23 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
     <h1>{`${level}.${openedModule === 1 ? 2 : 1}`}</h1>
   </div>;
   const target = level ? headerTarget?.() : null;
+  const sublessonContent = (item: Sublesson) => {
+    const finished = hasCompletedLesson(item);
+    const started = item.status === "started";
+    const status = started ? (finished ? "Ponavljanje u toku" : "U toku") : finished ? "Završeno" : null;
+    return <>
+      <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{started ? "🕜" : finished ? "✅" : "⌛"}</span>
+      <span>
+        <strong>{item.title}</strong>
+        {status && <small>{status}{finished ? " · Najbolji rezultat" : ""}</small>}
+        <span className="lm-sublesson-progress-row" role="progressbar" aria-label={finished ? `Najbolji rezultat: ${item.score ?? 0}%` : `Rezultat: ${item.score ?? 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score ?? 0}>
+          <span className="lm-sublesson-progress"><i style={{width:`${item.score ?? 0}%`}} /></span>
+          <b>{item.score ?? 0}%</b>
+        </span>
+      </span>
+      <span className="lm-sublesson-go" aria-hidden="true">{item.subtitle?.includes("Zaključano") ? "🔒" : <ArrowRight size={17} />}</span>
+    </>;
+  };
   return <section className={`lm-page ${level ? `lm-page-detail lm-level-${level.toLowerCase()}` : ""}`}>
     {!level && <>
       <div className="lm-map-banner">
@@ -223,7 +241,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
           <div ref={unitTreeRef} className={`lm-sublesson-screen lm-a11-units ${expandedUnit >= 0 ? "lm-detail-open" : ""}`}>
             {Array.from({length:10},(_,unitIndex)=>{
               const items = treeLessons.slice(unitIndex*10,unitIndex*10+10);
-              const completedCount = items.filter(item=>item.subtitle?.includes("Završeno")).length;
+              const completedCount = items.filter(hasCompletedLesson).length;
               const titles = treeTitles;
               const sublevel = `${level}.${openedModule === 1 ? 2 : 1}`;
               const topicIcon = topicIcons[sublevel]?.[unitIndex] ?? "vocabulary";
@@ -244,20 +262,11 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
                 </button>
                 {expanded && <div className="lm-sublesson-list" style={{padding:"0 12px 14px"}}>
                   {(showingA21 || showingA22 || showingB11 || showingB12 || showingB21 || showingB22) && items.length===0 && <p className="lm-sublesson-empty">Lekcije ovog modula još nisu dodate.</p>}
-                  {items.map((item,itemIndex)=>{
+                  {items.map(item=>{
                     const locked = item.subtitle?.includes("Zaključano") ?? false;
-                    const finished = item.subtitle?.includes("Završeno") ?? false;
                     
                     return <button type="button" key={item.id} onClick={()=>{if(!locked && level)onOpenSublesson?.(item.id,{level,module:openedModule ?? 0,unit:unitIndex})}} disabled={locked||!onOpenSublesson} style={{opacity:locked?.55:1}}>
-                      <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{finished ? "✅" : item.status === "started" ? "🕜" : "⌛"}</span>
-                      <span>
-                        <strong>{item.title}</strong>
-                        <span className="lm-sublesson-progress-row" role="progressbar" aria-label={`${item.score ?? 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score ?? 0}>
-                          <span className="lm-sublesson-progress"><i style={{width:`${item.score ?? 0}%`}} /></span>
-                          <b>{item.score ?? 0}%</b>
-                        </span>
-                      </span>
-                      <span className="lm-sublesson-go" aria-hidden="true">{locked?"🔒":<ArrowRight size={17} />}</span>
+                      {sublessonContent(item)}
                     </button>;
                   })}
                 </div>}
@@ -267,15 +276,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
               {treeLessons.slice(100).map(item=>{
                 const locked = item.subtitle?.includes("Zaključano") ?? false;
                 return <button type="button" key={item.id} disabled={locked||!onOpenSublesson} onClick={()=>{if(level) onOpenSublesson?.(item.id,{level,module:openedModule ?? 0,unit:-1})}}>
-                  <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{item.subtitle?.includes("Završeno") ? "✅" : item.status === "started" ? "🕜" : "⌛"}</span>
-                  <span>
-                    <strong>{item.title}</strong>
-                    <span className="lm-sublesson-progress-row" role="progressbar" aria-label={`${item.score ?? 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score ?? 0}>
-                      <span className="lm-sublesson-progress"><i style={{width:`${item.score ?? 0}%`}} /></span>
-                      <b>{item.score ?? 0}%</b>
-                    </span>
-                  </span>
-                  <span className="lm-sublesson-go" aria-hidden="true">{locked?"🔒":<ArrowRight size={17} />}</span>
+                  {sublessonContent(item)}
                 </button>;
               })}
             </div>}
