@@ -206,7 +206,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
           </button>
         })}
       </div>
-      <div className={`lm-level-funnel ${openedModule === 1 ? "from-right" : "from-left"}`} aria-hidden="true">
+      <div className={`lm-level-funnel ${level === "A1" && !showingA12 ? "lm-level-funnel-hidden" : ""} ${openedModule === 1 ? "from-right" : "from-left"}`} aria-hidden="true">
         <svg viewBox="0 0 100 52" preserveAspectRatio="none">
           <defs>
             <linearGradient id="lm-funnel-stroke" x1="0" y1="0" x2="0" y2="1">
