@@ -12250,20 +12250,23 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .dm-grammar .dm-grammar-topic-track > span {display:block;height:100%;background:#36b9ff}
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic-launch > .dm-grammar-topic-arrow {position:absolute!important;right:6px!important;top:auto!important;bottom:8px!important;display:grid!important;place-items:center!important;width:25px!important;height:25px!important;border-radius:50%!important;background:linear-gradient(145deg,#1fafff,#0763cf)!important;color:#fff!important}
 
-/* App-wide navigation arrows use green; preserve each control's existing shape and background. */
+/* App-wide arrows use fluorescent WhatsApp green without changing their controls. */
 :is([class*="arrow"], [class*="chevron"], .lm-sublesson-go) {
-  color:#39d99d!important;
+  color:#25D366!important;
+  text-shadow:0 0 5px rgba(37,211,102,.9),0 0 10px rgba(37,211,102,.55)!important;
 }
 :is([class*="arrow"], [class*="chevron"], .lm-sublesson-go) svg {
-  color:#39d99d!important;
-  stroke:#39d99d!important;
+  color:#25D366!important;
+  stroke:#25D366!important;
+  filter:drop-shadow(0 0 4px rgba(37,211,102,.9))!important;
 }
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow,
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic .dm-listening-topic-arrow,
 .shell:not(.dm-session-fullscreen) .dm-speak .dm-speak-topic .dm-speak-topic-arrow,
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic .dm-grammar-topic-arrow,
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic .dm-germany-topic-arrow {
-  color:#39d99d!important;
+  color:#25D366!important;
+  text-shadow:0 0 5px rgba(37,211,102,.9),0 0 10px rgba(37,211,102,.55)!important;
 }
 .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow svg,
 .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic .dm-listening-topic-arrow svg,
@@ -12271,24 +12274,28 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic .dm-grammar-topic-arrow svg,
 .shell:not(.dm-session-fullscreen) .dm-germany .dm-germany-topic .dm-germany-topic-arrow svg,
 .shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic-launch > .dm-grammar-topic-arrow svg {
-  color:#39d99d!important;
-  stroke:#39d99d!important;
+  color:#25D366!important;
+  stroke:#25D366!important;
+  filter:drop-shadow(0 0 4px rgba(37,211,102,.9))!important;
 }
 .gmshared .gmshared-grid .gmshared-card > .gmshared-arrow,
 .gmshared .gmshared-list > button > .gmshared-arrow,
 .lm-page button.dm-grammar-card-v3 .lm-grammar-arrow {
-  color:#39d99d!important;
+  color:#25D366!important;
+  text-shadow:0 0 5px rgba(37,211,102,.9),0 0 10px rgba(37,211,102,.55)!important;
 }
 .gmshared .gmshared-grid .gmshared-card > .gmshared-arrow svg,
 .gmshared .gmshared-list > button > .gmshared-arrow svg,
 .lm-page button.dm-grammar-card-v3 .lm-grammar-arrow svg {
-  color:#39d99d!important;
-  stroke:#39d99d!important;
+  color:#25D366!important;
+  stroke:#25D366!important;
+  filter:drop-shadow(0 0 4px rgba(37,211,102,.9))!important;
 }
 .dm-map-basics-stop .dm-basics-chevron::after,
 .dm-grammar .dm-grammar-topic > summary .dm-grammar-chevron::after {
-  border-right-color:#39d99d!important;
-  border-bottom-color:#39d99d!important;
+  border-right-color:#25D366!important;
+  border-bottom-color:#25D366!important;
+  filter:drop-shadow(0 0 4px rgba(37,211,102,.9))!important;
 }
 @media(max-width:380px){.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topics > button.dm-grammar-topic.dm-grammar-topic-launch{grid-template-columns:42px minmax(0,1fr)!important;padding:6px 24px 6px 4px!important;height:100px!important;min-height:100px!important;max-height:100px!important;column-gap:5px!important}.dm-grammar .dm-grammar-topic-launch > .dm-grammar-topic-number{left:43px;width:20px;height:20px;font-size:10px}.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic-launch > .dm-grammar-topic-icon{height:64px!important}.shell:not(.dm-session-fullscreen) .dm-grammar .dm-grammar-topic-launch .dm-grammar-topic-copy > strong{font-size:10px!important}.dm-grammar .dm-grammar-topic-copy > small{font-size:9px}.dm-grammar .dm-grammar-topic-progress{font-size:9px}}
 
