@@ -326,10 +326,9 @@
 
 /* Overview only: transparent image replaces heading and statistics. */
 .lm-page:has(> .lm-map-banner){margin-top:-24px}
-.lm-page .lm-map-banner{position:relative;isolation:isolate;width:100%;height:clamp(135px,42vw,185px);margin:0 auto 22px;display:flex;align-items:center;justify-content:center;line-height:0;background:transparent;border:0;box-shadow:none;overflow:visible}
+.lm-page .lm-map-banner{position:relative;isolation:isolate;width:100%;height:clamp(110px,34vw,150px);margin:0 auto 22px;display:flex;align-items:center;justify-content:center;line-height:0;background:transparent;border:0;box-shadow:none;overflow:visible}
 .lm-page .lm-map-banner::before{content:none}
-.lm-page .lm-map-banner img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;background:transparent}
-@media(max-width:420px){.lm-page .lm-map-banner{height:clamp(135px,42vw,165px);margin-bottom:22px}}
+.lm-page .lm-map-banner img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain;object-position:center;background:transparent}
 
 /* A1: bright foliage and matching active badge; banner image moves without moving cards. */
 .lm-page .lm-levels .lm-level-active::before,

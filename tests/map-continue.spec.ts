@@ -2,6 +2,37 @@ import { expect, test } from "@playwright/test";
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
+for (const [width, maxBannerHeight] of [[320, 110], [390, 133], [1024, 150]]) {
+  test(`kompaktan baner čuva proporcije na širini ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.addInitScript(() => localStorage.setItem("deutschme:v1", JSON.stringify({
+      profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
+      xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
+    })));
+    await page.goto("/");
+    const geometry = await page.locator(".lm-page").evaluate(root => {
+      const banner = root.querySelector(".lm-map-banner")!.getBoundingClientRect();
+      const image = root.querySelector(".lm-map-banner img") as HTMLImageElement;
+      const imageRect = image.getBoundingClientRect();
+      const button = root.querySelector(".lm-continue")!.getBoundingClientRect();
+      const levels = root.querySelector(".lm-levels")!.getBoundingClientRect();
+      return {
+        bannerTop: banner.top, bannerHeight: banner.height, bannerBottom: banner.bottom,
+        imageTop: imageRect.top, imageBottom: imageRect.bottom,
+        imageRatio: imageRect.width / imageRect.height, naturalRatio: image.naturalWidth / image.naturalHeight,
+        buttonTop: button.top, buttonBottom: button.bottom, levelsTop: levels.top,
+      };
+    });
+    expect(geometry.bannerHeight).toBeLessThanOrEqual(maxBannerHeight);
+    expect(geometry.bannerTop).toBeGreaterThanOrEqual(0);
+    expect(geometry.imageTop).toBeGreaterThanOrEqual(geometry.bannerTop);
+    expect(geometry.imageBottom).toBeLessThanOrEqual(geometry.bannerBottom);
+    expect(geometry.imageRatio).toBeCloseTo(geometry.naturalRatio, 2);
+    expect(geometry.buttonTop - geometry.bannerBottom).toBeGreaterThanOrEqual(18);
+    expect(geometry.levelsTop).toBeGreaterThanOrEqual(geometry.buttonBottom);
+  });
+}
+
 test("dugme nastavlja započetu lekciju na sačuvanom zadatku", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("deutschme:v1", JSON.stringify({
