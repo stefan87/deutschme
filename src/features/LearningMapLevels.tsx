@@ -169,9 +169,10 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
   const sublessonContent = (item: Sublesson) => {
     const finished = hasCompletedLesson(item);
     const started = item.status === "started";
-    const status = started ? (finished ? "Ponavljanje u toku" : "U toku") : finished ? "Završeno" : null;
+    const perfect = finished && item.score === 100;
+    const status = started ? (finished ? "Ponavljanje u toku" : "U toku") : finished ? (perfect ? "Završeno" : "Položeno") : null;
     return <>
-      <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{started ? "🕜" : finished ? "✅" : "⌛"}</span>
+      <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{started ? "🕜" : perfect ? "✅" : finished ? "🕜" : "⌛"}</span>
       <span>
         <strong>{item.title}</strong>
         {status && <small>{status}{finished ? " · Najbolji rezultat" : ""}</small>}
