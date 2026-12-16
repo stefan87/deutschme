@@ -12391,7 +12391,7 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   font-size: 13px !important;
 }
 .shell:not(.dm-session-fullscreen):has(.dm-mnt) > .main-shell > .main {
-  padding-top: 0 !important;
+  padding-top: calc(24px + env(safe-area-inset-top, 0px)) !important;
 }
 @media (max-width:600px) {
   .shell:not(.dm-session-fullscreen):has(.dm-mnt) > .main-shell > .top {
@@ -12407,9 +12407,6 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   .shell:not(.dm-session-fullscreen):has(.dm-mnt) > .main-shell > .top .top-right > button.secondary {
     padding: 7px 12px !important;
     font-size: 12px !important;
-  }
-  .shell:not(.dm-session-fullscreen):has(.dm-mnt) > .main-shell > .main {
-    padding-top: 0 !important;
   }
 }
 
