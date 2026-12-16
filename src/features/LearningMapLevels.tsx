@@ -175,7 +175,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
       <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{started ? "🕜" : perfect ? "✅" : finished ? "🕜" : "⌛"}</span>
       <span>
         <strong>{item.title}</strong>
-        {status && <small>{status}{finished ? " · Najbolji rezultat" : ""}</small>}
+        {status && <span className="sr-only">{status}</span>}
         <span className="lm-sublesson-progress-row" role="progressbar" aria-label={finished ? `Najbolji rezultat: ${item.score ?? 0}%` : `Rezultat: ${item.score ?? 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score ?? 0}>
           <span className="lm-sublesson-progress"><i style={{width:`${item.score ?? 0}%`}} /></span>
           <b>{item.score ?? 0}%</b>

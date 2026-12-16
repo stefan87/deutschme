@@ -418,7 +418,7 @@
 }
 
 /* Responsive cards inside expanded A1.1 unit: keep all controls visible. */
-.lm-page .lm-a11-units .lm-sublesson-list{min-width:0;max-width:100%;box-sizing:border-box}
+.lm-page .lm-a11-units .lm-sublesson-list{min-width:0;max-width:100%;box-sizing:border-box;grid-auto-rows:1fr}
 .lm-page .lm-a11-units .lm-sublesson-list > button{
   box-sizing:border-box;max-width:100%;min-width:0;
   display:flex;align-items:center;gap:clamp(6px,2vw,10px)!important;

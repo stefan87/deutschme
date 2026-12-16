@@ -35,7 +35,8 @@ test("započete teme ostaju cele kartice na A1.1 i A1.2", async ({ page }) => {
     await expect(card.locator(".lm-sublesson-list button").first()).toBeVisible();
     if (index === 0) {
       const lesson = card.locator(".lm-sublesson-list button").first();
-      await expect(lesson).toContainText("Položeno · Najbolji rezultat");
+      await expect(lesson.locator(".sr-only")).toHaveText("Položeno");
+      await expect(lesson.locator("small")).toHaveCount(0);
       await expect(lesson.locator(".lm-sublesson-fallback")).toHaveText("🕜");
       await expect(lesson.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "90");
     }
@@ -64,16 +65,22 @@ for (const [level, topic] of [["A1.1", "Upoznavanje i predstavljanje"], ["A1.2",
     await expect(card.locator("> button").getByRole("progressbar")).toHaveAttribute("aria-valuenow", "30");
     await card.getByRole("button", { name: new RegExp(topic) }).click();
     const lessons = card.locator(".lm-sublesson-list > button");
-    await expect(lessons.nth(0)).toContainText("Ponavljanje u toku · Najbolji rezultat");
+    await expect(lessons.nth(0).locator(".sr-only")).toHaveText("Ponavljanje u toku");
     await expect(lessons.nth(0).locator(".lm-sublesson-fallback")).toHaveText("🕜");
     await expect(lessons.nth(0).getByRole("progressbar")).toHaveAttribute("aria-label", "Najbolji rezultat: 90%");
-    await expect(lessons.nth(1)).toContainText("Položeno · Najbolji rezultat");
+    await expect(lessons.nth(1).locator(".sr-only")).toHaveText("Položeno");
     await expect(lessons.nth(1).locator(".lm-sublesson-fallback")).toHaveText("🕜");
     await expect(lessons.nth(1).getByRole("progressbar")).toHaveAttribute("aria-valuenow", "80");
-    await expect(lessons.nth(2)).toContainText("Završeno · Najbolji rezultat");
+    await expect(lessons.nth(2).locator(".sr-only")).toHaveText("Završeno");
     await expect(lessons.nth(2).locator(".lm-sublesson-fallback")).toHaveText("✅");
     await expect(lessons.nth(3).locator(".lm-sublesson-fallback")).toHaveText("⌛");
-    await expect(lessons.nth(3)).not.toContainText("Najbolji rezultat");
+    await expect(lessons.nth(3).locator(".sr-only")).toHaveCount(0);
+    await expect(card.locator(".lm-sublesson-list small")).toHaveCount(0);
+    const sizes = await lessons.evaluateAll(elements => elements.map(element => ({
+      height: element.getBoundingClientRect().height,
+      fits: element.scrollHeight <= element.clientHeight && element.scrollWidth <= element.clientWidth,
+    })));
+    expect(sizes.every(size => size.height === sizes[0].height && size.fits)).toBe(true);
   });
 }
 
