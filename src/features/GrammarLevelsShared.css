@@ -312,6 +312,13 @@
 .gmshared .gmshared-list>button.gm-lesson-learned{background:linear-gradient(145deg,#155c4c,#103f40)!important;border-color:#37d99d!important;box-shadow:inset 0 1px #8fffd733,0 4px 14px #002d2360}
 .gmshared .gmshared-list>button.gm-lesson-learned>small{color:#9affd0!important}
 
+.gmshared .gmshared-grid .gmshared-card,
+.gmshared .gmshared-list > button {position:relative;padding-left:58px!important}
+.gmshared .gmshared-status {
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  width:32px;text-align:center;font-size:26px;line-height:1;
+}
+
 /* DeutschMe learning confirmation, visual treatment only. */
 .gm-learn-overlay{padding:18px!important;background:rgba(2,12,32,.83)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
 .gm-learn-dialog{width:min(100%,390px)!important;padding:27px 22px 22px!important;border:1px solid #39cfff!important;border-radius:26px!important;background:linear-gradient(155deg,#163e70 0%,#0b2b54 52%,#081d3c 100%)!important;box-shadow:0 0 0 1px #6adfff22,inset 0 1px #ffffff25,0 24px 60px #000a,0 0 25px #009cff2b!important;text-align:center}

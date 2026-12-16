@@ -1,10 +1,11 @@
 import { a11NewSessions } from "./features/a11-all-modules";
 import { useEffect, useRef, useState } from "react";
 import LearningAdventureMap, { type WorldId, type MapLesson } from "./features/LearningAdventureMap";
-import LearningMapLevels from "./features/LearningMapLevels";
+import LearningMapLevels, { type LearningMapView } from "./features/LearningMapLevels";
 import { createPortal } from "react-dom";
 import {
   ArrowRight,
+  ArrowLeft,
   Award,
   BookOpen,
   Check,
@@ -185,6 +186,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const [sidebar, setSidebar] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   const [mapLevelsOpen, setMapLevelsOpen] = useState(true);
+  const [mapReturnView, setMapReturnView] = useState<LearningMapView | null>(null);
   const [mapWorld, setMapWorld] = useState<WorldId | null>(null);
   const [exerciseMenu, setExerciseMenu] = useState(false);
   const [navCompact, setNavCompact] = useState(false);
@@ -200,6 +202,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const [certificate, showCertificate] = useState(false);
   const [saved, setSaved] = useState(true);
   const main = useRef<HTMLElement | null>(null);
+  const topLeft = useRef<HTMLDivElement | null>(null);
   const avatarInput = useRef<HTMLInputElement | null>(null);
   const [avatarError, setAvatarError] = useState("");
   const live = useRef(s);
@@ -319,6 +322,7 @@ useEffect(() => {
     setGrammarTopicIndex(null);
     setMapOpen(false);
     setMapLevelsOpen(p === "learn");
+    setMapReturnView(null);
     setSidebar(false);
     setExerciseMenu(false);
     setActive(false);
@@ -360,6 +364,15 @@ useEffect(() => {
     setSidebar(false);
   }
   const forestSessions = a11NewSessions;
+  const mapSublesson = (item: Session) => {
+    const status: "completed" | "started" | "idle" = s.results[item.id] ? "completed" : s.cursor?.id === item.id ? "started" : "idle";
+    return {
+      id: item.id,
+      title: item.title[k],
+      status,
+      subtitle: status === "completed" ? `${s.results[item.id].score}% · Završeno` : `${item.items.length} zadataka · ${status === "started" ? "U toku" : "Nezapočeto"}`,
+    };
+  };
   const sessionsByWorld: Partial<Record<WorldId, readonly Session[]>> = {
     "A1.1": forestSessions,
     "A1.2": a12Sessions,
@@ -665,7 +678,7 @@ const levelCards = (
           aria-label={t("Pauziraj sesiju", "Sitzung pausieren")}
           onClick={() => setActive(false)}
         >
-          <X size={19} />
+          {page === "learn" && current.type === "lesson" ? <ArrowLeft size={19} /> : <X size={19} />}
         </button>
         <div>
           <strong>{current.title[k]}</strong>
@@ -709,7 +722,7 @@ const levelCards = (
       </aside>
       <div className="main-shell">
         <header className={`top ${page === "profile" ? "dm-profile-hide-top" : ""}`}>
-          <div className="top-left">
+          <div className="top-left" ref={topLeft}>
             <button
               className="icon-btn menu"
               aria-expanded={sidebar}
@@ -946,7 +959,9 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || pr
               {mapLevelsOpen && !mapOpen ? (
                 <LearningMapLevels
   onBack={() => setMapLevelsOpen(false)}
-  onContinue={continueSession ? () => open(continueSession) : undefined}
+  initialView={mapReturnView}
+  headerTarget={() => topLeft.current}
+  onContinue={continueSession ? () => { setMapReturnView(null); open(continueSession); } : undefined}
   continueLabel={t("Nastavi učenje", "Weiterlernen")}
   continueUnavailableLabel={t("Nema dostupnih novih lekcija za tvoj početni nivo.", "Für dein Anfangsniveau sind keine neuen Lektionen verfügbar.")}
   completed={{
@@ -959,49 +974,14 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || pr
     awards: Object.values(s.awards).filter(Boolean).length,
     dailyPercent: Math.min(100, Math.round(daily * 100 / Math.max(1, goal * 60))),
   }}
-  sublessons={[
-    ...a11NewSessions,
-  ].map((item) => ({
-    id: item.id,
-    image: a11IconForSession(item.id),
-    title: item.title[k],
-    subtitle: s.results[item.id]
-      ? `${s.results[item.id].score}% · Završeno`
-      : `${item.items.length} zadataka · Dostupno`,
-  }))}
-    a22Sublessons={a22AllSessions.map(item => ({
-      id: item.id,
-      title: item.title[k],
-      subtitle: s.results[item.id] ? `${s.results[item.id].score}% · Završeno` : `${item.items.length} zadataka · Dostupno`,
-    }))}
-    a21Sublessons={a21Sessions.map(item => ({
-      id: item.id,
-      title: item.title[k],
-      subtitle: s.results[item.id] ? `${s.results[item.id].score}% · Završeno` : `${item.items.length} zadataka · Dostupno`,
-    }))}
-    b11Sublessons={b11AllSessions.map(item => ({
-      id: item.id,
-      title: item.title[k],
-      subtitle: s.results[item.id] ? `${s.results[item.id].score}% · Završeno` : `${item.items.length} zadataka · Dostupno`,
-    }))}
-    b12Sublessons={b12AllSessions.map(item => ({
-      id: item.id,
-      title: item.title[k],
-      subtitle: s.results[item.id] ? `${s.results[item.id].score}% · Završeno` : `${item.items.length} zadataka · Dostupno`,
-    }))}
-    a12Sublessons={a12Sessions.map((item, index) => ({
-      id: item.id,
-      title: item.title[k],
-      subtitle: s.results[item.id]
-        ? `${s.results[item.id].score}% · Završeno`
-        : `${item.items.length} zadataka · ${index === a12Sessions.findIndex(x => !s.results[x.id]) ? "U toku" : "Nezapočeto"}`,
-    }))}
-    b21Sublessons={b21AllSessions.map(item => ({
-      id: item.id,
-      title: item.title[k],
-      subtitle: s.results[item.id] ? `${s.results[item.id].score}% · Završeno` : `${item.items.length} zadataka · Dostupno`,
-    }))}
-  onOpenSublesson={(id) => {
+  sublessons={a11NewSessions.map(item => ({...mapSublesson(item), image: a11IconForSession(item.id)}))}
+  a22Sublessons={a22AllSessions.map(mapSublesson)}
+  a21Sublessons={a21Sessions.map(mapSublesson)}
+  b11Sublessons={b11AllSessions.map(mapSublesson)}
+  b12Sublessons={b12AllSessions.map(mapSublesson)}
+  a12Sublessons={a12Sessions.map(mapSublesson)}
+  b21Sublessons={b21AllSessions.map(mapSublesson)}
+  onOpenSublesson={(id, view) => {
     const item = [...forestSessions, ...a12Sessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions].find(
         (session) => session.id === id
       );
@@ -1009,6 +989,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || pr
     if (!item) return;
     // Sve A1.1 aktivnosti su dostupne bez redosleda otkljucavanja.
 
+    setMapReturnView(view);
     open(item);
   }}
 />
