@@ -67,7 +67,6 @@ export default function Premium({ lang, onBack }: { lang: Lang; onBack: () => vo
         <img src={`${import.meta.env.BASE_URL}deutschly-tacan-palac-zastavica.webp`} alt="" aria-hidden="true" />
       </header>
 
-      <p className="dm-premium-notice">{t("Primer ponude i cena. Naplata i aktivacija još nisu dostupne.", "Angebot und Preise sind Beispiele. Zahlung und Aktivierung sind noch nicht verfügbar.")}</p>
       <fieldset className="dm-premium-plans">
         <legend>{t("Izaberi paket", "Paket auswählen")}</legend>
         {plans.map(plan => (
@@ -105,6 +104,7 @@ export default function Premium({ lang, onBack }: { lang: Lang; onBack: () => vo
         </div>
       </section>
       <button type="button" className="dm-premium-activate" disabled>♛ {t("Aktiviraj Premium", "Premium aktivieren")} ›</button>
+      <p className="dm-premium-notice">{t("Cene su ilustrativne · Aktivacija nije dostupna", "Beispielpreise · Aktivierung nicht verfügbar")}</p>
     </section>
     </div>
   );

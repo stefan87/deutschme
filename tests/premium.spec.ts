@@ -38,18 +38,41 @@ for (const width of [320, 390, 1024]) {
       cards.every(card => card.scrollWidth <= card.clientWidth && card.scrollHeight <= card.clientHeight)
     );
     expect(benefitsFit).toBe(true);
+    const plansFit = await page.locator(".dm-premium-plan").evaluateAll(cards =>
+      cards.every(card => card.scrollWidth <= card.clientWidth && card.scrollHeight <= card.clientHeight)
+    );
+    expect(plansFit).toBe(true);
     const plans = page.getByRole("radio");
     await expect(plans).toHaveCount(3);
     await expect(plans.nth(0)).toBeChecked();
     await page.locator(".dm-premium-plan").nth(1).click();
     await expect(plans.nth(1)).toBeChecked();
     await expect(page.getByRole("button", { name: /Aktiviraj Premium/ })).toBeDisabled();
-    await expect(page.getByText(/Naplata i aktivacija još nisu dostupne/)).toBeVisible();
+    await expect(page.getByText("Cene su ilustrativne · Aktivacija nije dostupna")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 
     await page.getByRole("button", { name: "Nazad", exact: true }).click();
     await expect(header.getByRole("button", { name: "Premium" })).toBeVisible();
     await expect(page.locator(".dm-premium")).toHaveCount(0);
+  });
+}
+
+for (const [width, height] of [[320, 740], [390, 844]]) {
+  test(`dugme za aktivaciju je vidljivo bez skrolovanja na ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.addInitScript(() => localStorage.setItem("deutschme:v1", JSON.stringify({
+      profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
+      xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
+    })));
+    await page.goto("/");
+    await page.locator(".top").getByRole("button", { name: "Premium" }).click();
+    const button = page.getByRole("button", { name: /Aktiviraj Premium/ });
+    const bounds = await button.boundingBox();
+    expect(bounds).not.toBeNull();
+    if (!bounds) throw new Error("Dugme nema vidljive dimenzije");
+    expect(bounds.y).toBeGreaterThanOrEqual(0);
+    expect(bounds.y + bounds.height).toBeLessThanOrEqual(height);
+    expect(await page.locator(".dm-premium-overlay").evaluate(element => element.scrollTop)).toBe(0);
   });
 }
 
