@@ -142,3 +142,60 @@ test("neuspešno čuvanje gramatičkog napretka prikazuje upozorenje", async ({ 
   await page.locator(".gmexcel-header button").click();
   await expect(page.locator(".gmshared-list button").first()).toContainText("U toku");
 });
+
+for (const width of [320, 390, 768]) {
+  test(`boxovi gramatike prate visine Učenja na širini ${width}px`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width, height: 900 });
+    await setup(page);
+    await page.getByRole("button", { name: "A1, u toku" }).click();
+    const learningModuleHeight = (await page.locator(".lm-unit-card").nth(1).boundingBox())!.height;
+    await page.locator(".lm-unit-card > button").first().click();
+    const learningLessonHeight = (await page.locator(".lm-sublesson-list button").first().boundingBox())!.height;
+
+    let wrappedTitleFound = false;
+    for (const level of ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2"]) {
+      await page.goto("/");
+      const base = level.slice(0, 2);
+      await page.getByRole("button", { name: `${base}, ${base === "A1" ? "u toku" : "dostupno"}` }).click();
+      if (level.endsWith(".2")) await page.locator(".lm-two-modules > button").nth(1).click();
+      await page.getByRole("button", { name: `Otvori Gramatiku ${level}` }).click();
+
+      const checkRows = async (selector: string, referenceHeight: number) => {
+        const rows = await page.locator(selector).evaluateAll(elements => elements.map(element => {
+          const box = element.getBoundingClientRect();
+          const title = element.querySelector("strong")!;
+          const subtitle = element.querySelector("small")!;
+          const icon = element.querySelector(".gmshared-status")!;
+          const arrow = element.querySelector(".gmshared-arrow")!;
+          const titleBox = title.getBoundingClientRect();
+          const subtitleBox = subtitle.getBoundingClientRect();
+          return {
+            height: box.height,
+            wrapped: titleBox.height > parseFloat(getComputedStyle(title).lineHeight) + 1,
+            contained: titleBox.top >= box.top && subtitleBox.bottom <= box.bottom &&
+              titleBox.left >= icon.getBoundingClientRect().right - 1 &&
+              titleBox.right <= arrow.getBoundingClientRect().left + 1 &&
+              title.scrollWidth <= title.clientWidth + 1,
+          };
+        }));
+        expect(rows.length).toBeGreaterThan(0);
+        const singleLine = rows.filter(row => !row.wrapped);
+        expect(singleLine.length, level).toBeGreaterThan(0);
+        for (const row of rows) {
+          expect(row.contained, level).toBe(true);
+          if (!row.wrapped) expect(Math.abs(row.height - referenceHeight), level).toBeLessThan(1.5);
+          else wrappedTitleFound = true;
+        }
+      };
+
+      await checkRows(".gmshared-grid button", learningModuleHeight);
+      const longestModule = await page.locator(".gmshared-grid button").evaluateAll(elements =>
+        elements.reduce((longest, element, index) =>
+          element.querySelector("strong")!.textContent!.length > elements[longest].querySelector("strong")!.textContent!.length ? index : longest, 0));
+      await page.locator(".gmshared-grid button").nth(longestModule).click();
+      await checkRows(".gmshared-list button", learningLessonHeight);
+    }
+    if (width === 320) expect(wrappedTitleFound).toBe(true);
+  });
+}

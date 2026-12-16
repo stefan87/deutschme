@@ -319,6 +319,42 @@
   width:32px;text-align:center;font-size:26px;line-height:1;
 }
 
+.gmshared .gmshared-grid .gmshared-card {
+  min-height:60px!important;
+  grid-template-rows:auto auto!important;
+  padding:7px 46px 7px calc(43px + clamp(6px,2vw,12px))!important;
+}
+.gmshared .gmshared-grid .gmshared-card > strong {
+  font-size:clamp(12px,3.4vw,16px)!important;
+  line-height:1.25!important;
+}
+.gmshared .gmshared-grid .gmshared-card > small {
+  font-size:12.8px!important;
+  line-height:1.5!important;
+}
+.gmshared .gmshared-grid .gmshared-status {
+  left:11px;width:32px;font-size:25px;
+}
+.gmshared .gmshared-list > button {
+  min-height:58px!important;
+  gap:2px!important;
+  padding:clamp(6px,1.8vw,9px) 46px clamp(6px,1.8vw,9px)
+    calc(clamp(7px,2.4vw,12px) + clamp(27px,8vw,36px) + clamp(6px,2vw,10px))!important;
+}
+.gmshared .gmshared-list > button > strong {
+  font-size:clamp(12px,3.5vw,16px)!important;
+  line-height:1.25!important;
+}
+.gmshared .gmshared-list > button > small {
+  font-size:clamp(10px,2.9vw,13px)!important;
+  line-height:1.25!important;
+}
+.gmshared .gmshared-list > button > .gmshared-status {
+  left:clamp(7px,2.4vw,12px);
+  width:clamp(27px,8vw,36px);
+  font-size:clamp(20px,6vw,25px);
+}
+
 /* DeutschMe learning confirmation, visual treatment only. */
 .gm-learn-overlay{padding:18px!important;background:rgba(2,12,32,.83)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
 .gm-learn-dialog{width:min(100%,390px)!important;padding:27px 22px 22px!important;border:1px solid #39cfff!important;border-radius:26px!important;background:linear-gradient(155deg,#163e70 0%,#0b2b54 52%,#081d3c 100%)!important;box-shadow:0 0 0 1px #6adfff22,inset 0 1px #ffffff25,0 24px 60px #000a,0 0 25px #009cff2b!important;text-align:center}
