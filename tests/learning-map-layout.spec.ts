@@ -36,6 +36,7 @@ test("redizajnirani nastavnik zadržava popularna pitanja i pretragu", async ({ 
   await page.locator(".dm-bottom-nav").getByRole("button",{name:"Moj nastavnik"}).click();
 
   await expect(page.locator(".dm-mnt-hero-art")).toBeVisible();
+  expect((await page.locator(".dm-mnt-hero-art").boundingBox())!.y).toBeLessThan(8);
   await expect(page.locator(".dm-mnt-grid")).toHaveCSS("grid-template-columns",/^\d+px \d+px$/);
   await page.getByRole("button",{name:/Koja je razlika između sein i haben/}).click();
   await expect(page.getByRole("dialog").getByRole("heading",{name:"Koja je razlika između sein i haben?"})).toBeVisible();
