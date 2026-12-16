@@ -17,6 +17,17 @@ test("dugme nastavlja započetu lekciju na sačuvanom zadatku", async ({ page })
   const bannerImage = banner.locator("img");
   await expect(bannerImage).toBeVisible();
   await expect(bannerImage).toHaveAttribute("src", /deutschly-mapa-ucenja-rabbit-banner\.png$/);
+  const imageInfo = await bannerImage.evaluate((image) => {
+    const element = image as HTMLImageElement;
+    const canvas = document.createElement("canvas");
+    canvas.width = element.naturalWidth;
+    canvas.height = element.naturalHeight;
+    const context = canvas.getContext("2d")!;
+    context.drawImage(element, 0, 0);
+    return { width: element.naturalWidth, cornerAlpha: context.getImageData(0, 0, 1, 1).data[3] };
+  });
+  expect(imageInfo.width).toBeGreaterThan(1500);
+  expect(imageInfo.cornerAlpha).toBe(0);
   const gap = await banner.evaluate((element) => {
     const bannerBottom = element.getBoundingClientRect().bottom;
     const buttonTop = element.parentElement!.querySelector(".lm-continue")!.getBoundingClientRect().top;
