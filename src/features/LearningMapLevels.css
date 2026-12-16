@@ -800,3 +800,26 @@
 }
 .lm-page .lm-unit-arrow svg,.lm-page .lm-sublesson-go svg {stroke:#ffd76a;stroke-width:2.5}
 .lm-page .lm-unit-expanded > button .lm-unit-arrow svg {transform:rotate(90deg)}
+
+/* Illustrated level badges include their own labels. */
+.lm-page .lm-two-modules .lm-module .lm-module-icon-wrap {
+  width:clamp(70px,23vw,88px);
+  height:clamp(70px,23vw,88px);
+  flex:0 0 clamp(70px,23vw,88px);
+}
+.lm-page .lm-two-modules .lm-module .lm-module-icon-img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.lm-page .lm-two-modules .lm-module .lm-module-text {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}

@@ -69,6 +69,30 @@ for (const width of [320, 390]) {
   });
 }
 
+test("svih osam podnivoa prikazuju odgovarajuće ilustrisane ikonice", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await setup(page);
+  const levels = [
+    ["A1", "u toku", ["a11", "a12"]],
+    ["A2", "dostupno", ["a21", "a22"]],
+    ["B1", "dostupno", ["b11", "b12"]],
+    ["B2", "dostupno", ["b21", "b22"]],
+  ] as const;
+
+  for (const [level, status, suffixes] of levels) {
+    await page.goto("/");
+    await page.getByRole("button", { name: `${level}, ${status}` }).click();
+    const cards = page.locator(".lm-two-modules > button");
+    await expect(cards).toHaveCount(2);
+    for (const [index, suffix] of suffixes.entries()) {
+      const icon = cards.nth(index).locator(".lm-module-icon-img");
+      await expect(icon).toBeVisible();
+      await expect(icon).toHaveAttribute("src", new RegExp(`deutschme-level-${suffix}\\.webp$`));
+      expect(await icon.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+    }
+  }
+});
+
 test("povratak iz vežbe čuva otvoreni modul i pokazuje stvarno započetu lekciju", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await setup(page);

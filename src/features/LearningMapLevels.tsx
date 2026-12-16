@@ -14,20 +14,20 @@ export type LearningMapView = { level: Level; module: number; unit: number };
 const levels: Level[] = ["A1", "A2", "B1", "B2"];
 const modules: Record<Level, Module[]> = {
   A1: [
-    {title:"Prvi modul",icon:"deutschme-map-a11-seedling.webp",subtitle:"Početak učenja"},
-    {title:"Drugi modul",icon:"deutschme-map-a12-plant.webp",subtitle:"Nastavak učenja"},
+    {title:"Prvi modul",icon:"icons/deutschme-level-a11.webp",subtitle:"Početak učenja"},
+    {title:"Drugi modul",icon:"icons/deutschme-level-a12.webp",subtitle:"Nastavak učenja"},
   ],
   A2: [
-    {title:"A2.1",icon:"deutschme-a21-icon.webp",subtitle:"Prvi deo A2"},
-    {title:"A2.2",icon:"deutschme-a22-icon.webp",subtitle:"Drugi deo A2"},
+    {title:"A2.1",icon:"icons/deutschme-level-a21.webp",subtitle:"Prvi deo A2"},
+    {title:"A2.2",icon:"icons/deutschme-level-a22.webp",subtitle:"Drugi deo A2"},
   ],
   B1: [
-    {title:"B1.1",icon:"🎯",subtitle:"Prvi deo B1"},
-    {title:"B1.2",icon:"🧭",subtitle:"Drugi deo B1"},
+    {title:"B1.1",icon:"icons/deutschme-level-b11.webp",subtitle:"Prvi deo B1"},
+    {title:"B1.2",icon:"icons/deutschme-level-b12.webp",subtitle:"Drugi deo B1"},
   ],
   B2: [
-    {title:"B2.1",icon:"💎",subtitle:"Prvi deo B2"},
-    {title:"B2.2",icon:"🏅",subtitle:"Drugi deo B2"},
+    {title:"B2.1",icon:"icons/deutschme-level-b21.webp",subtitle:"Prvi deo B2"},
+    {title:"B2.2",icon:"icons/deutschme-level-b22.webp",subtitle:"Drugi deo B2"},
   ],
 };
 
