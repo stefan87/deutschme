@@ -53,11 +53,20 @@ test("glavne A1 lekcije koriste izgled kartice napretka vokabulara", async ({ pa
   await unit.locator("> button").click();
   const firstLesson = unit.locator(".lm-sublesson-list > button").first();
   const styles = await page.evaluate(() => {
+    const shell = document.querySelector(".shell")!;
+    const vocabulary = document.createElement("div");
+    vocabulary.className = "dm-vocab";
+    vocabulary.style.cssText = "position:absolute;left:-10000px;visibility:hidden";
+    const reference = document.createElement("div");
+    reference.className = "dm-vocab-progress dm-vocab-progress-premium";
+    vocabulary.append(reference);
+    shell.append(vocabulary);
     const elements = [
       document.querySelector(".lm-unit-card"),
       document.querySelector(".lm-sublesson-list > button"),
+      reference,
     ];
-    return elements.map(element => {
+    const result = elements.map(element => {
       const style = getComputedStyle(element!);
       return {
         borderColor: style.borderTopColor,
@@ -66,12 +75,17 @@ test("glavne A1 lekcije koriste izgled kartice napretka vokabulara", async ({ pa
         boxShadow: style.boxShadow,
       };
     });
+    vocabulary.remove();
+    return result;
   });
   expect(styles[0]).toEqual(styles[1]);
-  expect(styles[0].borderColor).toBe("rgba(75, 207, 255, 0.7)");
+  expect(styles[0]).toEqual(styles[2]);
+  expect(styles[0].borderColor).toBe("rgba(169, 197, 232, 0.24)");
   expect(styles[0].borderRadius).toBe("22px");
-  expect(styles[0].backgroundImage).toContain("rgba(20, 64, 115, 0.94)");
-  expect(styles[0].boxShadow).toContain("rgba(0, 190, 255, 0.16)");
+  expect(styles[0].backgroundImage).toContain("rgb(43, 60, 87)");
+  expect(styles[0].backgroundImage).toContain("rgb(14, 37, 71)");
+  expect(styles[0].boxShadow).toContain("rgba(0, 0, 0, 0.48)");
+  expect(styles[0].boxShadow).toContain("rgba(255, 255, 255, 0.13)");
   await expect(lesson).toHaveAttribute("aria-expanded", "true");
   await expect(firstLesson).toBeVisible();
 });
