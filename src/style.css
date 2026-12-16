@@ -12713,3 +12713,14 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
     padding: 9px 5px !important;
   }
 }
+
+.shell:not(.dm-session-fullscreen):has(:is(.dm-mnt, .dm-speak, .dm-listening, .dm-vocab, .dm-germany)) > .main-shell > .top .top-right {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+.shell:not(.dm-session-fullscreen):has(:is(.dm-mnt, .dm-speak, .dm-listening, .dm-vocab, .dm-germany)) > .main-shell > .top .top-right > button.secondary {
+  display: none !important;
+}
+.shell:not(.dm-session-fullscreen):has(:is(.dm-mnt, .dm-speak, .dm-listening, .dm-vocab, .dm-germany)) > .main-shell > .top .top-right > button.dm-top-settings-circle {
+  margin-right: 0 !important;
+}

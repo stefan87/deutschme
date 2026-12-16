@@ -333,6 +333,47 @@ test("gramatika skriva odjavu i postavlja podešavanja skroz desno", async ({ pa
   expect(alignment.rightGap).toBeLessThanOrEqual(12);
 });
 
+for (const width of [320, 390]) {
+  test(`nastavnik i jezičke stranice skrivaju odjavu na širini ${width}px`, async ({ page }) => {
+    test.setTimeout(60000);
+    await page.setViewportSize({ width, height: 844 });
+    await setup(page);
+    const nav = page.locator(".dm-bottom-nav");
+    for (const [label, selector] of [
+      ["Moj nastavnik", ".dm-mnt"],
+      ["Reči", ".dm-vocab"],
+      ["Govor", ".dm-speak"],
+      ["Slušanje", ".dm-listening"],
+      ["German in Germany", ".dm-germany"],
+    ] as const) {
+      if (["Govor", "Slušanje", "German in Germany"].includes(label)) {
+        await nav.getByRole("button", { name: "Učenje" }).click();
+      }
+      await nav.getByRole("button", { name: label, exact: true }).click();
+      await expect(page.locator(selector).first()).toBeVisible();
+      const topRight = page.locator(".top-right");
+      await topRight.evaluate(top => {
+        if (!top.querySelector(".secondary")) {
+          const logout = document.createElement("button");
+          logout.type = "button";
+          logout.className = "secondary";
+          logout.textContent = "Odjavi se";
+          top.append(logout);
+        }
+      });
+      await expect(topRight.locator(".secondary")).toBeHidden();
+      const settings = topRight.getByRole("button", { name: "Podešavanja" });
+      await expect(settings).toBeVisible();
+      const rightGap = await page.locator(".top").evaluate(top =>
+        top.getBoundingClientRect().right - top.querySelector(".dm-top-settings-circle")!.getBoundingClientRect().right
+      );
+      expect(rightGap).toBeLessThanOrEqual(12);
+    }
+    await page.locator(".top-right").getByRole("button", { name: "Podešavanja" }).click();
+    await expect(page.locator(".dm-profile-new")).toBeVisible();
+  });
+}
+
 test("strelice u svim sekcijama koriste zelenu boju", async ({ page }) => {
   await setup(page);
   const colors=await page.evaluate(() => {
