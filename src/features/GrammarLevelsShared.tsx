@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useScrollFocus } from "../hooks/useScrollFocus";
-import { ArrowRight } from "./icons";
+import { ArrowLeft, ArrowRight } from "./icons";
 import { createPortal } from "react-dom";
 import "./GrammarLevelsShared.css";
 import { grammarA11ExcelModules } from "../data/grammar-a11-excel";
@@ -15,8 +15,8 @@ type Pronoun = {word:string;description:string};
 type Example = {de:string;sr:string;highlight?:string};
 export type GrammarLesson = {id:string;title:string;explanation?:string;rule?:string;remember?:string;pronouns?:Pronoun[];pluralPronouns?:Pronoun[];examples?:Example[]};
 export type GrammarModule = {id:string;title:string;lessons:GrammarLesson[]};
-type Props = {level:GrammarLevel;modules:GrammarModule[];onBack:()=>void;onComplete?:(id:string)=>void;completedIds?:readonly string[];rabbitImage?:string};
-export default function GrammarLevelsShared({level,modules,onBack,onComplete,completedIds=[],rabbitImage}:Props){
+type Props = {level:GrammarLevel;modules:GrammarModule[];onBack:()=>void;onComplete?:(id:string)=>void;completedIds?:readonly string[];rabbitImage?:string;headerTarget?:()=>HTMLElement|null;titleTarget?:()=>HTMLElement|null};
+export default function GrammarLevelsShared({level,modules,onBack,onComplete,completedIds=[],rabbitImage,headerTarget,titleTarget}:Props){
  const scrollFocus=useScrollFocus();
  const [moduleIndex,setModuleIndex]=useState<number|null>(null);
  const [lessonIndex,setLessonIndex]=useState<number|null>(null);
@@ -66,12 +66,18 @@ export default function GrammarLevelsShared({level,modules,onBack,onComplete,com
  const paged=!!lesson && (Boolean(lesson.pronouns?.length) || (level === "A1.1" && moduleIndex === 0 && lessonIndex === 0));
  const pageCount=paged?4:1;
  const back=()=>{if(lessonIndex!==null){setLessonIndex(null);setPage(0);scrollFocus.restore();}else if(moduleIndex!==null){setModuleIndex(null);scrollFocus.restore();}else onBack();};
+ const headerTitle=lesson?.title??module?.title??`Gramatika ${level}`;
+ const grammarHeader=headerTarget?.();
+ const grammarTitle=titleTarget?.();
  const pronouns=(items:Pronoun[]) => <ul className="gmshared-pronouns">{items.map((x,i)=><li key={i}>• <strong>{x.word}</strong> – {x.description}</li>)}</ul>;
  const examples=(items:Example[]) => items.map((e,i)=><p className="gmshared-example" key={i}>• <strong>{e.highlight && e.de.startsWith(e.highlight)?<><span className="gmshared-neon">{e.highlight}</span>{markGerman(e.de.slice(e.highlight.length))}</>:markGerman(e.de)}</strong> — {e.sr}</p>);
  const image=rabbitImage || `${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`;
  return <section className={`gmshared ${lesson?"gmshared-reading":""}`} aria-label={`Gramatika ${level}`}>
  {storageError && <p role="alert">Napredak u gramatici nije moguće sačuvati u ovom pregledaču.</p>}
- {!importedLesson && <header className="gmshared-head"><button type="button" onClick={back} aria-label="Nazad">←</button><div><h2>{lesson?.title??module?.title??`Gramatika ${level}`}</h2><small>{lesson?`Strana ${page+1} od ${pageCount}`:module?`${module.lessons.length} lekcija`:`${displayModules.length} modula`}</small></div></header>}
+ {!importedLesson && <>
+   {grammarHeader && createPortal(<button type="button" className="gmshared-top-back" onClick={back} aria-label="Nazad"><ArrowLeft size={22} aria-hidden="true" /></button>,grammarHeader)}
+   {grammarTitle && createPortal(<h1 className="gmshared-top-title">{headerTitle}</h1>,grammarTitle)}
+ </>}
  {!module&&<div className="gmshared-grid">{displayModules.map((m,i)=>{
    const count=m.lessons.filter(x=>learnedIds.has(x.id)).length;
    const status=count===m.lessons.length && count>0?"Završeno":m.lessons.some(x=>learnedIds.has(x.id)||startedIds.includes(x.id))?"U toku":"Nezapočeto";

@@ -49,11 +49,12 @@ type Props = {
   onOpenSublesson?: (id: string, view: LearningMapView) => void;
   initialView?: LearningMapView | null;
   headerTarget?: () => HTMLElement | null;
+  titleTarget?: () => HTMLElement | null;
   onContinue?: () => void;
   continueLabel?: string;
   continueUnavailableLabel?: string;
 };
-export default function LearningMapLevels({completed = {},onOpenModule,sublessons=[],a12Sublessons=[],a21Sublessons=[],a22Sublessons=[],b11Sublessons=[],b12Sublessons=[],b21Sublessons=[],b22Sublessons=[],onOpenSublesson,initialView,headerTarget,onContinue,continueLabel="Nastavi učenje",continueUnavailableLabel="Nema dostupnih novih lekcija za tvoj početni nivo.",activeModulePercent,mapStats}:Props) {
+export default function LearningMapLevels({completed = {},onOpenModule,sublessons=[],a12Sublessons=[],a21Sublessons=[],a22Sublessons=[],b11Sublessons=[],b12Sublessons=[],b21Sublessons=[],b22Sublessons=[],onOpenSublesson,initialView,headerTarget,titleTarget,onContinue,continueLabel="Nastavi učenje",continueUnavailableLabel="Nema dostupnih novih lekcija za tvoj početni nivo.",activeModulePercent,mapStats}:Props) {
   const [level,setLevel] = useState<Level|null>(initialView?.level ?? null);
   const [blocked,setBlocked] = useState<number|null>(null);
   const [openedModule,setOpenedModule] = useState<number|null>(initialView?.module ?? null);
@@ -131,7 +132,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
     setOpenedModule(index);
     onOpenModule?.(level!, index);
   };
-  if(grammarLevel) return <section className="lm-page"><GrammarLevelScreen level={grammarLevel} onBack={()=>{setGrammarLevel(null);scrollFocus.restore();}} /></section>;
+  if(grammarLevel) return <section className="lm-page"><GrammarLevelScreen level={grammarLevel} onBack={()=>{setGrammarLevel(null);scrollFocus.restore();}} headerTarget={headerTarget} titleTarget={titleTarget} /></section>;
   const header = level && <div className="lm-header">
     <button type="button" onClick={()=>{setLevel(null);setOpenedModule(null);setExpandedUnit(-1);setNotice("");setBlocked(null)}} aria-label="Nazad na nivoe"><ArrowLeft size={22} aria-hidden="true" /></button>
     <h1>{`${level}.${openedModule === 1 ? 2 : 1}`}</h1>
@@ -167,7 +168,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
         </button>
       })}
     </div> : <>
-      {(level === "A1" || level === "A2" || level === "B1") && <button type="button" className="lm-progress lm-grammar-launch dm-grammar-card-v3" onClick={(event)=>{scrollFocus.save(event.currentTarget);setGrammarLevel((`${level}.${openedModule===1?2:1}`) as GrammarLevel);}} aria-label={`Otvori Gramatiku ${level}.${openedModule===1?2:1}`}><img className="lm-grammar-icon" src={`${import.meta.env.BASE_URL}deutschme-grammar-3d-book.webp`} alt="" aria-hidden="true" /><div><div className="lm-progress-top"><span>{`Gramatika ${level}.${openedModule===1?2:1}`}</span><small>10 modula · 100 lekcija</small></div><div className="lm-progress-row"><strong>Otvori gramatiku</strong><span className="lm-grammar-arrow" aria-hidden="true">→</span></div></div></button>}
+      {(level === "A1" || level === "A2" || level === "B1") && <button type="button" className="lm-progress lm-grammar-launch dm-grammar-card-v3" onClick={(event)=>{scrollFocus.save(event.currentTarget);setGrammarLevel((`${level}.${openedModule===1?2:1}`) as GrammarLevel);}} aria-label={`Otvori Gramatiku ${level}.${openedModule===1?2:1}`}><img className="lm-grammar-icon" src={`${import.meta.env.BASE_URL}deutschme-grammar-3d-book.webp`} alt="" aria-hidden="true" /><div><div className="lm-progress-top"><span>{`Gramatika ${level}.${openedModule===1?2:1}`}</span></div><div className="lm-progress-row"><strong>Otvori gramatiku</strong><span className="lm-grammar-arrow" aria-hidden="true">→</span></div></div></button>}
 
       <div className={`lm-modules ${"lm-two-modules"}`}>
         {modules[level].map((m,i)=>{

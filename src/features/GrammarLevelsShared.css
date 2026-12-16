@@ -355,6 +355,30 @@
   font-size:clamp(20px,6vw,25px);
 }
 
+.shell:not(.dm-session-fullscreen):has(.gmshared:not(.gmshared-reading)) > .main-shell > .top {
+  position:relative!important;
+}
+.shell:not(.dm-session-fullscreen):has(.gmshared:not(.gmshared-reading)) > .main-shell > .top .dm-top-profile,
+.shell:not(.dm-session-fullscreen):has(.gmshared:not(.gmshared-reading)) > .main-shell > .top .crumb {
+  display:none!important;
+}
+.gmshared-top-back {
+  display:grid!important;place-items:center;box-sizing:border-box;
+  width:40px!important;height:40px!important;min-width:40px;
+  padding:0!important;border:1px solid #48dfff!important;border-radius:50%!important;
+  background:#0a3761!important;color:#fff!important;cursor:pointer;
+}
+.gmshared-top-back svg {width:22px;height:22px}
+.gmshared-top-back:focus-visible {outline:2px solid white;outline-offset:3px}
+.gmshared-top-title {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  box-sizing:border-box;width:max-content;max-width:calc(100% - 108px);
+  margin:0;color:#fff;text-align:center;text-wrap:balance;
+  font-size:clamp(17px,4.7vw,23px);line-height:1.15;font-weight:850;
+  pointer-events:none;
+}
+.gmshared:not(.gmshared-reading) .gmshared-head {display:none}
+
 /* DeutschMe learning confirmation, visual treatment only. */
 .gm-learn-overlay{padding:18px!important;background:rgba(2,12,32,.83)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
 .gm-learn-dialog{width:min(100%,390px)!important;padding:27px 22px 22px!important;border:1px solid #39cfff!important;border-radius:26px!important;background:linear-gradient(155deg,#163e70 0%,#0b2b54 52%,#081d3c 100%)!important;box-shadow:0 0 0 1px #6adfff22,inset 0 1px #ffffff25,0 24px 60px #000a,0 0 25px #009cff2b!important;text-align:center}

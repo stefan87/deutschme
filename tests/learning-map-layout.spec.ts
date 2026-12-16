@@ -88,7 +88,7 @@ test("gramatika razlikuje nezapočeto, započeto i naučeno i pamti ih po nivou"
   await page.locator(".gmexcel-header button").click();
   await expect(lesson).toContainText("U toku");
   await expect(lesson.locator(".gmshared-status")).toHaveText("🕜");
-  await page.locator(".gmshared-head button").click();
+  await page.locator(".gmshared-top-back").click();
   await expect(module.locator(".gmshared-status")).toHaveText("🕜");
 
   await page.reload();
@@ -123,6 +123,44 @@ test("A2.1 nije označen kao započet bez aktivnosti", async ({ page }) => {
   await page.getByRole("button", { name: "A2, dostupno" }).click();
   await expect(page.locator(".lm-unit-card").first()).toHaveClass(/lm-unit-idle/);
   await expect(page.locator(".lm-unit-card").first().getByRole("img", { name: "Nezapočeto" })).toHaveText("⌛");
+});
+
+test("naslov gramatike je centriran, broj modula je uklonjen, a nazad je u gornjem levom uglu", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 320, height: 844 });
+  await setup(page);
+  await page.getByRole("button", { name: "A1, u toku" }).click();
+  await page.getByRole("button", { name: "Otvori Gramatiku A1.1" }).click();
+  const title = page.locator(".gmshared-top-title");
+  await expect(title).toHaveText("Gramatika A1.1");
+  await expect(page.getByText("10 modula", { exact: false })).toHaveCount(0);
+  const bounds = await page.locator(".top").evaluate(top => {
+    const titleRect=top.querySelector(".gmshared-top-title")!.getBoundingClientRect();
+    const topRect=top.getBoundingClientRect();
+    const backRect=top.querySelector(".gmshared-top-back")!.getBoundingClientRect();
+    const profile=top.querySelector(".dm-top-profile");
+    return {titleCenter:titleRect.left+titleRect.width/2,headerCenter:topRect.left+topRect.width/2,backLeft:backRect.left,profileVisible:!!profile&&getComputedStyle(profile).display!=="none"};
+  });
+  expect(Math.abs(bounds.titleCenter-bounds.headerCenter)).toBeLessThan(1);
+  expect(bounds.backLeft).toBeLessThan(20);
+  expect(bounds.profileVisible).toBe(false);
+  await page.locator(".gmshared-grid button").first().click();
+  await expect(title).toContainText("Lične zamenice");
+  await page.locator(".gmshared-top-back").click();
+  await expect(title).toHaveText("Gramatika A1.1");
+
+  for (const [level,base] of [["A1.2","A1"],["A2.1","A2"],["A2.2","A2"],["B1.1","B1"],["B1.2","B1"]] as const) {
+    await page.locator(".gmshared-top-back").click();
+    if (base !== "A1") {
+      await page.locator(".lm-header button").click();
+      await page.getByRole("button", {name:`${base}, dostupno`}).click();
+    }
+    if (level.endsWith(".2")) await page.locator(".lm-two-modules > button").nth(1).click();
+    await page.getByRole("button", {name:`Otvori Gramatiku ${level}`}).click();
+    await expect(title).toHaveText(`Gramatika ${level}`);
+    await expect(page.getByText("10 modula",{exact:false})).toHaveCount(0);
+    await expect(page.locator(".gmshared-top-back")).toBeVisible();
+  }
 });
 
 test("neuspešno čuvanje gramatičkog napretka prikazuje upozorenje", async ({ page }) => {

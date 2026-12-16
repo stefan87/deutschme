@@ -203,6 +203,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const [saved, setSaved] = useState(true);
   const main = useRef<HTMLElement | null>(null);
   const topLeft = useRef<HTMLDivElement | null>(null);
+  const topHeader = useRef<HTMLElement | null>(null);
   const avatarInput = useRef<HTMLInputElement | null>(null);
   const [avatarError, setAvatarError] = useState("");
   const live = useRef(s);
@@ -721,7 +722,7 @@ const levelCards = (
         </div>
       </aside>
       <div className="main-shell">
-        <header className={`top ${page === "profile" ? "dm-profile-hide-top" : ""}`}>
+        <header className={`top ${page === "profile" ? "dm-profile-hide-top" : ""}`} ref={topHeader}>
           <div className="top-left" ref={topLeft}>
             <button
               className="icon-btn menu"
@@ -961,6 +962,7 @@ neonLearning={current.type === "lesson" || current.id.endsWith("-grammar") || pr
   onBack={() => setMapLevelsOpen(false)}
   initialView={mapReturnView}
   headerTarget={() => topLeft.current}
+  titleTarget={() => topHeader.current}
   onContinue={continueSession ? () => { setMapReturnView(null); open(continueSession); } : undefined}
   continueLabel={t("Nastavi učenje", "Weiterlernen")}
   continueUnavailableLabel={t("Nema dostupnih novih lekcija za tvoj početni nivo.", "Für dein Anfangsniveau sind keine neuen Lektionen verfügbar.")}
