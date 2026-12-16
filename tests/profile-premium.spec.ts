@@ -19,11 +19,18 @@ for (const width of [320, 390, 1024]) {
     await expect(page.getByRole("button", { name: "Započni test procene znanja" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Promena lozinke" })).toBeDisabled();
     await expect(page.getByLabel("Nova lozinka")).toHaveCount(0);
+    const formOverflow = await page.locator(".dm-profile-new-panel .profile-form > label, .dm-profile-new-panel .formgrid > label, .dm-profile-new-panel .dm-goal-option").evaluateAll(elements =>
+      elements.filter(element => element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight).map(element => element.textContent)
+    );
+    expect(formOverflow).toEqual([]);
     if (width === 390) {
       await page.getByRole("textbox", { name: "Tvoje ime" }).fill("Tester");
+      await page.locator("label.dm-goal-option").filter({ hasText: "15 min" }).click();
+      await expect(page.getByRole("radio", { name: "15 min" })).toBeChecked();
       await page.getByRole("button", { name: "Sačuvaj podešavanja" }).click();
       await expect(page.getByRole("heading", { name: "Tester" })).toBeVisible();
       expect(await page.evaluate(() => JSON.parse(localStorage.getItem("deutschme:v1")!).profile.name)).toBe("Tester");
+      expect(await page.evaluate(() => JSON.parse(localStorage.getItem("deutschme:v1")!).profile.goal)).toBe(15);
     }
     await page.getByRole("tab", { name: "Premium plan" }).click();
     await expect(page.getByText("Podaci o planu nisu dostupni")).toBeVisible();
@@ -36,6 +43,8 @@ for (const width of [320, 390, 1024]) {
     await expect(page.getByRole("tab", { name: "Premium plan" })).toHaveAttribute("aria-selected", "true");
     await page.getByRole("tab", { name: "Dostignuća" }).click();
     await expect(page.getByRole("tabpanel")).toContainText("777");
+    await page.getByRole("button", { name: "30 dana" }).click();
+    await expect(page.getByRole("button", { name: "30 dana" })).toHaveAttribute("aria-pressed", "true");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const overflow = await page.locator(".dm-profile-new-tabs button, .dm-profile-new-panel").evaluateAll(elements =>
       elements.filter(element => element.scrollWidth > element.clientWidth).map(element => element.className)
@@ -97,6 +106,7 @@ test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page })
 });
 
 test("Premium plan i lični podaci dostupni su i na nemačkom", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
   await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), {
     ...study, profile: { ...profile, language: "de" },
   });

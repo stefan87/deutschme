@@ -54,7 +54,7 @@ import {
   LuHandshake, LuCoffee, LuMapPin, LuBus,
 } from "react-icons/lu";
 import {
-  FaBookOpen, FaBullseye, FaCarrot, FaCertificate, FaChartLine, FaComments,
+  FaBookOpen, FaBullseye, FaCamera, FaCarrot, FaCertificate, FaChartLine, FaComments,
   FaCrown, FaFire, FaHeadphones, FaLandmark, FaTrophy, FaUser,
 } from "react-icons/fa6";
 import Auth from "./features/Auth";
@@ -1815,7 +1815,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                     <span className="dm-profile-new-avatar">
                   <img src={(s.profile as Profile & { avatarUrl?: string; photoURL?: string }).avatarUrl || (s.profile as Profile & { avatarUrl?: string; photoURL?: string }).photoURL || `${import.meta.env.BASE_URL}deutschly-profile-rabbit.png`} alt={t("Profilna slika", "Profilbild")} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = `${import.meta.env.BASE_URL}deutschly-profile-rabbit.png`; }} />
                     </span>
-                    <span className="dm-profile-avatar-camera" aria-hidden="true">📷</span>
+                    <span className="dm-profile-avatar-camera" aria-hidden="true"><FaCamera /></span>
                   </button>
                   <input ref={avatarInput} type="file" accept="image/png,image/jpeg,image/webp" className="dm-profile-avatar-file" aria-label={t("Izaberi profilnu sliku", "Profilbild auswählen")} onChange={e => { void updateAvatar(e.currentTarget.files?.[0]); }} />
                   {avatarError && <p className="dm-profile-avatar-error" role="alert">{avatarError}</p>}
@@ -1823,7 +1823,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   <span className="dm-profile-level">{t("Tvoj nivo", "Dein Niveau")} · {s.profile.start}</span>
                 </div>
                 <div className="dm-profile-new-tabs" role="tablist" aria-label={t("Sekcije profila", "Profilbereiche")}>
-                  {([ ["personal",t("Lični podaci","Persönliche Daten"),FaUser], ["achievements",t("Dostignuća","Erfolge"),FaTrophy], ["premium",t("Premium plan","Premium-Plan"),FaCrown] ] as const).map(([id,label,Icon]) => <button key={id} type="button" role="tab" aria-selected={profileTab===id} className={profileTab===id?"active":""} onClick={()=>setProfileTab(id)}><Icon aria-hidden="true" />{label}</button>)}
+                  {([ ["personal",t("Lični podaci","Persönliche Daten"),FaUser], ["achievements",t("Dostignuća","Erfolge"),FaTrophy], ["premium",t("Premium plan","Premium-Plan"),FaCrown] ] as const).map(([id,label,Icon]) => <button key={id} type="button" role="tab" aria-selected={profileTab===id} className={profileTab===id?"active":""} onClick={()=>setProfileTab(id)}><span className="dm-profile-tab-icon" aria-hidden="true"><Icon /></span>{label}</button>)}
                 </div>
                 <div className="dm-profile-new-panel" role="tabpanel">
                   {profileTab === "personal" ? <>
@@ -1848,9 +1848,9 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   </> : <>
                     <h2>{t("Dostignuća i statistika","Erfolge und Statistik")}</h2>
                     <div className="dm-profile-new-summary" style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,marginBottom:18}}>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Broj šargarepica", "Anzahl Karotten")}><span aria-hidden="true" style={{fontSize:23}}>🥕</span><strong style={{fontSize:20}}>{s.xp}</strong></div>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Osvojeni trofeji", "Erreichte Trophäen")}><span aria-hidden="true" style={{fontSize:23}}>🏆</span><strong style={{fontSize:20}}>{medalCount}/{medals.length}</strong></div>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Dani u nizu", "Tage in Folge")}><span aria-hidden="true" style={{fontSize:23}}>🔥</span><strong style={{fontSize:20}}>{run}</strong></div>
+                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Broj šargarepica", "Anzahl Karotten")}><span className="dm-profile-stat-icon" aria-hidden="true"><FaCarrot /></span><strong style={{fontSize:20}}>{s.xp}</strong></div>
+                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Osvojeni trofeji", "Erreichte Trophäen")}><span className="dm-profile-stat-icon" aria-hidden="true"><FaTrophy /></span><strong style={{fontSize:20}}>{medalCount}/{medals.length}</strong></div>
+                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Dani u nizu", "Tage in Folge")}><span className="dm-profile-stat-icon" aria-hidden="true"><FaFire /></span><strong style={{fontSize:20}}>{run}</strong></div>
                     </div>
                     <h3>{t("Aktivnost učenja","Lernaktivität")}</h3>
                     <div className="dm-profile-new-periods" role="group" aria-label={t("Period statistike","Statistikzeitraum")}>
