@@ -55,7 +55,7 @@ import {
 } from "react-icons/lu";
 import {
   FaBookOpen, FaBullseye, FaCarrot, FaCertificate, FaChartLine, FaComments,
-  FaFire, FaHeadphones, FaLandmark, FaTrophy,
+  FaCrown, FaFire, FaHeadphones, FaLandmark, FaTrophy, FaUser,
 } from "react-icons/fa6";
 import Auth from "./features/Auth";
 import Placement from "./features/placement/Placement";
@@ -187,7 +187,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const [page, setPage] = useState<Page>("learn");
   const [premiumOpen, setPremiumOpen] = useState(false);
   const closePremium = useCallback(() => setPremiumOpen(false), []);
-  const [profileTab, setProfileTab] = useState<"personal" | "achievements" | "settings">("achievements");
+  const [profileTab, setProfileTab] = useState<"personal" | "achievements" | "premium">("achievements");
   const [activityPeriod, setActivityPeriod] = useState<7 | 15 | 30>(7);
   const [retakePlacement, setRetakePlacement] = useState(false);
   const [level, setLevel] = useState<LevelId>(
@@ -1819,22 +1819,31 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   </button>
                   <input ref={avatarInput} type="file" accept="image/png,image/jpeg,image/webp" className="dm-profile-avatar-file" aria-label={t("Izaberi profilnu sliku", "Profilbild auswählen")} onChange={e => { void updateAvatar(e.currentTarget.files?.[0]); }} />
                   {avatarError && <p className="dm-profile-avatar-error" role="alert">{avatarError}</p>}
+                  <h1 className="dm-profile-name">{s.profile.name}</h1>
+                  <span className="dm-profile-level">{t("Tvoj nivo", "Dein Niveau")} · {s.profile.start}</span>
                 </div>
                 <div className="dm-profile-new-tabs" role="tablist" aria-label={t("Sekcije profila", "Profilbereiche")}>
-                  {([ ["personal",t("Lični podaci","Persönliche Daten")], ["achievements",t("Dostignuća","Erfolge")], ["settings",t("Podešavanja","Einstellungen")] ] as const).map(([id,label]) => <button key={id} type="button" role="tab" aria-selected={profileTab===id} className={profileTab===id?"active":""} onClick={()=>setProfileTab(id)}>{label}</button>)}
+                  {([ ["personal",t("Lični podaci","Persönliche Daten"),FaUser], ["achievements",t("Dostignuća","Erfolge"),FaTrophy], ["premium",t("Premium plan","Premium-Plan"),FaCrown] ] as const).map(([id,label,Icon]) => <button key={id} type="button" role="tab" aria-selected={profileTab===id} className={profileTab===id?"active":""} onClick={()=>setProfileTab(id)}><Icon aria-hidden="true" />{label}</button>)}
                 </div>
                 <div className="dm-profile-new-panel" role="tabpanel">
                   {profileTab === "personal" ? <>
                     <h2>{t("Lični podaci i učenje","Persönliche Daten und Lernen")}</h2>
                     <ProfileForm profile={s.profile} onSave={storeProfile} />
-                  </> : profileTab === "settings" ? <>
-                    <h2>{t("Podešavanja naloga","Kontoeinstellungen")}</h2>
-                    <AccountSettings account={account} lang={lang} />
                     <div className="dm-profile-new-placement">
                       <h3>{t("Procena znanja nemačkog","Deutsch-Einstufungstest")}</h3>
                       <p>{t("Proveri svoj nivo kroz 24 pitanja. Rezultat ne briše napredak.","Prüfe dein Niveau mit 24 Fragen. Dein Fortschritt bleibt erhalten.")}</p>
                       {s.placement && <p>{t("Poslednja preporuka","Letzte Empfehlung")}: <strong>{s.placement.recommended}</strong></p>}
                       <button type="button" className="primary" onClick={()=>setRetakePlacement(true)}>{t("Započni test procene znanja","Einstufungstest starten")}</button>
+                    </div>
+                    <AccountSettings account={account} lang={lang} />
+                  </> : profileTab === "premium" ? <>
+                    <h2>{t("Premium plan","Premium-Plan")}</h2>
+                    <div className="dm-profile-plan">
+                      <span className="dm-profile-plan-icon" aria-hidden="true"><FaCrown /></span>
+                      <span className="dm-profile-plan-eyebrow">{t("TVOJ PLAN", "DEIN PLAN")}</span>
+                      <h3>{t("Podaci o planu nisu dostupni", "Plandaten sind nicht verfügbar")}</h3>
+                      <p>{t("Aktivacija i upravljanje pretplatom nisu dostupni.", "Aktivierung und Aboverwaltung sind nicht verfügbar.")}</p>
+                      <button type="button" className="dm-profile-plan-action" onClick={() => setPremiumOpen(true)}>{t("Pogledaj Premium ponudu", "Premium-Angebot ansehen")} <ArrowRight size={17} aria-hidden="true" /></button>
                     </div>
                   </> : <>
                     <h2>{t("Dostignuća i statistika","Erfolge und Statistik")}</h2>

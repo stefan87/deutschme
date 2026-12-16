@@ -1,0 +1,110 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const profile = { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" };
+const study = { profile, xp: 777, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null };
+
+async function localProfile(page: Page) {
+  await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), study);
+  await page.goto("/");
+  await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();
+}
+
+for (const width of [320, 390, 1024]) {
+  test(`profil i informativni Premium plan na širini ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await localProfile(page);
+    await expect(page.getByRole("heading", { name: "Test" })).toBeVisible();
+    await page.getByRole("tab", { name: "Lični podaci" }).click();
+    await expect(page.getByRole("textbox", { name: "Tvoje ime" })).toHaveValue("Test");
+    await expect(page.getByRole("button", { name: "Započni test procene znanja" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Promena lozinke" })).toBeDisabled();
+    await expect(page.getByLabel("Nova lozinka")).toHaveCount(0);
+    if (width === 390) {
+      await page.getByRole("textbox", { name: "Tvoje ime" }).fill("Tester");
+      await page.getByRole("button", { name: "Sačuvaj podešavanja" }).click();
+      await expect(page.getByRole("heading", { name: "Tester" })).toBeVisible();
+      expect(await page.evaluate(() => JSON.parse(localStorage.getItem("deutschme:v1")!).profile.name)).toBe("Tester");
+    }
+    await page.getByRole("tab", { name: "Premium plan" }).click();
+    await expect(page.getByText("Podaci o planu nisu dostupni")).toBeVisible();
+    await expect(page.getByText("Aktivacija i upravljanje pretplatom nisu dostupni.")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Promena lozinke" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Pogledaj Premium ponudu" }).click();
+    await expect(page.getByRole("dialog", { name: "Postani Premium član!" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Aktiviraj Premium/ })).toBeDisabled();
+    await page.getByRole("button", { name: "Nazad", exact: true }).click();
+    await expect(page.getByRole("tab", { name: "Premium plan" })).toHaveAttribute("aria-selected", "true");
+    await page.getByRole("tab", { name: "Dostignuća" }).click();
+    await expect(page.getByRole("tabpanel")).toContainText("777");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const overflow = await page.locator(".dm-profile-new-tabs button, .dm-profile-new-panel").evaluateAll(elements =>
+      elements.filter(element => element.scrollWidth > element.clientWidth).map(element => element.className)
+    );
+    expect(overflow).toEqual([]);
+  });
+}
+
+test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/src/services/cloud.ts**", async route => {
+    await route.fulfill({
+      contentType: "application/javascript",
+      body: `
+        const account = { id: "test-user", email: "test@example.invalid", email_confirmed_at: "2026-01-01" };
+        export const cloud = { auth: {
+          onAuthStateChange(callback) {
+            queueMicrotask(() => callback("SIGNED_IN", { user: account }));
+            return { data: { subscription: { unsubscribe() {} } } };
+          },
+          async updateUser(data) {
+            window.testPasswordUpdate = data.password;
+            if (window.testPasswordError) return { error: new Error("Greška pri promeni") };
+            return { error: null };
+          },
+          async signOut() { window.testSignOut = true; return { error: null }; }
+        } };
+        export async function loadCloud() { return ${JSON.stringify(study)}; }
+        export async function saveCloud() {}
+      `,
+    });
+  });
+  await page.goto("/");
+  await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();
+  await page.getByRole("tab", { name: "Lični podaci" }).click();
+  await expect(page.getByLabel("Nova lozinka")).toHaveCount(0);
+  const toggle = page.getByRole("button", { name: "Promena lozinke" });
+  await expect(toggle).toBeEnabled();
+  await toggle.click();
+  await expect(page.getByLabel("Nova lozinka")).toBeFocused();
+  await page.getByLabel("Nova lozinka").fill("password-for-test-1");
+  await page.getByLabel("Potvrdi novu lozinku").fill("password-for-test-2");
+  await page.getByRole("button", { name: "Promeni lozinku" }).click();
+  await expect(page.getByRole("alert")).toContainText("Lozinke se ne podudaraju");
+  expect(await page.evaluate(() => "testPasswordUpdate" in window)).toBe(false);
+  await page.getByLabel("Potvrdi novu lozinku").fill("password-for-test-1");
+  await page.evaluate(() => Reflect.set(window, "testPasswordError", true));
+  await page.getByRole("button", { name: "Promeni lozinku" }).click();
+  await expect(page.getByRole("alert")).toContainText("Greška pri promeni");
+  await page.evaluate(() => Reflect.set(window, "testPasswordError", false));
+  await page.getByRole("button", { name: "Promeni lozinku" }).click();
+  await expect(page.getByRole("status")).toContainText("Lozinka je promenjena");
+  expect(await page.evaluate(() => Reflect.get(window, "testPasswordUpdate"))).toBe("password-for-test-1");
+  await expect(page.getByLabel("Nova lozinka")).toHaveValue("");
+  await page.getByRole("button", { name: "Zatvori promenu lozinke" }).click();
+  await expect(page.getByLabel("Nova lozinka")).toHaveCount(0);
+  await page.getByRole("button", { name: "Odjavi se" }).click();
+  expect(await page.evaluate(() => Reflect.get(window, "testSignOut"))).toBe(true);
+});
+
+test("Premium plan i lični podaci dostupni su i na nemačkom", async ({ page }) => {
+  await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), {
+    ...study, profile: { ...profile, language: "de" },
+  });
+  await page.goto("/");
+  await page.locator(".top").getByRole("button", { name: "Einstellungen" }).click();
+  await page.getByRole("tab", { name: "Premium-Plan" }).click();
+  await expect(page.getByText("Plandaten sind nicht verfügbar")).toBeVisible();
+  await expect(page.getByText("Aktivierung und Aboverwaltung sind nicht verfügbar.")).toBeVisible();
+  await page.getByRole("tab", { name: "Persönliche Daten" }).click();
+  await expect(page.getByRole("button", { name: "Passwort ändern" })).toBeDisabled();
+});

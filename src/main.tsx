@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./style.css";
 import "./features/Progress.css";
+import "./features/ProfilePremium.css";
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />
