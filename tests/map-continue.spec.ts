@@ -13,7 +13,16 @@ test("dugme nastavlja započetu lekciju na sačuvanom zadatku", async ({ page })
   await page.goto("/");
   const button = page.getByRole("button", { name: "Nastavi učenje" });
   await expect(button).toBeVisible();
-  await expect(page.locator(".lm-map-banner img")).toBeVisible();
+  const banner = page.locator(".lm-map-banner");
+  const bannerImage = banner.locator("img");
+  await expect(bannerImage).toBeVisible();
+  await expect(bannerImage).toHaveAttribute("src", /deutschly-mapa-ucenja-rabbit-banner\.png$/);
+  const gap = await banner.evaluate((element) => {
+    const bannerBottom = element.getBoundingClientRect().bottom;
+    const buttonTop = element.parentElement!.querySelector(".lm-continue")!.getBoundingClientRect().top;
+    return buttonTop - bannerBottom;
+  });
+  expect(gap).toBeGreaterThanOrEqual(18);
   await button.click();
   await expect(page.locator(".session-head")).toContainText("Stilovi komunikacije");
   await expect(page.locator(".session-head")).toContainText("3 / 10");

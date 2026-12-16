@@ -158,7 +158,7 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
   return <section className={`lm-page ${level ? `lm-page-detail lm-level-${level.toLowerCase()}` : ""}`}>
     {!level && <>
       <div className="lm-map-banner">
-        <img src={`${import.meta.env.BASE_URL}deutschly-mapa-ucenja-banner.webp`} alt="Mapa učenja" decoding="async" />
+      <img src={`${import.meta.env.BASE_URL}deutschly-mapa-ucenja-rabbit-banner.png`} alt="Mapa učenja" decoding="async" />
       </div>
       <button type="button" className="lm-continue" onClick={onContinue} disabled={!onContinue}>
         <span className="lm-continue-play" aria-hidden="true">▶</span>
