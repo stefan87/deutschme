@@ -79,6 +79,10 @@
 .lm-sublesson-empty{padding:18px;border:1px solid #3fbfe8;border-radius:18px;background:#102d55;color:#c4e4f4;line-height:1.6}
 .lm-sublesson-progress{display:block;width:min(240px,100%);height:8px;margin-top:6px;overflow:hidden;border-radius:999px;background:#09244d;border:1px solid rgba(93,181,211,.28)}
 .lm-sublesson-progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#25d366,#58ef9a);box-shadow:0 0 8px rgba(37,211,102,.48)}
+.lm-unit-progress-row,.lm-sublesson-progress-row{display:flex;align-items:center;gap:8px;margin-top:7px}
+.lm-unit-progress,.lm-sublesson-progress{display:block;flex:1;min-width:0;height:8px;overflow:hidden;border-radius:999px;background:#09244d;border:1px solid rgba(93,181,211,.28)}
+.lm-unit-progress i,.lm-sublesson-progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#25d366,#58ef9a);box-shadow:0 0 8px rgba(37,211,102,.48)}
+.lm-unit-progress-row b,.lm-sublesson-progress-row b{flex:0 0 42px;text-align:right;color:#aaffc5;font-size:12px;font-weight:900}
 
 /* A1 module icons: image-only, no blue progress ring */
 .lm-module .lm-module-icon-wrap{width:62px;height:62px;flex:0 0 62px;padding:0;background:none;box-shadow:none;border:0;border-radius:0}
@@ -784,8 +788,9 @@
   box-shadow:0 7px 14px rgba(0,0,0,.24),inset 0 1px 1px rgba(255,255,255,.07);
 }
 .lm-page .lm-a11-units .lm-sublesson-list > button {
-  border:1px solid rgba(145,187,230,.27);background:linear-gradient(145deg,#1c3658,#0d2546);
-  box-shadow:0 7px 14px rgba(0,0,0,.24);
+  border:1px solid rgba(169,207,245,.38);
+  background:linear-gradient(145deg,#32618a,#1b436f);
+  box-shadow:0 7px 14px rgba(0,0,0,.24),inset 0 1px 1px rgba(255,255,255,.08);
 }
 .lm-page .lm-modules .lm-module.lm-featured-inactive {opacity:1}
 .lm-page .lm-modules .lm-module.lm-featured-inactive .lm-module-icon-wrap,

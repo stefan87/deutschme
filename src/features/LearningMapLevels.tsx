@@ -210,7 +210,13 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
               return <div key={unitIndex} className={`lm-unit-card ${expanded ? "lm-unit-expanded" : "lm-unit-collapsed"} ${statusClass}`}>
                 <button type="button" onClick={()=>{ pendingUnitScroll.current = expanded ? null : unitIndex; setExpandedUnit(expanded?-1:unitIndex); }} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer"}}>
                   <span role="img" aria-label={completedCount === 10 ? "Završeno" : started ? "U toku" : "Nezapočeto"} style={{display:"grid",placeItems:"center",minWidth:42,height:42,background:"transparent",border:"none",boxShadow:"none",fontSize:30,lineHeight:1}}>{completedCount === 10 ? "✅" : started ? "🕜" : "⌛"}</span>
-                  <span style={{flex:1,minWidth:0}}><strong style={{display:"block",fontSize:16}}>{titles[unitIndex]}</strong><small style={{display:"block",marginTop:4,opacity:.7}}>{items.length === 0 ? "Sadržaj u pripremi" : `${completedCount} / ${items.length} završeno`}</small></span>
+                  <span style={{flex:1,minWidth:0}}>
+                    <strong style={{display:"block",fontSize:16}}>{titles[unitIndex]}</strong>
+                    <span className="lm-unit-progress-row" role="progressbar" aria-label={`${items.length ? Math.round(completedCount / items.length * 100) : 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={items.length ? Math.round(completedCount / items.length * 100) : 0}>
+                      <span className="lm-unit-progress"><i style={{width:`${items.length ? completedCount / items.length * 100 : 0}%`}} /></span>
+                      <b>{items.length ? Math.round(completedCount / items.length * 100) : 0}%</b>
+                    </span>
+                  </span>
                   <span className="lm-unit-arrow" aria-hidden="true"><ArrowRight size={17} /></span>
                 </button>
                 {expanded && <div className="lm-sublesson-list" style={{padding:"0 12px 14px"}}>
@@ -223,7 +229,10 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
                       <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{finished ? "✅" : item.status === "started" ? "🕜" : "⌛"}</span>
                       <span>
                         <strong>{item.title}</strong>
-                        <span className="lm-sublesson-progress" role="progressbar" aria-label={`${item.score ?? 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score ?? 0}><i style={{width:`${item.score ?? 0}%`}} /></span>
+                        <span className="lm-sublesson-progress-row" role="progressbar" aria-label={`${item.score ?? 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score ?? 0}>
+                          <span className="lm-sublesson-progress"><i style={{width:`${item.score ?? 0}%`}} /></span>
+                          <b>{item.score ?? 0}%</b>
+                        </span>
                       </span>
                       <span className="lm-sublesson-go" aria-hidden="true">{locked?"🔒":<ArrowRight size={17} />}</span>
                     </button>;
@@ -238,7 +247,10 @@ export default function LearningMapLevels({completed = {},onOpenModule,sublesson
                   <span className="lm-sublesson-fallback" aria-hidden="true" style={{fontSize:28,background:"transparent",border:"none",boxShadow:"none",padding:0}}>{item.subtitle?.includes("Završeno") ? "✅" : item.status === "started" ? "🕜" : "⌛"}</span>
                   <span>
                     <strong>{item.title}</strong>
-                    <span className="lm-sublesson-progress" role="progressbar" aria-label={`${item.score ?? 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score ?? 0}><i style={{width:`${item.score ?? 0}%`}} /></span>
+                    <span className="lm-sublesson-progress-row" role="progressbar" aria-label={`${item.score ?? 0}%`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.score ?? 0}>
+                      <span className="lm-sublesson-progress"><i style={{width:`${item.score ?? 0}%`}} /></span>
+                      <b>{item.score ?? 0}%</b>
+                    </span>
                   </span>
                   <span className="lm-sublesson-go" aria-hidden="true">{locked?"🔒":<ArrowRight size={17} />}</span>
                 </button>;
