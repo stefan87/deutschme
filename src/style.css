@@ -4849,7 +4849,7 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
 }
 
 /* Samo ilustracija, bez zelenog pravougaonika */
-.dm-vocab .dm-vocab-study > .picture {
+.dm-vocab .dm-vocab-study .dm-vocab-card-top > .picture {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -4865,7 +4865,7 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
   background-image: none !important;
   box-shadow: none !important;
 }
-.dm-vocab .dm-vocab-study > .picture .visual {
+.dm-vocab .dm-vocab-study .dm-vocab-card-top > .picture .visual {
   font-size: clamp(52px, 10vw, 74px);
   line-height: 1.1;
   padding: 0;
@@ -4873,8 +4873,8 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
   border: 0;
   box-shadow: none;
 }
-.dm-vocab .dm-vocab-study > h2 { color: #fff; }
-.dm-vocab .dm-vocab-study > .eyebrow { color: #66e8ff; }
+.dm-vocab .dm-vocab-study .dm-vocab-card-top > h2 { color: #fff; }
+.dm-vocab .dm-vocab-study .dm-vocab-card-top > .eyebrow { color: #66e8ff; }
 
 /* Okreni karticu, Sacuvaj rec i strelice: cyan dugmad */
 .dm-vocab .dm-vocab-study > button.secondary,
@@ -4917,7 +4917,7 @@ form.exercise.card .tilebank:not(.special) .tile:disabled {
     width: 100%;
     padding: 14px;
   }
-  .dm-vocab .dm-vocab-study > .picture .visual { font-size: 54px; }
+  .dm-vocab .dm-vocab-study .dm-vocab-card-top > .picture .visual { font-size: 54px; }
 }
 /* Vocabulary - velicina ilustracije na racunaru */
 .dm-vocab-integrated-hero {
@@ -10886,14 +10886,14 @@ body > .dm-vocab.dm-vocab-fullscreen > .dm-vocab-head
 /* KORAK 97 - VOCABULARY WORD CARDS 2X */
 
 body > .dm-vocab.dm-vocab-fullscreen
-.dm-vocab-study > .picture .visual {
+.dm-vocab-study .dm-vocab-card-top > .picture .visual {
   font-size: clamp(104px, 20vw, 148px) !important;
   line-height: 1.1 !important;
 }
 
 /* Duplo veci naziv reci */
 body > .dm-vocab.dm-vocab-fullscreen
-.dm-vocab-study > h2 {
+.dm-vocab-study .dm-vocab-card-top > h2 {
   font-size: clamp(32px, 6vw, 48px) !important;
   line-height: 1.2 !important;
   text-align: center !important;
@@ -10902,7 +10902,7 @@ body > .dm-vocab.dm-vocab-fullscreen
 
 /* Vise prostora za ilustraciju */
 body > .dm-vocab.dm-vocab-fullscreen
-.dm-vocab-study > .picture {
+.dm-vocab-study .dm-vocab-card-top > .picture {
   min-height: 180px !important;
   margin: 20px auto 16px !important;
 }
@@ -10917,12 +10917,12 @@ body > .dm-vocab.dm-vocab-fullscreen
 /* Telefon */
 @media (max-width: 600px) {
   body > .dm-vocab.dm-vocab-fullscreen
-  .dm-vocab-study > .picture .visual {
+  .dm-vocab-study .dm-vocab-card-top > .picture .visual {
     font-size: 108px !important;
   }
 
   body > .dm-vocab.dm-vocab-fullscreen
-  .dm-vocab-study > h2 {
+  .dm-vocab-study .dm-vocab-card-top > h2 {
     font-size: 32px !important;
   }
 }
@@ -11063,30 +11063,6 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   gap: 13px !important;
   margin-top: 8px !important;
 }
-@media (max-width: 600px) {
-  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed {
-    gap: 8px;
-    padding-top: 4px !important;
-  }
-  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed > .picture {
-    min-height: 80px !important;
-    margin: 0 auto !important;
-  }
-  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed > .picture .visual {
-    font-size: 72px !important;
-  }
-  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed .dm-vocab-listening-player {
-    margin: 2px auto !important;
-  }
-  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed .dm-vocab-card-actions {
-    gap: 6px !important;
-    margin-top: 0 !important;
-  }
-  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed .reveal {
-    box-sizing: border-box;
-    scroll-margin-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .is-playing .dm-neon-wave span {
     animation: none !important;
@@ -11106,7 +11082,8 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 /* OBA DUGMETA */
 
 .dm-vocab .dm-vocab-study
-.dm-vocab-card-actions button {
+.dm-vocab-card-actions > button,
+.dm-vocab-card-actions .dm-vocab-flip-btn {
   width: 200px !important;
   min-height: 52px !important;
 
@@ -11140,14 +11117,15 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 /* IKONICE */
 
 .dm-vocab .dm-vocab-study
-.dm-vocab-card-actions button svg {
+.dm-vocab-card-actions .dm-vocab-flip-btn svg {
   color: #39dfff !important;
 }
 
 /* PRITISAK */
 
 .dm-vocab .dm-vocab-study
-.dm-vocab-card-actions button:active {
+.dm-vocab-card-actions > button:active,
+.dm-vocab-card-actions .dm-vocab-flip-btn:active {
   transform: scale(0.97) !important;
 
   background: rgba(0, 85, 125, 0.65) !important;
@@ -11160,11 +11138,64 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
 
 @media (hover: hover) {
   .dm-vocab .dm-vocab-study
-  .dm-vocab-card-actions button:hover {
+  .dm-vocab-card-actions > button:hover,
+  .dm-vocab .dm-vocab-study .dm-vocab-card-actions .dm-vocab-flip-btn:hover {
     border-color: #65eaff !important;
 
     box-shadow:
       0 0 18px rgba(0, 200, 255, 0.4) !important;
+  }
+}
+body > .dm-vocab.dm-vocab-cards-screen {
+  overflow: hidden !important;
+}
+body > .dm-vocab.dm-vocab-cards-screen > .dm-vocab-study {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  gap: 0;
+}
+.dm-vocab-cards-screen .dm-vocab-card-top {
+  display: grid;
+  justify-items: center;
+  flex: none;
+  width: 100%;
+  gap: 13px;
+}
+body > .dm-vocab.dm-vocab-cards-screen .dm-vocab-card-actions {
+  box-sizing: border-box;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0 calc(18px + env(safe-area-inset-bottom, 0px));
+  scrollbar-width: thin;
+}
+.dm-vocab-cards-screen .dm-vocab-card-actions .reveal {
+  box-sizing: border-box;
+  flex: none;
+  width: 100%;
+}
+.dm-vocab-cards-screen .dm-vocab-card-actions .reveal .dm-vocab-flip-btn {
+  margin: 14px auto 0;
+}
+.dm-vocab-cards-screen .dm-vocab-card-actions > button {
+  flex: none;
+}
+@media (max-height: 700px) {
+  body > .dm-vocab.dm-vocab-cards-screen .dm-vocab-card-top { gap: 6px; }
+  body > .dm-vocab.dm-vocab-cards-screen .dm-vocab-card-top > .picture {
+    min-height: 80px !important;
+    margin: 0 auto !important;
+  }
+  body > .dm-vocab.dm-vocab-cards-screen .dm-vocab-card-top > .picture .visual {
+    font-size: 72px !important;
+  }
+  body > .dm-vocab.dm-vocab-cards-screen .dm-vocab-card-top .dm-vocab-listening-player {
+    margin: 2px auto !important;
   }
 }
 /* DEUTSCHLY - COMPACT BOTTOM NAV ON SCROLL */

@@ -18,8 +18,9 @@ test("duplikati iz lekcija ostaju dostupni u tematskoj kategoriji", async ({ pag
   await expect(page.locator(".dm-vocab-study h2")).toHaveText("die Schwester");
 });
 
-test("plejer i okrenuta kartica dostupni su na malom telefonu", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
+for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
+test(`plejer i slika miruju dok se kartica okreće i pomera (${viewport.width}x${viewport.height})`, async ({ page }) => {
+  await page.setViewportSize(viewport);
   await page.addInitScript(() => {
     localStorage.setItem("deutschme:v1", JSON.stringify({
       profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
@@ -44,10 +45,28 @@ test("plejer i okrenuta kartica dostupni su na malom telefonu", async ({ page })
   await expect(page.locator("body")).toHaveAttribute("data-spoken", "das Kind");
   await expect(player).toHaveAttribute("aria-label", "Pauziraj reprodukciju");
   await expect(player.locator("svg")).toBeVisible();
+  await page.getByRole("button", { name: "Sačuvaj reč" }).click();
+  const actions = page.locator(".dm-vocab-card-actions");
+  await actions.evaluate(el => { el.scrollTop = 0; });
+  const picture = page.locator(".dm-vocab-card-top .picture");
+  const next = page.getByRole("button", { name: "Sledeća reč" });
+  const fixedPositions = async () => Promise.all([picture, player, next].map(locator => locator.boundingBox()));
+  const before = await fixedPositions();
+  const flipBox = await page.getByRole("button", { name: "Okreni karticu" }).boundingBox();
   await page.getByRole("button", { name: "Okreni karticu" }).click();
   const reveal = page.locator(".dm-vocab-study .reveal");
-  await expect(reveal).toBeInViewport({ ratio: 1 });
+  await expect(reveal).toBeVisible();
+  const revealBox = await reveal.boundingBox();
+  expect(Math.abs(revealBox!.y - flipBox!.y)).toBeLessThan(2);
+  expect(await fixedPositions()).toEqual(before);
+  await actions.evaluate(el => { el.scrollTop = el.scrollHeight; });
+  expect(await fixedPositions()).toEqual(before);
   await expect(reveal.getByRole("button", { name: "Naučena" })).toBeVisible();
-  await page.getByRole("button", { name: "Sledeća reč" }).click();
+  await expect(page.getByRole("button", { name: "Ukloni iz omiljenih" })).toBeInViewport();
+  await page.getByRole("button", { name: "Sakrij prevod" }).click();
+  await expect(reveal).toHaveCount(0);
+  await page.getByRole("button", { name: "Okreni karticu" }).click();
+  await next.click();
   await expect(reveal).toHaveCount(0);
 });
+}

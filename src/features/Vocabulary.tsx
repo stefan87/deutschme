@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useScrollFocus } from "../hooks/useScrollFocus";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, RotateCcw } from "./icons";
@@ -97,7 +97,6 @@ export default function Vocabulary({ state, lang, onMark, onToggleFavorite }: {
   const [query, setQuery] = useState("");
   const [i, setIndex] = useState(0);
   const [face, flip] = useState(false);
-  const revealRef = useRef<HTMLDivElement>(null);
 const [mode, setMode] = useState<"home" | "cards" | "quiz" | "favorites">("home");
   const [quizIndex, setQuizIndex] = useState(0);
 const [quizGraded, setQuizGraded] = useState<Cursor["graded"]>();
@@ -164,9 +163,6 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
     scrollFocus.save(origin);
     setCategory(cat); setFilter("all"); setQuery(""); reset(); setMode(nextMode);
   };
-  useLayoutEffect(() => {
-    if (face && mode === "cards") revealRef.current?.scrollIntoView({ block: "nearest" });
-  }, [face, mode]);
 useEffect(() => {
   if (mode !== "favorites") return;
   const oldBody = document.body.style.overflow;
@@ -178,7 +174,7 @@ useEffect(() => {
     document.documentElement.style.overflow = oldHtml;
   };
 }, [mode]);
-  const content = <section className={`dm-vocab ${mode !== "home" ? "dm-vocab-fullscreen" : ""}`}>
+  const content = <section className={`dm-vocab ${mode !== "home" ? "dm-vocab-fullscreen" : ""} ${mode === "cards" ? "dm-vocab-cards-screen" : ""}`}>
     <div className="dm-vocab-head">
 <button
   type="button"
@@ -314,7 +310,8 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
 
    {mode === "cards" && (
   w ? (
-    <article className={`dm-vocab-study ${face ? "is-revealed" : ""}`} key={w.id}>
+    <article className="dm-vocab-study" key={w.id}>
+      <div className="dm-vocab-card-top">
       <span className="eyebrow">{pos + 1} / {eligible.length}</span>
       <div className="picture"><Visual value={wordIcon(w)} /></div>
       <h2 lang="de">{w.de}</h2>
@@ -322,20 +319,10 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
 <div className="dm-vocab-audio dm-vocab-listening-player">
         <Sound key={w.id} clip={w.audio || undefined} text={w.de} lang={lang} />
       </div>
-
-      <div className="dm-vocab-card-actions">
-        <button type="button" className="secondary dm-vocab-flip-btn" onClick={() => flip(!face)}>
-          <RotateCcw size={18} />
-          {face ? t("Sakrij prevod", "Übersetzung ausblenden") : t("Okreni karticu", "Karte umdrehen")}
-        </button>
-        <button type="button" className="secondary dm-vocab-save-btn" onClick={() => onToggleFavorite(w.id)}>
-          <span aria-hidden="true">{favorites.includes(w.id) ? "★" : "☆"}</span>
-          {favorites.includes(w.id) ? t("Ukloni iz omiljenih", "Aus Favoriten entfernen") : t("Sačuvaj reč", "Wort speichern")}
-        </button>
       </div>
-
+      <div className="dm-vocab-card-actions">
       {face && (
-        <div className="reveal" ref={revealRef}>
+        <div className="reveal">
           <strong lang="sr">{w.sr}</strong>
           <p>{t("Množina", "Plural")}: {w.plural === "—" ? t("Nije navedena", "Nicht angegeben") : w.plural}</p>
           {w.example && <p lang="de">{w.example}</p>}
@@ -348,8 +335,19 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
               }}>{statuses[k]}</button>
             ))}
           </div>
+          <button type="button" className="secondary dm-vocab-flip-btn" onClick={() => flip(false)}>
+            <RotateCcw size={18} />{t("Sakrij prevod", "Übersetzung ausblenden")}
+          </button>
         </div>
       )}
+        {!face && <button type="button" className="secondary dm-vocab-flip-btn" onClick={() => flip(true)}>
+          <RotateCcw size={18} />{t("Okreni karticu", "Karte umdrehen")}
+        </button>}
+        <button type="button" className="secondary dm-vocab-save-btn" onClick={() => onToggleFavorite(w.id)}>
+          <span aria-hidden="true">{favorites.includes(w.id) ? "★" : "☆"}</span>
+          {favorites.includes(w.id) ? t("Ukloni iz omiljenih", "Aus Favoriten entfernen") : t("Sačuvaj reč", "Wort speichern")}
+        </button>
+      </div>
 
 <nav className="dm-vocab-card-navigation" aria-label={t("Navigacija reči", "Wortnavigation")}>
         <button type="button" className="secondary dm-vocab-card-prev" disabled={pos === 0} onClick={() => { setIndex(pos - 1); flip(false); }}>
