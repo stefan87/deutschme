@@ -350,3 +350,36 @@ test("B2.1 i B2.2 imaju sve lekcije iz kurikuluma", () => {
     assert.equal(new Set(session.items.map((question) => question.id)).size, 10, session.id);
   }
 });
+
+test("svih 180 dodatih B2 lekcija ima kontekstualne i rešive zadatke", () => {
+  const sessions = [...b21RemainingSessions, ...b22Sessions];
+  const readingCases = new Set<string>();
+
+  assert.equal(sessions.length, 180);
+  for (const session of sessions) {
+    for (const question of session.items) {
+      assert.ok(question.accept?.length, question.id);
+      assert.ok(!question.prompt.includes(session.title[0]), `${question.id} ne treba da pita naslov lekcije`);
+      assert.ok(!question.prompt.includes("fachliche Perspektive"), question.id);
+      assert.equal(grade(question, [question.accept[0]]).ok, true, question.id);
+
+      if (question.options) {
+        assert.ok(question.options.includes(question.accept[0]), question.id);
+        assert.equal(new Set(question.options).size, question.options.length, question.id);
+      }
+      if (question.kind === "read" || question.kind === "listen") {
+        assert.ok(question.text && question.text.length > 70, question.id);
+      }
+      if (question.rubric) {
+        const words = question.accept[0].trim().split(/\s+/u).length;
+        assert.ok(words >= question.rubric.minWords && words <= question.rubric.maxWords, question.id);
+        assert.ok(question.rubric.requiredTerms.every((term) => question.accept?.[0].toLowerCase().includes(term)), question.id);
+      }
+      if (question.id.endsWith("-Q01")) {
+        assert.ok(question.text);
+        readingCases.add(question.text);
+      }
+    }
+  }
+  assert.equal(readingCases.size, sessions.length);
+});

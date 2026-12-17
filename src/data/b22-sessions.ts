@@ -1,4 +1,6 @@
-import type { Question, Session } from "../core/types";
+import type { Session } from "../core/types";
+import { getB2LessonCase } from "./b2-lesson-cases";
+import { buildB2Session } from "./b2-session-builder";
 
 export const b22ModuleTitlesFromCurriculum = [
   "Obrazovanje, jednakost i društvo",
@@ -12,28 +14,6 @@ export const b22ModuleTitlesFromCurriculum = [
   "Napredna argumentacija i prezentovanje",
   "Priprema za B2 ispit"
 ] as const;
-
-const choice = (id: string, prompt: string, answer: string, alternatives: [string, string], explain: string, kind: Question["kind"] = "grammar"): Question => ({
-  id, kind, prompt, explain: [explain, explain], options: [answer, ...alternatives], accept: [answer],
-});
-
-function makeSession(level: "B2.1" | "B2.2", moduleName: string, title: string, moduleNo: number, lessonNo: number): Session {
-  const id = `${level}-M${String(moduleNo).padStart(2, "0")}-L${String(lessonNo).padStart(2, "0")}`;
-  const titleDe = title;
-  const questions: Question[] = [
-    choice(`${id}-Q01`, `Welcher Ausdruck passt am besten zum Thema „${title}“?`, "die fachliche Perspektive", ["die zufällige Überschrift", "die persönliche Uhrzeit"], "„die fachliche Perspektive“ bezeichnet einen sachlichen Blick auf die Thematik."),
-    choice(`${id}-Q02`, `Dopuni rečenicu: In der Lektion „${title}“ soll man verschiedene Argumente ___.`, "abwägen", ["verschweigen", "verwechseln"], "„abwägen“ znači pažljivo uporediti prednosti i nedostatke."),
-    choice(`${id}-Q03`, `Welche Aussage über „${title}“ ist die sachlichste?`, `Ich kann die zentrale Aussage zu „${title}“ erklären und begründen.`, ["Ich habe keine Meinung und kann nichts zum Thema sagen.", "Das Thema ist ohne jede Relevanz."], "Sačinjena izjava jasno najavljuje objašnjenje i obrazloženje."),
-    { id: `${id}-Q04`, kind: "order", prompt: "Sastavi gramatički ispravnu nemačku rečenicu o temi.", explain: ["Obrati pažnju na red reči i položaj glagola.", "Achte auf die Wortstellung und die Position des Verbs."], accept: [`Zum Thema ${title} kann ich meine Argumente klar strukturieren.`], tokens: ["Zum", "Thema", title, "kann", "ich", "meine", "Argumente", "klar", "strukturieren."] },
-    choice(`${id}-Q05`, `Welcher Ausdruck stärkt eine Begründung zu „${title}“?`, "Das lässt sich mit einem konkreten Beispiel belegen.", ["Das interessiert mich überhaupt nicht.", "Dafür gibt es keine nachvollziehbare Regel."], "Konkreti primer i jasno obrazloženje pojačavaju argument."),
-    { ...choice(`${id}-Q06`, `Pročitaj tekst i izaberi glavni zaključak o temi „${title}“.`, `Die Diskussion zeigt, dass mehrere Perspektiven und konkrete Belege nötig sind.`, ["Die Diskussion braucht nur eine Meinung.", "Die Fakten sind für die Thematik vollkommen unwichtig."], "Glavni zaključak jasno uključuje više perspektiva i činjenična objašnjenja."), text: `Zum Thema „${title}" werden unterschiedliche Aussagen geprüft. Eine begründete Einschätzung berücksichtigt Gründe, Beispiele und mögliche Gegenargumente. So lässt sich die zentrale Aussage nachvollziehbar erklären.` },
-    { ...choice(`${id}-Q07`, `Poslušaj kratak sažetak i izaberi odgovarajući zaključak o temi „${title}“.`, `Vor einer Entscheidung werden Informationen, Folgen und Alternativen geprüft.`, ["Die Entscheidung erfolgt ausschließlich ohne Informationen.", "Alternativen dürfen überhaupt nicht betrachtet werden."], "Odgovarajući sažetak naglašava proveru informacija, posledica i alternativa."), text: `Beim Thema „${title}" ist es wichtig, Informationen sorgfältig zu prüfen. Danach werden Folgen und mögliche Alternativen verglichen, bevor man eine begründete Entscheidung trifft.` },
-    { id: `${id}-Q08`, kind: "translate", prompt: `Prevedi: Za ovu temu želim da iznesem jasne razloge i primer.`, accept: ["Zu diesem Thema möchte ich klare Gründe und ein Beispiel nennen.", "Zu diesem Thema möchte ich klare Gründe und ein konkretes Beispiel nennen."], explain: ["Rečenica jasno izražava nameru da se navede obrazloženje i primer.", "Die Übersetzung nennt klare Gründe und ein Beispiel."] },
-    choice(`${id}-Q09`, `Kako treba obrazložiti stav o temi „${title}“?`, "Ich nenne einen nachvollziehbaren Grund und ein passendes Beispiel.", ["Ich wiederhole nur meine Meinung.", "Ich vermeide jede Begründung und jedes Beispiel."], "Razlozan stav povezuje mišljenje sa dokazima i primerom.", "conversation"),
-    { id: `${id}-Q10`, kind: "write", prompt: `Napiši strukturisan nemački tekst od 120–150 reči o temi „${title}“. Navedi tezu, najmanje dva argumenta i zaključak.`, explain: ["Procjenjuju se jasna teza, argumenti, primeri i zaključak.", "Bewertet werden klare These, Argumente, Beispiele und Schlussfolgerung."], accept: [`Zum Thema „${title}" lässt sich die zentrale Problematik differenziert betrachten. Zuerst ist ein wichtiger Aspekt die sachliche Einordnung der Informationen. Zusätzlich zeigt ein konkretes Beispiel, welche Folgen daraus entstehen können. Gegenargumente sollten nicht ausgeblendet werden, sondern mit weiteren Belegen geprüft werden. Insgesamt führt eine ausgewogene Darstellung zu einer begründeten Schlussfolgerung.`], rubric: { minWords: 120, maxWords: 150, requiredTerms: [title], criteria: ["jasna teza", "dva argumenta", "primer", "zaključak"] } },
-  ];
-  return { id, title: [title, titleDe], type: "lesson", level, intro: [moduleName, moduleName], items: questions };
-}
 
 const lessonList: [string, number, string, number][] = [
   ["Obrazovanje, jednakost i društvo", 1, "Jednake obrazovne šanse", 1],
@@ -138,5 +118,5 @@ const lessonList: [string, number, string, number][] = [
   ["Priprema za B2 ispit", 10, "Analiza rezultata i završno ponavljanje", 10],
 ];
 export const b22Sessions: Session[] = lessonList.map(([moduleName, moduleNo, title, lessonNo]) =>
-  makeSession("B2.2", moduleName, title, moduleNo, lessonNo)
+  buildB2Session("B2.2", moduleName, title, moduleNo, lessonNo, getB2LessonCase("B2.2", moduleNo, lessonNo))
 );
