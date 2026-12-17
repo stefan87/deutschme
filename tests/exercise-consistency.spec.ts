@@ -7,6 +7,7 @@ declare global {
     mountExercise: (question: Question) => void;
     mountGradedExercise: (question: Question, options?: { ok?: boolean; points?: number; showPoints?: boolean; lang?: "sr" | "de" }) => void;
     mountBasics: () => void;
+    mountA21Lesson: () => void;
     mountMap: () => void;
     mountSound: () => void;
     mountSpeaking: () => void;
@@ -374,6 +375,26 @@ test("početni kviz i povezivanje koriste zajednički renderer", async ({ page }
   await exercise.getByRole("button", { name: "Sledeći zadatak" }).click();
   await expect(page.getByText("PITANJE 1/12")).toBeVisible();
   await expect(page.locator("form.dm-neon-learning")).toBeVisible();
+});
+
+test("A21 lekcija drži proveru odgovora fiksiranu pre i posle ocenjivanja", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/tests/fixtures/exercise-mount.html");
+  await page.waitForFunction(() => typeof window.mountA21Lesson === "function");
+  await page.evaluate(() => window.mountA21Lesson());
+  const form = page.locator("#beginner-basics-test form.dm-fixed-action-exercise");
+  const action = form.locator(".exercise-action");
+  await expect(action).toHaveCSS("position", "fixed");
+  await expect(form.locator(".choices .choice").first()).toBeVisible();
+  await form.locator(".choices .choice").first().click();
+  await action.click();
+  await expect(form.locator(".dm-neon-result")).toBeVisible();
+  await expect(action).toHaveCSS("position", "fixed");
+  const result = await form.locator(".dm-neon-result").boundingBox();
+  const button = await action.boundingBox();
+  expect(result && button).toBeTruthy();
+  expect(result!.y + result!.height).toBeLessThanOrEqual(button!.y);
 });
 
 test("mapa prikazuje skor medaljom i zaključava sledeće lekcije redom", async ({ page }) => {

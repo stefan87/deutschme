@@ -41,7 +41,7 @@ export default function Exercise({
   useEffect(() => {
     const feedback = feedbackRef.current;
     const action = actionRef.current;
-    if (!disabled || !feedback || !action || !feedback.closest(".dm-session-fullscreen, .dm-vocab-fullscreen, .dm-basics-fullscreen")) return;
+    if (!disabled || !feedback || !action || !feedback.closest("form.dm-fixed-action-exercise")) return;
     if (feedback.getBoundingClientRect().bottom > action.getBoundingClientRect().top - 12) {
       feedback.scrollIntoView({ block: "end", behavior: "auto" });
     }
@@ -166,7 +166,7 @@ q.kind === "write" ||
 
 
     <form
-  className={`exercise card dm-neon-learning ${q.kind === "listen" ? "dm-neon-listening" : ""}`}
+  className={`exercise card dm-neon-learning dm-fixed-action-exercise ${q.kind === "listen" ? "dm-neon-listening" : ""}`}
       data-kind={q.kind}
         onSubmit={(e) => {
         e.preventDefault();

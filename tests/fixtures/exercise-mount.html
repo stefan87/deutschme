@@ -13,6 +13,7 @@
       import { createRoot } from "react-dom/client";
       import "/src/style.css";
       import BeginnerBasics from "/src/features/BeginnerBasics.tsx";
+      import A21LessonPlayer from "/src/features/A21LessonPlayer.tsx";
       import Exercise from "/src/features/Exercise.tsx";
       import LearningMapLevels from "/src/features/LearningMapLevels.tsx";
       import Sound from "/src/features/Sound.tsx";
@@ -33,6 +34,15 @@
             },
             onComplete: () => {},
             initialUnitId: "objects",
+          }),
+        );
+      };
+      window.mountA21Lesson = () => {
+        createRoot(document.getElementById("beginner-basics-test")).render(
+          React.createElement(A21LessonPlayer, {
+            lessonIndex: 0,
+            onBack: () => {},
+            onComplete: () => {},
           }),
         );
       };

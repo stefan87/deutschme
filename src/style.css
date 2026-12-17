@@ -13159,6 +13159,26 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-quiz > form.exercise > .dm-neon-r
 body > .dm-basics-root.dm-basics-fullscreen > form.exercise > .dm-neon-result {
   scroll-margin-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
 }
+.dm-fixed-action-exercise {
+  padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.dm-fixed-action-exercise > .exercise-action {
+  position: fixed !important;
+  left: max(16px, calc((100vw - 620px) / 2)) !important;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 10001 !important;
+  box-sizing: border-box;
+  width: min(620px, calc(100vw - 32px)) !important;
+  margin: 0 !important;
+}
+.dm-fixed-action-exercise > .dm-neon-result {
+  scroll-margin-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-quiz > .dm-fixed-action-exercise > .exercise-action,
+body > .dm-basics-root.dm-basics-fullscreen > .dm-fixed-action-exercise > .exercise-action {
+  left: max(16px, calc((100vw - 520px) / 2)) !important;
+  width: min(520px, calc(100vw - 32px)) !important;
+}
 @media(max-width:600px) {
   .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow,
   .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic .dm-listening-topic-arrow,
