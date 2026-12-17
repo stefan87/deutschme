@@ -28,6 +28,8 @@ import { a22Sessions } from "../src/data/a22-sessions";
 import { a22RemainingSessions } from "../src/data/a22-sessions-remaining";
 import { b21Module1Sessions } from "../src/data/b21-module1-sessions";
 import { b21Module2Sessions } from "../src/data/b21-module2-sessions";
+import { b21RemainingSessions } from "../src/data/b21-remaining-sessions";
+import { b22Sessions } from "../src/data/b22-sessions";
 import { a21Sessions } from "../src/data/a21-sessions";
 import {
   contextualizeA22TopicQuestions,
@@ -328,5 +330,23 @@ test("B2.1 modul 2 ima deset rešivih lekcija bez ponovljenih odgovora", () => {
         assert.equal(question.tokens.join(" "), answer, question.id);
       }
     }
+  }
+});
+
+test("B2.1 i B2.2 imaju sve lekcije iz kurikuluma", () => {
+  assert.equal(b21RemainingSessions.length, 80);
+  assert.equal(b22Sessions.length, 100);
+
+  const allSessions = [
+    ...b21Module1Sessions,
+    ...b21Module2Sessions,
+    ...b21RemainingSessions,
+    ...b22Sessions,
+  ];
+  assert.equal(new Set(allSessions.map((session) => session.id)).size, 200);
+
+  for (const session of allSessions) {
+    assert.equal(session.items.length, 10, session.id);
+    assert.equal(new Set(session.items.map((question) => question.id)).size, 10, session.id);
   }
 });

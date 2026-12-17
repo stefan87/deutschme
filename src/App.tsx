@@ -81,6 +81,8 @@ import { b11Sessions } from "./data/b11-sessions";
 import { b12Sessions } from "./data/b12-sessions";
 import { b21Module1Sessions } from "./data/b21-module1-sessions";
 import { b21Module2Sessions } from "./data/b21-module2-sessions";
+import { b21RemainingSessions } from "./data/b21-remaining-sessions";
+import { b22Sessions } from "./data/b22-sessions";
 import {
   contextualizeA22TopicQuestions,
   contextualizeLessonVocabulary,
@@ -100,7 +102,7 @@ const Premium = lazy(() => import("./features/Premium"));
 const a22AllSessions = contextualizeA22TopicQuestions([...a22Sessions, ...a22RemainingSessions]);
 const b11AllSessions = contextualizeLessonVocabulary(b11Sessions);
 const b12AllSessions = contextualizeLessonVocabulary(b12Sessions);
-const b21AllSessions = [...b21Module1Sessions, ...b21Module2Sessions];
+const b21AllSessions = [...b21Module1Sessions, ...b21Module2Sessions, ...b21RemainingSessions];
 const nav = [
     ["learn", "Učenje", "Lernen", Route],
   ["vocab", "Vokabular", "Wortschatz", Layers3],
@@ -225,7 +227,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const de = lang === "de";
   const k = de ? 1 : 0;
   const t = (a: string, b: string) => choose(lang, a, b);
-  const availableSessions = [...allSessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions];
+  const availableSessions = [...allSessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions, ...b22Sessions];
   const current = availableSessions.find((x) => x.id === s.cursor?.id);
   const continueSession = current && s.cursor && s.cursor.index >= 0 && s.cursor.index < current.items.length
     ? current
@@ -345,7 +347,7 @@ useEffect(() => {
     showCertificate(false);
   }
   function open(item: Session) {
-    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !a21Sessions.some(session => session.id === item.id) && !a22AllSessions.some(session => session.id === item.id) && !b11AllSessions.some(session => session.id === item.id) && !b12AllSessions.some(session => session.id === item.id) && !b21AllSessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
+    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !a21Sessions.some(session => session.id === item.id) && !a22AllSessions.some(session => session.id === item.id) && !b11AllSessions.some(session => session.id === item.id) && !b12AllSessions.some(session => session.id === item.id) && !b21AllSessions.some(session => session.id === item.id) && !b22Sessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
     if (live.current.cursor?.id !== item.id && live.current.results[item.id]) {
       const confirmed = window.confirm(
         t(
@@ -1004,8 +1006,9 @@ const levelCards = (
   b12Sublessons={b12AllSessions.map(mapSublesson)}
   a12Sublessons={a12Sessions.map(mapSublesson)}
   b21Sublessons={b21AllSessions.map(mapSublesson)}
+  b22Sublessons={b22Sessions.map(mapSublesson)}
   onOpenSublesson={(id, view) => {
-    const item = [...forestSessions, ...a12Sessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions].find(
+    const item = [...forestSessions, ...a12Sessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions, ...b22Sessions].find(
         (session) => session.id === id
       );
 
