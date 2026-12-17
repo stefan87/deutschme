@@ -184,13 +184,6 @@ const b12VerbSentences: Record<string, string> = {
   empfehlen: "Ich kann einen passenden Kurs ___.",
 };
 
-const b12ConjunctionSentences: Record<string, string> = {
-  wenn: "Ich übe regelmäßig, ___ ich Zeit habe.",
-  obwohl: "Ich übe weiter, ___ die Aufgabe schwierig ist.",
-  weil: "Ich übe regelmäßig, ___ ich sicherer sprechen möchte.",
-  dass: "Ich weiß, ___ regelmäßiges Üben hilft.",
-};
-
 function hideLessonName(value: string, title: string): string {
   const quoted = `„${title}“`;
   const straightQuoted = `"${title}"`;
@@ -227,62 +220,206 @@ function removeLessonNameFromQuestion(
   let prompt = question.prompt;
   let accept = question.accept;
   let tokens = question.tokens;
+  let options = question.options;
+  let kind = question.kind;
+  let text = question.text;
+  let explain = question.explain;
+  let rubric = question.rubric;
+  const hide = (value: string) => hideLessonName(value, session.title[0]);
+  const firstReadingSentence = () =>
+    hide(session.items[5]?.text ?? "").split(/(?<=[.!?])\s+/u)[0] ?? "";
 
   if (session.level === "B1.1") {
-    if (index === 1) {
+    if (index === 0 || index === 2) {
+      kind = "choice";
+    } else if (index === 1) {
       const verb = accept?.[0];
       prompt = `Wähle das passende Verb: ${verb ? b11VerbSentences[verb] ?? "Setze das passende Verb in die Lücke ein." : "Setze das passende Verb in die Lücke ein."}`;
-    } else if (index === 2) {
-      prompt = "Welche Angaben sind für die Lösung der beschriebenen Situation besonders wichtig?";
     } else if (index === 3) {
-      prompt = "Sastavi odgovarajuću nemačku rečenicu od ponuđenih reči.";
+      const term = session.items[0]?.accept?.[0] ?? "der Begriff";
+      prompt = "Ordne die Wörter zu einem grammatisch korrekten Satz mit dem Fachbegriff.";
+      accept = [`Der Begriff „${term}“ spielt in dieser Situation eine wichtige Rolle.`];
+      tokens = accept[0].split(" ");
+      explain = [
+        "U glavnoj izjavnoj rečenici konjugovani glagol zauzima drugo mesto.",
+        "In einem deutschen Aussagesatz steht das finite Verb an zweiter Stelle.",
+      ];
+    } else if (index === 4) {
+      kind = "choice";
+      const conjunction = accept?.[0];
+      const term = session.items[0]?.accept?.[0] ?? "der Begriff";
+      const sentence =
+        conjunction === "damit"
+          ? `Ich erkläre den Begriff „${term}“, ___ alle Beteiligten ihn verstehen.`
+          : conjunction === "weil"
+            ? `Ich prüfe den Begriff „${term}“, ___ er in diesem Zusammenhang wichtig ist.`
+            : `___ der Begriff „${term}“ schwierig ist, lässt er sich erklären.`;
+      prompt = `Wähle die passende Konjunktion: ${sentence}`;
+      explain =
+        conjunction === "damit"
+          ? ["„Damit“ uvodi nameru ili cilj; konjugovani glagol stoji na kraju zavisne rečenice.", "„Damit“ uvodi nameru ili cilj; konjugovani glagol stoji na kraju zavisne rečenice."]
+          : conjunction === "weil"
+            ? ["„Weil“ uvodi razlog; konjugovani glagol stoji na kraju zavisne rečenice.", "„Weil“ uvodi razlog; konjugovani glagol stoji na kraju zavisne rečenice."]
+            : ["„Obwohl“ uvodi suprotnost između očekivanja i stvarnosti; konjugovani glagol stoji na kraju zavisne rečenice.", "„Obwohl“ uvodi suprotnost između očekivanja i stvarnosti; konjugovani glagol stoji na kraju zavisne rečenice."];
     } else if (index === 7) {
-      prompt = "Prevedi na nemački: Moramo pažljivo razmotriti situaciju i dogovoriti odgovarajući sledeći korak.";
-      accept = [
-        "Wir müssen die Situation sorgfältig prüfen und einen passenden nächsten Schritt vereinbaren.",
-        "Wir sollten die Situation sorgfältig prüfen und den nächsten Schritt vereinbaren.",
+      const term = session.items[0]?.accept?.[0] ?? "der Begriff";
+      prompt = `Prevedi na nemački: Objasni značenje pojma „${term}“ u opisanoj situaciji.`;
+      accept = [`Erkläre die Bedeutung von „${term}“ in der beschriebenen Situation.`];
+      explain = [
+        "„Die Bedeutung von … erklären“ znači objasniti šta pojam označava u datom kontekstu.",
+        "„Die Bedeutung von … erklären“ beschreibt, was ein Begriff im jeweiligen Kontext bezeichnet.",
+      ];
+    } else if (index === 8) {
+      kind = "listen";
+      prompt = "Höre dir die Situation an und wähle eine passende Reaktion.";
+      text = [firstReadingSentence(), hide(session.items[6]?.accept?.[0] ?? "")].filter(Boolean).join(" ");
+      explain = [
+        "Die passende Reaktion greift die gehörte Situation auf und schlägt einen konkreten nächsten Schritt vor.",
+        "Odgovor se oslanja na saslušanu situaciju i predlaže konkretan naredni korak.",
       ];
     } else if (index === 9) {
-      prompt = "Schreibe 70–90 Wörter auf Deutsch. Beschreibe eine konkrete Situation, erkläre das Problem und begründe deine Lösung.";
+      kind = "write";
+      prompt = "Schreibe 70–100 Wörter. Beschreibe die Ausgangslage, vergleiche mögliche Schritte und begründe deine Lösung.";
+      const situation = firstReadingSentence();
+      const response = hide(session.items[6]?.accept?.[0] ?? "");
+      accept = [
+        `${situation} Zuerst prüfe ich die wichtigsten Informationen und überlege, welche Möglichkeiten es gibt. Ein möglicher erster Schritt wäre: „${response}“ Danach vergleiche ich die Vor- und Nachteile und berücksichtige wichtige Bedingungen. Wenn mir noch etwas unklar ist, frage ich höflich nach. So kann ich eine passende Lösung finden und begründen. Außerdem halte ich die Entscheidung fest, damit alle Beteiligten wissen, wie es weitergeht. Der Begriff „${session.items[0]?.accept?.[0] ?? "die Situation"}“ ist dabei besonders wichtig.`,
+      ];
+      explain = [
+        "Eine gute Antwort beschreibt die Lage, vergleicht Möglichkeiten und begründet eine passende Lösung.",
+        "Bewertet werden eine klare Beschreibung, der Vergleich möglicher Schritte und eine begründete Lösung.",
+      ];
+      rubric = {
+        minWords: 70,
+        maxWords: 100,
+        requiredTerms: ["zuerst", "danach"],
+        criteria: ["Ausgangslage", "Vergleich möglicher Schritte", "begründete Lösung"],
+      };
     }
   } else if (session.level === "B1.2") {
+    if (index === 0 || index === 2) {
+      kind = "choice";
+    }
     if (index === 1) {
       const verb = accept?.[0];
       prompt = `Dopuni rečenicu: ${verb ? b12VerbSentences[verb] ?? "Izaberi odgovarajući glagol." : "Izaberi odgovarajući glagol."}`;
     } else if (index === 2) {
       const term = accept?.[0]?.match(/^Ich kann (.+?) im Kontext von/u)?.[1];
       prompt = term
-        ? `Welche Aussage erklärt „${term}“ am besten?`
+        ? `Welche Aussage verwendet „${term}“ sinnvoll im Kontext?`
         : "Welche Aussage passt am besten zur beschriebenen Situation?";
     } else if (index === 3) {
-      prompt = "Poređaj reči u ispravnu nemačku rečenicu.";
-      accept = ["Dazu erkläre ich meine Meinung klar."];
-      tokens = ["Dazu", "erkläre", "ich", "meine", "Meinung", "klar", "."];
+      prompt = "Poređaj reči u ispravnu nemačku rečenicu iz teksta.";
+      const readingText = hide(session.items[5]?.text ?? "");
+      const sentences = readingText.split(/(?<=[.!?])\s+/u);
+      accept = [sentences[1] ?? sentences[0] ?? "Dazu erkläre ich meine Meinung klar."];
+      tokens = accept[0].split(" ");
+      explain = [
+        "Proveri vrstu rečenice i prema njoj postavi konjugovani glagol: u glavnoj je uglavnom na drugom mestu, a u zavisnoj na kraju.",
+        "Bestimme zuerst die Satzart: Im Hauptsatz steht das finite Verb meist an zweiter Stelle, im Nebensatz am Ende.",
+      ];
     } else if (index === 4) {
+      kind = "choice";
       const conjunction = accept?.[0];
-      prompt = `Izaberi veznik i dopuni rečenicu: ${conjunction ? b12ConjunctionSentences[conjunction] ?? "Ich lerne regelmäßig, ___ ich sicherer sprechen möchte." : "Ich lerne regelmäßig, ___ ich sicherer sprechen möchte."}`;
+      const term = session.items[0]?.accept?.[0] ?? "der Begriff";
+      const sentence =
+        conjunction === "weil"
+          ? `Ich erkläre den Begriff „${term}“, ___ ich ein konkretes Beispiel geben möchte.`
+          : conjunction === "obwohl"
+            ? `___ der Begriff „${term}“ schwierig ist, lässt er sich erklären.`
+            : conjunction === "dass"
+              ? `Ich weiß, ___ der Begriff „${term}“ in diesem Zusammenhang wichtig ist.`
+              : `___ der Begriff „${term}“ vorkommt, sollte man den Kontext beachten.`;
+      prompt = `Izaberi veznik i dopuni rečenicu: ${sentence}`;
+      explain =
+        conjunction === "weil"
+          ? ["„Weil“ uvodi razlog; konjugovani glagol stoji na kraju zavisne rečenice.", "„Weil“ introduces a reason; the conjugated verb goes to the end of the subordinate clause."]
+          : conjunction === "obwohl"
+            ? ["„Obwohl“ uvodi suprotnost između očekivanja i stvarnosti; glagol stoji na kraju zavisne rečenice.", "„Obwohl“ introduces a contrast between expectation and reality; the verb goes to the end of the subordinate clause."]
+            : conjunction === "dass"
+              ? ["„Dass“ uvodi zavisnu sadržajnu rečenicu; konjugovani glagol stoji na kraju.", "„Dass“ introduces a content clause; the conjugated verb goes to the end."]
+              : ["„Wenn“ uvodi uslovnu ili vremensku zavisnu rečenicu; konjugovani glagol stoji na kraju.", "„Wenn“ introduces a conditional or temporal clause; the conjugated verb goes to the end."];
     } else if (index === 5) {
       prompt = "Koji koraci se navode u tekstu?";
+      const term = session.items[0]?.accept?.[0] ?? "stručni pojam";
+      accept = [`Tekst predlaže da se pojam „${term}“ razmotri zajedno sa razlozima i jasnim mišljenjem.`];
+      options = [
+        accept[0],
+        "Tekst predlaže da se zanemare razlozi i izbegne svaka procena.",
+        "Tekst govori samo o vremenskoj prognozi i putovanju.",
+        "Tekst preporučuje da se odluka donese bez razmatranja.",
+      ];
+      explain = [
+        "Tekst povezuje termin sa proverom razloga i jasnim oblikovanjem mišljenja.",
+        "Der Text verbindet den Begriff mit der Prüfung von Gründen und einer klaren Meinungsbildung.",
+      ];
     } else if (index === 6) {
       prompt = "Poslušaj ili pročitaj tekst. Šta govornik radi?";
+      const term = session.items[0]?.accept?.[0] ?? "stručni pojam";
+      accept = [`Govornik objašnjava stručni pojam „${term}“ i obrazlaže svoje mišljenje.`];
+      options = [
+        accept[0],
+        "On samo naručuje hranu.",
+        "On otkazuje ceo događaj.",
+        "On popunjava samo lične podatke.",
+      ];
+      explain = [
+        "Govornik objašnjava pojam i obrazlaže svoje mišljenje.",
+        "Die sprechende Person erklärt einen Begriff und begründet ihre Meinung.",
+      ];
     } else if (index === 7) {
-      prompt = "Prevedi na nemački: Želim da objasnim svoje mišljenje o ovoj temi.";
+      const term = session.items[0]?.accept?.[0] ?? "der Begriff";
+      prompt = `Prevedi na nemački: Objasni značenje pojma „${term}“ i navedi jedan primer.`;
+      accept = [`Erkläre die Bedeutung von „${term}“ und nenne ein Beispiel.`];
+      explain = [
+        "Imperativ „Erkläre“ odgovara traženom obraćanju; „nennen“ traži akuzativ „ein Beispiel“.",
+        "Der Imperativ „Erkläre“ passt zur Aufforderung; „nennen“ steht hier mit dem Akkusativ „ein Beispiel“.",
+      ];
     } else if (index === 8) {
-      prompt = "Napiši 70–90 reči na nemačkom. Navedi problem, svoje mišljenje i jedan razlog.";
+      kind = "write";
+      prompt = "Napiši 70–100 reči na nemačkom. Opiši situaciju, obrazloži mišljenje i razmotri mogući naredni korak.";
+      const readText = firstReadingSentence();
+      const listeningText = hide(session.items[6]?.text ?? "");
+      accept = [
+        `${readText} ${listeningText} Zuerst würde ich die verfügbaren Informationen vergleichen und prüfen, ob alle wichtigen Punkte berücksichtigt wurden. Danach würde ich meine Meinung mit einem passenden Beispiel begründen. Falls noch Fragen offen sind, bitte ich höflich um eine Erklärung. So kann ich eine durchdachte Einschätzung formulieren und zu einem begründeten Fazit kommen. Außerdem würde ich die Entscheidung nachvollziehbar festhalten und bei Bedarf weitere Informationen einholen.`,
+      ];
+      explain = [
+        "Dobar tekst opisuje situaciju, obrazlaže mišljenje i predlaže smislen sledeći korak.",
+        "Bewertet werden eine klare Beschreibung, eine begründete Meinung und ein sinnvoller nächster Schritt.",
+      ];
+      rubric = {
+        minWords: 70,
+        maxWords: 100,
+        requiredTerms: ["zuerst", "danach"],
+        criteria: ["opis situacije", "obrazloženo mišljenje", "naredni korak"],
+      };
     } else if (index === 9) {
-      prompt = "Govorna simulacija: iznesi svoje mišljenje, navedi razlog i postavi sagovorniku jedno pojašnjavajuće pitanje.";
+      const term = session.items[0]?.accept?.[0] ?? "das Thema";
+      prompt = `Govorna simulacija: iznesi svoje mišljenje o pojmu „${term}“, navedi razlog i postavi sagovorniku jedno pojašnjavajuće pitanje.`;
+      accept = [`Ich möchte über „${term}“ sprechen und meine Meinung begründen. Könnten Sie mir dazu ein Beispiel nennen?`];
+      options = [
+        accept[0],
+        "Ich habe keine Fragen und möchte das Gespräch beenden.",
+        "Das Thema ist mir völlig egal.",
+        "Bitte wiederholen Sie nichts.",
+      ];
+      explain = [
+        "Odgovor iznosi stav, a pitanje „Könnten Sie mir …?“ učtivo traži dodatno pojašnjenje.",
+        "Die Antwort begründet eine Meinung und bittet mit „Könnten Sie mir …?“ höflich um eine Ergänzung.",
+      ];
     }
   }
 
-  const hide = (value: string) => hideLessonName(value, session.title[0]);
   return {
     ...question,
+    kind,
     prompt: hide(prompt),
-    explain: [hide(question.explain[0]), hide(question.explain[1])],
+    explain: [hide(explain[0]), hide(explain[1])],
     ...(question.accept || accept ? { accept: (accept ?? question.accept)?.map(hide) } : {}),
-    ...(question.options ? { options: question.options.map(hide) } : {}),
+    ...(options ? { options: options.map(hide) } : {}),
     ...(tokens ? { tokens: tokens.map(hide) } : {}),
-    ...(question.text !== undefined ? { text: hide(question.text) } : {}),
+    ...(text !== undefined ? { text: hide(text) } : {}),
+    ...(rubric ? { rubric } : {}),
   };
 }
 

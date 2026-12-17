@@ -33,8 +33,12 @@ function makeChoice(id: string, choice: Choice, kind: Question["kind"]): Questio
 
 function makeSession(lesson: Lesson, index: number): Session {
   const id = `B2.1-M02-L${String(index + 1).padStart(2, "0")}`;
-  const choice = (number: number, content: Choice, kind: Question["kind"] = "grammar") =>
-    makeChoice(`${id}-Q${String(number).padStart(2, "0")}`, content, kind);
+  const choice = (number: number, content: Choice, kind?: Question["kind"]) =>
+    makeChoice(
+      `${id}-Q${String(number).padStart(2, "0")}`,
+      content,
+      kind ?? (content.prompt.startsWith("Ergänze:") ? "fill" : "choice"),
+    );
   return {
     id,
     title: [lesson.title, lesson.titleDe],

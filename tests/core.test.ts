@@ -35,6 +35,8 @@ import {
   contextualizeA22TopicQuestions,
   contextualizeLessonVocabulary,
 } from "../src/data/lesson-vocabulary-prompts";
+import { grammarB11Modules } from "../src/data/grammar-b11-import";
+import { grammarB12Modules } from "../src/data/grammar-b12-import";
 const question: Question = {
   id: "q0",
   kind: "translate",
@@ -215,10 +217,8 @@ test("B1 vocab pitanja opisuju pojam umesto da otkrivaju naziv lekcije", () => {
   }
 
   const firstB11 = contextualizeLessonVocabulary(b11Sessions)[0];
-  assert.deepEqual(firstB11.items[7].accept, [
-    "Wir müssen die Situation sorgfältig prüfen und einen passenden nächsten Schritt vereinbaren.",
-    "Wir sollten die Situation sorgfältig prüfen und den nächsten Schritt vereinbaren.",
-  ]);
+  assert.ok(firstB11.items[7].accept?.[0].includes(firstB11.items[0].accept?.[0] ?? ""));
+  assert.ok(firstB11.items[7].prompt.startsWith("Prevedi na nemački:"));
   const sustainableMobility = contextualizeLessonVocabulary(b11Sessions).find(
     (session) => session.id === "b11-m07-l05",
   );
@@ -227,6 +227,81 @@ test("B1 vocab pitanja opisuju pojam umesto da otkrivaju naziv lekcije", () => {
     "Welcher Begriff beschreibt eine Mobilität, die umweltfreundlich ist und Ressourcen für zukünftige Generationen schont?",
   );
   assert.deepEqual(sustainableMobility?.items[0].accept, ["die Nachhaltigkeit"]);
+});
+test("B1 lekcije koriste odgovarajuće tipove zadataka i rešive modele za pisanje", () => {
+  const b11 = contextualizeLessonVocabulary(b11Sessions);
+  const b12 = contextualizeLessonVocabulary(b12Sessions);
+
+  for (const session of b11) {
+    assert.equal(session.items[0].kind, "choice", session.id);
+    assert.equal(session.items[2].kind, "choice", session.id);
+    assert.equal(session.items[4].kind, "choice", session.id);
+    assert.equal(session.items[8].kind, "listen", session.id);
+    assert.ok(session.items[8].text?.trim(), session.id);
+    assert.equal(session.items[9].kind, "write", session.id);
+    assert.ok(session.items[9].rubric, session.id);
+    assert.equal(grade(session.items[9], [session.items[9].accept?.[0] ?? ""]).ok, true, session.id);
+    for (const question of session.items) {
+      assert.equal(grade(question, [question.accept?.[0] ?? ""]).ok, true, question.id);
+      if (question.options) assert.ok(question.options.includes(question.accept?.[0] ?? ""), question.id);
+      if (question.tokens) assert.equal(question.tokens.join(" "), question.accept?.[0], question.id);
+    }
+  }
+
+  for (const session of b12) {
+    assert.equal(session.items[0].kind, "choice", session.id);
+    assert.equal(session.items[2].kind, "choice", session.id);
+    assert.equal(session.items[4].kind, "choice", session.id);
+    assert.equal(session.items[6].kind, "listen", session.id);
+    assert.ok(session.items[6].text?.trim(), session.id);
+    assert.ok(session.items[6].accept?.[0].startsWith("Govornik objašnjava stručni pojam"), session.id);
+    assert.equal(session.items[8].kind, "write", session.id);
+    assert.ok(session.items[8].rubric, session.id);
+    assert.equal(grade(session.items[8], [session.items[8].accept?.[0] ?? ""]).ok, true, session.id);
+
+    const wordOrder = session.items[3];
+    assert.equal(wordOrder.kind, "order", session.id);
+    assert.equal(wordOrder.tokens?.join(" "), wordOrder.accept?.[0], session.id);
+    assert.ok(session.items[5].text?.includes(wordOrder.accept?.[0] ?? ""), session.id);
+    for (const question of session.items) {
+      assert.equal(grade(question, [question.accept?.[0] ?? ""]).ok, true, question.id);
+      if (question.options) assert.ok(question.options.includes(question.accept?.[0] ?? ""), question.id);
+      if (question.tokens) assert.equal(question.tokens.join(" "), question.accept?.[0], question.id);
+    }
+  }
+
+  assert.ok(new Set(b11.map((session) => session.items[3].accept?.[0])).size >= 70);
+  assert.ok(new Set(b11.map((session) => session.items[9].accept?.[0])).size >= 70);
+  assert.ok(new Set(b12.map((session) => session.items[5].accept?.[0])).size >= 70);
+  assert.ok(new Set(b12.map((session) => session.items[9].accept?.[0])).size >= 70);
+});
+test("B1 gramatika čuva 200 identifikatora uz ispravne primere i pravila", () => {
+  for (const [modules, sessions] of [
+    [grammarB11Modules, b11Sessions],
+    [grammarB12Modules, b12Sessions],
+  ] as const) {
+    assert.equal(modules.length, 10);
+    const ids = new Set<string>();
+    let lessonIndex = 0;
+
+    for (const module of modules) {
+      assert.equal(module.lessons.length, 10, module.id);
+      assert.equal(new Set(module.lessons.map((lesson) => lesson.description)).size, 10, module.id);
+      for (const lesson of module.lessons) {
+        assert.ok(!ids.has(lesson.id), lesson.id);
+        ids.add(lesson.id);
+        assert.equal(lesson.title, sessions[lessonIndex].title[0], lesson.id);
+        const examples = lesson.pages[1].lines.slice(1);
+        assert.equal(examples.length, 2, lesson.id);
+        assert.ok(examples.every((line) => line.includes(" — ")), lesson.id);
+        assert.ok(!examples.some((line) => /Ich möchte .+ genauer verstehen/u.test(line)), lesson.id);
+        assert.ok(lesson.pages[0].lines[1] && lesson.pages[2].lines[1], lesson.id);
+        lessonIndex++;
+      }
+    }
+
+    assert.equal(ids.size, 100);
+  }
 });
 test("A2.2 situacije ne otkrivaju naslov koji je tačan odgovor", () => {
   const revised = contextualizeA22TopicQuestions(a22RemainingSessions);
@@ -348,7 +423,16 @@ test("B2.1 i B2.2 imaju sve lekcije iz kurikuluma", () => {
   for (const session of allSessions) {
     assert.equal(session.items.length, 10, session.id);
     assert.equal(new Set(session.items.map((question) => question.id)).size, 10, session.id);
+    assert.ok(session.items.every((question) => question.kind !== "grammar"), session.id);
   }
+
+  assert.equal(b21Module1Sessions.every((session) => session.items[0].kind === "choice" && session.items[2].kind === "choice"), true);
+  assert.equal(b21Module2Sessions.every((session) =>
+    session.items.slice(0, 4).every((question) =>
+      question.kind === (question.prompt.startsWith("Ergänze:") ? "fill" : "choice"),
+    ),
+  ), true);
+  assert.match(b21Module1Sessions[5].items[0].prompt, /bezeichnet den Wechsel/u);
 });
 
 test("svih 180 dodatih B2 lekcija ima kontekstualne i rešive zadatke", () => {
@@ -357,11 +441,18 @@ test("svih 180 dodatih B2 lekcija ima kontekstualne i rešive zadatke", () => {
 
   assert.equal(sessions.length, 180);
   for (const session of sessions) {
+    const grammarAnswers = new Set<string>();
     for (const question of session.items) {
       assert.ok(question.accept?.length, question.id);
       assert.ok(!question.prompt.includes(session.title[0]), `${question.id} ne treba da pita naslov lekcije`);
       assert.ok(!question.prompt.includes("fachliche Perspektive"), question.id);
       assert.equal(grade(question, [question.accept[0]]).ok, true, question.id);
+      if (question.id.endsWith("-Q02") || question.id.endsWith("-Q05")) {
+        grammarAnswers.add(question.accept[0]);
+      }
+      if (question.id.endsWith("-Q05")) {
+        assert.equal(question.kind, "choice", question.id);
+      }
 
       if (question.options) {
         assert.ok(question.options.includes(question.accept[0]), question.id);
@@ -380,6 +471,7 @@ test("svih 180 dodatih B2 lekcija ima kontekstualne i rešive zadatke", () => {
         readingCases.add(question.text);
       }
     }
+    assert.equal(grammarAnswers.size, 2, session.id);
   }
   assert.equal(readingCases.size, sessions.length);
 });

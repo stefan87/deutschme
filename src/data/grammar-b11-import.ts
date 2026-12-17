@@ -1,7 +1,10 @@
 import type { GrammarExcelLesson } from "./grammar-a11-module1-import";
+import { b11Sessions } from "./b11-sessions";
+import { contextualizeLessonVocabulary } from "./lesson-vocabulary-prompts";
+import { repairB1GrammarModules } from "./grammar-b1-content";
 
 export type GrammarB11Module = {id:string;title:string;lessons:GrammarExcelLesson[]};
-export const grammarB11Modules: GrammarB11Module[] = [
+const rawGrammarB11Modules: GrammarB11Module[] = [
   {
     "id": "grammar-b11-m01",
     "title": "Putovanja i iskustva",
@@ -3363,3 +3366,8 @@ export const grammarB11Modules: GrammarB11Module[] = [
     ]
   }
 ];
+
+export const grammarB11Modules = repairB1GrammarModules(
+  rawGrammarB11Modules,
+  contextualizeLessonVocabulary(b11Sessions),
+);

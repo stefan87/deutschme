@@ -1,7 +1,10 @@
 import type { GrammarExcelLesson } from "./grammar-a11-module1-import";
+import { b12Sessions } from "./b12-sessions";
+import { contextualizeLessonVocabulary } from "./lesson-vocabulary-prompts";
+import { repairB1GrammarModules } from "./grammar-b1-content";
 
 export type GrammarB12Module = {id:string;title:string;lessons:GrammarExcelLesson[]};
-export const grammarB12Modules: GrammarB12Module[] = [
+const rawGrammarB12Modules: GrammarB12Module[] = [
   {
     "id": "grammar-b12-m01",
     "title": "Život u Nemačkoj i integracija",
@@ -3363,3 +3366,9 @@ export const grammarB12Modules: GrammarB12Module[] = [
     ]
   }
 ];
+
+export const grammarB12Modules = repairB1GrammarModules(
+  rawGrammarB12Modules,
+  contextualizeLessonVocabulary(b12Sessions),
+  3,
+);

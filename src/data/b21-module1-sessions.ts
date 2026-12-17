@@ -56,7 +56,7 @@ type LessonContent = {
   speaking: ChoiceTask;
 };
 
-function choiceQuestion(id: string, task: ChoiceTask, kind: "grammar" | "fill" | "read" | "listen" | "conversation"): Question {
+function choiceQuestion(id: string, task: ChoiceTask, kind: "choice" | "fill" | "read" | "listen" | "conversation"): Question {
   return {
     id,
     kind,
@@ -72,7 +72,7 @@ function makeSession(content: LessonContent, lessonNumber: number): Session {
   const questions: Question[] = [
     {
       id: `${sessionId}-Q01`,
-      kind: "grammar",
+      kind: "choice",
       prompt: `Welcher Begriff bezeichnet ${content.vocabulary.definition}?`,
       explain: [
         `„${content.vocabulary.term}“ ist der passende Fachbegriff für diese Beschreibung.`,
@@ -82,7 +82,7 @@ function makeSession(content: LessonContent, lessonNumber: number): Session {
       accept: [content.vocabulary.term],
     },
     choiceQuestion(`${sessionId}-Q02`, content.fill, "fill"),
-    choiceQuestion(`${sessionId}-Q03`, content.situation, "grammar"),
+    choiceQuestion(`${sessionId}-Q03`, content.situation, "choice"),
     {
       id: `${sessionId}-Q04`,
       kind: "order",
@@ -600,7 +600,7 @@ const module1Lessons: LessonContent[] = [
     titleDe: "Berufliche Neuorientierung",
     vocabulary: {
       term: "der Quereinstieg",
-      definition: "der Wechsel in ein Berufsfeld, für das man nicht den üblichen Ausbildungsweg durchlaufen hat",
+      definition: "den Wechsel in ein Berufsfeld, für das man nicht den üblichen Ausbildungsweg durchlaufen hat",
       options: ["der Quereinstieg", "die Gehaltsabrechnung", "die Abwesenheitsnotiz", "der Arbeitsweg"],
     },
     fill: {

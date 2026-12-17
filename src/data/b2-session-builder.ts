@@ -73,6 +73,19 @@ const translations = [
   ["Zaključak je uvjerljiviji kada se potkrijepi konkretnim primjerom.", "Eine Schlussfolgerung ist überzeugender, wenn sie durch ein konkretes Beispiel gestützt wird."],
 ] as const;
 
+const sentenceExplanations = [
+  "„Sofern“ leitet einen Bedingungsnebensatz ein; das finite Verb steht dort am Ende.",
+  "Im Nebensatz mit „obwohl“ steht das finite Verb am Ende; der Hauptsatz verwendet „sollte“ mit einem Infinitiv im Passiv.",
+  "„Sodass“ leitet einen Folgesatz ein; das finite Verb steht am Ende des Nebensatzes.",
+  "Die vorangestellte Zeitangabe besetzt das erste Satzglied; das finite Verb „müssen“ steht deshalb an zweiter Stelle.",
+  "Das Passiv im Präteritum besteht aus „wurden“ und dem Partizip II „verglichen“.",
+  "„Wenn“ leitet einen Bedingungsnebensatz ein; das finite Verb „ist“ steht am Ende.",
+  "Nach dem Semikolon beginnt ein weiterer Hauptsatz; „zugleich“ steht vor dem finiten Verb an zweiter Stelle.",
+  "Der Relativsatz bezieht sich auf „Quellen“; „basieren auf“ verlangt hier den Dativ „auf denen“.",
+  "Im Bedingungsnebensatz mit „sofern“ steht das finite Verb am Ende; im Hauptsatz folgt die Empfehlung.",
+  "Im „nachdem“-Satz steht die Verbgruppe am Ende; der Hauptsatz beginnt nach dem Komma mit dem finiten Verb.",
+] as const;
+
 function question(
   id: string,
   kind: Question["kind"],
@@ -100,8 +113,9 @@ export function buildB2Session(
   lessonCase: B2LessonCase,
 ): Session {
   const id = `${level}-M${String(moduleNo).padStart(2, "0")}-L${String(lessonNo).padStart(2, "0")}`;
-  const grammar = grammarTasks[lessonNo - 1];
-  const translation = translations[lessonNo - 1];
+  const bankIndex = (moduleNo + lessonNo - 2 + (level === "B2.2" ? 5 : 0)) % grammarTasks.length;
+  const grammar = grammarTasks[bankIndex];
+  const translation = translations[bankIndex];
   const sentence = grammar.sentence;
   const questions: Question[] = [
     {
@@ -136,17 +150,17 @@ export function buildB2Session(
     {
       id: `${id}-Q04`,
       kind: "order",
-      prompt: "Bilde einen korrekten Satz mit der vorgegebenen Wortstellung.",
+      prompt: "Ordne die Wörter zu einem grammatisch korrekten Satz.",
       tokens: sentence.split(" "),
       accept: [sentence],
       explain: [
-        "Achte auf die Satzklammer und die Stellung des finiten Verbs im Nebensatz.",
-        "Achte auf die Satzklammer und die Stellung des finiten Verbs im Nebensatz.",
+        sentenceExplanations[bankIndex],
+        sentenceExplanations[bankIndex],
       ],
     },
     question(
       `${id}-Q05`,
-      "grammar",
+      "choice",
       grammar.grammar[0],
       grammar.grammar[1],
       [...grammar.grammar[2]],
