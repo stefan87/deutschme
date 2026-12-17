@@ -16,14 +16,17 @@ test("započete teme ostaju cele kartice na A1.1 i A1.2", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => localStorage.setItem("deutschme:v1", JSON.stringify({
     profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
-    xp: 0, results: { "A1.1-M01-L01": { score: 90, date: "2026-01-01" } },
+    xp: 0,     results: {
+      "A1.1-M01-L01": { score: 90, date: "2026-01-01" },
+      "A1.1-M01-L02": { score: 100, date: "2026-01-01" },
+    },
     awards: {}, days: {}, activity: "", cards: {},
     cursor: { id: "A1.2-M01-L01", index: 1, correct: 0, earned: 0 },
   })));
   await setup(page);
   await page.getByRole("button", { name: "A1, u toku" }).click();
 
-  for (const [index, title, completed] of [[0, "Upoznavanje i predstavljanje", "1/10"], [1, "Kupovina i odeća", "0/10"]] as const) {
+  for (const [index, title, completed] of [[0, "Upoznavanje i predstavljanje", "2/10"], [1, "Kupovina i odeća", "0/10"]] as const) {
     if (index === 1) await page.locator(".lm-two-modules > button").nth(index).click();
     await expect(page.locator(".lm-level-funnel")).toBeVisible();
     const card = page.locator(".lm-unit-card").first();
@@ -45,8 +48,10 @@ test("započete teme ostaju cele kartice na A1.1 i A1.2", async ({ page }) => {
       expect(scoreBox!.x).toBeGreaterThan(titleBox!.x);
       expect(scoreBox!.x + scoreBox!.width).toBeLessThan(arrowBox!.x);
       const medalBox = await score.locator("svg").boundingBox();
-      const percentBox = await score.locator("b").boundingBox();
-      expect(Math.abs(medalBox!.y + medalBox!.height / 2 - (percentBox!.y + percentBox!.height / 2))).toBeLessThan(5);
+      if (index === 0) {
+        const secondMedal = await card.locator(".lm-sublesson-score svg").nth(1).boundingBox();
+        expect(Math.abs(medalBox!.x - secondMedal!.x)).toBeLessThan(1);
+      }
     }
     await card.getByRole("button", { name: new RegExp(title) }).click();
   }

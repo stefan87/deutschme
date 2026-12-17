@@ -785,16 +785,17 @@
   line-height:1.2;
 }
 .lm-page .lm-sublesson-score {
+  box-sizing:border-box;
   display:inline-flex;
   align-items:center;
   gap:5px;
-  flex:0 0 auto;
+  width:88px;
+  flex:0 0 88px;
   color:#ffd64f;
 }
 .lm-page .lm-sublesson-score > svg {
   color:#ffca3a;
   filter:drop-shadow(0 0 5px #ffbd3c55);
-  transform:translateY(4px);
 }
 .lm-page .lm-sublesson-score > span {
   display:grid;
