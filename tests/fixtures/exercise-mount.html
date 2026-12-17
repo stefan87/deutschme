@@ -16,6 +16,7 @@
       import Exercise from "/src/features/Exercise.tsx";
       import LearningMapLevels from "/src/features/LearningMapLevels.tsx";
       import Sound from "/src/features/Sound.tsx";
+      import Speaking from "/src/features/Speaking.tsx";
 
       window.mountBasics = () => {
         createRoot(document.getElementById("beginner-basics-test")).render(
@@ -80,6 +81,11 @@
       window.mountSound = () => {
         createRoot(document.getElementById("sound-player-test")).render(
           React.createElement(Sound, { text: "Guten Tag", lang: "sr" }),
+        );
+      };
+      window.mountSpeaking = () => {
+        createRoot(document.getElementById("beginner-basics-test")).render(
+          React.createElement(Speaking, { lang: "sr" }),
         );
       };
     </script>

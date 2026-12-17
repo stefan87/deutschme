@@ -12851,6 +12851,48 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .exercise.dm-neon-listening .dm-standard-audio-player .dm-neon-sound-label{display:block}
 .dm-speaking-rabbit{cursor:default}
 .dm-speaking-example-audio{margin:8px auto 14px}
+.dm-speaking-fullscreen .dm-standard-audio-player .dm-neon-play {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border: 5px solid #16bfff;
+  background: radial-gradient(circle at 50% 50%, #091b38 45%, #063c85 100%);
+  box-shadow: 0 0 16px #008cff, 0 0 30px #008cff88, inset 0 0 16px #006dff66;
+}
+.dm-speaking-fullscreen .dm-neon-wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 54px;
+}
+.dm-speaking-fullscreen .dm-neon-wave span {
+  display: block;
+  width: 5px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(#8ff6ff, #00aaff);
+  box-shadow: 0 0 9px #00c8ff88;
+  transform: scaleY(.45);
+}
+.dm-speaking-fullscreen .dm-neon-wave:last-child span {
+  background: linear-gradient(#ffcf65, #ff8c15);
+  box-shadow: 0 0 9px #ff941799;
+}
+.dm-speaking-example-audio .dm-neon-sound-label { display: none; }
+@media (max-width: 600px) {
+  .dm-speaking-fullscreen .dm-standard-audio-player .dm-neon-audio-player { gap: 10px; }
+  .dm-speaking-fullscreen .dm-standard-audio-player .dm-neon-play {
+    width: 62px;
+    height: 62px;
+    border-width: 4px;
+  }
+  .dm-speaking-fullscreen .dm-neon-wave { gap: 3px; height: 42px; }
+  .dm-speaking-fullscreen .dm-neon-wave span { width: 4px; height: 18px; }
+}
+@media (max-width: 360px) {
+  .dm-speaking-fullscreen .dm-neon-wave span:nth-child(5) { display: none; }
+}
 @media(prefers-reduced-motion:reduce){.dm-standard-audio-player .dm-neon-wave span{animation:none!important}}
 
 /* Shared category-card frames and arrow badges across learning sections. */

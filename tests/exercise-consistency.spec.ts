@@ -9,6 +9,7 @@ declare global {
     mountBasics: () => void;
     mountMap: () => void;
     mountSound: () => void;
+    mountSpeaking: () => void;
     __finishSound: () => void;
   }
 }
@@ -19,6 +20,90 @@ async function mountExercise(page: Page, question: Question) {
   await page.evaluate(q => window.mountExercise(q), question);
   return page.locator("#exercise-consistency-test");
 }
+
+test("plejer govora ima talase kao slušanje i zadržava play/pause", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tests/fixtures/exercise-mount.html");
+  await page.waitForFunction(() => typeof window.mountSpeaking === "function");
+  await page.evaluate(() => {
+    class MockUtterance {
+      onstart?: () => void;
+      onpause?: () => void;
+      voice: unknown;
+      lang = "";
+      rate = 1;
+      pitch = 1;
+      constructor(readonly text: string) {}
+    }
+    const synth = {
+      current: null as MockUtterance | null,
+      speaking: false,
+      paused: false,
+      getVoices: () => [{ lang: "de-DE", name: "Test German" }],
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      cancel() { this.speaking = false; this.paused = false; },
+      speak(utterance: MockUtterance) {
+        this.current = utterance;
+        this.speaking = true;
+        utterance.onstart?.();
+      },
+      pause() {
+        this.speaking = false;
+        this.paused = true;
+        this.current?.onpause?.();
+      },
+    };
+    Object.defineProperty(window, "speechSynthesis", { configurable: true, value: synth });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", { configurable: true, value: MockUtterance });
+    window.mountExercise({
+      id: "listening-player",
+      kind: "listen",
+      prompt: "Šta čuješ?",
+      text: "Guten Tag.",
+      options: ["Guten Tag.", "Auf Wiedersehen."],
+      accept: ["Guten Tag."],
+      explain: ["", ""],
+    });
+    window.mountSpeaking();
+  });
+  const listening = page.locator("#exercise-consistency-test .dm-standard-audio-player");
+  await page.locator(".dm-speak-topic").first().click();
+  const speaking = page.locator(".dm-speaking-example-audio");
+  await expect(speaking).toBeVisible();
+  await expect(speaking.locator(".dm-neon-wave")).toHaveCount(2);
+  const playerStyles = (player: typeof speaking) => player.evaluate(element => {
+    const properties = (selector: string, names: string[]) => {
+      const target = element.querySelector(selector);
+      if (!target) throw new Error(`Missing ${selector}`);
+      const styles = getComputedStyle(target);
+      return names.map(name => styles.getPropertyValue(name));
+    };
+    const bars = ["width", "height", "background-image", "box-shadow", "display"];
+    return {
+      button: properties(".dm-neon-play", ["width", "height", "background-image", "border-width", "box-shadow"]),
+      left: properties(".dm-neon-wave:first-child span", bars),
+      right: properties(".dm-neon-wave:last-child span", bars),
+    };
+  });
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 320, height: 700 },
+    { width: 1024, height: 768 },
+  ]) {
+    await page.setViewportSize(viewport);
+    const speakingStyles = await playerStyles(speaking);
+    expect(speakingStyles, `${viewport.width}x${viewport.height}`).toEqual(await playerStyles(listening));
+    expect(speakingStyles.left[4]).not.toBe("none");
+    expect(speakingStyles.left[2]).not.toBe(speakingStyles.right[2]);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await speaking.getByRole("button", { name: "Slušaj nemački" }).click();
+  await expect(speaking).toHaveClass(/is-playing/);
+  await speaking.getByRole("button", { name: "Pauziraj reprodukciju" }).click();
+  await expect(speaking.getByRole("button", { name: "Nastavi reprodukciju" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Snimi izgovor" })).toBeVisible();
+});
 
 test("tačan odgovor koristi kompaktni taster za nemački izgovor", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
