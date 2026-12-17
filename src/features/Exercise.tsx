@@ -425,24 +425,26 @@ lang={
       <CarrotConfetti active={!!cursor.graded?.ok} />
       {disabled && (
           <div className={`dm-neon-result ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">
-            <span className="dm-neon-result-trophy" aria-hidden="true">{cursor.graded?.ok ? "🥕" : "💡"}</span>
+            <div className="dm-neon-result-reward">
+              <span className="dm-neon-result-trophy" aria-hidden="true">{cursor.graded?.ok ? "🥕" : "💡"}</span>
+              {showPoints && (
+                <span
+                  className="dm-neon-result-points"
+                  aria-label={cursor.graded?.points ? t(`+${cursor.graded.points} šargarepica`, `+${cursor.graded.points} Karotten`) : undefined}
+                >
+                  {cursor.graded?.points
+                    ? `+${cursor.graded.points}`
+                    : cursor.graded?.ok
+                      ? t("Već osvojeno", "Bereits erhalten")
+                      : ""}
+                </span>
+              )}
+            </div>
             <div className="dm-neon-result-copy">
               <strong>{cursor.graded?.ok ? t("Tačno!", "Richtig!") : t("Nije tačno", "Nicht richtig")}</strong>
               <span lang="de">{cursor.graded?.answer}</span>
               <small>{q.explain[de ? 1 : 0]}</small>
             </div>
-            {showPoints && (
-              <span
-                className="dm-neon-result-points"
-                aria-label={cursor.graded?.points ? t(`+${cursor.graded.points} šargarepica`, `+${cursor.graded.points} Karotten`) : undefined}
-              >
-                {cursor.graded?.points
-                  ? `+${cursor.graded.points}`
-                  : cursor.graded?.ok
-                    ? t("Već osvojeno", "Bereits erhalten")
-                    : ""}
-              </span>
-            )}
           </div>
       )}
 

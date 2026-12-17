@@ -2800,6 +2800,30 @@ background: transparent;}
   animation: dmResultAppear .6s ease both;
 }
 .exercise.dm-neon-learning .dm-neon-result-points:empty { display: none; }
+.exercise.dm-neon-learning .dm-neon-result-reward {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.exercise.dm-neon-learning .dm-neon-result.ok {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 10px;
+  min-height: 60px;
+  padding: 9px 12px;
+}
+.exercise.dm-neon-learning .dm-neon-result.ok .dm-neon-result-copy {
+  display: contents;
+}
+.exercise.dm-neon-learning .dm-neon-result.ok .dm-neon-result-copy > :not(strong) {
+  grid-column: 1 / -1;
+}
+.exercise.dm-neon-learning .dm-neon-result.ok .dm-neon-result-copy > :empty {
+  display: none;
+}
+.exercise.dm-neon-learning .dm-neon-result.ok .dm-neon-result-points {
+  padding: 3px 7px;
+}
 
 /* Learning: veliko dugme pri dnu, kao u Listening-u */
 .exercise.dm-neon-learning .dm-neon-next {

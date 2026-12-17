@@ -48,6 +48,38 @@ test("tačan odgovor prikazuje šargarepicu umesto pehara, bez dupliranja", asyn
   }
 });
 
+test("poeni su uz šargarepicu i poruka ostaje čitljiva na uskim ekranima", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const question: Question = {
+    id: "feedback-layout", kind: "choice", prompt: "Was passt?",
+    options: ["Sie brauchen Ihren Pass und das Formular.", "Nein, danke."],
+    accept: ["Sie brauchen Ihren Pass und das Formular."],
+    explain: ["Donesite pasoš i popunjeni formular na zakazani termin.", "Bringen Sie Ihren Pass und das ausgefüllte Formular zum Termin mit."],
+  };
+  for (const options of [{ ok: true, points: 10 }, { ok: true, points: 0, lang: "de" as const }]) {
+    await page.goto("/tests/fixtures/exercise-mount.html");
+    await page.waitForFunction(() => typeof window.mountGradedExercise === "function");
+    await page.evaluate(({ q, settings }) => window.mountGradedExercise(q, settings), { q: question, settings: options });
+    const feedback = page.locator(".dm-neon-result");
+    const reward = feedback.locator(".dm-neon-result-reward");
+    await expect(reward.locator(".dm-neon-result-points")).toBeVisible();
+    for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 1024, height: 768 }]) {
+      await page.setViewportSize(viewport);
+      const icon = await reward.locator(".dm-neon-result-trophy").boundingBox();
+      const points = await reward.locator(".dm-neon-result-points").boundingBox();
+      const title = await feedback.locator(".dm-neon-result-copy strong").boundingBox();
+      const answer = await feedback.locator(".dm-neon-result-copy span").boundingBox();
+      const card = await feedback.boundingBox();
+      expect(icon && points && title && answer && card).toBeTruthy();
+      expect(points!.x).toBeGreaterThanOrEqual(icon!.x + icon!.width);
+      expect(Math.abs(points!.y + points!.height / 2 - icon!.y - icon!.height / 2)).toBeLessThan(2);
+      expect(title!.x + title!.width).toBeLessThanOrEqual(card!.x + card!.width);
+      expect(answer!.y).toBeGreaterThanOrEqual(Math.max(points!.y + points!.height, title!.y + title!.height));
+      expect(await feedback.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+    }
+  }
+});
+
 test("plejer govora ima talase kao slušanje i zadržava play/pause", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/tests/fixtures/exercise-mount.html");
