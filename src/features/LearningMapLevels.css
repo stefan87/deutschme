@@ -74,6 +74,8 @@
 .lm-sublesson-list button{display:flex;align-items:center;gap:14px;text-align:left;min-height:82px;width:100%;padding:10px 14px;border-radius:18px;border:1px solid #3fbfe8;background:linear-gradient(135deg,#143d72,#061d45);color:#fff}
 .lm-sublesson-list img,.lm-sublesson-fallback{width:58px;height:58px;flex:0 0 58px;object-fit:contain;display:grid;place-items:center;font-size:35px}
 .lm-sublesson-list button>span:nth-child(2){display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.lm-sublesson-list button>.lm-sublesson-copy{align-items:flex-start;gap:4px}
+.lm-sublesson-copy .lm-sublesson-meta{display:flex;align-items:center;gap:10px;min-width:0}
 .lm-sublesson-list small{color:#b9d9ed}
 .lm-sublesson-go{color:#ffdc6e;font-size:26px}
 .lm-sublesson-empty{padding:18px;border:1px solid #3fbfe8;border-radius:18px;background:#102d55;color:#c4e4f4;line-height:1.6}
@@ -826,6 +828,7 @@
   .lm-page .lm-sublesson-score {gap:3px}
   .lm-page .lm-sublesson-score > svg {width:19px;height:19px}
   .lm-page .lm-sublesson-score b {font-size:13px}
+  .lm-page .lm-sublesson-copy .lm-sublesson-meta {gap:8px}
 }
 
 .shell:not(.dm-session-fullscreen):has(.lm-page-detail) > .main-shell > .top .top-left > .dm-top-profile {display:none!important}

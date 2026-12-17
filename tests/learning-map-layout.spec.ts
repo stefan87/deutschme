@@ -37,7 +37,16 @@ test("započete teme ostaju cele kartice na A1.1 i A1.2", async ({ page }) => {
       const lesson = card.locator(".lm-sublesson-list button").first();
       await expect(lesson.locator(".lm-sublesson-status-text")).toHaveText("Završeno");
       await expect(lesson.locator(".lm-sublesson-status-icon")).toHaveAttribute("data-state", "completed");
-      await expect(lesson.getByLabel("Skor 90%", { exact: true })).toBeVisible();
+      const score = lesson.getByLabel("Skor 90%", { exact: true });
+      await expect(score).toBeVisible();
+      const scoreBox = await score.boundingBox();
+      const titleBox = await lesson.locator(".lm-sublesson-copy > strong").boundingBox();
+      const arrowBox = await lesson.locator(".lm-sublesson-go").boundingBox();
+      expect(scoreBox!.x).toBeGreaterThanOrEqual(titleBox!.x);
+      expect(scoreBox!.x + scoreBox!.width).toBeLessThan(arrowBox!.x);
+      const medalBox = await score.locator("svg").boundingBox();
+      const scoreTextBox = await score.locator("> span").boundingBox();
+      expect(Math.abs(medalBox!.y + medalBox!.height / 2 - (scoreTextBox!.y + scoreTextBox!.height / 2))).toBeLessThan(3);
     }
     await card.getByRole("button", { name: new RegExp(title) }).click();
   }
