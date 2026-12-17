@@ -5,6 +5,7 @@ import {
   award,
   finish,
   grade,
+  hasPassed,
   localDay,
   mark,
   sequentiallyUnlocked,
@@ -231,7 +232,18 @@ test("lekcije se otključavaju redom, a završene i započete ostaju dostupne", 
   };
   assert.equal(sequentiallyUnlocked(firstCompleted, items, "second"), true);
   assert.equal(sequentiallyUnlocked(firstCompleted, items, "third"), false);
-
+  const failedResult = {
+    ...state,
+    results: { first: { score: 79, date: "2026-12-16" } },
+  };
+  assert.equal(hasPassed(failedResult, "first"), false);
+  assert.equal(sequentiallyUnlocked(failedResult, items, "second"), false);
+  const minimumPassingResult = {
+    ...state,
+    results: { first: { score: 80, date: "2026-12-16" } },
+  };
+  assert.equal(hasPassed(minimumPassingResult, "first"), true);
+  assert.equal(sequentiallyUnlocked(minimumPassingResult, items, "second"), true);
   const secondStarted = {
     ...firstCompleted,
     cursor: { id: "second", index: 0, correct: 0, earned: 0 },

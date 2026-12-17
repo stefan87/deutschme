@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, LockKeyhole, Play, Trophy, X } from "./icons";
+import { PASSING_SCORE } from "../core/engine";
 import "./LearningAdventureMap.css";
 
 export const WORLD_IDS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1", "B2"] as const;
@@ -32,7 +33,7 @@ const worlds = [
   { id: "B2", sr: "Kraljevstvo znanja", de: "Königreich des Wissens", art: "kingdom", x: 17, y: 28 },
 ] as const;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
-const passed = (x: MapLesson) => typeof x.score === "number" && x.score >= 80;
+const passed = (x: MapLesson) => typeof x.score === "number" && x.score >= PASSING_SCORE;
 const asset = (name: string) => `${import.meta.env.BASE_URL}${name}`;
 const chapters = (n: number) => Math.max(1, Math.ceil(n / 12));
 function sectionOf(i: number, length: number) { return Math.min(chapters(length) - 1, Math.floor(i * chapters(length) / Math.max(1, length))); }

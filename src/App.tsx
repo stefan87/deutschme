@@ -41,6 +41,8 @@ import {
   localDay,
   mark,
   award,
+  hasPassed,
+  PASSING_SCORE,
   streak,
   tick,
   week,
@@ -106,6 +108,16 @@ const a22AllSessions = contextualizeA22TopicQuestions([...a22Sessions, ...a22Rem
 const b11AllSessions = contextualizeLessonVocabulary(b11Sessions);
 const b12AllSessions = contextualizeLessonVocabulary(b12Sessions);
 const b21AllSessions = [...b21Module1Sessions, ...b21Module2Sessions, ...b21RemainingSessions];
+const additionalLearningLevels: readonly (readonly Session[])[] = [
+  a21Sessions,
+  a22AllSessions,
+  b11AllSessions,
+  b12AllSessions,
+  b21AllSessions,
+  b22Sessions,
+];
+const canOpenLearningSession = (study: Study, id: string) =>
+  unlocked(study, id, additionalLearningLevels);
 const nav = [
     ["learn", "Učenje", "Lernen", Route],
   ["vocab", "Vokabular", "Wortschatz", Layers3],
@@ -238,15 +250,15 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const isGermanyPractice = !!current && practiceScenes.some(scene => scene.id === current.id);
   const continueSession = current && s.cursor && s.cursor.index >= 0 && s.cursor.index < current.items.length
     ? current
-    : availableSessions.find((session) => session.type === "lesson" && session.level === s.profile?.start && !s.results[session.id]);
+    : availableSessions.find((session) => session.type === "lesson" && session.level === s.profile?.start && !hasPassed(s, session.id) && canOpenLearningSession(s, session.id));
   const next = nextSession(s);
-  const finished = a11NewSessions.filter((x) => s.results[x.id]).length;
+  const finished = a11NewSessions.filter((x) => hasPassed(s, x.id)).length;
   const pct = progress(s, "A1.1");
   const daily = s.days[localDay()] || 0;
   const run = streak(s);
   const weekSec = week(s);
   const goal = s.profile?.goal || 10;
-  const cert = s.results[exam.id];
+  const cert = hasPassed(s, exam.id) ? s.results[exam.id] : undefined;
   const dailyCorrect = Object.keys(s.awards).filter((x) =>
     x.startsWith(`daily:${localDay()}:`),
   ).length;
@@ -354,7 +366,7 @@ useEffect(() => {
     showCertificate(false);
   }
   function open(item: Session) {
-    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !a21Sessions.some(session => session.id === item.id) && !a22AllSessions.some(session => session.id === item.id) && !b11AllSessions.some(session => session.id === item.id) && !b12AllSessions.some(session => session.id === item.id) && !b21AllSessions.some(session => session.id === item.id) && !b22Sessions.some(session => session.id === item.id) && !unlocked(live.current, item.id) && item.type !== "practice") return;
+    if (!forestSessions.some(session => session.id === item.id) && !a12Sessions.some(session => session.id === item.id) && !a21Sessions.some(session => session.id === item.id) && !a22AllSessions.some(session => session.id === item.id) && !b11AllSessions.some(session => session.id === item.id) && !b12AllSessions.some(session => session.id === item.id) && !b21AllSessions.some(session => session.id === item.id) && !b22Sessions.some(session => session.id === item.id) && !canOpenLearningSession(live.current, item.id) && item.type !== "practice") return;
     if (live.current.cursor?.id !== item.id && live.current.results[item.id]) {
       const confirmed = window.confirm(
         t(
@@ -389,7 +401,7 @@ useEffect(() => {
   }
   const forestSessions = a11NewSessions;
   const mapSublesson = (item: Session) => {
-    const completed = !!s.results[item.id];
+    const completed = hasPassed(s, item.id);
     const status: "completed" | "started" | "idle" = s.cursor?.id === item.id ? "started" : completed ? "completed" : "idle";
     return {
       id: item.id,
@@ -420,7 +432,7 @@ useEffect(() => {
         : t(`Vežba iz kursa · ${item.items.length} zadataka`, `Kursübung · ${item.items.length} Aufgaben`)),
       score: s.results[item.id]?.score,
       date: s.results[item.id]?.date,
-      unlocked: unlocked(s, item.id),
+      unlocked: canOpenLearningSession(s, item.id),
     }));
   }
   const known = Object.values(s.cards).filter(
@@ -535,7 +547,7 @@ useEffect(() => {
       saving={!!cloud && !saved && !cloudError}
       onComplete={(score) => {
         setAssessmentInProgress(false);
-        if (score < 80) return;
+        if (score < PASSING_SCORE) return;
         change(old => {
           const previous = old.results[assessment.id];
           if (previous && previous.score >= score) return old;
@@ -619,15 +631,15 @@ useEffect(() => {
     <button
       key={item.id}
       className="lesson-row"
-      disabled={!unlocked(s, item.id) && item.type !== "practice"}
+      disabled={!canOpenLearningSession(s, item.id) && item.type !== "practice"}
       onClick={() => open(item)}
     >
-      <span className={`lesson-icon ${s.results[item.id] ? "done" : ""}`}>
+      <span className={`lesson-icon ${hasPassed(s, item.id) ? "done" : ""}`}>
         {item.type === "practice" ? (
   <GermanySceneIcon id={item.id} />
-) : s.results[item.id] ? (
+) : hasPassed(s, item.id) ? (
   <Check size={17} />
-) : !unlocked(s, item.id) ? (
+) : !canOpenLearningSession(s, item.id) ? (
   <LockKeyhole size={16} />
 ) : item.type === "lesson" ? (
   <Play size={16} />
@@ -1113,11 +1125,11 @@ const levelCards = (
           <strong>{t("Prvi koraci", "Erste Schritte")}</strong>
           <span className="dm-map-progress">
             <span style={{ width: `${Math.round(100 * ["pronouns", "numbers", "colors", "objects"].filter(
-              id => (s.basics?.[id]?.score ?? 0) >= 80
+              id => (s.basics?.[id]?.score ?? 0) >= PASSING_SCORE
             ).length / 4)}%` }} />
           </span>
           <small>{Math.round(100 * ["pronouns", "numbers", "colors", "objects"].filter(
-            id => (s.basics?.[id]?.score ?? 0) >= 80
+            id => (s.basics?.[id]?.score ?? 0) >= PASSING_SCORE
           ).length / 4)}% {t("završeno", "abgeschlossen")}</small>
         </span>
 <span className="dm-map-status dm-basics-status">
@@ -1132,24 +1144,30 @@ const levelCards = (
         { id: "numbers", title: "Brojevi 0–20" },
         { id: "colors", title: "Boje" },
         { id: "objects", title: "Osnovni pojmovi" },
-      ] as const).map(unit => {
+      ] as const).map((unit, unitIndex, basicsUnits) => {
         const score = s.basics?.[unit.id]?.score;
-        const completed = score !== undefined;
+        const completed = score !== undefined && score >= PASSING_SCORE;
+        const locked = unitIndex > 0 && !basicsUnits.slice(0, unitIndex).every(previous => (s.basics?.[previous.id]?.score ?? 0) >= PASSING_SCORE);
         return (
           <button
             type="button"
             className="lesson-row dm-basics-lesson-row"
             key={unit.id}
+            disabled={locked}
             onClick={() => setBasicsUnitId(unit.id)}
           >
             <span className={`lesson-icon ${completed ? "done" : ""}`}>
-              {completed ? <Check size={17} /> : <Play size={16} />}
+              {locked ? <LockKeyhole size={16} /> : completed ? <Check size={17} /> : <Play size={16} />}
             </span>
             <span>
               {unit.title}
               <small>
-                {completed
+                {locked
+                  ? t(`Prvo položi prethodnu celinu sa najmanje ${PASSING_SCORE}%`, `Bestehe zuerst die vorherige Einheit mit mindestens ${PASSING_SCORE}%`)
+                  : completed
                   ? `${score}% · ${t("Uradi ponovo", "Erneut machen")}`
+                  : score !== undefined
+                    ? `${score}% · ${t("Pokušaj ponovo", "Erneut versuchen")}`
                   : t("Započni vežbu", "Übung starten")}
               </small>
             </span>
@@ -1207,8 +1225,8 @@ const levelCards = (
 
                 {level === "A1.1" && Array.from({length:10}, (_, i) => {
                     const unitLessons = a11NewSessions.slice(i * 10, i * 10 + 10);
-                    const completed = unitLessons.filter(x => !!s.results[x.id]).length;
-                    const target = unitLessons.find(x => !s.results[x.id]) ?? unitLessons[0];
+                    const completed = unitLessons.filter(x => hasPassed(s, x.id)).length;
+                    const target = unitLessons.find(x => !hasPassed(s, x.id) && canOpenLearningSession(s, x.id)) ?? unitLessons[0];
                     const isActive = completed < unitLessons.length;
                     const unitTitles = ["Upoznavanje i predstavljanje", "Porodica i ljudi", "Zanimanja i posao", "Brojevi, vreme i datumi", "Svakodnevni život", "Hrana i piće", "Stanovanje i prostorije", "Slobodno vreme i hobiji", "Grad i osnovna mesta", "Osnovna komunikacija i ponavljanje"];
                     return (
@@ -1233,8 +1251,8 @@ const levelCards = (
                   })}
                   {level === "A1.2" && Array.from({length:10}, (_, i) => {
                   const group = a12Sessions.slice(i*10, i*10+10);
-                  const completed = group.slice(0,5).filter(x => !!s.results[x.id]).length;
-                  const firstAvailable = group.find(x => unlocked(s,x.id) && !s.results[x.id]);
+                  const completed = group.slice(0,5).filter(x => hasPassed(s, x.id)).length;
+                  const firstAvailable = group.find(x => canOpenLearningSession(s,x.id) && !hasPassed(s,x.id));
                   const isActive = !!firstAvailable;
                   return (
                     <div className="dm-map-stop" key={`a12-${i}`}>
@@ -1263,7 +1281,7 @@ const levelCards = (
 
                 {level === "A2.1" && Array.from({length:10}, (_, i) => {
                   const group = a21Sessions.slice(i*10, i*10+10);
-                  const completedCount = group.filter(x => !!s.results[x.id]).length;
+                  const completedCount = group.filter(x => hasPassed(s, x.id)).length;
                   const titles = [
                     "Komunikacija i digitalni život","Putovanja i organizacija puta","Stanovanje i preseljenje","Obrazovanje i učenje","Posao i radno iskustvo",
                     "Administracija i dokumenti","Svakodnevne usluge","Zdravlje i osiguranje","Slobodno vreme i društvo","Gramatika i komunikativna sigurnost"
@@ -1289,7 +1307,7 @@ const levelCards = (
 
                 {level === "A2.2" && Array.from({length:10}, (_, i) => {
                   const group = a22AllSessions.slice(i*10, i*10+10);
-                  const completedCount = group.filter(x => !!s.results[x.id]).length;
+                  const completedCount = group.filter(x => hasPassed(s, x.id)).length;
                   const titles = [
                     "Kupovina i potrošačka prava","Posao i timska saradnja","Obrazovanje i razvoj","Finansije i svakodnevna administracija","Zdravlje i ishrana",
                     "Kultura i mediji","Odnosi i rešavanje problema","Priroda i životna sredina","Pripovedanje i izražavanje mišljenja","Gramatika i priprema za A2"
@@ -1315,7 +1333,7 @@ const levelCards = (
 
                 {level === "B1.1" && Array.from({length:10}, (_, i) => {
                   const group = b11AllSessions.slice(i*10, i*10+10);
-                  const completedCount = group.filter(x => !!s.results[x.id]).length;
+                  const completedCount = group.filter(x => hasPassed(s, x.id)).length;
                   const titles = [
                     "Putovanja i iskustva","Porodica, odnosi i zajednica","Stanovanje i društveni život","Rad i karijera","Potrošači i usluge",
                     "Mediji i informacije","Životna sredina i održivost","Prošlost, biografije i priče","Kultura, slobodno vreme i put razvoja","Gramatika i komunikacija B1.1"
@@ -1341,7 +1359,7 @@ const levelCards = (
 
                 {level === "B1.2" && Array.from({length:10}, (_, i) => {
                   const group = b12AllSessions.slice(i*10, i*10+10);
-                  const completedCount = group.filter(x => !!s.results[x.id]).length;
+                  const completedCount = group.filter(x => hasPassed(s, x.id)).length;
                   const titles = [
                     "Život u Nemačkoj i integracija","Profesionalna komunikacija","Zdravlje, sistem i osiguranje","Nauka, tehnologija i svakodnevica","Društvo i međuljudski odnosi",
                     "Obrazovanje i profesionalno usavršavanje","Statistike, grafikoni i informacije","Mišljenje, argumentacija i debata","Pisanje i razumevanje tekstova","Priprema za B1 ispit"
@@ -1468,7 +1486,7 @@ const levelCards = (
                 {(() => {
                   const tasks = curriculum.flatMap(unit => [...unit.lessons, unit.test]);
                   const total = tasks.length;
-                  const done = tasks.filter(task => Boolean(s.results[task.id])).length;
+                  const done = tasks.filter(task => hasPassed(s, task.id)).length;
                   const percent = total ? Math.round((done / total) * 100) : 0;
                   return (
                     <div className="dm-vocab-progress dm-vocab-progress-premium dm-grammar-progress-card">

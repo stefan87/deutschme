@@ -1,4 +1,7 @@
 import type { CardStatus, Question, Session, Study } from "./types";
+export const PASSING_SCORE = 80;
+export const hasPassed = (s: Pick<Study, "results">, id: string) =>
+  (s.results[id]?.score ?? 0) >= PASSING_SCORE;
 export const localDay = (time = new Date()) =>
   [
     time.getFullYear(),
@@ -33,13 +36,14 @@ export function sequentiallyUnlocked(
   items: readonly Pick<Session, "id">[],
   id: string,
 ) {
+  const passed = (itemId: string) => hasPassed(s, itemId);
   const index = items.findIndex((item) => item.id === id);
   return (
     index >= 0 &&
     (s.cursor?.id === id ||
-      !!s.results[id] ||
+      passed(id) ||
       index === 0 ||
-      items.slice(0, index).every((item) => !!s.results[item.id]))
+      items.slice(0, index).every((item) => passed(item.id)))
   );
 }
 export function tick(s: Study, seconds: number, at = new Date()): Study {
@@ -163,7 +167,7 @@ export function finish(
     return { state: s, score: 0, passed: false, bonus: 0 };
   const ratio = s.cursor.correct / session.items.length;
   const score = Math.floor(100 * ratio);
-  const passed = ratio >= 0.8;
+  const passed = ratio >= PASSING_SCORE / 100;
   let n = { ...s, cursor: null, activity: new Date().toISOString() } as Study;
   if (passed && session.type !== "practice") {
     const old = n.results[session.id];

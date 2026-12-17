@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { grade } from "../core/engine";
+import { grade, PASSING_SCORE } from "../core/engine";
 import type { Cursor, Lang, Session } from "../core/types";
 import Exercise from "./Exercise";
 
@@ -63,8 +63,8 @@ export default function UnitAssessment({ session, lang, onComplete, onExit, onRe
           }}
         />
       </div> : <article className="card result">
-        <h1>{score >= 80 ? (de ? "Test bestanden!" : "Test položen!") : (de ? "Versuche es erneut" : "Pokušaj ponovo")}</h1>
-        <p>{score}% · {de ? "Zum Bestehen sind 80% erforderlich." : "Za prolaz je potrebno 80%."}</p>
+        <h1>{score >= PASSING_SCORE ? (de ? "Test bestanden!" : "Test položen!") : (de ? "Versuche es erneut" : "Pokušaj ponovo")}</h1>
+        <p>{score}% · {de ? `Zum Bestehen sind ${PASSING_SCORE}% erforderlich.` : `Za prolaz je potrebno ${PASSING_SCORE}%.`}</p>
         {saveError && <p role="alert">{saveError}</p>}
         {!saveError && saving && <p role="status">{de ? "Fortschritt wird gespeichert…" : "Čuvanje rezultata…"}</p>}
         <div className="tiles">

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 
-import { grade } from "../core/engine";
+import { grade, PASSING_SCORE } from "../core/engine";
 import type { Cursor, Question, Study, Word } from "../core/types";
 import Exercise from "./Exercise";
 import PronounceText from "./PronounceText";
@@ -88,6 +88,7 @@ export default function BeginnerBasics({
  const question=quiz[index];
  const choices=scramble([question.pair,...scramble(unit.pairs.filter(x=>x!==question.pair),index+unitIndex*77).slice(0,3)],index+unitIndex*301);
  const done=completed[unit.id];
+ const canAdvance = Math.round(correct * 100 / quiz.length) >= PASSING_SCORE;
  const quizQuestion: Question = {
  id: `basics-${unit.id}-quiz-${index}`,
  kind: unit.id === "objects" ? "image" : "flash",
@@ -211,7 +212,7 @@ const content = <section
       onNext={next}
     />
   </>}
-  {stage==="done"&&<><h2>Sehr gut! 🎉</h2><p>Rezultat: {Math.round(correct*100/quiz.length)}%</p><p>Rezultat je sačuvan u tvom profilu. Ponovljeni test ne donosi duple šargarepice.</p><button className="primary" type="button" onClick={()=>chooseUnit((unitIndex+1)%units.length)}>Sledeća celina →</button></>}
+  {stage==="done"&&<><h2>{canAdvance?"Sehr gut! 🎉":"Pokušaj ponovo"}</h2><p>Rezultat: {Math.round(correct*100/quiz.length)}%</p><p>{canAdvance?"Rezultat je sačuvan u tvom profilu. Ponovljeni test ne donosi duple šargarepice.":`Za prolaz je potrebno najmanje ${PASSING_SCORE}%. Sledeća celina ostaje zaključana.`}</p><button className="primary" type="button" onClick={()=>{if(canAdvance)chooseUnit((unitIndex+1)%units.length);else{setStage(unit.id==="objects"||unit.id==="colors"?"match":"quiz");setIndex(0);setCorrect(0);setGraded(undefined)}}}>{canAdvance?"Sledeća celina →":"Ponovi celinu"}</button></>}
   {done&&stage!=="done"&&<p className="muted">Najbolji prethodni rezultat: {done.score}%</p>}
 </section>;
 return fullscreen ? createPortal(content, document.body) : content;

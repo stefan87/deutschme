@@ -57,6 +57,72 @@ test("započete teme ostaju cele kartice na A1.1 i A1.2", async ({ page }) => {
   }
 });
 
+test("rezultat ispod 80% ne otključava sledeću A1.1 lekciju", async ({ page }) => {
+  await page.addInitScript(() => { if (!localStorage.getItem("deutschme:v1")) localStorage.setItem("deutschme:v1", JSON.stringify({
+    profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
+    xp: 0, results: { "A1.1-M01-L01": { score: 79, date: "2026-01-01" } },
+    awards: {}, days: {}, activity: "", cards: {}, cursor: null,
+  })); });
+  await page.goto("/");
+  await page.getByRole("button", { name: "A1, u toku" }).click();
+  const firstUnit = page.locator(".lm-unit-card").first();
+  await firstUnit.locator("> button").click();
+  const nextLesson = firstUnit.locator(".lm-sublesson-list > button").nth(1);
+  await expect(nextLesson).toBeDisabled();
+
+  await page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem("deutschme:v1")!);
+    state.results["A1.1-M01-L01"].score = 80;
+    localStorage.setItem("deutschme:v1", JSON.stringify(state));
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "A1, u toku" }).click();
+  const reloadedUnit = page.locator(".lm-unit-card").first();
+  await reloadedUnit.locator("> button").click();
+  const unlockedLesson = reloadedUnit.locator(".lm-sublesson-list > button").nth(1);
+  await expect(unlockedLesson).toBeEnabled();
+  await unlockedLesson.click();
+  await expect(page.locator(".session-head")).toBeVisible();
+});
+
+test("prvi A1.2 sadržaj se može otvoriti kroz istu 80% proveru", async ({ page }) => {
+  await page.addInitScript(() => { if (!localStorage.getItem("deutschme:v1")) localStorage.setItem("deutschme:v1", JSON.stringify({
+    profile: { name: "Test", language: "sr", native: "sr", start: "A1.2", goal: 10, theme: "dark" },
+    xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
+  })); });
+  await page.goto("/");
+  await page.getByRole("button", { name: "A1, u toku" }).click();
+  await page.getByRole("button", { name: "A1.2 Drugi modul" }).click();
+  const firstUnit = page.locator(".lm-unit-card").first();
+  await firstUnit.locator("> button").click();
+  await firstUnit.locator(".lm-sublesson-list > button").first().click();
+  await expect(page.locator(".session-head")).toBeVisible();
+});
+
+for (const { level, sublevel } of [
+  { level: "A2", sublevel: "A2.1" },
+  { level: "A2", sublevel: "A2.2" },
+  { level: "B1", sublevel: "B1.1" },
+  { level: "B1", sublevel: "B1.2" },
+  { level: "B2", sublevel: "B2.1" },
+  { level: "B2", sublevel: "B2.2" },
+]) {
+  test(`prva lekcija nivoa ${sublevel} je dostupna i može da se otvori`, async ({ page }) => {
+    await page.addInitScript(start => { if (!localStorage.getItem("deutschme:v1")) localStorage.setItem("deutschme:v1", JSON.stringify({
+      profile: { name: "Test", language: "sr", native: "sr", start, goal: 10, theme: "dark" },
+      xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
+    })); }, sublevel);
+    await page.goto("/");
+    await page.getByRole("button", { name: `${level}, dostupno` }).click();
+    await page.getByRole("button", { name: `${sublevel} ${sublevel}` }).click();
+    const firstUnit = page.locator(".lm-unit-card").first();
+    await firstUnit.locator("> button").click();
+    await firstUnit.locator(".lm-sublesson-list > button").first().click();
+    await expect(page.locator(".session-head")).toBeVisible();
+  });
+}
+
+
 test("glavne A1 lekcije koriste boje dostupnog A2 modula", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await setup(page);

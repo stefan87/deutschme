@@ -8,7 +8,7 @@ import type {
   Study,
   Word,
 } from "../core/types";
-import { sequentiallyUnlocked } from "../core/engine";
+import { hasPassed, sequentiallyUnlocked } from "../core/engine";
 import { readings } from "./reading";
 import { scenes } from "./scenes";
 import { extraSceneDialogues } from "./germany-extra-dialogues";
@@ -416,18 +416,22 @@ export const sessions = [
   ...a12Sessions,
   ...practiceScenes,
 ];
-export function unlocked(s: Study, id: string) {
-  if (a11NewSessions.some((session) => session.id === id))
-    return sequentiallyUnlocked(s, a11NewSessions, id);
-  if (a12Sessions.some(x => x.id === id)) return false;
+export function unlocked(
+  s: Study,
+  id: string,
+  additionalLevels: readonly (readonly Session[])[] = [],
+) {
+  const levelSessions = [a11NewSessions, a12Sessions, ...additionalLevels];
+  const level = levelSessions.find(items => items.some(session => session.id === id));
+  if (level) return sequentiallyUnlocked(s, level, id);
   if (practiceScenes.some(x => x.id === id)) return true;
   return false;
 }
 export const nextSession = (s: Study) =>
-  a11NewSessions.find(x => !s.results[x.id] && unlocked(s, x.id));
+  a11NewSessions.find(x => !hasPassed(s, x.id) && unlocked(s, x.id));
 export const progress = (s: Study, l: LevelId) => {
   if (l === "A1.1") {
-    const done = a11NewSessions.filter(x => !!s.results[x.id]).length;
+    const done = a11NewSessions.filter(x => hasPassed(s, x.id)).length;
     return Math.floor(done * 100 / a11NewSessions.length);
   }
   if (l === "A1.2") return 0;

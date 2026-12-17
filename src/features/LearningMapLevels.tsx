@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, Award, Check, Hourglass, LockKeyhole } from "./icons";
 import { b21ModuleTitles, b22ModuleTitles } from "../data/b21-module1-sessions";
 import type { Lang, LevelId } from "../core/types";
+import { PASSING_SCORE } from "../core/engine";
 import { a1FinalAssessmentId, unitAssessmentId } from "../core/unitAssessment";
 import "./LearningMapLevels.css";
 
@@ -306,7 +307,8 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
                   })}
                   {items.length === 10 && (() => {
                     const testLevel = sublevel as LevelId;
-                    const testResult = assessmentResults[unitAssessmentId(testLevel, unitIndex)];
+                    const savedTestResult = assessmentResults[unitAssessmentId(testLevel, unitIndex)];
+                    const testResult = savedTestResult && savedTestResult.score >= PASSING_SCORE ? savedTestResult : undefined;
                     const locked = !items.every(hasCompletedLesson);
                     return <button type="button" className="lm-assessment" disabled={locked || !onOpenAssessment} onClick={() => onOpenAssessment?.(testLevel, unitIndex, {level, module: openedModule ?? 0, unit: unitIndex})}>
                       <span className={`lm-sublesson-status-icon is-${locked ? "locked" : testResult ? "completed" : "ready"}`} aria-hidden="true">{locked ? <LockKeyhole size={17} /> : testResult ? <Check size={18} /> : <Award size={18} />}</span>
@@ -320,7 +322,8 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
             {level === "A1" && (() => {
               const locked = sublessons.length !== 100 || a12Sublessons.length !== 100 ||
                 !sublessons.every(hasCompletedLesson) || !a12Sublessons.every(hasCompletedLesson);
-              const result = assessmentResults[a1FinalAssessmentId];
+              const savedResult = assessmentResults[a1FinalAssessmentId];
+              const result = savedResult && savedResult.score >= PASSING_SCORE ? savedResult : undefined;
               return <div className="lm-sublesson-list lm-final-assessment">
                 <button type="button" className="lm-assessment" disabled={locked || !onOpenA1FinalAssessment} onClick={() => onOpenA1FinalAssessment?.({ level, module: openedModule ?? 0, unit: -1 })}>
                   <span className={`lm-sublesson-status-icon is-${locked ? "locked" : result ? "completed" : "ready"}`} aria-hidden="true">{locked ? <LockKeyhole size={17} /> : result ? <Check size={18} /> : <Award size={18} />}</span>
