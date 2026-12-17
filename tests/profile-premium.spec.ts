@@ -43,16 +43,28 @@ test("napredak prati referentni neonsko-plavi stil bez menjanja podešavanja", a
   const progressStyle = await page.locator(".dm-progress-tile").first().evaluate(element => {
     const tile = getComputedStyle(element);
     const icon = getComputedStyle(element.querySelector(".dm-progress-metric-icon")!);
+    const bounds = element.getBoundingClientRect();
     return {
       border: tile.borderColor,
       glow: tile.boxShadow,
       iconSurface: icon.backgroundColor,
+      icon: element.querySelector(".dm-progress-metric-icon")?.textContent,
+      aspectRatio: bounds.width / bounds.height,
     };
   });
   expect(progressStyle.border).toBe("rgb(24, 223, 255)");
   expect(progressStyle.glow).toContain("rgb(0, 217, 255)");
   expect(progressStyle.iconSurface).toBe("rgba(0, 0, 0, 0)");
+  expect(progressStyle.icon).toBe("🔥");
+  expect(progressStyle.aspectRatio).toBeCloseTo(1, 1);
+  await expect(page.locator(".dm-progress-metric-icon").nth(1)).toHaveText("🥕");
   await expect(page.locator(".dm-progress-skills .dm-progress-skill")).toHaveCount(4);
+  await expect(page.locator(".dm-progress-skill-icon").nth(0)).toHaveText("📖");
+  await expect(page.locator(".dm-progress-skill-icon").nth(1)).toHaveText("🎧");
+  await expect(page.locator(".dm-progress-skill-icon").nth(2)).toHaveText("🏛️");
+  await expect(page.locator(".dm-progress-skill-icon").nth(3)).toHaveText("💬");
+  await expect(page.locator(".dm-progress-head-art svg rect")).toHaveCount(3);
+  await expect(page.locator(".dm-progress-head-art svg path")).toHaveCount(2);
   await expect(page.locator(".top").getByRole("button", { name: "Podešavanja" })).toBeVisible();
 
   await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();

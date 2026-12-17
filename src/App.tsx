@@ -1632,16 +1632,58 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   <h1>{t("Tvoj napredak", "Dein Fortschritt")}</h1>
                   <p>{t("Prati završene lekcije, poene i vreme koje ulažeš u učenje.", "Verfolge Lektionen, Punkte und deine Lernzeit.")}</p>
                 </div>
-                <div className="dm-progress-head-art" aria-hidden="true"><FaChartLine /></div>
+                <div className="dm-progress-head-art" aria-hidden="true">
+                  <svg viewBox="0 0 180 140" focusable="false">
+                    <defs>
+                      <linearGradient id="progress-bars" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0" stopColor="#0deaff" />
+                        <stop offset="1" stopColor="#0759e8" />
+                      </linearGradient>
+                      <linearGradient id="progress-arrow" x1="0" x2="1" y1="1" y2="0">
+                        <stop offset="0" stopColor="#087cff" />
+                        <stop offset="1" stopColor="#18f4ff" />
+                      </linearGradient>
+                      <filter id="progress-glow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="3" result="blur" />
+                        <feMerge>
+                          <feMergeNode in="blur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
+                    <g fill="url(#progress-bars)" stroke="#14eaff" strokeWidth="2.5" filter="url(#progress-glow)">
+                      <rect x="14" y="106" width="34" height="25" rx="5" />
+                      <rect x="61" y="81" width="36" height="50" rx="5" />
+                      <rect x="110" y="50" width="37" height="81" rx="5" />
+                    </g>
+                    <path
+                      d="M5 108 C48 106 76 94 105 74 C124 61 141 44 159 22"
+                      fill="none"
+                      stroke="url(#progress-arrow)"
+                      strokeLinecap="round"
+                      strokeWidth="9"
+                      filter="url(#progress-glow)"
+                    />
+                    <path
+                      d="M144 14 L166 7 L160 31"
+                      fill="none"
+                      stroke="#19edff"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="9"
+                      filter="url(#progress-glow)"
+                    />
+                  </svg>
+                </div>
               </div>
 <div className="dm-progress-summary">
                 <article className="dm-progress-tile">
-                  <span className="dm-progress-metric-icon dm-progress-metric-warm" aria-hidden="true"><FaFire /></span>
+                  <span className="dm-progress-metric-icon dm-progress-metric-warm" aria-hidden="true">🔥</span>
                   <strong>{run}</strong>
                   <small>{t("dana u nizu", "Tage in Folge")}</small>
                 </article>
                 <article className="dm-progress-tile">
-                  <span className="dm-progress-metric-icon dm-progress-metric-gold" aria-hidden="true"><FaCarrot /></span>
+                  <span className="dm-progress-metric-icon dm-progress-metric-gold" aria-hidden="true">🥕</span>
                   <strong>{s.xp}</strong>
                   <small>{t("šargarepice", "Karotten")}</small>
                 </article>
@@ -1657,10 +1699,10 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
               <section className="dm-progress-skills" aria-label={t("Napredak po veštinama", "Fortschritt nach Fähigkeiten")}>
                 <h2>{t("Tvoj napredak po veštinama", "Dein Fortschritt nach Fähigkeiten")}</h2>
                 {([
-                  { icon: FaBookOpen, sr: "Vokabular", de: "Wortschatz", kind: "vocabulary" },
-                  { icon: FaHeadphones, sr: "Slušanje", de: "Hören", kind: "listen" },
-                  { icon: FaLandmark, sr: "Gramatika", de: "Grammatik", kind: "grammar" },
-                  { icon: FaComments, sr: "Konverzacija", de: "Konversation", kind: "conversation" },
+                  { icon: "📖", sr: "Vokabular", de: "Wortschatz", kind: "vocabulary" },
+                  { icon: "🎧", sr: "Slušanje", de: "Hören", kind: "listen" },
+                  { icon: "🏛️", sr: "Gramatika", de: "Grammatik", kind: "grammar" },
+                  { icon: "💬", sr: "Konverzacija", de: "Konversation", kind: "conversation" },
                 ] as const).map(skill => {
                   const questions = new globalThis.Map<string, string>();
                   if (skill.kind !== "vocabulary") {
@@ -1680,9 +1722,8 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                     ? Object.values(s.cards).filter(card => card.status === "known").length
                     : Array.from(questions.keys()).filter(id => Object.hasOwn(s.awards, `question:${id}`)).length;
                   const value = total > 0 ? Math.min(100, Math.round(achieved * 100 / total)) : 0;
-                  const Icon = skill.icon;
                   return <div className="dm-progress-skill" key={skill.kind}>
-                    <span aria-hidden="true" className="dm-progress-skill-icon"><Icon /></span>
+                    <span aria-hidden="true" className="dm-progress-skill-icon">{skill.icon}</span>
                     <span className="dm-progress-skill-label">{t(skill.sr, skill.de)}</span>
                     <progress className="bar" value={value} max={100} aria-label={t(skill.sr, skill.de)} />
                     <strong>{value}%</strong>
