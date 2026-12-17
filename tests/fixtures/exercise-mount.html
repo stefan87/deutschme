@@ -61,17 +61,18 @@
           }),
         );
       };
-      window.mountGradedExercise = (q) => {
+      window.mountGradedExercise = (q, { ok = false, points = 0, showPoints = true, lang = "sr" } = {}) => {
         createRoot(document.getElementById("exercise-consistency-test")).render(
           React.createElement(Exercise, {
             q,
-            lang: "sr",
+            lang,
+            showPoints,
             cursor: {
               id: q.id,
               index: 0,
               correct: 0,
               earned: 0,
-              graded: { ok: false, points: 0, answer: q.accept[0] },
+              graded: { ok, points, answer: q.accept[0] },
             },
             onAnswer: () => {},
             onNext: () => {},

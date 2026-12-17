@@ -5,7 +5,7 @@ declare global {
   interface Window {
     __soundEvents: string[];
     mountExercise: (question: Question) => void;
-    mountGradedExercise: (question: Question) => void;
+    mountGradedExercise: (question: Question, options?: { ok?: boolean; points?: number; showPoints?: boolean; lang?: "sr" | "de" }) => void;
     mountBasics: () => void;
     mountMap: () => void;
     mountSound: () => void;
@@ -20,6 +20,33 @@ async function mountExercise(page: Page, question: Question) {
   await page.evaluate(q => window.mountExercise(q), question);
   return page.locator("#exercise-consistency-test");
 }
+
+test("tačan odgovor prikazuje šargarepicu umesto pehara, bez dupliranja", async ({ page }) => {
+  const question: Question = {
+    id: "feedback-icon", kind: "choice", prompt: "Welcher Begriff passt?",
+    options: ["Hallo", "Tschüss"], accept: ["Hallo"], explain: ["", ""],
+  };
+  for (const scenario of [
+    { options: { ok: true, points: 10 }, icon: "🥕", points: "+10", label: "+10 šargarepica" },
+    { options: { ok: true, points: 0, lang: "de" as const }, icon: "🥕", points: "Bereits erhalten", label: null },
+    { options: { ok: true, points: 0, showPoints: false }, icon: "🥕", points: null, label: null },
+    { options: { ok: false }, icon: "💡", points: "", label: null },
+  ]) {
+    await page.goto("/tests/fixtures/exercise-mount.html");
+    await page.waitForFunction(() => typeof window.mountGradedExercise === "function");
+    await page.evaluate(({ q, options }) => window.mountGradedExercise(q, options), { q: question, options: scenario.options });
+    const feedback = page.locator(".dm-neon-result");
+    await expect(feedback.locator(".dm-neon-result-trophy")).toHaveText(scenario.icon);
+    await expect(feedback).not.toContainText("🏆");
+    if (scenario.points === null) {
+      await expect(feedback.locator(".dm-neon-result-points")).toHaveCount(0);
+    } else {
+      const points = feedback.locator(".dm-neon-result-points");
+      await expect(points).toHaveText(scenario.points);
+      if (scenario.label) await expect(points).toHaveAttribute("aria-label", scenario.label);
+    }
+  }
+});
 
 test("plejer govora ima talase kao slušanje i zadržava play/pause", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
