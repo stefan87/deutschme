@@ -13059,6 +13059,42 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   border: 1px solid rgba(111,184,233,.42) !important;
   border-radius: 14px !important;
 }
+.shell.dm-session-fullscreen .dm-germany-session .exercise .choices > .choice:not(.selected):not(.dm-answer-correct):not(.dm-answer-wrong) {
+  border: 1px solid rgba(111,184,233,.42);
+  border-radius: 14px;
+}
+.shell.dm-session-fullscreen .dm-germany-session .exercise .choices > .choice {
+  height: auto;
+  min-height: 56px;
+  max-height: none;
+}
+.shell.dm-session-fullscreen .dm-germany-session .exercise .dm-rabbit-question-bubble {
+  border-color: #39dcff;
+  background: linear-gradient(110deg, #0b3563, #071e3e 75%, #06172f);
+  color: #f6fbff;
+}
+.shell.dm-session-fullscreen .dm-germany-session .exercise .dm-rabbit-question-bubble::before {
+  background: #0b3563;
+  border-color: #39dcff;
+}
+.shell.dm-session-fullscreen .dm-germany-session .exercise input:not([type="radio"]):not([type="checkbox"]),
+.shell.dm-session-fullscreen .dm-germany-session .exercise textarea {
+  background: #071e3e;
+  border-color: #3987bb;
+  color: #f6fbff;
+}
+.shell.dm-session-fullscreen .dm-germany-session .exercise .tilebank.special .tile {
+  background: linear-gradient(110deg, #172944, #0b1a33);
+  border-color: #3987bb;
+  color: #f6fbff;
+}
+.shell.dm-session-fullscreen .dm-germany-session .exercise .tilebank.special .tile:hover:not(:disabled) {
+  background: #103760;
+  border-color: #39dcff;
+}
+.shell.dm-session-fullscreen .dm-germany-session .exercise .quiet {
+  color: #8cecff;
+}
 @media(max-width:600px) {
   .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow,
   .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic .dm-listening-topic-arrow,

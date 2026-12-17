@@ -230,6 +230,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const t = (a: string, b: string) => choose(lang, a, b);
   const availableSessions = [...allSessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions, ...b22Sessions];
   const current = availableSessions.find((x) => x.id === s.cursor?.id);
+  const isGermanyPractice = !!current && practiceScenes.some(scene => scene.id === current.id);
   const continueSession = current && s.cursor && s.cursor.index >= 0 && s.cursor.index < current.items.length
     ? current
     : availableSessions.find((session) => session.type === "lesson" && session.level === s.profile?.start && !s.results[session.id]);
@@ -833,7 +834,7 @@ const levelCards = (
 )}
 
           {active && current && s.cursor ? (
-          <div className="session">
+          <div className={`session ${isGermanyPractice ? "dm-germany-session" : ""}`}>
       {sessionHeader}
               {intro && current.intro ? (
                 <article className="card exercise">
@@ -854,6 +855,7 @@ const levelCards = (
                   q={current.items[s.cursor.index]}
                   lang={lang}
                   cursor={s.cursor}
+                  playPrompt={isGermanyPractice}
                   onAnswer={(values) =>
                     change((old) => {
                       const q = current.items[old.cursor!.index];

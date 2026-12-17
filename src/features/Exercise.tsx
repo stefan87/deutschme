@@ -15,7 +15,7 @@ export function Visual({ value }: { value: string }) {
 }
 
 export default function Exercise({
-  q, lang, cursor, onAnswer, onNext, showPoints = true,
+  q, lang, cursor, onAnswer, onNext, showPoints = true, playPrompt = false,
 }: {
   q: Question;
   lang: Lang;
@@ -23,6 +23,7 @@ export default function Exercise({
   onAnswer: (items: string[]) => void;
   onNext: () => void;
   showPoints?: boolean;
+  playPrompt?: boolean;
 }) {
   const de = lang === "de";
   const t = (sr: string, german: string) => choose(lang, sr, german);
@@ -184,7 +185,7 @@ q.kind === "write" ||
       />
       <div
         className="dm-rabbit-question-bubble"
-        lang={de ? "de" : "sr"}
+        lang={playPrompt ? "de" : de ? "de" : "sr"}
       >
         {prompt}
       </div>
@@ -227,10 +228,10 @@ lang={
       {q.kind === "image" && q.word && (
         <div className="picture"><Visual value={q.word.visual} /></div>
       )}
-      {(q.kind === "listen" || q.audio || (q.kind === "flash" && q.word)) && (
+      {(q.kind === "listen" || q.audio || (q.kind === "flash" && q.word) || (playPrompt && isDialogue && q.prompt)) && (
         <Sound
           clip={q.audio || (q.kind === "flash" ? q.word?.audio : undefined)}
-          text={q.kind === "listen" ? q.text : q.kind === "flash" ? q.word?.de : undefined}
+          text={q.kind === "listen" ? q.text : q.kind === "flash" ? q.word?.de : playPrompt && isDialogue ? q.prompt : undefined}
           lang={lang}
         />
       )}
