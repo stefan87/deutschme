@@ -5,6 +5,7 @@ declare global {
   interface Window {
     __soundEvents: string[];
     mountExercise: (question: Question) => void;
+    mountGradedExercise: (question: Question) => void;
     mountBasics: () => void;
     mountMap: () => void;
     mountSound: () => void;
@@ -18,6 +19,56 @@ async function mountExercise(page: Page, question: Question) {
   await page.evaluate(q => window.mountExercise(q), question);
   return page.locator("#exercise-consistency-test");
 }
+
+test("tačan odgovor koristi kompaktni taster za nemački izgovor", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/tests/fixtures/exercise-mount.html");
+  await page.waitForFunction(() => typeof window.mountGradedExercise === "function");
+  await page.evaluate(() => {
+    class MockUtterance {
+      lang = "";
+      rate = 1;
+      voice: unknown;
+      constructor(readonly text: string) {}
+    }
+    const events: string[] = [];
+    Object.defineProperty(window, "__soundEvents", { configurable: true, value: events });
+    Object.defineProperty(window, "SpeechSynthesisUtterance", { configurable: true, value: MockUtterance });
+    Object.defineProperty(window, "speechSynthesis", {
+      configurable: true,
+      value: {
+        cancel: () => {},
+        getVoices: () => [{ lang: "de-DE", name: "Test German" }],
+        speak: (utterance: MockUtterance) => events.push(`${utterance.lang}:${utterance.rate}:${utterance.text}`),
+      },
+    });
+    window.mountGradedExercise({
+      id: "compact-pronunciation",
+      kind: "choice",
+      prompt: "Welcher Begriff passt?",
+      options: ["der Strukturwandel", "die Probezeit"],
+      accept: ["der Strukturwandel"],
+      explain: ["", ""],
+    });
+  });
+
+  const answer = page.locator(".dm-answer-correct");
+  const pronunciation = answer.getByRole("button", { name: "Poslušaj nemački izgovor: der Strukturwandel" });
+  await expect(pronunciation).toBeVisible();
+  await expect(answer.locator(".dm-neon-audio-player")).toHaveCount(0);
+  const answerBox = await answer.boundingBox();
+  const buttonBox = await pronunciation.boundingBox();
+  expect(answerBox).not.toBeNull();
+  expect(buttonBox).not.toBeNull();
+  expect(buttonBox!.x + buttonBox!.width).toBeLessThanOrEqual(answerBox!.x + answerBox!.width);
+  await pronunciation.click();
+  await expect.poll(() => page.evaluate(() => window.__soundEvents)).toEqual([
+    "de-DE:0.85:der Strukturwandel",
+  ]);
+  await page.evaluate(() => { delete (window as Partial<Window>).speechSynthesis; });
+  await pronunciation.click();
+  await expect(answer.getByRole("alert")).toHaveText("Izgovor nije podržan na ovom uređaju.");
+});
 
 test("jedinstveni govorni plejer ima samo play/pause i može ponovo da pusti završenu rečenicu", async ({ page }) => {
   await page.goto("/tests/fixtures/exercise-mount.html");
@@ -161,6 +212,9 @@ test("početni kviz i povezivanje koriste zajednički renderer", async ({ page }
   await page.goto("/tests/fixtures/exercise-mount.html");
   await page.waitForFunction(() => typeof window.mountBasics === "function");
   await page.evaluate(() => window.mountBasics());
+  const basics = page.locator("#beginner-basics-test");
+  await expect(basics.getByRole("button", { name: /Poslušaj nemački izgovor/ })).toHaveCount(1);
+  await expect(basics.locator(".dm-standard-audio-player")).toHaveCount(0);
   await page.locator("#beginner-basics-test .dm-basics-study-start").click();
 
   const exercise = page.locator("form.dm-neon-learning");

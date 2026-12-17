@@ -60,6 +60,23 @@
           }),
         );
       };
+      window.mountGradedExercise = (q) => {
+        createRoot(document.getElementById("exercise-consistency-test")).render(
+          React.createElement(Exercise, {
+            q,
+            lang: "sr",
+            cursor: {
+              id: q.id,
+              index: 0,
+              correct: 0,
+              earned: 0,
+              graded: { ok: false, points: 0, answer: q.accept[0] },
+            },
+            onAnswer: () => {},
+            onNext: () => {},
+          }),
+        );
+      };
       window.mountSound = () => {
         createRoot(document.getElementById("sound-player-test")).render(
           React.createElement(Sound, { text: "Guten Tag", lang: "sr" }),

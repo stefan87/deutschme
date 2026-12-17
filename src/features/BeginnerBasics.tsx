@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { grade } from "../core/engine";
 import type { Cursor, Question, Study, Word } from "../core/types";
 import Exercise from "./Exercise";
-import Sound from "./Sound";
+import PronounceText from "./PronounceText";
 
 
 type Pair = { de: string; sr: string; visual?: string; note?: string };
@@ -60,7 +60,7 @@ function asWord(pair: Pair, id: string): Word {
 // Plays pronunciation on demand, including on mobile browsers that require a tap.
 function Pronounce({ text }: { text: string }) {
   const spoken = text.replace(/\s*\([^)]*\)/g, "").trim();
-  return <Sound className="dm-basics-pronounce-player" text={spoken} lang="sr" />;
+  return <PronounceText className="dm-basics-pronounce-btn" text={spoken} lang="sr" />;
 }
 
 export type BasicsRecord=Record<string,{score:number;date:string}>;
