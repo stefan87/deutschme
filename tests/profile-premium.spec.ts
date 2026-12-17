@@ -34,7 +34,7 @@ for (const width of [320, 390, 1024]) {
   });
 }
 
-test("napredak i podešavanja dele isti okvir kartica i ikonica", async ({ page }) => {
+test("napredak prati referentni neonsko-plavi stil bez menjanja podešavanja", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), study);
   await page.goto("/");
@@ -44,31 +44,19 @@ test("napredak i podešavanja dele isti okvir kartica i ikonica", async ({ page 
     const tile = getComputedStyle(element);
     const icon = getComputedStyle(element.querySelector(".dm-progress-metric-icon")!);
     return {
-      surface: tile.backgroundImage,
       border: tile.borderColor,
+      glow: tile.boxShadow,
       iconSurface: icon.backgroundColor,
-      iconColor: icon.color,
     };
   });
+  expect(progressStyle.border).toBe("rgb(24, 223, 255)");
+  expect(progressStyle.glow).toContain("rgb(0, 217, 255)");
+  expect(progressStyle.iconSurface).toBe("rgba(0, 0, 0, 0)");
+  await expect(page.locator(".dm-progress-skills .dm-progress-skill")).toHaveCount(4);
+  await expect(page.locator(".top").getByRole("button", { name: "Podešavanja" })).toBeVisible();
 
   await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();
-  const settingsStyle = await page.locator(".dm-profile-new-panel").evaluate(element => {
-    const panel = getComputedStyle(element);
-    return {
-      surface: panel.backgroundImage,
-      border: panel.borderColor,
-    };
-  });
-  const settingsIconStyle = await page.locator(".dm-profile-tab-icon").first().evaluate(element => {
-    const icon = getComputedStyle(element);
-    return { iconSurface: icon.backgroundColor, iconColor: icon.color };
-  });
-
-  expect(settingsStyle).toEqual({ surface: progressStyle.surface, border: progressStyle.border });
-  expect(settingsIconStyle).toEqual({
-    iconSurface: progressStyle.iconSurface,
-    iconColor: progressStyle.iconColor,
-  });
+  await expect(page.getByRole("heading", { name: "Test" })).toBeVisible();
 });
 
 for (const width of [320, 390, 1024]) {
