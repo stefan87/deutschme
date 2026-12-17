@@ -1849,7 +1849,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   <span className="dm-profile-level">{t("Tvoj nivo", "Dein Niveau")} · {s.profile.start}</span>
                 </div>
                 <div className="dm-profile-new-tabs" role="tablist" aria-label={t("Sekcije profila", "Profilbereiche")}>
-                  {([ ["personal",t("Lični podaci","Persönliche Daten"),FaUser], ["achievements",t("Dostignuća","Erfolge"),FaTrophy], ["premium",t("Premium plan","Premium-Plan"),FaCrown] ] as const).map(([id,label,Icon]) => <button key={id} type="button" role="tab" aria-selected={profileTab===id} className={profileTab===id?"active":""} onClick={()=>setProfileTab(id)}><span className="dm-profile-tab-icon" aria-hidden="true"><Icon /></span>{label}</button>)}
+                  {([ ["personal",t("Lični podaci","Persönliche Daten"),"👤"], ["achievements",t("Dostignuća","Erfolge"),"🏆"], ["premium",t("Premium plan","Premium-Plan"),"👑"] ] as const).map(([id,label,icon]) => <button key={id} type="button" role="tab" aria-selected={profileTab===id} className={profileTab===id?"active":""} onClick={()=>setProfileTab(id)}><span className="dm-profile-tab-icon" aria-hidden="true">{icon}</span>{label}</button>)}
                 </div>
                 <div className="dm-profile-new-panel" role="tabpanel">
                   {profileTab === "personal" ? <>
@@ -1865,7 +1865,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   </> : profileTab === "premium" ? <>
                     <h2>{t("Premium plan","Premium-Plan")}</h2>
                     <div className="dm-profile-plan">
-                      <span className="dm-profile-plan-icon" aria-hidden="true"><FaCrown /></span>
+                      <span className="dm-profile-plan-icon" aria-hidden="true">👑</span>
                       <span className="dm-profile-plan-eyebrow">{t("TVOJ PLAN", "DEIN PLAN")}</span>
                       <h3>{t("Podaci o planu nisu dostupni", "Plandaten sind nicht verfügbar")}</h3>
                       <p>{t("Aktivacija i upravljanje pretplatom nisu dostupni.", "Aktivierung und Aboverwaltung sind nicht verfügbar.")}</p>
@@ -1874,9 +1874,9 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   </> : <>
                     <h2>{t("Dostignuća i statistika","Erfolge und Statistik")}</h2>
                     <div className="dm-profile-new-summary" style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,marginBottom:18}}>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Broj šargarepica", "Anzahl Karotten")}><span className="dm-profile-stat-icon" aria-hidden="true"><FaCarrot /></span><strong style={{fontSize:20}}>{s.xp}</strong></div>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Osvojeni trofeji", "Erreichte Trophäen")}><span className="dm-profile-stat-icon" aria-hidden="true"><FaTrophy /></span><strong style={{fontSize:20}}>{medalCount}/{medals.length}</strong></div>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Dani u nizu", "Tage in Folge")}><span className="dm-profile-stat-icon" aria-hidden="true"><FaFire /></span><strong style={{fontSize:20}}>{run}</strong></div>
+                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Broj šargarepica", "Anzahl Karotten")}><span className="dm-profile-stat-icon" aria-hidden="true">🥕</span><strong style={{fontSize:20}}>{s.xp}</strong></div>
+                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Osvojeni trofeji", "Erreichte Trophäen")}><span className="dm-profile-stat-icon" aria-hidden="true">🏆</span><strong style={{fontSize:20}}>{medalCount}/{medals.length}</strong></div>
+                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Dani u nizu", "Tage in Folge")}><span className="dm-profile-stat-icon" aria-hidden="true">🔥</span><strong style={{fontSize:20}}>{run}</strong></div>
                     </div>
                     <h3>{t("Aktivnost učenja","Lernaktivität")}</h3>
                     <div className="dm-profile-new-periods" role="group" aria-label={t("Period statistike","Statistikzeitraum")}>

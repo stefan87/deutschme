@@ -34,7 +34,7 @@ for (const width of [320, 390, 1024]) {
   });
 }
 
-test("napredak prati referentni neonsko-plavi stil bez menjanja podešavanja", async ({ page }) => {
+test("napredak i podešavanja koriste isti neonsko-plavi stil", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), study);
   await page.goto("/");
@@ -47,6 +47,7 @@ test("napredak prati referentni neonsko-plavi stil bez menjanja podešavanja", a
     return {
       border: tile.borderColor,
       glow: tile.boxShadow,
+      surface: tile.backgroundImage,
       iconSurface: icon.backgroundColor,
       icon: element.querySelector(".dm-progress-metric-icon")?.textContent,
       aspectRatio: bounds.width / bounds.height,
@@ -87,6 +88,19 @@ test("napredak prati referentni neonsko-plavi stil bez menjanja podešavanja", a
 
   await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();
   await expect(page.getByRole("heading", { name: "Test" })).toBeVisible();
+  const profileStyle = await page.locator(".dm-profile-new-panel").evaluate(element => {
+    const style = getComputedStyle(element);
+    return { border: style.borderColor, glow: style.boxShadow, surface: style.backgroundImage };
+  });
+  expect(profileStyle).toEqual({ border: progressStyle.border, glow: progressStyle.glow, surface: progressStyle.surface });
+  await expect(page.locator(".dm-profile-tab-icon")).toHaveText(["👤", "🏆", "👑"]);
+  await page.getByRole("tab", { name: "Lični podaci" }).click();
+  await expect(page.getByRole("radio", { name: "10 min" })).toBeChecked();
+  const goalStyles = await page.locator(".dm-goal-option").evaluateAll(elements => elements.map(element => ({
+    selected: element.classList.contains("selected"),
+    background: getComputedStyle(element).backgroundColor,
+  })));
+  expect(goalStyles.find(goal => goal.selected)?.background).not.toBe(goalStyles.find(goal => !goal.selected)?.background);
 });
 
 for (const width of [320, 390, 1024]) {
