@@ -13133,9 +13133,31 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   flex: 0 0 auto;
   margin: 8px 0;
 }
-.shell.dm-session-fullscreen .dm-germany-session > form.exercise.card:has(> .dm-neon-result) > .exercise-action {
-  position: static !important;
-  margin-top: 4px !important;
+.shell.dm-session-fullscreen .session > form.exercise.card,
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-quiz > form.exercise,
+body > .dm-basics-root.dm-basics-fullscreen > form.exercise {
+  padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)) !important;
+  animation: none !important;
+}
+.shell.dm-session-fullscreen .session > form.exercise.card > .exercise-action,
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-quiz > form.exercise > .exercise-action,
+body > .dm-basics-root.dm-basics-fullscreen > form.exercise > .exercise-action {
+  position: fixed !important;
+  left: max(16px, calc((100% - 620px) / 2));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 20;
+  width: min(620px, calc(100% - 32px)) !important;
+  margin: 0 !important;
+}
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-quiz > form.exercise > .exercise-action,
+body > .dm-basics-root.dm-basics-fullscreen > form.exercise > .exercise-action {
+  left: max(16px, calc((100% - 520px) / 2));
+  width: min(520px, calc(100% - 32px)) !important;
+}
+.shell.dm-session-fullscreen .session > form.exercise > .dm-neon-result,
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-quiz > form.exercise > .dm-neon-result,
+body > .dm-basics-root.dm-basics-fullscreen > form.exercise > .dm-neon-result {
+  scroll-margin-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
 }
 @media(max-width:600px) {
   .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow,

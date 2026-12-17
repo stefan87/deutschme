@@ -362,6 +362,7 @@ test("početni kviz i povezivanje koriste zajednički renderer", async ({ page }
   await page.locator("#beginner-basics-test .dm-basics-study-start").click();
 
   const exercise = page.locator("form.dm-neon-learning");
+  await expect(exercise.locator(".exercise-action")).toHaveCSS("position", "fixed");
   const pairs = ["der Apfel", "die Banane", "das Brot", "das Haus"];
   const selects = exercise.locator(".selectrow.match select");
   await expect(selects).toHaveCount(4);
@@ -369,6 +370,7 @@ test("početni kviz i povezivanje koriste zajednički renderer", async ({ page }
     await selects.nth(index).selectOption(pair);
   }
   await exercise.getByRole("button", { name: "Proveri odgovor" }).click();
+  await expect(exercise.locator(".exercise-action")).toHaveCSS("position", "fixed");
   await exercise.getByRole("button", { name: "Sledeći zadatak" }).click();
   await expect(page.getByText("PITANJE 1/12")).toBeVisible();
   await expect(page.locator("form.dm-neon-learning")).toBeVisible();

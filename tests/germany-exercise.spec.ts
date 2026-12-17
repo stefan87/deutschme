@@ -74,12 +74,43 @@ test("svaka situacija koristi isti plejer za nemački dijalog", async ({ page })
   }
 });
 
+test("dugme ostaje fiksirano, a tačan i netačan rezultat ostaju iznad njega", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const scene = (await getScenes(page))[0];
+  await page.locator(".dm-germany-topic").first().click();
+  const form = page.locator(".dm-germany-session form.exercise");
+  const action = form.locator(".exercise-action");
+  const initial = await action.boundingBox();
+  expect(initial).not.toBeNull();
+  for (const [index, correct] of [[0, false], [1, true]] as const) {
+    const q = scene.items[index];
+    const option = correct ? q.accept![0] : q.options!.find(value => value !== q.accept![0])!;
+    await form.getByRole("button", { name: option, exact: true }).click();
+    await action.click();
+    const feedback = form.locator(".dm-neon-result");
+    await expect(feedback).toHaveClass(correct ? /ok/ : /miss/);
+    const resultBox = await feedback.boundingBox();
+    const buttonBox = await action.boundingBox();
+    expect(resultBox && buttonBox).toBeTruthy();
+    expect(resultBox!.y).toBeGreaterThanOrEqual(0);
+    expect(resultBox!.y + resultBox!.height).toBeLessThanOrEqual(buttonBox!.y);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const afterScroll = await action.boundingBox();
+    expect(afterScroll).not.toBeNull();
+    expect(Math.abs(initial!.y - afterScroll!.y)).toBeLessThan(4);
+    if (!correct) await action.click();
+  }
+});
+
 test("plejer, odgovori i prikaz rade na mobilnom i desktopu", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const practiceScenes = await getScenes(page);
   const scene = practiceScenes[0];
   await page.locator(".dm-germany-topic").first().click();
   const form = page.locator(".dm-germany-session form.exercise");
   const player = form.locator(".dm-standard-audio-player");
+  await expect(form.locator(".exercise-action")).toHaveCSS("position", "fixed");
   await expect(form.locator(".dm-rabbit-question-bubble")).toHaveAttribute("lang", "de");
   await expect(form.locator(".dm-rabbit-question-bubble")).toHaveCSS("border-top-color", "rgb(57, 220, 255)");
   await expect(form.locator(".choices .choice")).toHaveCount(scene.items[0].options!.length);
@@ -127,11 +158,16 @@ test("plejer, odgovori i prikaz rade na mobilnom i desktopu", async ({ page }) =
     { width: 390, height: 844 }, { width: 1024, height: 768 },
   ]) {
     await page.setViewportSize(viewport);
-    await expect(form.locator(".exercise-action")).toHaveCSS("position", "static");
+    const button = form.locator(".exercise-action");
+    await expect(button).toHaveCSS("position", "fixed");
+    const beforeScroll = await button.boundingBox();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const feedback = await form.locator(".dm-neon-result").boundingBox();
-    const action = await form.locator(".exercise-action").boundingBox();
+    const action = await button.boundingBox();
+    expect(beforeScroll).not.toBeNull();
     expect(feedback).not.toBeNull();
     expect(action).not.toBeNull();
+    expect(Math.abs(beforeScroll!.y - action!.y)).toBeLessThan(1);
     expect(feedback!.y + feedback!.height).toBeLessThanOrEqual(action!.y);
   }
   await page.setViewportSize({ width: 390, height: 844 });
@@ -143,7 +179,7 @@ test("plejer, odgovori i prikaz rade na mobilnom i desktopu", async ({ page }) =
   await form.locator("#reply").fill(scene.items[1].accept![0]);
   await form.getByRole("button", { name: "Proveri odgovor" }).click();
   await expect(form.getByRole("status")).toContainText("Tačno!");
-  await expect(form.locator(".exercise-action")).toHaveCSS("position", "static");
+  await expect(form.locator(".exercise-action")).toHaveCSS("position", "fixed");
   await page.getByRole("button", { name: "Pauziraj sesiju" }).click();
   await page.locator(".dm-germany-topic").first().click();
   await expect(form.locator(".dm-rabbit-question-bubble")).toHaveText(scene.items[1].prompt);

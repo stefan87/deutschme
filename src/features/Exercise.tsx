@@ -1,6 +1,6 @@
 import { grade } from "../core/engine";
 import CarrotConfetti from "./CarrotConfetti";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, AudioLines, MessageCircle } from "./icons";
 import { shuffle } from "../data/content";
 import { choose, taskNames } from "../core/i18n";
@@ -36,6 +36,16 @@ export default function Exercise({
   const [drag, setDrag] = useState<number | null>(null);
   const [hintShown, setHintShown] = useState(false);
   const disabled = !!cursor.graded;
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const actionRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const feedback = feedbackRef.current;
+    const action = actionRef.current;
+    if (!disabled || !feedback || !action || !feedback.closest(".dm-session-fullscreen, .dm-vocab-fullscreen, .dm-basics-fullscreen")) return;
+    if (feedback.getBoundingClientRect().bottom > action.getBoundingClientRect().top - 12) {
+      feedback.scrollIntoView({ block: "end", behavior: "auto" });
+    }
+  }, [disabled]);
   const isDialogue = ["conversation", "dialog"].includes(q.kind);
   const isAssistedTranslation = q.kind === "translate";
   const expected = q.accept?.[0] || "";
@@ -424,7 +434,7 @@ lang={
       )}
       <CarrotConfetti active={!!cursor.graded?.ok} />
       {disabled && (
-          <div className={`dm-neon-result ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">
+          <div ref={feedbackRef} className={`dm-neon-result ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">
             <div className="dm-neon-result-reward">
               <span className="dm-neon-result-trophy" aria-hidden="true">{cursor.graded?.ok ? "🥕" : "💡"}</span>
               {showPoints && (
@@ -449,7 +459,7 @@ lang={
       )}
 
 
-      <button type="submit" className="primary exercise-action dm-neon-next" disabled={!disabled && !valid}>
+      <button ref={actionRef} type="submit" className="primary exercise-action dm-neon-next" disabled={!disabled && !valid}>
         {disabled
           ? t("Sledeći zadatak", "Nächste Aufgabe")
           : t("Proveri odgovor", "Antwort prüfen")}
