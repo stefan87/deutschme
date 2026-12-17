@@ -34,6 +34,43 @@ for (const width of [320, 390, 1024]) {
   });
 }
 
+test("napredak i podešavanja dele isti okvir kartica i ikonica", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), study);
+  await page.goto("/");
+  await page.locator(".dm-bottom-nav").getByRole("button", { name: "Napredak" }).click();
+
+  const progressStyle = await page.locator(".dm-progress-tile").first().evaluate(element => {
+    const tile = getComputedStyle(element);
+    const icon = getComputedStyle(element.querySelector(".dm-progress-metric-icon")!);
+    return {
+      surface: tile.backgroundImage,
+      border: tile.borderColor,
+      iconSurface: icon.backgroundColor,
+      iconColor: icon.color,
+    };
+  });
+
+  await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();
+  const settingsStyle = await page.locator(".dm-profile-new-panel").evaluate(element => {
+    const panel = getComputedStyle(element);
+    return {
+      surface: panel.backgroundImage,
+      border: panel.borderColor,
+    };
+  });
+  const settingsIconStyle = await page.locator(".dm-profile-tab-icon").first().evaluate(element => {
+    const icon = getComputedStyle(element);
+    return { iconSurface: icon.backgroundColor, iconColor: icon.color };
+  });
+
+  expect(settingsStyle).toEqual({ surface: progressStyle.surface, border: progressStyle.border });
+  expect(settingsIconStyle).toEqual({
+    iconSurface: progressStyle.iconSurface,
+    iconColor: progressStyle.iconColor,
+  });
+});
+
 for (const width of [320, 390, 1024]) {
   test(`profil i informativni Premium plan na širini ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });

@@ -55,7 +55,8 @@ import {
 } from "react-icons/lu";
 import {
   FaBookOpen, FaBullseye, FaCamera, FaCarrot, FaCertificate, FaChartLine, FaComments,
-  FaCrown, FaFire, FaHeadphones, FaLandmark, FaTrophy, FaUser,
+  FaCrown, FaFire, FaHeadphones, FaLandmark, FaLock, FaMedal, FaPuzzlePiece,
+  FaSeedling, FaTrophy, FaUser,
 } from "react-icons/fa6";
 import Auth from "./features/Auth";
 import Placement from "./features/placement/Placement";
@@ -430,13 +431,13 @@ useEffect(() => {
       "First Steps",
       t("Završi prvu lekciju", "Schließe deine erste Lektion ab"),
       finished >= 1,
-      "🌱",
+      FaSeedling,
     ],
     [
       "Vocabulary Master",
       t("Označi 100 naučenih reči", "Markiere 100 Wörter als gelernt"),
       known >= 100 || !!Object.hasOwn(s.awards, "medal:vocabulary"),
-      "📚",
+      FaBookOpen,
     ],
     [
       "Grammar Hero",
@@ -445,37 +446,37 @@ useEffect(() => {
         "Löse 50 Grammatikaufgaben richtig",
       ),
       grammar >= 50,
-      "🧩",
+      FaPuzzlePiece,
     ],
     [
       "Listening Pro",
       t("Tačno uradi 20 zadataka slušanja", "Löse 20 Höraufgaben richtig"),
       listen >= 20,
-      "🎧",
+      FaHeadphones,
     ],
     [
       "Seven-Day Streak",
       t("Uči sedam dana zaredom", "Lerne sieben Tage hintereinander"),
       !!s.awards["streak:7"],
-      "🔥",
+      FaFire,
     ],
     [
       "A1.1 Milestone",
       t("Položi A1.1 ispit", "Bestehe die A1.1-Prüfung"),
       !!cert,
-      "🏅",
+      FaMedal,
     ],
     [
       "A1 Champion",
       t("Po dostupnosti nivoa A1.2", "Nach Freigabe von A1.2"),
       false,
-      "🥇",
+      FaMedal,
     ],
     [
       "A2 Champion",
       t("Po dostupnosti nivoa A2.2", "Nach Freigabe von A2.2"),
       false,
-      "🏆",
+      FaTrophy,
     ],
   ] as const;
   const medalCount = medals.filter((x) => x[2]).length;
@@ -1772,14 +1773,14 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   <small>{medalCount} / {medals.length}</small>
                 </div>
                 <div className="dm-awards-grid">
-                  {medals.map(([title, desc, won, icon]) => (
+                  {medals.map(([title, desc, won, Icon]) => (
                     <article className={`dm-awards-card ${won ? "won" : "locked"}`} key={title}>
                       <span className="dm-awards-card-icon" aria-hidden="true">
-                        {won ? icon : <LockKeyhole size={28} />}
+                        {won ? <Icon /> : <FaLock />}
                       </span>
                       <h2>{title}</h2>
                       <p>{desc}</p>
-                      <small>{won ? t("✓ Osvojeno", "✓ Erreicht") : t("🔒 Zaključano", "🔒 Gesperrt")}</small>
+                      <small>{won ? t("Osvojeno", "Erreicht") : t("Zaključano", "Gesperrt")}</small>
                     </article>
                   ))}
                 </div>
@@ -1795,10 +1796,10 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                 <style>{`
 .dm-profile-avatar-edit{display:flex;flex-direction:column;align-items:center;margin:10px auto 20px}
 .dm-profile-avatar-button{position:relative;width:112px;height:112px;padding:0;border:0;background:transparent;border-radius:50%;cursor:pointer}
-.dm-profile-avatar-button .dm-profile-new-avatar{display:grid;place-items:center;width:112px;height:112px;margin:0;overflow:hidden;border-radius:50%;border:2px solid #48dfff;background:#103b63;box-shadow:0 0 22px #00cfff55}
+.dm-profile-avatar-button .dm-profile-new-avatar{display:grid;place-items:center;width:112px;height:112px;margin:0;overflow:hidden;border-radius:50%;border:2px solid var(--border);background:var(--pale);box-shadow:none}
 .dm-profile-avatar-button .dm-profile-new-avatar img{width:100%;height:100%;object-fit:cover}
-.dm-profile-avatar-camera{position:absolute;right:-4px;bottom:0;display:grid;place-items:center;width:36px;height:36px;border:2px solid #49dbff;border-radius:50%;background:#092b51;font-size:19px}
-.dm-profile-avatar-button:focus-visible{outline:3px solid #75eaff;outline-offset:5px}
+.dm-profile-avatar-camera{position:absolute;right:-4px;bottom:0;display:grid;place-items:center;width:36px;height:36px;border:2px solid var(--border);border-radius:50%;background:var(--panel);color:var(--primaryText);font-size:19px}
+.dm-profile-avatar-button:focus-visible{outline:3px solid var(--primaryText);outline-offset:5px}
 .dm-profile-avatar-file{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
 .dm-profile-avatar-error{font-size:13px;color:#ffd1d1;margin:8px 0;text-align:center}
 @media(max-width:520px){.dm-profile-avatar-button,.dm-profile-avatar-button .dm-profile-new-avatar{width:100px;height:100px}}
@@ -1862,7 +1863,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                       </>;
                     })()}
                     <h3>{t("Tvoje značke","Deine Abzeichen")}</h3>
-                    <div className="dm-profile-new-badges">{medals.map(([title,desc,won,icon])=><div key={title} className={won?"won":"locked"}><span>{won?icon:"🔒"}</span><strong>{title}</strong><small>{desc}</small></div>)}</div>
+                    <div className="dm-profile-new-badges">{medals.map(([title,desc,won,Icon])=><div key={title} className={won?"won":"locked"}><span aria-hidden="true">{won?<Icon />:<FaLock />}</span><strong>{title}</strong><small>{desc}</small></div>)}</div>
                   </>}
                 </div>
               </section>
