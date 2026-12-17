@@ -17,3 +17,37 @@ test("duplikati iz lekcija ostaju dostupni u tematskoj kategoriji", async ({ pag
   await page.getByRole("button", { name: "Sledeća reč" }).click();
   await expect(page.locator(".dm-vocab-study h2")).toHaveText("die Schwester");
 });
+
+test("plejer i okrenuta kartica dostupni su na malom telefonu", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => {
+    localStorage.setItem("deutschme:v1", JSON.stringify({
+      profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
+      xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
+    }));
+    Object.defineProperty(window, "speechSynthesis", { value: {
+      getVoices: () => [], addEventListener: () => {}, removeEventListener: () => {},
+      cancel: () => {}, speak: (utterance: SpeechSynthesisUtterance) => {
+        document.body.dataset.spoken = utterance.text;
+        utterance.onstart?.call(utterance, new SpeechSynthesisEvent("start", { utterance }));
+      },
+    } });
+    Object.defineProperty(HTMLMediaElement.prototype, "play", { value: () => Promise.reject(new Error("no audio")) });
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Reči", exact: true }).click();
+  await page.getByRole("button", { name: "Sve kategorije" }).click();
+  await page.getByRole("button", { name: "Porodica", exact: true }).click();
+  const player = page.locator(".dm-vocab-study .dm-neon-play");
+  await expect(player.locator("svg")).toBeVisible();
+  await player.click();
+  await expect(page.locator("body")).toHaveAttribute("data-spoken", "das Kind");
+  await expect(player).toHaveAttribute("aria-label", "Pauziraj reprodukciju");
+  await expect(player.locator("svg")).toBeVisible();
+  await page.getByRole("button", { name: "Okreni karticu" }).click();
+  const reveal = page.locator(".dm-vocab-study .reveal");
+  await expect(reveal).toBeInViewport({ ratio: 1 });
+  await expect(reveal.getByRole("button", { name: "Naučena" })).toBeVisible();
+  await page.getByRole("button", { name: "Sledeća reč" }).click();
+  await expect(reveal).toHaveCount(0);
+});

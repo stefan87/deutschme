@@ -10971,20 +10971,8 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player 
   box-shadow: 0 0 12px #00bbff, 0 0 28px #009fff88, inset 0 0 12px #00baff55 !important;
   color: white !important;
 }
-/* Zamenjuje samo ikonicu u Vocabulary, ne u Listening */
 body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-play svg {
-  display: none !important;
-}
-body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-play::after {
-  content: "";
-  display: block;
-  width: 0;
-  height: 0;
-  margin-left: 5px;
-  border-top: 12px solid transparent;
-  border-bottom: 12px solid transparent;
-  border-left: 19px solid #fff;
-  filter: drop-shadow(0 0 5px #ffffffaa);
+  display: block !important;
 }
 body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-wave {
   display: flex !important;
@@ -11009,13 +10997,13 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player 
   0%, 100% { transform: scaleY(.55); }
   50% { transform: scaleY(2.5); }
 }
-body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span {
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .is-playing .dm-neon-wave span {
   animation: dmVocabWave .65s ease-in-out infinite alternate !important;
 }
-body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span:nth-child(2) { animation-delay: .1s !important; }
-body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span:nth-child(3) { animation-delay: .2s !important; }
-body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span:nth-child(4) { animation-delay: .3s !important; }
-body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span:nth-child(5) { animation-delay: .4s !important; }
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .is-playing .dm-neon-wave span:nth-child(2) { animation-delay: .1s !important; }
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .is-playing .dm-neon-wave span:nth-child(3) { animation-delay: .2s !important; }
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .is-playing .dm-neon-wave span:nth-child(4) { animation-delay: .3s !important; }
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .is-playing .dm-neon-wave span:nth-child(5) { animation-delay: .4s !important; }
 
 /* Prethodna levo, Sledeća desno, u sredini visine kartice */
 body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-navigation {
@@ -11075,8 +11063,32 @@ body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-card-actions {
   gap: 13px !important;
   margin-top: 8px !important;
 }
+@media (max-width: 600px) {
+  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed {
+    gap: 8px;
+    padding-top: 4px !important;
+  }
+  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed > .picture {
+    min-height: 80px !important;
+    margin: 0 auto !important;
+  }
+  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed > .picture .visual {
+    font-size: 72px !important;
+  }
+  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed .dm-vocab-listening-player {
+    margin: 2px auto !important;
+  }
+  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed .dm-vocab-card-actions {
+    gap: 6px !important;
+    margin-top: 0 !important;
+  }
+  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study.is-revealed .reveal {
+    box-sizing: border-box;
+    scroll-margin-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .dm-neon-audio-player.is-playing .dm-neon-wave span {
+  body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-study .dm-vocab-listening-player .is-playing .dm-neon-wave span {
     animation: none !important;
   }
 }

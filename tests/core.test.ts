@@ -37,7 +37,7 @@ import {
 } from "../src/data/lesson-vocabulary-prompts";
 import { grammarB11Modules } from "../src/data/grammar-b11-import";
 import { grammarB12Modules } from "../src/data/grammar-b12-import";
-import { createUnitAssessment } from "../src/core/unitAssessment";
+import { createA1FinalAssessment, createUnitAssessment } from "../src/core/unitAssessment";
 const question: Question = {
   id: "q0",
   kind: "translate",
@@ -109,6 +109,23 @@ test("Svaki modul ima rešiv i raznovrstan test od 25 zadataka", () => {
       }
     }
   }
+});
+test("Završni A1 test obuhvata sve teme oba podnivoa", () => {
+  const a12 = [...a12Unit1, ...a12Units2to10];
+  const session = createA1FinalAssessment(a11NewSessions, a12);
+  assert.equal(session.items.length, 30);
+  assert.ok(new Set(session.items.map(item => item.kind)).size >= 2);
+  for (const lessons of [a11NewSessions, a12]) {
+    for (let unit = 0; unit < 10; unit++) {
+      const questions = lessons.slice(unit * 10, unit * 10 + 10).flatMap(lesson => lesson.items);
+      assert.ok(session.items.some(item => questions.includes(item)), `${lessons[0].level}, modul ${unit + 1}`);
+    }
+  }
+  for (const item of session.items) {
+    const answer = item.questions?.map(x => x.answer) ?? item.pairs?.map(x => x.de) ?? [item.accept?.[0] ?? ""];
+    assert.ok(grade(item, answer).ok, item.id);
+  }
+  assert.throws(() => createA1FinalAssessment(a11NewSessions.slice(0, -1), a12));
 });
 test("Katalog spaja duplikate bez gubitka ID-ja i pripadnosti kategorijama", () => {
   const word: Word = { id: "original", de: "die Tür", sr: "vrata", plural: "die Türen", visual: "🚪", example: "", audio: "" };

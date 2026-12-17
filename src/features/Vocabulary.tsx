@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useScrollFocus } from "../hooks/useScrollFocus";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, RotateCcw } from "./icons";
@@ -97,6 +97,7 @@ export default function Vocabulary({ state, lang, onMark, onToggleFavorite }: {
   const [query, setQuery] = useState("");
   const [i, setIndex] = useState(0);
   const [face, flip] = useState(false);
+  const revealRef = useRef<HTMLDivElement>(null);
 const [mode, setMode] = useState<"home" | "cards" | "quiz" | "favorites">("home");
   const [quizIndex, setQuizIndex] = useState(0);
 const [quizGraded, setQuizGraded] = useState<Cursor["graded"]>();
@@ -163,6 +164,9 @@ normalizeSearch(`${w.de} ${w.sr}`).includes(normalizeSearch(query)) &&
     scrollFocus.save(origin);
     setCategory(cat); setFilter("all"); setQuery(""); reset(); setMode(nextMode);
   };
+  useLayoutEffect(() => {
+    if (face && mode === "cards") revealRef.current?.scrollIntoView({ block: "nearest" });
+  }, [face, mode]);
 useEffect(() => {
   if (mode !== "favorites") return;
   const oldBody = document.body.style.overflow;
@@ -310,17 +314,13 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
 
    {mode === "cards" && (
   w ? (
-    <article className="dm-vocab-study" key={w.id}>
+    <article className={`dm-vocab-study ${face ? "is-revealed" : ""}`} key={w.id}>
       <span className="eyebrow">{pos + 1} / {eligible.length}</span>
       <div className="picture"><Visual value={wordIcon(w)} /></div>
       <h2 lang="de">{w.de}</h2>
 
 <div className="dm-vocab-audio dm-vocab-listening-player">
-        {w.audio ? (
-          <Sound key={w.audio} clip={w.audio} lang={lang} />
-        ) : (
-          <PronounceText text={w.de} lang={lang} />
-        )}
+        <Sound key={w.id} clip={w.audio || undefined} text={w.de} lang={lang} />
       </div>
 
       <div className="dm-vocab-card-actions">
@@ -335,7 +335,7 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
       </div>
 
       {face && (
-        <div className="reveal">
+        <div className="reveal" ref={revealRef}>
           <strong lang="sr">{w.sr}</strong>
           <p>{t("Množina", "Plural")}: {w.plural === "—" ? t("Nije navedena", "Nicht angegeben") : w.plural}</p>
           {w.example && <p lang="de">{w.example}</p>}

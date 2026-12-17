@@ -84,7 +84,7 @@ import { b21Module1Sessions } from "./data/b21-module1-sessions";
 import { b21Module2Sessions } from "./data/b21-module2-sessions";
 import { b21RemainingSessions } from "./data/b21-remaining-sessions";
 import { b22Sessions } from "./data/b22-sessions";
-import { createUnitAssessment } from "./core/unitAssessment";
+import { createA1FinalAssessment, createUnitAssessment } from "./core/unitAssessment";
 import {
   contextualizeA22TopicQuestions,
   contextualizeLessonVocabulary,
@@ -1033,6 +1033,16 @@ const levelCards = (
   b21Sublessons={b21AllSessions.map(mapSublesson)}
   b22Sublessons={b22Sessions.map(mapSublesson)}
   assessmentResults={s.results}
+  onOpenA1FinalAssessment={view => {
+    try {
+      setAssessment(createA1FinalAssessment(a11NewSessions, a12Sessions));
+      setAssessmentInProgress(true);
+      setAssessmentError("");
+      setMapReturnView(view);
+    } catch (error) {
+      setAssessmentError(error instanceof Error ? error.message : t("Test nije moguće učitati.", "Der Test konnte nicht geladen werden."));
+    }
+  }}
   onOpenAssessment={(testLevel, unit, view) => {
     const levelSessions: Record<LevelId, Session[]> = {
       "A1.1": a11NewSessions, "A1.2": a12Sessions, "A2.1": a21Sessions,
