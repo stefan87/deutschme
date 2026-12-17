@@ -86,9 +86,14 @@
   margin-left: auto !important;
 }
 .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head {
-  min-height: 145px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  min-height: 0 !important;
+  height: auto !important;
   margin-bottom: 18px !important;
-  padding: 20px 30px !important;
+  padding: 16px 22px !important;
   overflow: hidden !important;
   border: 2px solid #14dfff !important;
   border-radius: 27px !important;
@@ -98,6 +103,8 @@
   box-shadow: 0 0 10px #00cfff, 0 0 25px #008cff6b, inset 0 0 16px #007bff40 !important;
 }
 .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-copy {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
   max-width: 68% !important;
 }
 .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-eyebrow {
@@ -124,9 +131,9 @@
 .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-art {
   display: grid !important;
   place-items: center !important;
-  flex: 0 0 116px !important;
-  width: 116px !important;
-  height: 116px !important;
+  flex: 0 0 142px !important;
+  width: 142px !important;
+  height: 120px !important;
   margin: 0 7px 0 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -346,21 +353,20 @@
     padding: 0 14px calc(135px + env(safe-area-inset-bottom, 0px)) !important;
   }
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head {
-    min-height: 140px !important;
+    min-height: 0 !important;
     margin-bottom: 15px !important;
-    padding: 16px 18px !important;
+    padding: 14px 16px !important;
     border-radius: 25px !important;
   }
-  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-copy { max-width: 75% !important; }
+  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-copy { max-width: none !important; }
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-eyebrow { font-size: 13px !important; }
-  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head h1 { font-size: 30px !important; }
-  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head p { font-size: 13px !important; }
+  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head h1 { font-size: clamp(23px, 6.7vw, 30px) !important; }
+  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head p { font-size: 12px !important; }
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-art {
-    flex-basis: 70px !important;
-    width: 70px !important;
-    height: 70px !important;
-    margin-right: -5px !important;
-    border-radius: 19px !important;
+    flex-basis: clamp(80px, 25vw, 110px) !important;
+    width: clamp(80px, 25vw, 110px) !important;
+    height: clamp(75px, 23vw, 100px) !important;
+    margin: 0 !important;
   }
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-summary {
     gap: 7px !important;
@@ -417,9 +423,9 @@
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .home-grid > .card { padding: 15px !important; }
 }
 @media (max-width: 360px) {
-  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head { padding-right: 13px !important; padding-left: 14px !important; }
-  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-copy { max-width: 73% !important; }
-  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head h1 { font-size: 26px !important; }
+  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head { gap: 6px !important; padding-right: 10px !important; padding-left: 12px !important; }
+  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-copy { max-width: none !important; }
+  .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head h1 { font-size: 23px !important; }
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head p { font-size: 12px !important; }
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-ring { width: 52px !important; height: 52px !important; }
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-ring::before { inset: 6px !important; }
@@ -427,9 +433,9 @@
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-tile > .dm-progress-metric-icon { font-size: 35px !important; }
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-tile > strong { font-size: 23px !important; }
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-art {
-    flex-basis: 55px !important;
-    width: 55px !important;
-    height: 55px !important;
+    flex-basis: 76px !important;
+    width: 76px !important;
+    height: 70px !important;
   }
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skill {
     grid-template-columns: 27px minmax(69px, 89px) minmax(0, 1fr) 32px !important;

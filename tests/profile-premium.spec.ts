@@ -63,8 +63,26 @@ test("napredak prati referentni neonsko-plavi stil bez menjanja podešavanja", a
   await expect(page.locator(".dm-progress-skill-icon").nth(1)).toHaveText("🎧");
   await expect(page.locator(".dm-progress-skill-icon").nth(2)).toHaveText("🏛️");
   await expect(page.locator(".dm-progress-skill-icon").nth(3)).toHaveText("💬");
+  const heroLayout = await page.locator(".dm-progress-head").evaluate(element => {
+    const style = getComputedStyle(element);
+    const bounds = element.getBoundingClientRect();
+    const copy = element.querySelector(".dm-progress-head-copy")!.getBoundingClientRect();
+    const art = element.querySelector(".dm-progress-head-art")!.getBoundingClientRect();
+    return {
+      display: style.display,
+      height: Number.parseFloat(style.height),
+      minHeight: style.minHeight,
+      artToRight: art.left >= copy.right,
+      hasContentHeight: bounds.height > 0,
+    };
+  });
+  expect(heroLayout.display).toBe("flex");
+  expect(heroLayout.height).toBeLessThan(166);
+  expect(heroLayout.minHeight).toBe("0px");
+  expect(heroLayout.artToRight).toBe(true);
+  expect(heroLayout.hasContentHeight).toBe(true);
   await expect(page.locator(".dm-progress-head-art svg rect")).toHaveCount(3);
-  await expect(page.locator(".dm-progress-head-art svg path")).toHaveCount(2);
+  await expect(page.locator(".dm-progress-head-art svg path")).toHaveCount(1);
   await expect(page.locator(".top").getByRole("button", { name: "Podešavanja" })).toBeVisible();
 
   await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();

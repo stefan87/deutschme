@@ -1657,20 +1657,11 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                       <rect x="110" y="50" width="37" height="81" rx="5" />
                     </g>
                     <path
-                      d="M5 108 C48 106 76 94 105 74 C124 61 141 44 159 22"
-                      fill="none"
-                      stroke="url(#progress-arrow)"
-                      strokeLinecap="round"
-                      strokeWidth="9"
-                      filter="url(#progress-glow)"
-                    />
-                    <path
-                      d="M144 14 L166 7 L160 31"
-                      fill="none"
-                      stroke="#19edff"
-                      strokeLinecap="round"
+                      d="M5 109 C50 106 81 94 110 75 C130 62 147 45 160 27 L146 20 L174 8 L168 38 L162 30 C147 51 130 66 112 78 C81 99 51 110 5 113 Z"
+                      fill="url(#progress-arrow)"
+                      stroke="#8efaff"
                       strokeLinejoin="round"
-                      strokeWidth="9"
+                      strokeWidth="2"
                       filter="url(#progress-glow)"
                     />
                   </svg>
