@@ -13095,6 +13095,24 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .shell.dm-session-fullscreen .dm-germany-session .exercise .quiet {
   color: #8cecff;
 }
+.shell.dm-session-fullscreen .dm-germany-session > form.exercise.card {
+  gap: 6px;
+}
+.shell.dm-session-fullscreen .dm-germany-session .exercise .dm-rabbit-question {
+  margin: 2px 0 4px;
+}
+.shell.dm-session-fullscreen .dm-germany-session .exercise .dm-standard-audio-player {
+  flex: 0 0 auto;
+  margin: 0 auto 2px;
+}
+.shell.dm-session-fullscreen .dm-germany-session .exercise > .dm-neon-result {
+  flex: 0 0 auto;
+  margin: 8px 0;
+}
+.shell.dm-session-fullscreen .dm-germany-session > form.exercise.card:has(> .dm-neon-result) > .exercise-action {
+  position: static !important;
+  margin-top: 4px !important;
+}
 @media(max-width:600px) {
   .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow,
   .shell:not(.dm-session-fullscreen) .dm-listening .dm-listening-topic .dm-listening-topic-arrow,

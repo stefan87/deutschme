@@ -856,6 +856,7 @@ const levelCards = (
                   lang={lang}
                   cursor={s.cursor}
                   playPrompt={isGermanyPractice}
+                  defaultDialogueOptions={isGermanyPractice}
                   onAnswer={(values) =>
                     change((old) => {
                       const q = current.items[old.cursor!.index];

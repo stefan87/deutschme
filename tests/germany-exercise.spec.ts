@@ -81,9 +81,17 @@ test("plejer, odgovori i prikaz rade na mobilnom i desktopu", async ({ page }) =
   const form = page.locator(".dm-germany-session form.exercise");
   const player = form.locator(".dm-standard-audio-player");
   await expect(form.locator(".dm-rabbit-question-bubble")).toHaveAttribute("lang", "de");
-  await expect(form.locator("#reply")).toHaveCSS("background-color", "rgb(7, 30, 62)");
   await expect(form.locator(".dm-rabbit-question-bubble")).toHaveCSS("border-top-color", "rgb(57, 220, 255)");
-  await expect(form.locator(".tilebank.special .tile").first()).toHaveCSS("border-top-color", "rgb(57, 135, 187)");
+  await expect(form.locator(".choices .choice")).toHaveCount(scene.items[0].options!.length);
+  await expect(form.locator("#reply")).toHaveCount(0);
+  const promptBox = await form.locator(".dm-rabbit-question").boundingBox();
+  const playerBox = await player.boundingBox();
+  const controlsBox = await form.locator("fieldset").boundingBox();
+  expect(promptBox).not.toBeNull();
+  expect(playerBox).not.toBeNull();
+  expect(controlsBox).not.toBeNull();
+  expect(playerBox!.y - (promptBox!.y + promptBox!.height)).toBeLessThanOrEqual(16);
+  expect(controlsBox!.y - (playerBox!.y + playerBox!.height)).toBeLessThanOrEqual(16);
   await player.getByRole("button", { name: "Slušaj nemački" }).click();
   await expect.poll(() => page.evaluate(() => Reflect.get(window, "__germanySpeechEvents"))).toEqual([
     `de-DE:${scene.items[0].prompt}`,
@@ -93,6 +101,9 @@ test("plejer, odgovori i prikaz rade na mobilnom i desktopu", async ({ page }) =
   await player.getByRole("button", { name: "Nastavi reprodukciju" }).click();
   await expect(player).toHaveClass(/is-playing/);
 
+  await form.getByRole("button", { name: "Upiši svoj odgovor" }).click();
+  await expect(form.locator("#reply")).toHaveCSS("background-color", "rgb(7, 30, 62)");
+  await expect(form.locator(".tilebank.special .tile").first()).toHaveCSS("border-top-color", "rgb(57, 135, 187)");
   await form.locator(".tilebank.special").getByRole("button", { name: "ä", exact: true }).click();
   await expect(form.locator("#reply")).toHaveValue("ä");
   await form.getByRole("button", { name: "Prikaži ponuđene odgovore" }).click();
@@ -111,12 +122,28 @@ test("plejer, odgovori i prikaz rade na mobilnom i desktopu", async ({ page }) =
   await expect(form.locator(".dm-answer-wrong")).toBeVisible();
   await expect(form.locator(".dm-answer-correct")).toBeVisible();
   await expect(form.locator(".dm-answer-correct .dm-answer-sound button")).toBeVisible();
+  for (const viewport of [
+    { width: 320, height: 568 }, { width: 390, height: 667 },
+    { width: 390, height: 844 }, { width: 1024, height: 768 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await expect(form.locator(".exercise-action")).toHaveCSS("position", "static");
+    const feedback = await form.locator(".dm-neon-result").boundingBox();
+    const action = await form.locator(".exercise-action").boundingBox();
+    expect(feedback).not.toBeNull();
+    expect(action).not.toBeNull();
+    expect(feedback!.y + feedback!.height).toBeLessThanOrEqual(action!.y);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await form.getByRole("button", { name: "Sledeći zadatak" }).click();
   await expect(form.locator(".dm-rabbit-question-bubble")).toHaveText(scene.items[1].prompt);
   await expect(player.getByRole("button", { name: "Slušaj nemački" })).toBeVisible();
+  await expect(form.locator(".choices .choice")).toHaveCount(scene.items[1].options!.length);
+  await form.getByRole("button", { name: "Upiši svoj odgovor" }).click();
   await form.locator("#reply").fill(scene.items[1].accept![0]);
   await form.getByRole("button", { name: "Proveri odgovor" }).click();
   await expect(form.getByRole("status")).toContainText("Tačno!");
+  await expect(form.locator(".exercise-action")).toHaveCSS("position", "static");
   await page.getByRole("button", { name: "Pauziraj sesiju" }).click();
   await page.locator(".dm-germany-topic").first().click();
   await expect(form.locator(".dm-rabbit-question-bubble")).toHaveText(scene.items[1].prompt);

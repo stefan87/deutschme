@@ -15,7 +15,7 @@ export function Visual({ value }: { value: string }) {
 }
 
 export default function Exercise({
-  q, lang, cursor, onAnswer, onNext, showPoints = true, playPrompt = false,
+  q, lang, cursor, onAnswer, onNext, showPoints = true, playPrompt = false, defaultDialogueOptions = false,
 }: {
   q: Question;
   lang: Lang;
@@ -24,6 +24,7 @@ export default function Exercise({
   onNext: () => void;
   showPoints?: boolean;
   playPrompt?: boolean;
+  defaultDialogueOptions?: boolean;
 }) {
   const de = lang === "de";
   const t = (sr: string, german: string) => choose(lang, sr, german);
@@ -31,7 +32,7 @@ export default function Exercise({
   const [single, setSingle] = useState("");
   const [many, setMany] = useState<string[]>([]);
   const [placed, setPlaced] = useState<number[]>([]);
-  const [typeMode, setTypeMode] = useState(false);
+  const [typeMode, setTypeMode] = useState(defaultDialogueOptions && ["conversation", "dialog"].includes(q.kind));
   const [drag, setDrag] = useState<number | null>(null);
   const [hintShown, setHintShown] = useState(false);
   const disabled = !!cursor.graded;
