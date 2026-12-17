@@ -65,7 +65,7 @@ test("tačan odgovor koristi kompaktni taster za nemački izgovor", async ({ pag
   await expect.poll(() => page.evaluate(() => window.__soundEvents)).toEqual([
     "de-DE:0.85:der Strukturwandel",
   ]);
-  await page.evaluate(() => { delete (window as Partial<Window>).speechSynthesis; });
+  await page.evaluate(() => { Reflect.deleteProperty(window, "speechSynthesis"); });
   await pronunciation.click();
   await expect(answer.getByRole("alert")).toHaveText("Izgovor nije podržan na ovom uređaju.");
 });
