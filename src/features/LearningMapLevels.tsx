@@ -207,18 +207,16 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
       <span className={`lm-sublesson-status-icon is-${state}`} data-state={state} aria-hidden="true">
         {locked ? <LockKeyhole size={17} /> : started || available ? <Hourglass size={17} /> : <Check size={18} />}
       </span>
-      <span className="lm-sublesson-copy">
+      <span>
         <strong>{item.title}</strong>
-        <span className="lm-sublesson-meta">
-          {status && <small className="lm-sublesson-status-text">{status}</small>}
-          {finished && item.score !== undefined && (
-            <span className="lm-sublesson-score" aria-label={`${lang === "de" ? "Punktzahl" : "Skor"} ${item.score}%`}>
-              <Award size={22} aria-hidden="true" />
-              <span><small>{lang === "de" ? "Punktzahl" : "Skor"}</small><b>{item.score}%</b></span>
-            </span>
-          )}
-        </span>
+        {status && <small className="lm-sublesson-status-text">{status}</small>}
       </span>
+      {finished && item.score !== undefined && (
+        <span className="lm-sublesson-score" aria-label={`${lang === "de" ? "Punktzahl" : "Skor"} ${item.score}%`}>
+          <Award size={22} aria-hidden="true" />
+          <span><small>{lang === "de" ? "Punktzahl" : "Skor"}</small><b>{item.score}%</b></span>
+        </span>
+      )}
       <span className="lm-sublesson-go" aria-hidden="true"><ArrowRight size={17} /></span>
     </>;
   };
