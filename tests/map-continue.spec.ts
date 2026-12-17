@@ -118,7 +118,7 @@ test("bez započete lekcije dugme otvara sledeću lekciju početnog nivoa", asyn
   await expect(page.locator(".session-head")).toContainText("Promene na tržištu rada");
 });
 
-test("ako početni nivo nema lekcija dugme objašnjava zašto nije dostupno", async ({ page }) => {
+test("dugme nastavlja učenjem na sada dostupnom B2.2 nivou", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("deutschme:v1", JSON.stringify({
       profile: { name: "Test", language: "sr", native: "sr", start: "B2.2", goal: 10, theme: "dark" },
@@ -126,8 +126,8 @@ test("ako početni nivo nema lekcija dugme objašnjava zašto nije dostupno", as
     }));
   });
   await page.goto("/");
-  await expect(page.getByRole("button", { name: "Nastavi učenje" })).toBeDisabled();
-  await expect(page.getByText("Nema dostupnih novih lekcija za tvoj početni nivo.")).toBeVisible();
+  await page.getByRole("button", { name: "Nastavi učenje" }).click();
+  await expect(page.locator(".session-head")).toContainText("Jednake obrazovne šanse");
 });
 
 test("kartice i dugme ne prelaze širinu malog ekrana", async ({ page }) => {

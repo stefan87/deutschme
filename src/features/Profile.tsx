@@ -88,8 +88,8 @@ export default function ProfileForm({
       {p.start !== "A1.1" && (
         <small className="callout">
           {t(
-            "Ovaj nivo je u pripremi. Možeš odmah učiti na A1.1 ili pregledati plan izabranog nivoa.",
-            "Dieses Niveau ist in Vorbereitung. Du kannst auf A1.1 lernen oder den Plan ansehen.",
+            "Možeš odmah započeti lekcije na izabranom nivou.",
+            "Du kannst sofort mit den Lektionen auf dem gewählten Niveau beginnen.",
           )}
         </small>
       )}

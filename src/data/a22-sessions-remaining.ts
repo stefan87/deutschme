@@ -116,7 +116,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -302,7 +302,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -488,7 +488,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -674,7 +674,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -860,7 +860,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -1046,7 +1046,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -1232,7 +1232,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -1418,7 +1418,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -1604,7 +1604,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -1790,7 +1790,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -1976,7 +1976,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -2162,7 +2162,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -2348,7 +2348,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -2534,7 +2534,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -2720,7 +2720,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -2906,7 +2906,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -3092,7 +3092,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -3278,7 +3278,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -3464,7 +3464,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -3650,7 +3650,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -3836,7 +3836,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -4022,7 +4022,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -4208,7 +4208,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -4394,7 +4394,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -4580,7 +4580,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -4766,7 +4766,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -4952,7 +4952,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -5138,7 +5138,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -5324,7 +5324,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -5510,7 +5510,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -5696,7 +5696,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -5882,7 +5882,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -6068,7 +6068,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -6254,7 +6254,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -6440,7 +6440,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -6626,7 +6626,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -6812,7 +6812,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -6998,7 +6998,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -7184,7 +7184,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -7370,7 +7370,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -7556,7 +7556,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -7742,7 +7742,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -7928,7 +7928,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -8114,7 +8114,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -8300,7 +8300,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -8486,7 +8486,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -8672,7 +8672,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -8858,7 +8858,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -9044,7 +9044,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -9230,7 +9230,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -9416,7 +9416,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -9602,7 +9602,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -9788,7 +9788,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -9974,7 +9974,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -10160,7 +10160,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -10346,7 +10346,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -10532,7 +10532,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -10718,7 +10718,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -10904,7 +10904,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -11090,7 +11090,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -11276,7 +11276,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -11462,7 +11462,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -11648,7 +11648,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -11834,7 +11834,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -12020,7 +12020,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -12206,7 +12206,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -12392,7 +12392,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -12578,7 +12578,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -12764,7 +12764,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -12950,7 +12950,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -13136,7 +13136,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -13322,7 +13322,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -13508,7 +13508,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -13694,7 +13694,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -13880,7 +13880,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -14066,7 +14066,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -14252,7 +14252,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -14438,7 +14438,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -14624,7 +14624,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -14810,7 +14810,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -14996,7 +14996,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -15182,7 +15182,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -15368,7 +15368,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -15554,7 +15554,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -15740,7 +15740,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -15926,7 +15926,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -16112,7 +16112,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -16298,7 +16298,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -16484,7 +16484,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."
@@ -16670,7 +16670,7 @@ export const a22RemainingSessions: Session[] = [
           "Objašnjava temu i upoređuje primere."
         ],
         "options": [
-          "Objašnjava temu i upoređuje primerе.",
+          "Objašnjava temu i upoređuje primere.",
           "Samo kupuje hranu.",
           "Planira samo odmor.",
           "Otkazuje sve sastanke."

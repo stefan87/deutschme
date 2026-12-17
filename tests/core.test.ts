@@ -37,6 +37,7 @@ import {
 } from "../src/data/lesson-vocabulary-prompts";
 import { grammarB11Modules } from "../src/data/grammar-b11-import";
 import { grammarB12Modules } from "../src/data/grammar-b12-import";
+import { createUnitAssessment } from "../src/core/unitAssessment";
 const question: Question = {
   id: "q0",
   kind: "translate",
@@ -55,6 +56,59 @@ const exam: Session = {
 const inSession = (s: Study = fresh()): Study => ({
   ...s,
   cursor: { id: exam.id, index: 0, correct: 0, earned: 0 },
+});
+test("Ponuđeni odgovori u lekcijama imaju najmanje jedan tačan izbor", () => {
+  const sessions = [
+    ...a11NewSessions,
+    ...a12Unit1,
+    ...a12Units2to10,
+    ...a21Sessions,
+    ...contextualizeA22TopicQuestions([...a22Sessions, ...a22RemainingSessions]),
+    ...contextualizeLessonVocabulary(b11Sessions),
+    ...contextualizeLessonVocabulary(b12Sessions),
+    ...b21Module1Sessions,
+    ...b21Module2Sessions,
+    ...b21RemainingSessions,
+    ...b22Sessions,
+  ];
+  for (const session of sessions) {
+    for (const question of session.items) {
+      if (!question.options?.length || question.questions?.length || question.pairs?.length) continue;
+      assert.ok(
+        question.options.some(option => grade(question, [option]).ok),
+        `${session.id}: ${question.id} nema tačan ponuđeni odgovor`,
+      );
+    }
+  }
+});
+test("Svaki modul ima rešiv i raznovrstan test od 25 zadataka", () => {
+  const levels = {
+    "A1.1": a11NewSessions,
+    "A1.2": [...a12Unit1, ...a12Units2to10],
+    "A2.1": a21Sessions,
+    "A2.2": contextualizeA22TopicQuestions([...a22Sessions, ...a22RemainingSessions]),
+    "B1.1": contextualizeLessonVocabulary(b11Sessions),
+    "B1.2": contextualizeLessonVocabulary(b12Sessions),
+    "B2.1": [...b21Module1Sessions, ...b21Module2Sessions, ...b21RemainingSessions],
+    "B2.2": b22Sessions,
+  } as const;
+  for (const [level, sessions] of Object.entries(levels)) {
+    for (let unit = 0; unit < 10; unit++) {
+      const session = createUnitAssessment(level as Session["level"], unit, sessions);
+      assert.equal(session.items.length, 25, session.id);
+      assert.ok(new Set(session.items.map(item => item.kind)).size >= 2, session.id);
+      for (const lesson of sessions.slice(unit * 10, unit * 10 + 10)) {
+        assert.ok(session.items.filter(item => lesson.items.some(source => source.id === item.id)).length >= 2, `${session.id}: ${lesson.id}`);
+      }
+      for (const item of session.items) {
+        const answer = item.questions?.map(x => x.answer) ?? item.pairs?.map(x => x.de) ?? [item.accept?.[0] ?? ""];
+        assert.ok(grade(item, answer).ok, `${session.id}: ${item.id}`);
+        if (item.options && !item.questions && !item.pairs && !item.rubric) {
+          assert.ok(item.options.some(option => grade(item, [option]).ok), item.id);
+        }
+      }
+    }
+  }
 });
 test("Katalog spaja duplikate bez gubitka ID-ja i pripadnosti kategorijama", () => {
   const word: Word = { id: "original", de: "die Tür", sr: "vrata", plural: "die Türen", visual: "🚪", example: "", audio: "" };

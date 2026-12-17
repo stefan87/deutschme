@@ -23,22 +23,21 @@ test("započete teme ostaju cele kartice na A1.1 i A1.2", async ({ page }) => {
   await setup(page);
   await page.getByRole("button", { name: "A1, u toku" }).click();
 
-  for (const [index, title, percent] of [[0, "Upoznavanje i predstavljanje", "10%"], [1, "Kupovina i odeća", "0%"]] as const) {
+  for (const [index, title, completed] of [[0, "Upoznavanje i predstavljanje", "1/10"], [1, "Kupovina i odeća", "0/10"]] as const) {
     if (index === 1) await page.locator(".lm-two-modules > button").nth(index).click();
     await expect(page.locator(".lm-level-funnel")).toBeVisible();
     const card = page.locator(".lm-unit-card").first();
     await expect(card).toHaveClass(/lm-unit-started/);
     await expect(card.getByText(title)).toBeVisible();
-    await expect(card.getByRole("progressbar")).toHaveAttribute("aria-label", percent);
+    await expect(card.locator(".lm-unit-summary-meta")).toContainText(completed);
     expect((await card.boundingBox())!.height).toBeGreaterThanOrEqual(58);
     await card.getByRole("button", { name: new RegExp(title) }).click();
     await expect(card.locator(".lm-sublesson-list button").first()).toBeVisible();
     if (index === 0) {
       const lesson = card.locator(".lm-sublesson-list button").first();
-      await expect(lesson.locator(".sr-only")).toHaveText("Položeno");
-      await expect(lesson.locator("small")).toHaveCount(0);
-      await expect(lesson.locator(".lm-sublesson-fallback")).toHaveText("🕜");
-      await expect(lesson.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "90");
+      await expect(lesson.locator(".lm-sublesson-status-text")).toHaveText("Završeno");
+      await expect(lesson.locator(".lm-sublesson-status-icon")).toHaveAttribute("data-state", "completed");
+      await expect(lesson.getByLabel("Skor 90%", { exact: true })).toBeVisible();
     }
     await card.getByRole("button", { name: new RegExp(title) }).click();
   }
@@ -104,20 +103,19 @@ for (const [level, topic] of [["A1.1", "Upoznavanje i predstavljanje"], ["A1.2",
     await page.getByRole("button", { name: "A1, u toku" }).click();
     if (level === "A1.2") await page.locator(".lm-two-modules > button").nth(1).click();
     const card = page.locator(".lm-unit-card").first();
-    await expect(card.locator("> button").getByRole("progressbar")).toHaveAttribute("aria-valuenow", "30");
+    await expect(card.locator(".lm-unit-summary-meta")).toContainText("3/10");
     await card.getByRole("button", { name: new RegExp(topic) }).click();
     const lessons = card.locator(".lm-sublesson-list > button");
-    await expect(lessons.nth(0).locator(".sr-only")).toHaveText("Ponavljanje u toku");
-    await expect(lessons.nth(0).locator(".lm-sublesson-fallback")).toHaveText("🕜");
-    await expect(lessons.nth(0).getByRole("progressbar")).toHaveAttribute("aria-label", "Najbolji rezultat: 90%");
-    await expect(lessons.nth(1).locator(".sr-only")).toHaveText("Položeno");
-    await expect(lessons.nth(1).locator(".lm-sublesson-fallback")).toHaveText("🕜");
-    await expect(lessons.nth(1).getByRole("progressbar")).toHaveAttribute("aria-valuenow", "80");
-    await expect(lessons.nth(2).locator(".sr-only")).toHaveText("Završeno");
-    await expect(lessons.nth(2).locator(".lm-sublesson-fallback")).toHaveText("✅");
-    await expect(lessons.nth(3).locator(".lm-sublesson-fallback")).toHaveText("⌛");
-    await expect(lessons.nth(3).locator(".sr-only")).toHaveCount(0);
-    await expect(card.locator(".lm-sublesson-list small")).toHaveCount(0);
+    await expect(lessons.nth(0).locator(".lm-sublesson-status-text")).toHaveText("Ponavljanje u toku");
+    await expect(lessons.nth(0).locator(".lm-sublesson-status-icon")).toHaveAttribute("data-state", "started");
+    await expect(lessons.nth(0).getByLabel("Skor 90%", { exact: true })).toBeVisible();
+    await expect(lessons.nth(1).locator(".lm-sublesson-status-text")).toHaveText("Završeno");
+    await expect(lessons.nth(1).locator(".lm-sublesson-status-icon")).toHaveAttribute("data-state", "completed");
+    await expect(lessons.nth(1).getByLabel("Skor 80%", { exact: true })).toBeVisible();
+    await expect(lessons.nth(2).locator(".lm-sublesson-status-text")).toHaveText("Završeno");
+    await expect(lessons.nth(2).locator(".lm-sublesson-status-icon")).toHaveAttribute("data-state", "completed");
+    await expect(lessons.nth(3).locator(".lm-sublesson-status-icon")).toHaveAttribute("data-state", "ready");
+    await expect(lessons.nth(3).locator(".lm-sublesson-status-text")).toHaveText("Sledeća");
     const sizes = await lessons.evaluateAll(elements => elements.map(element => ({
       height: element.getBoundingClientRect().height,
       fits: element.scrollHeight <= element.clientHeight && element.scrollWidth <= element.clientWidth,
@@ -288,11 +286,11 @@ test("povratak iz vežbe čuva otvoreni modul i pokazuje stvarno započetu lekci
   await setup(page);
   await page.getByRole("button", { name: "A1, u toku" }).click();
   const unit = page.locator(".lm-unit-card").first();
-  await expect(unit).toHaveClass(/lm-unit-idle/);
+  await expect(unit).toHaveClass(/lm-unit-current/);
   await unit.locator("> button").click();
   const lesson = unit.locator(".lm-sublesson-list button").first();
-  await expect(lesson.locator(".lm-sublesson-fallback")).toHaveText("⌛");
-  await expect(lesson.locator("small")).toHaveCount(0);
+  await expect(lesson.locator(".lm-sublesson-status-icon")).toHaveAttribute("data-state", "ready");
+  await expect(lesson.locator(".lm-sublesson-status-text")).toHaveText("Sledeća");
   await expect(lesson.locator(".lm-sublesson-go svg")).toBeVisible();
   await lesson.click();
   await expect(page.locator(".session-head button svg")).toBeVisible();
@@ -300,7 +298,7 @@ test("povratak iz vežbe čuva otvoreni modul i pokazuje stvarno započetu lekci
   await expect(page.locator(".top-left .lm-header h1")).toHaveText("A1.1");
   await expect(unit).toHaveClass(/lm-unit-started/);
   await expect(unit.locator("> button")).toHaveAttribute("aria-expanded", "true");
-  await expect(unit.locator(".lm-sublesson-list button").first().locator(".sr-only")).toHaveText("U toku");
+  await expect(unit.locator(".lm-sublesson-list button").first().locator(".lm-sublesson-status-text")).toHaveText("U toku");
 });
 
 test("gramatika razlikuje nezapočeto, započeto i naučeno i pamti ih po nivou", async ({ page }) => {
@@ -351,10 +349,12 @@ test("gramatika razlikuje nezapočeto, započeto i naučeno i pamti ih po nivou"
   await expect(page.locator(".gmshared-list button").first()).toContainText("Nezapočeto");
 });
 
-test("A2.1 nije označen kao započet bez aktivnosti", async ({ page }) => {
+test("A2.1 označava prvu temu kao aktivnu bez završenih lekcija", async ({ page }) => {
   await setup(page);
   await page.getByRole("button", { name: "A2, dostupno" }).click();
-  await expect(page.locator(".lm-unit-card").first()).toHaveClass(/lm-unit-idle/);
+  const first = page.locator(".lm-unit-card").first();
+  await expect(first).toHaveClass(/lm-unit-current/);
+  await expect(first.locator(".lm-unit-summary-meta")).toContainText("0/10");
 });
 
 test("naslov gramatike je centriran, broj modula je uklonjen, a nazad je u gornjem levom uglu", async ({ page }) => {

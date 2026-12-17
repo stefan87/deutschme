@@ -6,13 +6,18 @@ test("B2.1 drugi modul otvara lekciju i proverava odgovor na telefonu", async ({
   await page.addInitScript(() => {
     localStorage.setItem("deutschme:v1", JSON.stringify({
       profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
-      xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
+      xp: 0,
+      results: Object.fromEntries(Array.from({ length: 10 }, (_, index) => [
+        `B2.1-M01-L${String(index + 1).padStart(2, "0")}`,
+        { score: 100, date: "2026-01-01" },
+      ])),
+      awards: {}, days: {}, activity: "", cards: {}, cursor: null,
     }));
   });
   await page.goto("/");
   await page.getByRole("button", { name: "B2, dostupno" }).click();
   const module = page.locator(".lm-unit-card").filter({ hasText: "Komunikacija i liderstvo" });
-  await expect(module).toHaveClass(/lm-unit-idle/);
+  await expect(module).toHaveClass(/lm-unit-started/);
   await module.getByRole("button", { name: /Komunikacija i liderstvo/ }).click();
   await expect(module.getByRole("button", { name: /Stilovi komunikacije/ })).toBeVisible();
   await expect(module.getByRole("button", { name: /Simulacija poslovnih pregovora/ })).toBeVisible();

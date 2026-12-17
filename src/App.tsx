@@ -84,6 +84,7 @@ import { b21Module1Sessions } from "./data/b21-module1-sessions";
 import { b21Module2Sessions } from "./data/b21-module2-sessions";
 import { b21RemainingSessions } from "./data/b21-remaining-sessions";
 import { b22Sessions } from "./data/b22-sessions";
+import { createUnitAssessment } from "./core/unitAssessment";
 import {
   contextualizeA22TopicQuestions,
   contextualizeLessonVocabulary,
@@ -100,6 +101,7 @@ const Speaking = lazy(() => import("./features/Speaking"));
 const MojNastavnik = lazy(() => import("./features/MojNastavnik"));
 const Listening = lazy(() => import("./features/Listening"));
 const Premium = lazy(() => import("./features/Premium"));
+const UnitAssessment = lazy(() => import("./features/UnitAssessment"));
 const a22AllSessions = contextualizeA22TopicQuestions([...a22Sessions, ...a22RemainingSessions]);
 const b11AllSessions = contextualizeLessonVocabulary(b11Sessions);
 const b12AllSessions = contextualizeLessonVocabulary(b12Sessions);
@@ -209,6 +211,9 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const [navCompact, setNavCompact] = useState(false);
   const [basicsUnitId, setBasicsUnitId] = useState<string | null>(null);
   const [active, setActive] = useState(false);
+  const [assessment, setAssessment] = useState<Session | null>(null);
+  const [assessmentInProgress, setAssessmentInProgress] = useState(false);
+  const [assessmentError, setAssessmentError] = useState("");
   const [intro, setIntro] = useState(false);
   const [result, setResult] = useState<{
     session: Session;
@@ -277,7 +282,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
     document.documentElement.dataset.theme = s.profile?.theme || "system";
   }, [lang, s.profile?.theme]);
   useEffect(() => {
-    if (!s.profile || (!active && !["vocab", "speak"].includes(page))) return;
+    if (!s.profile || (!active && !assessmentInProgress && !["vocab", "speak"].includes(page))) return;
     let last = Date.now();
     const timer = window.setInterval(() => {
       const now = Date.now(),
@@ -287,7 +292,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
         change((old) => tick(old, diff));
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [active, page, !!s.profile]);
+  }, [active, assessmentInProgress, page, !!s.profile]);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [page, active, result, certificate, s.cursor?.index]);
@@ -523,6 +528,21 @@ useEffect(() => {
   if(cloud&&!authReady)return <div className="welcome-main"><h2>Učitavanje naloga i napretka...</h2></div>;
   if(cloud&&!account)return <Auth/>;
   if(cloud&&cloudError&&!cloudLoaded.current)return <div className="welcome-main"><h2>Greška pri učitavanju</h2><p role="alert">{cloudError}</p><button className="secondary" onClick={()=>void cloud?.auth.signOut()}>Odjavi se</button></div>;
+  if (assessment) return <Suspense fallback={<div role="status">{t("Učitavanje testa…", "Test wird geladen…")}</div>}>
+    <UnitAssessment session={assessment} lang={lang} onExit={() => { setAssessment(null); setAssessmentInProgress(false); }}
+      onRetry={() => setAssessmentInProgress(true)}
+      saveError={cloudError || (!cloud && !saved ? t("Rezultat nije sačuvan.", "Das Ergebnis wurde nicht gespeichert.") : undefined)}
+      saving={!!cloud && !saved && !cloudError}
+      onComplete={(score) => {
+        setAssessmentInProgress(false);
+        if (score < 80) return;
+        change(old => {
+          const previous = old.results[assessment.id];
+          if (previous && previous.score >= score) return old;
+          return { ...old, results: { ...old.results, [assessment.id]: { score, date: previous?.date ?? new Date().toISOString() } } };
+        });
+      }} />
+  </Suspense>;
   if (s.profile && retakePlacement) {
     return (
       <Placement
@@ -818,6 +838,7 @@ const levelCards = (
           }}
         >
           <Suspense fallback={<div className="dm-loading-state" role="status">{t("Učitavanje stranice…", "Seite wird geladen…")}</div>}>
+          {assessmentError && <p role="alert">{assessmentError}</p>}
           {cloudError && (
   <p className="callout" role="alert">
     {cloudError}
@@ -1011,6 +1032,22 @@ const levelCards = (
   a12Sublessons={a12Sessions.map(mapSublesson)}
   b21Sublessons={b21AllSessions.map(mapSublesson)}
   b22Sublessons={b22Sessions.map(mapSublesson)}
+  assessmentResults={s.results}
+  onOpenAssessment={(testLevel, unit, view) => {
+    const levelSessions: Record<LevelId, Session[]> = {
+      "A1.1": a11NewSessions, "A1.2": a12Sessions, "A2.1": a21Sessions,
+      "A2.2": a22AllSessions, "B1.1": b11AllSessions, "B1.2": b12AllSessions,
+      "B2.1": b21AllSessions, "B2.2": b22Sessions,
+    };
+    try {
+      setAssessment(createUnitAssessment(testLevel, unit, levelSessions[testLevel]));
+      setAssessmentInProgress(true);
+      setAssessmentError("");
+      setMapReturnView(view);
+    } catch (error) {
+      setAssessmentError(error instanceof Error ? error.message : t("Test nije moguće učitati.", "Der Test konnte nicht geladen werden."));
+    }
+  }}
   onOpenSublesson={(id, view) => {
     const item = [...forestSessions, ...a12Sessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions, ...b22Sessions].find(
         (session) => session.id === id
