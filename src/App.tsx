@@ -62,6 +62,7 @@ import {
 } from "react-icons/fa6";
 import Auth from "./features/Auth";
 import DeviceGate from "./components/DeviceGate";
+import { registerCurrentDevice } from "./services/devices";
 import Placement from "./features/placement/Placement";
 import {
   allSessions,
@@ -203,6 +204,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const [account,setAccount]=useState<Account|null>(null);
   const [authReady,setAuthReady]=useState(!cloud);
   const [deviceGatePassed,setDeviceGatePassed]=useState(false);
+  const [deviceCheckStatus,setDeviceCheckStatus]=useState<"checking" | "blocked" | "error">("checking");
   const [showDevicesFromSettings,setShowDevicesFromSettings]=useState(false);
   const [deviceLoading,setDeviceLoading]=useState(false);
   const [cloudError,setCloudError]=useState("");
@@ -282,6 +284,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
         activeUserId.current=null;
         cloudLoaded.current=false;
         setDeviceGatePassed(false);
+        setDeviceCheckStatus("checking");
         setShowDevicesFromSettings(false);
         setDeviceLoading(false);
         live.current=fresh();setState(fresh());setAuthReady(true);
@@ -292,6 +295,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
       activeUserId.current=user.id;
       cloudLoaded.current=false;
       setDeviceGatePassed(false);
+      setDeviceCheckStatus("checking");
       setDeviceLoading(false);
       live.current=fresh();setState(fresh());
       setCloudError('');
@@ -299,6 +303,28 @@ const [showAllGermany, setShowAllGermany] = useState(false);
     });
     return ()=>{alive=false;subscription.unsubscribe()};
   },[]);
+  useEffect(() => {
+    if (!cloud || !account) return;
+    let cancelled = false;
+    const userId = account.id;
+    setDeviceCheckStatus("checking");
+    void (async () => {
+      try {
+        const result = await registerCurrentDevice();
+        if (cancelled || activeUserId.current !== userId) return;
+        if (result === "DEVICE_LIMIT_REACHED") {
+          setDeviceCheckStatus("blocked");
+          return;
+        }
+        await continueAfterDeviceCheck();
+      } catch (error) {
+        if (cancelled || activeUserId.current !== userId) return;
+        setCloudError(error instanceof Error ? error.message : "Provera uređaja nije uspela.");
+        setDeviceCheckStatus("error");
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [account?.id]);
   async function continueAfterDeviceCheck(){
     if(!account || deviceLoading || deviceGatePassed)return;
     const userId=account.id;
@@ -599,11 +625,20 @@ useEffect(() => {
         : t("Početnik", "Einsteiger");
   if(cloud&&!authReady)return <div className="welcome-main"><h2>{localize("Učitavanje naloga i napretka...")}</h2></div>;
   if(cloud&&!account)return <Auth lang={lang}/>;
-  if(cloud&&account&&!deviceGatePassed)return <>
-    <DeviceGate key={account.id} onContinue={()=>void continueAfterDeviceCheck()}/>
-    {deviceLoading && <p role="status">Učitavanje napretka...</p>}
-    {cloudError && <p role="alert" className="callout">{cloudError}</p>}
-  </>;
+  if(cloud&&account&&!deviceGatePassed){
+    if(deviceCheckStatus==="blocked")return <>
+      <DeviceGate key={account.id} onContinue={()=>void continueAfterDeviceCheck()}/>
+      {deviceLoading && <p role="status">Učitavanje napretka...</p>}
+      {cloudError && <p role="alert" className="callout">{cloudError}</p>}
+    </>;
+    if(deviceCheckStatus==="error" || cloudError)return <div className="welcome-main">
+      <h2>Provera uređaja nije uspela</h2>
+      <p role="alert">{cloudError}</p>
+      <button type="button" className="secondary" onClick={()=>window.location.reload()}>Pokušaj ponovo</button>
+      <button type="button" className="secondary" onClick={()=>void cloud?.auth.signOut()}>Odjavi se</button>
+    </div>;
+    return <div className="welcome-main"><h2>Proveravamo uređaj i učitavamo napredak...</h2></div>;
+  }
   if(cloud&&account&&deviceGatePassed&&showDevicesFromSettings)return (
     <DeviceGate onContinue={()=>setShowDevicesFromSettings(false)}/>
   );
