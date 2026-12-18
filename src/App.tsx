@@ -203,6 +203,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const [account,setAccount]=useState<Account|null>(null);
   const [authReady,setAuthReady]=useState(!cloud);
   const [deviceGatePassed,setDeviceGatePassed]=useState(false);
+  const [showDevicesFromSettings,setShowDevicesFromSettings]=useState(false);
   const [deviceLoading,setDeviceLoading]=useState(false);
   const [cloudError,setCloudError]=useState("");
   const [signOutError, setSignOutError] = useState("");
@@ -281,6 +282,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
         activeUserId.current=null;
         cloudLoaded.current=false;
         setDeviceGatePassed(false);
+        setShowDevicesFromSettings(false);
         setDeviceLoading(false);
         live.current=fresh();setState(fresh());setAuthReady(true);
         return;
@@ -602,6 +604,9 @@ useEffect(() => {
     {deviceLoading && <p role="status">Učitavanje napretka...</p>}
     {cloudError && <p role="alert" className="callout">{cloudError}</p>}
   </>;
+  if(cloud&&account&&deviceGatePassed&&showDevicesFromSettings)return (
+    <DeviceGate onContinue={()=>setShowDevicesFromSettings(false)}/>
+  );
   if(cloud&&cloudError&&!cloudLoaded.current)return <div className="welcome-main"><h2>{localize("Greška pri učitavanju")}</h2><p role="alert">{cloudError}</p><button className="secondary" onClick={()=>void cloud?.auth.signOut()}>{t("Odjavi se", "Abmelden")}</button></div>;
   if (assessment) return <Suspense fallback={<div role="status">{t("Učitavanje testa…", "Test wird geladen…")}</div>}>
     <UnitAssessment session={assessment} lang={lang} onExit={() => { setAssessment(null); setAssessmentInProgress(false); }}
@@ -1966,6 +1971,16 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                     disabled={signOutBusy}
                   >
                     {t("Odjavi se", "Abmelden")}
+                  </button>
+                )}
+                {account && cloud && (
+                  <button
+                    type="button"
+                    className="dm-profile-signout"
+                    style={{ top: "64px" }}
+                    onClick={() => setShowDevicesFromSettings(true)}
+                  >
+                    {t("Uređaji", "Geräte")}
                   </button>
                 )}
                 <style>{`
