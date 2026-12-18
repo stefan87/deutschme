@@ -1,0 +1,105 @@
+name: Test Deutschly Android Emulator
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-emulator-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Capacitor
+        run: |
+          npm install --no-save \
+            @capacitor/core@8 \
+            @capacitor/cli@8 \
+            @capacitor/android@8
+
+      - name: Build React application
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Sync Android project
+        run: npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=0"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Test Android Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-boot-timeout: 600
+          disable-animations: true
+          script: |
+            adb install android/app/build/outputs/apk/debug/app-debug.apk
+
+            adb shell am start -n com.deutschlyS.app/.MainActivity
+
+            sleep 45
+
+            adb shell screencap -p /sdcard/deutschly-screen.png
+
+            adb pull /sdcard/deutschly-screen.png deutschly-screen.png
+
+            adb shell pidof com.deutschlyS.app
+
+            adb shell dumpsys activity activities | grep -i deutschly
+
+            adb logcat -d -t 1000 > android-logcat.txt
+
+      - name: Upload Android screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deutschly-android-screenshot
+          path: deutschly-screen.png
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload Android logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deutschly-emulator-logs
+          path: android-logcat.txt
+          if-no-files-found: warn
+          retention-days: 7
