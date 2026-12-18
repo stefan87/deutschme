@@ -153,6 +153,7 @@ label { min-width: 0; }
 .session-head small { float: right; color: var(--muted); }
 .session-head .bar { margin-top: 6px; }
 .exercise { display: grid; gap: 10px; padding: clamp(15px,4vw,31px); }
+.exercise > .dm-exercise-content { display: contents; }
 .exercise h2 { margin: 0; font-size: clamp(1.35rem,4vw,2rem); }
 .prompt,blockquote,.tilebox { display: block; margin: 0; background: #082f3d; border: 1px solid var(--border); padding: 13px; border-radius: 12px; font-weight: 660; overflow-wrap: anywhere; }
 .bubble { display: flex; align-items: center; gap: 9px; }
@@ -13225,7 +13226,7 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
   flex: 0 0 auto;
   margin: 0 auto 2px;
 }
-.shell.dm-session-fullscreen .dm-germany-session .exercise > .dm-neon-result {
+.shell.dm-session-fullscreen .dm-germany-session .exercise .dm-neon-result {
   flex: 0 0 auto;
   margin: 8px 0;
 }
@@ -13264,9 +13265,9 @@ body > .dm-basics-root.dm-basics-fullscreen > form.exercise > .exercise-action {
   left: max(16px, calc((100% - 520px) / 2));
   width: min(520px, calc(100% - 32px)) !important;
 }
-.shell.dm-session-fullscreen .session > form.exercise > .dm-neon-result,
-body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-quiz > form.exercise > .dm-neon-result,
-body > .dm-basics-root.dm-basics-fullscreen > form.exercise > .dm-neon-result {
+.shell.dm-session-fullscreen .session > form.exercise .dm-neon-result,
+body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-quiz > form.exercise .dm-neon-result,
+body > .dm-basics-root.dm-basics-fullscreen > form.exercise .dm-neon-result {
   scroll-margin-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
 }
 .dm-fixed-action-exercise {
@@ -13281,13 +13282,24 @@ body > .dm-basics-root.dm-basics-fullscreen > form.exercise > .dm-neon-result {
   width: min(620px, calc(100vw - 32px)) !important;
   margin: 0 !important;
 }
-.dm-fixed-action-exercise > .dm-neon-result {
+.dm-fixed-action-exercise .dm-neon-result {
   scroll-margin-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
 }
 body > .dm-vocab.dm-vocab-fullscreen .dm-vocab-quiz > .dm-fixed-action-exercise > .exercise-action,
 body > .dm-basics-root.dm-basics-fullscreen > .dm-fixed-action-exercise > .exercise-action {
   left: max(16px, calc((100vw - 520px) / 2)) !important;
   width: min(520px, calc(100vw - 32px)) !important;
+}
+@media (max-width: 600px) {
+  .dm-vocabulary-quiz-question > .dm-exercise-content {
+    display: grid;
+    gap: inherit;
+    max-height: calc(100dvh - 250px);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 12px;
+  }
 }
 @media(max-width:600px) {
   .shell:not(.dm-session-fullscreen) .dm-vocab .dm-vocab-category .dm-vocab-category-arrow,

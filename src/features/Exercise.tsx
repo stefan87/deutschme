@@ -15,7 +15,7 @@ export function Visual({ value }: { value: string }) {
 }
 
 export default function Exercise({
-  q: sourceQuestion, lang, cursor, onAnswer, onNext, showPoints = true, playPrompt = false, defaultDialogueOptions = false,
+  q: sourceQuestion, lang, cursor, onAnswer, onNext, showPoints = true, playPrompt = false, defaultDialogueOptions = false, isVocabularyQuiz = false,
 }: {
   q: Question;
   lang: Lang;
@@ -25,6 +25,7 @@ export default function Exercise({
   showPoints?: boolean;
   playPrompt?: boolean;
   defaultDialogueOptions?: boolean;
+  isVocabularyQuiz?: boolean;
 }) {
   const de = lang === "de";
   const t = (sr: string, german: string) => choose(lang, sr, german);
@@ -170,7 +171,7 @@ q.kind === "write" ||
 
 
     <form
-  className={`exercise card dm-neon-learning dm-fixed-action-exercise ${q.kind === "listen" ? "dm-neon-listening" : ""}`}
+  className={`exercise card dm-neon-learning dm-fixed-action-exercise ${isVocabularyQuiz ? "dm-vocabulary-quiz-question" : ""} ${q.kind === "listen" ? "dm-neon-listening" : ""}`}
       data-kind={q.kind}
         onSubmit={(e) => {
         e.preventDefault();
@@ -183,10 +184,11 @@ q.kind === "write" ||
         }
       }}
     >
-      <span className="eyebrow">
+      <div className="dm-exercise-content">
+      {!isVocabularyQuiz && <span className="eyebrow">
         <AudioLines size={15} /> {t("ZADATAK", "AUFGABE")} {cursor.index + 1}
-      </span>
-      <h2>{t(taskNames[q.kind][0], taskNames[q.kind][1])}</h2>
+      </span>}
+      {!isVocabularyQuiz && <h2>{t(taskNames[q.kind][0], taskNames[q.kind][1])}</h2>}
       {de && q.kind === "translate" && (
         <p>Formuliere diesen Satz auf Deutsch. Die Vorlage ist auf Serbisch.</p>
       )}
@@ -241,8 +243,8 @@ lang={isSerbianPrompt ? lang : "de"}
           lang={lang}
         />
       )}
-      {q.kind === "flash" && de && <p>Wähle die serbische Bedeutung.</p>}
-      {q.kind === "flash" && lang === "hr" && <p>{localize("Odaberi hrvatsko značenje.")}</p>}
+      {q.kind === "flash" && de && !isVocabularyQuiz && <p>Wähle die serbische Bedeutung.</p>}
+      {q.kind === "flash" && lang === "hr" && !isVocabularyQuiz && <p>{localize("Odaberi hrvatsko značenje.")}</p>}
       {readingText && (q.kind !== "listen" || disabled) && <blockquote lang="de">{readingText}</blockquote>}
       {q.rubric && (
         <div className="callout" lang={lang}>
@@ -455,6 +457,7 @@ lang={isSerbianPrompt ? lang : "de"}
           </div>
       )}
 
+      </div>
 
       <button ref={actionRef} type="submit" className="primary exercise-action dm-neon-next" disabled={!disabled && !valid}>
         {disabled

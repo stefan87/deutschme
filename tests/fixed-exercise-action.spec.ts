@@ -8,16 +8,21 @@ test("dugme u vežbi vokabulara ostaje na dnu i ne prekriva rezultat", async ({ 
     xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
   })));
   await page.goto("/");
-  await page.locator(".dm-bottom-nav").getByRole("button", { name: "Reči" }).click();
+  await page.locator(".dm-bottom-nav").getByRole("button").first().click();
   await page.locator(".dm-vocab-heading-start").click();
   const form = page.locator(".dm-vocab-fullscreen .dm-vocab-quiz form.exercise");
   const action = form.locator(".exercise-action");
+  await expect(action).toBeVisible();
   await expect(action).toHaveCSS("position", "fixed");
   const before = await action.boundingBox();
   expect(before).toBeTruthy();
   expect(before!.y + before!.height).toBeLessThanOrEqual(568);
   expect(before!.y).toBeGreaterThan(468);
-  await form.locator(".choices .choice").first().click();
+  const content = form.locator(".dm-exercise-content");
+  const contentBounds = await content.boundingBox();
+  expect(contentBounds).toBeTruthy();
+  expect(contentBounds!.y + contentBounds!.height).toBeLessThanOrEqual(before!.y);
+  await form.locator(".choices .choice").last().click();
   await action.click();
   await expect(form.locator(".dm-neon-result")).toBeVisible();
   const after = await action.boundingBox();
@@ -27,4 +32,21 @@ test("dugme u vežbi vokabulara ostaje na dnu i ne prekriva rezultat", async ({ 
   expect(result!.y + result!.height).toBeLessThanOrEqual(after!.y);
   await action.click();
   await expect(action).toHaveText(/Proveri odgovor/);
+});
+
+test("hrvatska vežba reči ne prikazuje dodatne naslove i uputstva", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => localStorage.setItem("deutschme:v1", JSON.stringify({
+    profile: { name: "Test", language: "hr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
+    xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
+  })));
+  await page.goto("/");
+  await page.locator(".dm-bottom-nav").getByRole("button").first().click();
+  await page.locator(".dm-vocab-heading-start").click();
+
+  const form = page.locator(".dm-vocab-fullscreen .dm-vocab-quiz form.dm-vocabulary-quiz-question");
+  await expect(form.locator(".eyebrow")).toHaveCount(0);
+  await expect(form.locator("h2")).toHaveCount(0);
+  await expect(form.getByText("Odaberi hrvatsko značenje.", { exact: true })).toHaveCount(0);
+  await expect(form.getByRole("button", { name: "Provjeri odgovor" })).toBeVisible();
 });

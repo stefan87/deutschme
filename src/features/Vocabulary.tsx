@@ -377,6 +377,7 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
         lang={lang}
         cursor={quizCursor}
         showPoints={false}
+        isVocabularyQuiz
         onAnswer={answers => {
           const result = grade(quizQuestion, answers);
           setQuizGraded({ ok: result.ok, points: 0, answer: result.answer });
