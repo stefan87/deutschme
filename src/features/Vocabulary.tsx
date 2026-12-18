@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useScrollFocus } from "../hooks/useScrollFocus";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, RotateCcw } from "./icons";
-import { choose } from "../core/i18n";
+import { choose, toCroatian } from "../core/i18n";
 import { grade } from "../core/engine";
 import { words } from "../data/content";
 import { extraVocabulary } from "../data/extra-vocabulary";
@@ -91,6 +91,7 @@ export default function Vocabulary({ state, lang, onMark, onToggleFavorite }: {
   onToggleFavorite: (id: string) => void;
 }) {
   const t = (a: string, b: string) => choose(lang, a, b);
+  const localize = (value: string) => lang === "hr" ? toCroatian(value) : value;
   const scrollFocus=useScrollFocus();
   const [filter, setFilter] = useState("all");
   const [category, setCategory] = useState("all");
@@ -111,7 +112,7 @@ const [quizGraded, setQuizGraded] = useState<Cursor["graded"]>();
   };
   const categories = useMemo(() => Array.from(new Set(categorizedVocabulary.map(w => canonicalVocabularyCategory(w.category)))), []);
   const categoryItems = [{ id: "original", label: t("Reči iz lekcija", "Wörter aus Lektionen") },
-    ...categories.map(c => ({ id: c, label: c }))];
+    ...categories.map(c => ({ id: c, label: localize(c) }))];
   const knownCount = allVocabulary.filter(w => state.cards[w.id]?.status === "known").length;
   const percent = allVocabulary.length ? Math.round(knownCount * 100 / allVocabulary.length) : 0;
   const eligible = useMemo(() => {
@@ -323,7 +324,7 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
       <div className="dm-vocab-card-actions">
       {face && (
         <div className="reveal">
-          <strong lang="sr">{w.sr}</strong>
+          <strong lang={lang}>{localize(w.sr)}</strong>
           <p>{t("Množina", "Plural")}: {w.plural === "—" ? t("Nije navedena", "Nicht angegeben") : w.plural}</p>
           {w.example && <p lang="de">{w.example}</p>}
           <div className="tiles">
@@ -426,7 +427,7 @@ if (mode === "favorites") {
             <article key={word.id} className="dm-vocab-favorites-word">
               <div className="dm-vocab-favorites-word-copy">
                 <strong lang="de">{word.de}</strong>
-                <span>{word.sr}</span>
+                <span lang={lang}>{localize(word.sr)}</span>
                 {word.plural && word.plural !== "—" && (
                   <small>{t("Množina", "Plural")}: {word.plural}</small>
                 )}

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import QuickExampleSound from "./QuickExampleSound";
 import { ArrowRight } from "./icons";
-import { choose } from "../core/i18n";
+import { choose, toCroatian } from "../core/i18n";
 import type { Lang, Session } from "../core/types";
 import { practiceIcon } from "../data/practice-icons";
 
@@ -17,6 +17,7 @@ export default function Listening({
   results: Record<string, unknown>;
 }) {
   const t = (sr: string, de: string) => choose(lang, sr, de);
+  const localize = (value: string) => lang === "hr" ? toCroatian(value) : value;
   const [showExample, setShowExample] = useState(false);
   const [showAllListening, setShowAllListening] = useState(false);
   const total = sessions.length;
@@ -97,7 +98,7 @@ src={`${import.meta.env.BASE_URL}deutschly-listening-rabbit-trimmed.webp`}
                 loading="lazy"
               />
             </span>
-            <strong>{session.title[lang === "de" ? 1 : 0].replace(/ · (Slušanje|Hören)$/u, "")}</strong>
+            <strong>{localize(session.title[lang === "de" ? 1 : 0].replace(/ · (Slušanje|Hören)$/u, ""))}</strong>
             <small className="dm-practice-count">{session.items.length} {t("zadataka", "Aufgaben")}</small>
             <span className="dm-listening-topic-arrow" aria-hidden="true"><ArrowRight size={17} /></span>
           </button>

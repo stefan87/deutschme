@@ -58,6 +58,7 @@ export default function ProfileForm({
             onChange={(e) => update({ native: e.target.value as Lang })}
           >
             <option value="sr">Srpski</option>
+            <option value="hr">Hrvatski</option>
             <option value="de">Deutsch</option>
           </select>
         </label>
@@ -68,6 +69,7 @@ export default function ProfileForm({
             onChange={(e) => update({ language: e.target.value as Lang })}
           >
             <option value="sr">Srpski</option>
+            <option value="hr">Hrvatski</option>
             <option value="de">Deutsch</option>
           </select>
         </label>

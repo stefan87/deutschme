@@ -8,6 +8,7 @@ import { b21ModuleTitles, b22ModuleTitles } from "../data/b21-module1-sessions";
 import type { Lang, LevelId } from "../core/types";
 import { PASSING_SCORE } from "../core/engine";
 import { a1FinalAssessmentId, unitAssessmentId } from "../core/unitAssessment";
+import { choose, toCroatian } from "../core/i18n";
 import "./LearningMapLevels.css";
 
 type Level = "A1" | "A2" | "B1" | "B2";
@@ -79,6 +80,8 @@ type Props = {
   continueUnavailableLabel?: string;
 };
 export default function LearningMapLevels({lang,completed = {},onOpenModule,sublessons=[],a12Sublessons=[],a21Sublessons=[],a22Sublessons=[],b11Sublessons=[],b12Sublessons=[],b21Sublessons=[],b22Sublessons=[],onOpenSublesson,onOpenAssessment,onOpenA1FinalAssessment,assessmentResults={},initialView,headerTarget,titleTarget,onContinue,continueLabel="Nastavi učenje",continueUnavailableLabel="Nema dostupnih novih lekcija za tvoj početni nivo.",activeModulePercent,mapStats}:Props) {
+  const t = (sr: string, de: string) => choose(lang, sr, de);
+  const localize = (value: string) => lang === "hr" ? toCroatian(value) : value;
   const [level,setLevel] = useState<Level|null>(initialView?.level ?? null);
   const [blocked,setBlocked] = useState<number|null>(null);
   const [openedModule,setOpenedModule] = useState<number|null>(initialView?.module ?? null);
@@ -175,9 +178,9 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
     setOpenedModule(index);
     onOpenModule?.(level!, index);
   };
-  if(grammarLevel) return <section className="lm-page lm-grammar-level"><GrammarLevelScreen level={grammarLevel} onBack={()=>{setGrammarLevel(null);scrollFocus.restore();}} headerTarget={headerTarget} titleTarget={titleTarget} /></section>;
+  if(grammarLevel) return <section className="lm-page lm-grammar-level"><GrammarLevelScreen level={grammarLevel} lang={lang} onBack={()=>{setGrammarLevel(null);scrollFocus.restore();}} headerTarget={headerTarget} titleTarget={titleTarget} /></section>;
   const header = level && <div className="lm-header">
-    <button type="button" onClick={()=>{setLevel(null);setOpenedModule(null);setExpandedUnit(-1);setNotice("");setBlocked(null)}} aria-label="Nazad na nivoe"><ArrowLeft size={22} aria-hidden="true" /></button>
+    <button type="button" onClick={()=>{setLevel(null);setOpenedModule(null);setExpandedUnit(-1);setNotice("");setBlocked(null)}} aria-label={localize("Nazad na nivoe")}><ArrowLeft size={22} aria-hidden="true" /></button>
     <h1>{`${level}.${openedModule === 1 ? 2 : 1}`}</h1>
   </div>;
   const target = level ? headerTarget?.() : null;
@@ -193,15 +196,15 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
     const locked = isSublessonLocked(item);
     const available = !locked && !finished && !started;
     const status = locked
-      ? lang === "de" ? "Gesperrt" : "Zaključano"
+      ? t("Zaključano", "Gesperrt")
       : started
         ? finished
-          ? lang === "de" ? "Wiederholung läuft" : "Ponavljanje u toku"
-          : lang === "de" ? "In Bearbeitung" : "U toku"
+          ? t("Ponavljanje u toku", "Wiederholung läuft")
+          : t("U toku", "In Bearbeitung")
         : finished
-          ? lang === "de" ? "Abgeschlossen" : "Završeno"
+          ? t("Završeno", "Abgeschlossen")
           : available
-            ? lang === "de" ? "Als Nächstes" : "Sledeća"
+            ? t("Sledeća", "Als Nächstes")
             : "";
     const state = locked ? "locked" : started ? "started" : finished ? "completed" : "ready";
     return <>
@@ -213,9 +216,9 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
         {status && <small className="lm-sublesson-status-text">{status}</small>}
       </span>
       {finished && item.score !== undefined && (
-        <span className="lm-sublesson-score" aria-label={`${lang === "de" ? "Punktzahl" : "Skor"} ${item.score}%`}>
+        <span className="lm-sublesson-score" aria-label={`${t("Skor", "Punktzahl")} ${item.score}%`}>
           <Award size={22} aria-hidden="true" />
-          <span><small>{lang === "de" ? "Punktzahl" : "Skor"}</small><b>{item.score}%</b></span>
+          <span><small>{t("Skor", "Punktzahl")}</small><b>{item.score}%</b></span>
         </span>
       )}
       <span className="lm-sublesson-go" aria-hidden="true"><ArrowRight size={17} /></span>
@@ -241,8 +244,8 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
         const percent=active ? Math.round(a11Percent * 0.5) : known ? Math.round(Math.max(0,Math.min(6,completed.A1!))/6*100) : null;
         return <button type="button" className={`lm-level ${i===0?"lm-level-active":"lm-level-ready"}`} key={l}
           onClick={()=>{setLevel(l);setOpenedModule(null);setExpandedUnit(-1);setNotice("");setBlocked(null)}}
-          aria-label={`${l}${active?", u toku":", dostupno"}`}>
-          <span className={`lm-level-corner ${active ? "lm-level-corner-active" : "lm-level-corner-ready"}`} aria-hidden="true">{active ? <><i />Aktivan</> : "Dostupno"}</span>
+          aria-label={`${l}${active?localize(", u toku"):localize(", dostupno")}`}>
+          <span className={`lm-level-corner ${active ? "lm-level-corner-active" : "lm-level-corner-ready"}`} aria-hidden="true">{active ? <><i />{localize("Aktivan")}</> : localize("Dostupno")}</span>
           <span className="lm-level-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></span>
           <span className={`lm-level-icon-ring ${active ? "lm-level-icon-progress" : ""}`} style={active ? { "--lm-level-percent": `${percent ?? 0}%` } as CSSProperties : undefined}><img className="lm-level-icon lm-level-icon-img" src={`${import.meta.env.BASE_URL}icons/${levelIcons[l]}`} alt="" aria-hidden="true" /></span>
           {i===0?<span className="lm-level-status">{percent===null?"U toku":`${percent}% završeno`}</span>
@@ -258,7 +261,7 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
           return <button type="button" key={i} className={`lm-module ${i<2?"lm-featured":""} ${active?"lm-active":""} ${i < 2 && !active ? "lm-featured-inactive" : ""} ${locked?"lm-locked":""} ${blocked===i?"lm-blurred":""}`} onClick={()=>selectModule(i)} disabled={false} aria-label={`${level}.${i+1} ${m.title}`}>
             <span className={`lm-module-icon-wrap lm-level-icon-ring ${showIconProgress ? "lm-level-icon-progress" : ""}`} style={showIconProgress ? { "--lm-level-percent": `${iconPercent}%` } as CSSProperties : undefined}>
               {/\.(png|webp)$/.test(m.icon) ? <img className="lm-module-icon-img" src={`${import.meta.env.BASE_URL}${m.icon}`} alt="" aria-hidden="true" /> : <span className="lm-module-icon" aria-hidden="true">{m.icon}</span>}
-            </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${m.title}`:""}</strong>{level !== "A1" && <small>{active && visibleModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,visibleModulePercent)))}% završeno` : m.subtitle}</small>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
+            </span><span className="lm-module-text"><strong>{level}.{i+1}{i>1?` · ${localize(m.title)}`:""}</strong>{level !== "A1" && <small>{active && visibleModulePercent !== undefined ? `${Math.round(Math.max(0,Math.min(100,visibleModulePercent)))}% ${localize("završeno")}` : localize(m.subtitle)}</small>}</span><span className={`lm-module-arrow ${locked?"lm-module-padlock":""}`} aria-hidden="true">{locked?"🔒":<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>}</span>
           </button>
         })}
       </div>
@@ -288,20 +291,20 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
                 <button type="button" disabled={unitLocked} onClick={()=>{ pendingUnitScroll.current = expanded ? null : unitIndex; setExpandedUnit(expanded?-1:unitIndex); }} aria-expanded={expanded} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"18px 16px",background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:unitLocked?"not-allowed":"pointer"}}>
                   <img className="lm-topic-art" src={`${import.meta.env.BASE_URL}icons/dm-icon-${topicIcon}.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
                   <span style={{flex:1,minWidth:0}}>
-                    <strong style={{display:"block",fontSize:16}}>{titles[unitIndex]}</strong>
+                    <strong style={{display:"block",fontSize:16}}>{localize(titles[unitIndex])}</strong>
                     <span className="lm-unit-summary-meta">
-                      {isActiveUnit && <small className="lm-unit-active-badge">{lang === "de" ? "AKTIV" : "AKTIVAN"}</small>}
-                      <small>{completedCount}/{items.length} {lang === "de" ? "Lektionen" : "lekcija"}</small>
+                      {isActiveUnit && <small className="lm-unit-active-badge">{t("AKTIVAN", "AKTIV")}</small>}
+                      <small>{completedCount}/{items.length} {t("lekcija", "Lektionen")}</small>
                     </span>
                   </span>
                   <span className="lm-unit-arrow" aria-hidden="true"><ArrowRight size={17} /></span>
                 </button>
                 {expanded && <div className="lm-sublesson-list" style={{padding:"0 12px 14px"}}>
-                  {(showingA21 || showingA22 || showingB11 || showingB12 || showingB21 || showingB22) && items.length===0 && <p className="lm-sublesson-empty">Lekcije ovog modula još nisu dodate.</p>}
+                  {(showingA21 || showingA22 || showingB11 || showingB12 || showingB21 || showingB22) && items.length===0 && <p className="lm-sublesson-empty">{localize("Lekcije ovog modula još nisu dodate.")}</p>}
                   {items.map(item=>{
                     const locked = isSublessonLocked(item);
                     
-                    return <button type="button" key={item.id} aria-label={`${item.title}, ${locked ? (lang === "de" ? "Gesperrt" : "Zaključano") : item.status === "started" ? (lang === "de" ? "In Bearbeitung" : "U toku") : hasCompletedLesson(item) ? `${lang === "de" ? "Punktzahl" : "Skor"} ${item.score ?? 0}%` : (lang === "de" ? "Als Nächstes" : "Sledeća")}`} onClick={()=>{if(!locked && level)onOpenSublesson?.(item.id,{level,module:openedModule ?? 0,unit:unitIndex})}} disabled={locked||!onOpenSublesson} style={{opacity:locked?.55:1}}>
+                    return <button type="button" key={item.id} aria-label={`${item.title}, ${locked ? t("Zaključano", "Gesperrt") : item.status === "started" ? t("U toku", "In Bearbeitung") : hasCompletedLesson(item) ? `${t("Skor", "Punktzahl")} ${item.score ?? 0}%` : t("Sledeća", "Als Nächstes")}`} onClick={()=>{if(!locked && level)onOpenSublesson?.(item.id,{level,module:openedModule ?? 0,unit:unitIndex})}} disabled={locked||!onOpenSublesson} style={{opacity:locked?.55:1}}>
                       {sublessonContent(item)}
                     </button>;
                   })}
@@ -312,7 +315,7 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
                     const locked = !items.every(hasCompletedLesson);
                     return <button type="button" className="lm-assessment" disabled={locked || !onOpenAssessment} onClick={() => onOpenAssessment?.(testLevel, unitIndex, {level, module: openedModule ?? 0, unit: unitIndex})}>
                       <span className={`lm-sublesson-status-icon is-${locked ? "locked" : testResult ? "completed" : "ready"}`} aria-hidden="true">{locked ? <LockKeyhole size={17} /> : testResult ? <Check size={18} /> : <Award size={18} />}</span>
-                      <span><strong>{lang === "de" ? "Modultest" : "Test modula"}</strong><small className="lm-sublesson-status-text">{locked ? (lang === "de" ? "Schließe zuerst alle 10 Lektionen ab" : "Prvo završi svih 10 lekcija") : testResult ? `${lang === "de" ? "Punktzahl" : "Skor"} ${testResult.score}%` : (lang === "de" ? "25 Aufgaben" : "25 zadataka")}</small></span>
+                      <span><strong>{t("Test modula", "Modultest")}</strong><small className="lm-sublesson-status-text">{locked ? t("Prvo završi svih 10 lekcija", "Schließe zuerst alle 10 Lektionen ab") : testResult ? `${t("Skor", "Punktzahl")} ${testResult.score}%` : t("25 zadataka", "25 Aufgaben")}</small></span>
                       <span className="lm-sublesson-go" aria-hidden="true"><ArrowRight size={17} /></span>
                     </button>;
                   })()}
@@ -327,7 +330,7 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
               return <div className="lm-sublesson-list lm-final-assessment">
                 <button type="button" className="lm-assessment" disabled={locked || !onOpenA1FinalAssessment} onClick={() => onOpenA1FinalAssessment?.({ level, module: openedModule ?? 0, unit: -1 })}>
                   <span className={`lm-sublesson-status-icon is-${locked ? "locked" : result ? "completed" : "ready"}`} aria-hidden="true">{locked ? <LockKeyhole size={17} /> : result ? <Check size={18} /> : <Award size={18} />}</span>
-                  <span><strong>{lang === "de" ? "A1-Abschlusstest" : "Završni A1 test"}</strong><small className="lm-sublesson-status-text">{locked ? (lang === "de" ? "Schließe alle A1.1- und A1.2-Lektionen ab" : "Završi sve lekcije A1.1 i A1.2") : result ? `${lang === "de" ? "Punktzahl" : "Skor"} ${result.score}%` : (lang === "de" ? "30 Aufgaben" : "30 zadataka")}</small></span>
+                  <span><strong>{t("Završni A1 test", "A1-Abschlusstest")}</strong><small className="lm-sublesson-status-text">{locked ? t("Završi sve lekcije A1.1 i A1.2", "Schließe alle A1.1- und A1.2-Lektionen ab") : result ? `${t("Skor", "Punktzahl")} ${result.score}%` : t("30 zadataka", "30 Aufgaben")}</small></span>
                   <span className="lm-sublesson-go" aria-hidden="true"><ArrowRight size={17} /></span>
                 </button>
               </div>;
@@ -335,7 +338,7 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
             {treeLessons.length>100 && <div className="lm-sublesson-list" style={{marginTop:18}}>
               {treeLessons.slice(100).map(item=>{
                 const locked = isSublessonLocked(item);
-                return <button type="button" key={item.id} aria-label={`${item.title}, ${locked ? (lang === "de" ? "Gesperrt" : "Zaključano") : item.status === "started" ? (lang === "de" ? "In Bearbeitung" : "U toku") : hasCompletedLesson(item) ? `${lang === "de" ? "Punktzahl" : "Skor"} ${item.score ?? 0}%` : (lang === "de" ? "Als Nächstes" : "Sledeća")}`} disabled={locked||!onOpenSublesson} onClick={()=>{if(level) onOpenSublesson?.(item.id,{level,module:openedModule ?? 0,unit:-1})}}>
+                return <button type="button" key={item.id} aria-label={`${item.title}, ${locked ? t("Zaključano", "Gesperrt") : item.status === "started" ? t("U toku", "In Bearbeitung") : hasCompletedLesson(item) ? `${t("Skor", "Punktzahl")} ${item.score ?? 0}%` : t("Sledeća", "Als Nächstes")}`} disabled={locked||!onOpenSublesson} onClick={()=>{if(level) onOpenSublesson?.(item.id,{level,module:openedModule ?? 0,unit:-1})}}>
                   {sublessonContent(item)}
                 </button>;
               })}

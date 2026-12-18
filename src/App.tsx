@@ -34,7 +34,7 @@ import {
 } from "./features/icons";
 import type { IconType as LucideIcon } from "react-icons";
 import type { LevelId, Profile, Session, Study } from "./core/types";
-import { choose } from "./core/i18n";
+import { choose, toCroatian } from "./core/i18n";
 import {
   answer,
   finish,
@@ -245,6 +245,7 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const de = lang === "de";
   const k = de ? 1 : 0;
   const t = (a: string, b: string) => choose(lang, a, b);
+  const localize = (value: string) => lang === "hr" ? toCroatian(value) : value;
   const availableSessions = [...allSessions, ...a21Sessions, ...a22AllSessions, ...b11AllSessions, ...b12AllSessions, ...b21AllSessions, ...b22Sessions];
   const current = availableSessions.find((x) => x.id === s.cursor?.id);
   const isGermanyPractice = !!current && practiceScenes.some(scene => scene.id === current.id);
@@ -405,7 +406,7 @@ useEffect(() => {
     const status: "completed" | "started" | "idle" = s.cursor?.id === item.id ? "started" : completed ? "completed" : "idle";
     return {
       id: item.id,
-      title: item.title[k],
+      title: localize(item.title[k]),
       status,
       completed,
       score: s.results[item.id]?.score,
@@ -426,10 +427,10 @@ useEffect(() => {
       id: item.id,
       image: a11IconForSession(item.id),
 
-      title: item.title[k],
-      description: item.intro?.[k] || (item.type === "exam"
+      title: localize(item.title[k]),
+      description: localize(item.intro?.[k] || (item.type === "exam"
         ? t(`Završni ispit · ${item.items.length} zadataka`, `Abschlussprüfung · ${item.items.length} Aufgaben`)
-        : t(`Vežba iz kursa · ${item.items.length} zadataka`, `Kursübung · ${item.items.length} Aufgaben`)),
+        : t(`Vežba iz kursa · ${item.items.length} zadataka`, `Kursübung · ${item.items.length} Aufgaben`))),
       score: s.results[item.id]?.score,
       date: s.results[item.id]?.date,
       unlocked: canOpenLearningSession(s, item.id),
@@ -516,7 +517,7 @@ useEffect(() => {
       ctx.drawImage(image, (image.naturalWidth-side)/2, (image.naturalHeight-side)/2, side, side, 0, 0, 256, 256);
       const avatarUrl = canvas.toDataURL("image/jpeg", .78);
       change(old => ({...old, profile: {...old.profile!, avatarUrl}}));
-    } catch { setAvatarError("Slika nije obrađena. Probaj drugu fotografiju."); }
+    } catch { setAvatarError(localize("Slika nije obrađena. Probaj drugu fotografiju.")); }
     finally { URL.revokeObjectURL(url); if (avatarInput.current) avatarInput.current.value = ""; }
   }
   function storeProfile(p: Profile) {
@@ -537,9 +538,9 @@ useEffect(() => {
       : s.xp >= 1000
         ? t("Istraživač", "Entdecker")
         : t("Početnik", "Einsteiger");
-  if(cloud&&!authReady)return <div className="welcome-main"><h2>Učitavanje naloga i napretka...</h2></div>;
-  if(cloud&&!account)return <Auth/>;
-  if(cloud&&cloudError&&!cloudLoaded.current)return <div className="welcome-main"><h2>Greška pri učitavanju</h2><p role="alert">{cloudError}</p><button className="secondary" onClick={()=>void cloud?.auth.signOut()}>Odjavi se</button></div>;
+  if(cloud&&!authReady)return <div className="welcome-main"><h2>{localize("Učitavanje naloga i napretka...")}</h2></div>;
+  if(cloud&&!account)return <Auth lang={lang}/>;
+  if(cloud&&cloudError&&!cloudLoaded.current)return <div className="welcome-main"><h2>{localize("Greška pri učitavanju")}</h2><p role="alert">{cloudError}</p><button className="secondary" onClick={()=>void cloud?.auth.signOut()}>{t("Odjavi se", "Abmelden")}</button></div>;
   if (assessment) return <Suspense fallback={<div role="status">{t("Učitavanje testa…", "Test wird geladen…")}</div>}>
     <UnitAssessment session={assessment} lang={lang} onExit={() => { setAssessment(null); setAssessmentInProgress(false); }}
       onRetry={() => setAssessmentInProgress(true)}
@@ -558,6 +559,7 @@ useEffect(() => {
   if (s.profile && retakePlacement) {
     return (
       <Placement
+        lang={lang}
         onDone={(placementResult) => {
           change((old) => ({ ...old, placement: placementResult }));
           setRetakePlacement(false);
@@ -567,7 +569,7 @@ useEffect(() => {
     );
   }
   if (!s.profile && !s.placement)
-    return <Placement onDone={r=>{change(old=>({...old,placement:r}));setLevel(r.recommended)}}/>;
+    return <Placement lang={lang} onDone={r=>{change(old=>({...old,placement:r}));setLevel(r.recommended)}}/>;
   if (!s.profile)
     return (
       <div className="welcome">
@@ -596,7 +598,7 @@ useEffect(() => {
           <h2>
             Dobrodošao! <span>Willkommen!</span>
           </h2>
-          <p>Prilagodi svoj profil za prve korake na nemačkom.</p>
+          <p>{localize("Prilagodi svoj profil za prve korake na nemačkom.")}</p>
           <ProfileForm profile={null} onSave={storeProfile} suggestedLevel={s.placement?.recommended} />
          {cloudError && (
   <p className="callout" role="alert">
@@ -648,7 +650,7 @@ useEffect(() => {
 )}
       </span>
       <span>
-        {item.title[k]}
+        {localize(item.title[k])}
         <span
           className="lesson-progress"
           role="progressbar"
@@ -740,7 +742,7 @@ const levelCards = (
           {page === "learn" && current.type === "lesson" ? <ArrowLeft size={19} /> : <X size={19} />}
         </button>
         <div>
-          <strong>{current.title[k]}</strong>
+          <strong>{localize(current.title[k])}</strong>
           <small>
             {s.cursor.index + 1} / {current.items.length}
           </small>
@@ -819,7 +821,7 @@ const levelCards = (
 ) : (
   <span className="crumb">
     Studio <ChevronRight size={15} />{" "}
-    {active ? t("Vežba", "Übung") : nav.find((x) => x[0] === page)?.[de ? 2 : 1]}
+    {active ? t("Vežba", "Übung") : localize(nav.find((x) => x[0] === page)?.[de ? 2 : 1] ?? "")}
   </span>
 )}
 
@@ -874,8 +876,8 @@ const levelCards = (
                   <span className="eyebrow">
                     {t("MINI LEKCIJA", "MINILEKTION")}
                   </span>
-                  <h2>{current.title[k]}</h2>
-                  <p>{current.intro[k]}</p>
+                  <h2>{localize(current.title[k])}</h2>
+                  <p>{localize(current.intro[k])}</p>
                   <blockquote lang="de">{current.example}</blockquote>
                   <button className="primary" onClick={() => setIntro(false)}>
                     {t("Započni zadatke", "Aufgaben starten")}
@@ -961,7 +963,7 @@ const levelCards = (
           ) : result ? (
             <article className="card result">
               <Sparkles size={45} />
-              <span className="eyebrow">{result.session.title[k]}</span>
+              <span className="eyebrow">{localize(result.session.title[k])}</span>
               <h1>
                 {result.passed ? "Ausgezeichnet!" : "Keine Sorge, weiter üben!"}
               </h1>
@@ -1090,7 +1092,7 @@ const levelCards = (
 
               <section className="dm-map-stats" aria-label={t("Statistika", "Statistik")}>
                 <div><span aria-hidden="true">🔥</span><strong>{run} {t("dana", "Tage")}</strong><small>{t("Dnevni niz", "Lernserie")}</small></div>
-                <div><span aria-hidden="true">🥕</span><strong>{s.xp} šargarepica </strong><small>{t("šargarepica", "Punkte")}</small></div>
+                <div><span aria-hidden="true">🥕</span><strong>{s.xp} {localize("šargarepica")} </strong><small>{t("šargarepica", "Punkte")}</small></div>
                 <div><span aria-hidden="true">🎯</span><strong>{Math.min(100, Math.floor(daily * 100 / (goal * 60)))}%</strong><small>{t("Dnevni cilj", "Tagesziel")}</small></div>
               </section>
     <div className="dm-map-adventure-trigger-row">
@@ -1160,7 +1162,7 @@ const levelCards = (
               {locked ? <LockKeyhole size={16} /> : completed ? <Check size={17} /> : <Play size={16} />}
             </span>
             <span>
-              {unit.title}
+              {localize(unit.title)}
               <small>
                 {locked
                   ? t(`Prvo položi prethodnu celinu sa najmanje ${PASSING_SCORE}%`, `Bestehe zuerst die vorherige Einheit mit mindestens ${PASSING_SCORE}%`)
@@ -1186,6 +1188,7 @@ const levelCards = (
         ← {t("Nazad na listu", "Zurück zur Liste")}
       </button>
       <BeginnerBasics
+        lang={lang}
         key={basicsUnitId}
         initialUnitId={basicsUnitId}
         embedded
@@ -1237,7 +1240,7 @@ const levelCards = (
                             <span className="dm-map-book" aria-hidden="true">📖</span>
                             <span className="dm-map-unit-info">
                               <small>A1.1 · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
-                              <strong>{unitTitles[i]}</strong>
+                              <strong>{localize(unitTitles[i])}</strong>
                               <span className="dm-map-progress"><span style={{width:`${completed * 10}%`}} /></span>
                               <small>{completed}/10 {t("završeno", "abgeschlossen")}</small>
                             </span>
@@ -1264,7 +1267,7 @@ const levelCards = (
                           <span className="dm-map-book" aria-hidden="true">📖</span>
                           <span className="dm-map-unit-info">
                             <small>A1.2 · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
-                            <strong>{roadmap[0][i].title[k]}</strong>
+                            <strong>{localize(roadmap[0][i].title[k])}</strong>
                             <span className="dm-map-progress"><span style={{width:`${completed*20}%`}} /></span>
                             <small>{completed}/5 {t("lekcija", "Lektionen")}</small>
                           </span>
@@ -1294,7 +1297,7 @@ const levelCards = (
                           <span className="dm-map-book" aria-hidden="true">📖</span>
                           <span className="dm-map-unit-info">
                             <small>A2.1 · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
-                            <strong>{titles[i]}</strong>
+                            <strong>{localize(titles[i])}</strong>
                             <small>{completedCount}/10 {t("završeno", "abgeschlossen")}</small>
                           </span>
                           <span className="dm-map-status">{completedCount === 10 ? "✓" : t("Dostupno", "Verfügbar")}</span>
@@ -1320,7 +1323,7 @@ const levelCards = (
                           <span className="dm-map-book" aria-hidden="true">📖</span>
                           <span className="dm-map-unit-info">
                             <small>A2.2 · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
-                            <strong>{titles[i]}</strong>
+                            <strong>{localize(titles[i])}</strong>
                             <small>{completedCount}/10 {t("završeno", "abgeschlossen")}</small>
                           </span>
                           <span className="dm-map-status">{completedCount === 10 ? "✓" : t("Dostupno", "Verfügbar")}</span>
@@ -1346,7 +1349,7 @@ const levelCards = (
                           <span className="dm-map-book" aria-hidden="true">📖</span>
                           <span className="dm-map-unit-info">
                             <small>B1.1 · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
-                            <strong>{titles[i]}</strong>
+                            <strong>{localize(titles[i])}</strong>
                             <small>{completedCount}/10 {t("završeno", "abgeschlossen")}</small>
                           </span>
                           <span className="dm-map-status">{completedCount === 10 ? "✓" : t("Dostupno", "Verfügbar")}</span>
@@ -1372,7 +1375,7 @@ const levelCards = (
                           <span className="dm-map-book" aria-hidden="true">📖</span>
                           <span className="dm-map-unit-info">
                             <small>B1.2 · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
-                            <strong>{titles[i]}</strong>
+                            <strong>{localize(titles[i])}</strong>
                             <small>{completedCount}/10 {t("završeno", "abgeschlossen")}</small>
                           </span>
                           <span className="dm-map-status">{completedCount === 10 ? "✓" : t("Dostupno", "Verfügbar")}</span>
@@ -1392,7 +1395,7 @@ const levelCards = (
                           <span className="dm-map-book" aria-hidden="true">📖</span>
                           <span className="dm-map-unit-info">
                             <small>{level} · {t("Celina", "Einheit")} {String(i+1).padStart(2,"0")}</small>
-                            <strong>{u.title[k]}</strong>
+                            <strong>{localize(u.title[k])}</strong>
                           </span>
                           <span className="dm-map-status">🔒</span>
                         </summary>
@@ -1422,7 +1425,7 @@ const levelCards = (
     onWorldChange={setMapWorld}
     lessonsByWorld={{ "A1.1": mapLessons(forestSessions), "A1.2": mapLessons(a12Sessions) }}
     activeLessonId={s.cursor?.id}
-    german={de}
+    lang={lang}
     onClose={() => { setMapOpen(false); setMapLevelsOpen(true); }}
     onOpenLesson={(id) => {
       if (!mapWorld) return;
@@ -1533,8 +1536,8 @@ const levelCards = (
       </span>
            <span className="dm-grammar-topic-number">{i + 1}</span>
       <span className="dm-grammar-topic-copy">
-        <strong>{u.title[k]}</strong>
-        <small>{"Vežbaj nemačku gramatiku"}</small>
+        <strong>{localize(u.title[k])}</strong>
+        <small>{localize("Vežbaj nemačku gramatiku")}</small>
         <span className="dm-grammar-topic-progress"><span className="dm-grammar-topic-track"><span style={{width: "0%"}} /></span><span>0 / 10 lekcija</span></span>
       </span>
       <span className="dm-grammar-topic-arrow" aria-hidden="true">
@@ -1558,7 +1561,7 @@ const levelCards = (
 )}
 {grammarTopicIndex !== null && curriculum[grammarTopicIndex] &&
   createPortal(
-    <section className="dm-grammar-fullscreen" role="dialog" aria-modal="true" aria-label={curriculum[grammarTopicIndex].title[k]}>
+    <section className="dm-grammar-fullscreen" role="dialog" aria-modal="true" aria-label={localize(curriculum[grammarTopicIndex].title[k])}>
       <div className="dm-grammar-fullscreen-inner">
         <header className="dm-grammar-fullscreen-head">
           <button
@@ -1569,13 +1572,13 @@ const levelCards = (
           >
             <X size={22} />
           </button>
-          <h2>{curriculum[grammarTopicIndex].title[k]}</h2>
+          <h2>{localize(curriculum[grammarTopicIndex].title[k])}</h2>
         </header>
         <div className="dm-grammar-fullscreen-rules">
           {curriculum[grammarTopicIndex].lessons.map(x => (
             <section className="dm-grammar-rule" key={x.id}>
-              <strong>{x.title[k]}</strong>
-              <p>{x.intro?.[k]}</p>
+              <strong>{localize(x.title[k])}</strong>
+              <p>{x.intro?.[k] && localize(x.intro[k])}</p>
               <p lang="de" className="dm-grammar-example">{x.example}</p>
             </section>
           ))}
@@ -1601,7 +1604,7 @@ const levelCards = (
             </>
 
           ) : page === "teacher" ? (
-            <MojNastavnik />
+            <MojNastavnik lang={lang} />
 
           ) : page === "germany" ? (
             <>
@@ -1663,7 +1666,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
     />
 </span>
 
-                      <strong>{session.title[k]}</strong>
+                      <strong>{localize(session.title[k])}</strong>
                       <span className="dm-germany-topic-arrow" aria-hidden="true">
   <ArrowRight size={17} />
 </span>

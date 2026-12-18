@@ -39,6 +39,7 @@ import {
 import { grammarB11Modules } from "../src/data/grammar-b11-import";
 import { grammarB12Modules } from "../src/data/grammar-b12-import";
 import { createA1FinalAssessment, createUnitAssessment } from "../src/core/unitAssessment";
+import { choose, toCroatian } from "../src/core/i18n";
 const question: Question = {
   id: "q0",
   kind: "translate",
@@ -57,6 +58,19 @@ const exam: Session = {
 const inSession = (s: Study = fresh()): Study => ({
   ...s,
   cursor: { id: exam.id, index: 0, correct: 0, earned: 0 },
+});
+test("Hrvatsko sučelje prevodi srpske UI tekstove, a srpski i njemački ostaju nepromijenjeni", () => {
+  assert.equal(choose("hr", "Nastavi učenje", "Weiterlernen"), "Nastavi učiti");
+  assert.equal(choose("hr", "Reči", "Wörter"), "Riječi");
+  assert.equal(choose("sr", "Nastavi učenje", "Weiterlernen"), "Nastavi učenje");
+  assert.equal(choose("de", "Nastavi učenje", "Weiterlernen"), "Weiterlernen");
+  assert.equal(toCroatian("Srpski"), "Srpski");
+  assert.equal(toCroatian("1 šargarepica"), "1 mrkvica");
+  assert.equal(toCroatian("Proveri svoj nivo učenja."), "Provjeri svoju razinu učenja.");
+  assert.equal(
+    toCroatian("Snimak možeš pustiti više puta. Provera odgovora ostaje ista kao ranije."),
+    "Snimku možeš reproducirati više puta. Provjera odgovora ostaje ista kao i prije.",
+  );
 });
 test("Ponuđeni odgovori u lekcijama imaju najmanje jedan tačan izbor", () => {
   const sessions = [

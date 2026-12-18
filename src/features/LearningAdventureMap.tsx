@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, LockKeyhole, Play, Trophy, X } from "./icons";
 import { PASSING_SCORE } from "../core/engine";
+import { choose } from "../core/i18n";
+import type { Lang } from "../core/types";
 import "./LearningAdventureMap.css";
 
 export const WORLD_IDS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1", "B2"] as const;
@@ -20,6 +22,7 @@ type Props = {
   activeLessonId?: string;
   onOpenLesson: (id: string) => void;
   onClose: () => void;
+  lang?: Lang;
   german?: boolean;
   carrotsTotal?: number; // existing Study.xp, optional; never fabricate points
   onHome?: () => void;
@@ -59,11 +62,12 @@ function GlowingTrail({ points, complete }: { points: Point[]; complete: number 
     {complete > 0 && <path className="dm70-trail-done" d={d} pathLength={100} strokeDasharray={`${100 * complete / Math.max(1, points.length - 1)} 100`} />}
   </svg>;
 }
-function Checkpoint({ lesson, index, point, isCurrent, onSelect, german }: {
-  lesson: MapLesson; index: number; point: Point; isCurrent: boolean; onSelect: () => void; german: boolean;
+function Checkpoint({ lesson, index, point, isCurrent, onSelect, lang }: {
+  lesson: MapLesson; index: number; point: Point; isCurrent: boolean; onSelect: () => void; lang: Lang;
 }) {
   const finished = passed(lesson);
-  const status = !lesson.unlocked ? (german ? "Gesperrt" : "Zaključano") : finished ? (german ? "Abgeschlossen" : "Završeno") : isCurrent ? (german ? "Aktuell" : "Trenutna") : (german ? "Verfügbar" : "Dostupno");
+  const t = (sr: string, de: string) => choose(lang, sr, de);
+  const status = !lesson.unlocked ? t("Zaključano", "Gesperrt") : finished ? t("Završeno", "Abgeschlossen") : isCurrent ? t("Trenutna", "Aktuell") : t("Dostupno", "Verfügbar");
   return <button type="button" className={`dm70-checkpoint ${finished ? "is-done" : isCurrent ? "is-current" : lesson.unlocked ? "is-open" : "is-locked"}`}
     style={{ left: `${point.x}%`, top: `${point.y}%` }} onClick={onSelect}
     aria-label={`${index + 1}. ${lesson.title}, ${status}${lesson.score !== undefined ? `, ${lesson.score}%` : ""}`} aria-current={isCurrent ? "step" : undefined}>
@@ -75,7 +79,7 @@ function Checkpoint({ lesson, index, point, isCurrent, onSelect, german }: {
     <span className="dm70-node-score">{lesson.score !== undefined ? `${lesson.score}%` : status}</span>
   </button>;
 }
-export default function LearningAdventureMap({ world, onWorldChange, lessonsByWorld, activeLessonId, onOpenLesson, onClose, german = false, carrotsTotal, onHome }: Props) {
+export default function LearningAdventureMap({ world, onWorldChange, lessonsByWorld, activeLessonId, onOpenLesson, onClose, lang: providedLang, german = false, carrotsTotal, onHome }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
   const selectedButton = useRef<HTMLElement | null>(null);
@@ -88,7 +92,8 @@ export default function LearningAdventureMap({ world, onWorldChange, lessonsByWo
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [mobile, setMobile] = useState(() => window.matchMedia("(max-width:700px)").matches);
-  const t = (sr: string, de: string) => german ? de : sr;
+  const lang = providedLang ?? (german ? "de" : "sr");
+  const t = (sr: string, de: string) => choose(lang, sr, de);
   const area = worlds.find(x => x.id === world);
   const all = world ? lessonsByWorld[world] ?? [] : [];
   const completed = all.filter(passed).length;
@@ -172,7 +177,7 @@ export default function LearningAdventureMap({ world, onWorldChange, lessonsByWo
         </> : <>
           <GlowingTrail points={section===sectionCount-1?[...points,goal]:points} complete={visible.filter(passed).length}/>
           {visible.map((lesson,i)=><Checkpoint key={lesson.id} lesson={lesson} index={first+i} point={points[i]} isCurrent={lesson.id===current?.id}
-            onSelect={() => { if (dragged.current) return; selectedButton.current = document.activeElement as HTMLElement; setSelected(lesson.id); }} german={german} />)}
+            onSelect={() => { if (dragged.current) return; selectedButton.current = document.activeElement as HTMLElement; setSelected(lesson.id); }} lang={lang} />)}
           {currentPoint && <div className="dm70-rabbit-position" style={{left:`${currentPoint.x}%`,top:`${currentPoint.y}%`}}>
             <img src={asset("deutschly-map-rabbit.webp")} alt=""/><span>{t("Odlično! Nastavi dalje!","Super! Weiter so!")}</span>
           </div>}

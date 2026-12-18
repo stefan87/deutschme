@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { grade, PASSING_SCORE } from "../core/engine";
 import type { Cursor, Lang, Session } from "../core/types";
+import { choose, toCroatian } from "../core/i18n";
 import Exercise from "./Exercise";
 
 type Props = {
@@ -17,6 +18,8 @@ export default function UnitAssessment({ session, lang, onComplete, onExit, onRe
   const [cursor, setCursor] = useState<Cursor>({ id: session.id, index: 0, correct: 0, earned: 0 });
   const [score, setScore] = useState<number | null>(null);
   const de = lang === "de";
+  const t = (sr: string, german: string) => choose(lang, sr, german);
+  const localize = (value: string) => lang === "hr" ? toCroatian(value) : value;
 
   useEffect(() => {
     if (score !== null) return;
@@ -29,16 +32,17 @@ export default function UnitAssessment({ session, lang, onComplete, onExit, onRe
   }, [score]);
 
   const exit = () => {
-    if (score !== null || window.confirm(de
-      ? "Wenn du den Test verlässt, musst du wieder von vorne beginnen. Test verlassen?"
-      : "Ako napustiš test, moraš početi iz početka. Da li želiš da napustiš test?")) onExit();
+    if (score !== null || window.confirm(t(
+      "Ako napustiš test, moraš početi iz početka. Da li želiš da napustiš test?",
+      "Wenn du den Test verlässt, musst du wieder von vorne beginnen. Test verlassen?",
+    ))) onExit();
   };
   return <div className="shell dm-session-fullscreen">
     <div className="main-shell"><main className="main">
       {score === null ? <div className="session">
         <div className="session-head">
-          <button type="button" className="secondary" onClick={exit} aria-label={de ? "Test verlassen" : "Napusti test"}>←</button>
-          <div><strong>{session.title[de ? 1 : 0]}</strong><small>{cursor.index + 1} / {session.items.length}</small></div>
+          <button type="button" className="secondary" onClick={exit} aria-label={t("Napusti test", "Test verlassen")}>←</button>
+          <div><strong>{localize(session.title[de ? 1 : 0])}</strong><small>{cursor.index + 1} / {session.items.length}</small></div>
         </div>
         <Exercise
           key={cursor.index}
@@ -63,13 +67,13 @@ export default function UnitAssessment({ session, lang, onComplete, onExit, onRe
           }}
         />
       </div> : <article className="card result">
-        <h1>{score >= PASSING_SCORE ? (de ? "Test bestanden!" : "Test položen!") : (de ? "Versuche es erneut" : "Pokušaj ponovo")}</h1>
-        <p>{score}% · {de ? `Zum Bestehen sind ${PASSING_SCORE}% erforderlich.` : `Za prolaz je potrebno ${PASSING_SCORE}%.`}</p>
+        <h1>{score >= PASSING_SCORE ? t("Test položen!", "Test bestanden!") : t("Pokušaj ponovo", "Versuche es erneut")}</h1>
+        <p>{score}% · {t(`Za prolaz je potrebno ${PASSING_SCORE}%.`, `Zum Bestehen sind ${PASSING_SCORE}% erforderlich.`)}</p>
         {saveError && <p role="alert">{saveError}</p>}
-        {!saveError && saving && <p role="status">{de ? "Fortschritt wird gespeichert…" : "Čuvanje rezultata…"}</p>}
+        {!saveError && saving && <p role="status">{t("Čuvanje rezultata…", "Fortschritt wird gespeichert…")}</p>}
         <div className="tiles">
-          <button type="button" className="primary" onClick={() => { setCursor({ id: session.id, index: 0, correct: 0, earned: 0 }); setScore(null); onRetry(); }}>{de ? "Erneut versuchen" : "Pokušaj ponovo"}</button>
-          <button type="button" className="secondary" onClick={onExit}>{de ? "Zurück zur Übersicht" : "Nazad na pregled"}</button>
+          <button type="button" className="primary" onClick={() => { setCursor({ id: session.id, index: 0, correct: 0, earned: 0 }); setScore(null); onRetry(); }}>{t("Pokušaj ponovo", "Erneut versuchen")}</button>
+          <button type="button" className="secondary" onClick={onExit}>{t("Nazad na pregled", "Zurück zur Übersicht")}</button>
         </div>
       </article>}
     </main></div>

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { teacherEntries } from "../data/moj-nastavnik-questions";
 import { teacherExcelEntries } from "../data/moj-nastavnik-excel";
+import type { Lang } from "../core/types";
+import { toCroatian } from "../core/i18n";
 const allTeacherEntries = [...teacherEntries, ...teacherExcelEntries];
 const popularEntries = [
   {
@@ -99,7 +101,8 @@ function questionIcon(question: string) {
  if (text.includes("mnozinu")) return "🔤";
  return "💡";
 }
-export default function MojNastavnik() {
+export default function MojNastavnik({ lang = "sr" }: { lang?: Lang }) {
+const localize = (value: string) => lang === "hr" ? toCroatian(value) : value;
 const [query,setQuery] = useState("");
 const [selectedEntry,setSelectedEntry] = useState<(typeof allTeacherEntries)[number] | null>(null);
 const current = selectedEntry;
@@ -107,10 +110,10 @@ const normalizedQuery = norm(query);
 const matches = useMemo(() => {
  if (!normalizedQuery) return [];
  const terms = normalizedQuery.split(/\s+/).filter(Boolean);
- return allTeacherEntries.map((entry,index) => ({entry,index,text:norm(entry.question)}))
+ return allTeacherEntries.map((entry,index) => ({entry,index,text:norm(localize(entry.question))}))
   .filter(({text}) => terms.every(term => text.includes(term)))
   .sort((a,b) => Number(b.text.startsWith(normalizedQuery))-Number(a.text.startsWith(normalizedQuery)) || a.index-b.index);
-},[normalizedQuery]);
+},[normalizedQuery, lang]);
 const [showAll,setShowAll] = useState(false);
 const [openQuestion,setOpenQuestion] = useState<string|null>(null);
 function openEntry(entry: (typeof allTeacherEntries)[number]) {setSelectedEntry(entry);setOpenQuestion(entry.question);}
@@ -193,22 +196,22 @@ return <section className="dm-mnt">
 @media(max-width:480px){.dm-teacher-v2-fullscreen{padding-left:15px;padding-right:15px}.dm-teacher-v2-answer-inner .dm-mnt-rabbit-answer{grid-template-columns:100px minmax(0,1fr);padding:11px;gap:9px}.dm-teacher-v2-answer-inner .dm-mnt-speech{padding:13px 12px}.dm-teacher-v2-answer-inner .dm-mnt-speech p{font-size:15px;line-height:1.65}.dm-teacher-v2-answer-inner .dm-mnt-speech strong{font-size:17px}}
 @media(max-width:350px){.dm-teacher-v2-answer-inner .dm-mnt-rabbit-answer{grid-template-columns:70px minmax(0,1fr)}}
 `}</style>
-<header className="dm-mnt-head"><div className="dm-mnt-hero-art" aria-hidden="true"><span className="dm-mnt-hero-bulb">💡</span><img src={`${import.meta.env.BASE_URL}deutschme-grammar-3d-book.webp`} alt="" /></div><h1>Moj nastavnik</h1><p>Postavi pitanje o nemačkom jeziku i pronađi jasno, stručno objašnjenje!</p><ul><li>Pitanja za nivoe A1–B2</li><li>Detaljna objašnjenja</li><li>Primeri iz prakse</li></ul></header>
-<form className="dm-mnt-search" onSubmit={e=>{e.preventDefault();ask();}}><label className="dm-mnt-field"><span aria-hidden="true">💬</span><input aria-label="Pitanje za nastavnika" value={query} onChange={e=>{setQuery(e.target.value);setShowAll(false);}} placeholder="Napiši svoje pitanje..." /></label><button type="submit" className="dm-mnt-ask">➤ Pitaj</button></form>
-  <h2><span className="dm-mnt-popular-icon" aria-hidden="true">💡</span><span>{normalizedQuery ? `Pronađena pitanja (${matches.length})` : "Popularna pitanja"}</span></h2>
-  {normalizedQuery && <p className="dm-mnt-empty" role="status">Predlozi se ažuriraju dok kucaš. Klikni na pitanje da otvoriš objašnjenje.</p>}
-  <div className="dm-mnt-grid">{normalizedQuery ? (showAll ? matches : matches.slice(0,12)).map(({entry,index})=><button type="button" key={`result-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span className="dm-mnt-card-main"><span className="dm-mnt-card-icon" aria-hidden="true">{questionIcon(entry.question)}</span><span>{entry.question}</span></span><b aria-hidden="true">›</b></button>) : popularEntries.map((entry,index)=><button type="button" key={`popular-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span className="dm-mnt-card-main"><span className="dm-mnt-card-icon" aria-hidden="true">{questionIcon(entry.question)}</span><span>{entry.question}</span></span><b aria-hidden="true">›</b></button>)}</div>
-  {normalizedQuery && !showAll && matches.length>12 && <button type="button" className="dm-mnt-more" onClick={()=>setShowAll(true)}>Prikaži sva pitanja ({matches.length})</button>}
-  {normalizedQuery && matches.length===0 && <p role="status" className="dm-mnt-empty">Nema pitanja koja sadrže uneti izraz. Probaj kraću reč.</p>}
+<header className="dm-mnt-head"><div className="dm-mnt-hero-art" aria-hidden="true"><span className="dm-mnt-hero-bulb">💡</span><img src={`${import.meta.env.BASE_URL}deutschme-grammar-3d-book.webp`} alt="" /></div><h1>{localize("Moj nastavnik")}</h1><p>{localize("Postavi pitanje o nemačkom jeziku i pronađi jasno, stručno objašnjenje!")}</p><ul><li>{localize("Pitanja za nivoe A1–B2")}</li><li>{localize("Detaljna objašnjenja")}</li><li>{localize("Primeri iz prakse")}</li></ul></header>
+<form className="dm-mnt-search" onSubmit={e=>{e.preventDefault();ask();}}><label className="dm-mnt-field"><span aria-hidden="true">💬</span><input aria-label={localize("Pitanje za nastavnika")} value={query} onChange={e=>{setQuery(e.target.value);setShowAll(false);}} placeholder={localize("Napiši svoje pitanje...")} /></label><button type="submit" className="dm-mnt-ask">➤ {localize("Pitaj")}</button></form>
+  <h2><span className="dm-mnt-popular-icon" aria-hidden="true">💡</span><span>{normalizedQuery ? `${localize("Pronađena pitanja")} (${matches.length})` : localize("Popularna pitanja")}</span></h2>
+  {normalizedQuery && <p className="dm-mnt-empty" role="status">{localize("Predlozi se ažuriraju dok kucaš. Klikni na pitanje da otvoriš objašnjenje.")}</p>}
+  <div className="dm-mnt-grid">{normalizedQuery ? (showAll ? matches : matches.slice(0,12)).map(({entry,index})=><button type="button" key={`result-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span className="dm-mnt-card-main"><span className="dm-mnt-card-icon" aria-hidden="true">{questionIcon(entry.question)}</span><span>{localize(entry.question)}</span></span><b aria-hidden="true">›</b></button>) : popularEntries.map((entry,index)=><button type="button" key={`popular-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span className="dm-mnt-card-main"><span className="dm-mnt-card-icon" aria-hidden="true">{questionIcon(entry.question)}</span><span>{localize(entry.question)}</span></span><b aria-hidden="true">›</b></button>)}</div>
+  {normalizedQuery && !showAll && matches.length>12 && <button type="button" className="dm-mnt-more" onClick={()=>setShowAll(true)}>{localize("Prikaži sva pitanja")} ({matches.length})</button>}
+  {normalizedQuery && matches.length===0 && <p role="status" className="dm-mnt-empty">{localize("Nema pitanja koja sadrže uneti izraz. Probaj kraću reč.")}</p>}
     {openQuestion && createPortal(<section className="dm-teacher-v2-fullscreen" role="dialog" aria-modal="true" aria-labelledby="dm-teacher-answer-title">
       <div className="dm-teacher-v2-answer-inner">
-        <header><button type="button" onClick={() => setOpenQuestion(null)} aria-label="Nazad na pitanja">←</button><span>MOJ NASTAVNIK</span><button type="button" onClick={() => setOpenQuestion(null)} aria-label="Zatvori">✕</button></header>
-        <main className="dm-teacher-answer-scroll"><article><small>{current?.category ?? "Gramatika"}</small><h2 id="dm-teacher-answer-title">{openQuestion}</h2>
-          <div className="dm-mnt-rabbit-answer gmshared-teacher"><img src={`${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`} alt="DeutschMe zec nastavnik" /><div className="dm-mnt-speech"><strong>OBJAŠNJENJE</strong><p>{current?.explanation ?? "Za ovo popularno pitanje još nije dodat odgovor u bazi nastavnika."}</p></div></div>
-          {current && current.examples.length > 0 && <><h3>Primeri na nemačkom</h3><ul>{current.examples.map((example,i) => <li key={i} lang="de">{example}</li>)}</ul></>}
-          {current && current.practice && <div className="dm-teacher-v2-task"><strong>🐰 Probaj sam</strong><p>{current.practice}</p></div>}
+        <header><button type="button" onClick={() => setOpenQuestion(null)} aria-label={localize("Nazad na pitanja")}>←</button><span>{localize("MOJ NASTAVNIK")}</span><button type="button" onClick={() => setOpenQuestion(null)} aria-label={localize("Zatvori")}>✕</button></header>
+        <main className="dm-teacher-answer-scroll"><article><small>{localize(current?.category ?? "Gramatika")}</small><h2 id="dm-teacher-answer-title">{localize(openQuestion)}</h2>
+          <div className="dm-mnt-rabbit-answer gmshared-teacher"><img src={`${import.meta.env.BASE_URL}deutschly-grammar-standing-rabbit.webp`} alt={localize("DeutschMe zec nastavnik")} /><div className="dm-mnt-speech"><strong>{localize("OBJAŠNJENJE")}</strong><p>{localize(current?.explanation ?? "Za ovo popularno pitanje još nije dodat odgovor u bazi nastavnika.")}</p></div></div>
+          {current && current.examples.length > 0 && <><h3>{localize("Primeri na nemačkom")}</h3><ul>{current.examples.map((example,i) => <li key={i} lang="de">{localize(example)}</li>)}</ul></>}
+          {current && current.practice && <div className="dm-teacher-v2-task"><strong>🐰 {localize("Probaj sam")}</strong><p>{localize(current.practice)}</p></div>}
         </article></main>
-        <footer className="dm-teacher-answer-footer"><button type="button" className="dm-teacher-v2-done" onClick={() => setOpenQuestion(null)}>Nazad na pitanja</button></footer>
+        <footer className="dm-teacher-answer-footer"><button type="button" className="dm-teacher-v2-done" onClick={() => setOpenQuestion(null)}>{localize("Nazad na pitanja")}</button></footer>
       </div>
     </section>, document.body)}
 </section>;

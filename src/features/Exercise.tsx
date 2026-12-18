@@ -3,7 +3,7 @@ import CarrotConfetti from "./CarrotConfetti";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, AudioLines, MessageCircle } from "./icons";
 import { shuffle } from "../data/content";
-import { choose, taskNames } from "../core/i18n";
+import { choose, taskNames, toCroatian } from "../core/i18n";
 import type { Cursor, Lang, Question } from "../core/types";
 import Sound from "./Sound";
 import PronounceText from "./PronounceText";
@@ -15,7 +15,7 @@ export function Visual({ value }: { value: string }) {
 }
 
 export default function Exercise({
-  q, lang, cursor, onAnswer, onNext, showPoints = true, playPrompt = false, defaultDialogueOptions = false,
+  q: sourceQuestion, lang, cursor, onAnswer, onNext, showPoints = true, playPrompt = false, defaultDialogueOptions = false,
 }: {
   q: Question;
   lang: Lang;
@@ -28,6 +28,8 @@ export default function Exercise({
 }) {
   const de = lang === "de";
   const t = (sr: string, german: string) => choose(lang, sr, german);
+  const localize = (value: string) => lang === "hr" ? toCroatian(value) : value;
+  const q = sourceQuestion;
   const [text, setText] = useState("");
   const [single, setSingle] = useState("");
   const [many, setMany] = useState<string[]>([]);
@@ -112,7 +114,9 @@ q.kind === "write" ||
     </span>
   );
 
-  const rawPrompt = de && ["translate", "order"].includes(q.kind) ? "" : q.prompt;
+  const isSerbianPrompt = !!q.rubric || q.id.startsWith("basics-") || ["translate", "order", "flash"].includes(q.kind) ||
+    (q.id.startsWith("a22-") && !/^(?:Ich |Wir |Sie |Der |Die |Das |Bitte |Kunde:)/.test(q.prompt));
+  const rawPrompt = de && ["translate", "order"].includes(q.kind) ? "" : isSerbianPrompt ? localize(q.prompt) : q.prompt;
   const readingParts = q.kind === "read" && !q.text ? rawPrompt.split(/\r?\n/u, 2) : [];
   const readingText = q.text || (readingParts.length > 1 ? readingParts[0] : "");
   const promptSource = readingParts.length > 1 ? readingParts[1] : rawPrompt;
@@ -182,7 +186,7 @@ q.kind === "write" ||
       <span className="eyebrow">
         <AudioLines size={15} /> {t("ZADATAK", "AUFGABE")} {cursor.index + 1}
       </span>
-      <h2>{taskNames[q.kind][de ? 1 : 0]}</h2>
+      <h2>{t(taskNames[q.kind][0], taskNames[q.kind][1])}</h2>
       {de && q.kind === "translate" && (
         <p>Formuliere diesen Satz auf Deutsch. Die Vorlage ist auf Serbisch.</p>
       )}
@@ -196,7 +200,7 @@ q.kind === "write" ||
       />
       <div
         className="dm-rabbit-question-bubble"
-        lang={playPrompt ? "de" : de ? "de" : "sr"}
+        lang={playPrompt || !isSerbianPrompt ? "de" : lang}
       >
         {prompt}
       </div>
@@ -204,17 +208,8 @@ q.kind === "write" ||
   ) : (
     <div
       className={`prompt ${["conversation", "dialog"].includes(q.kind) ? "bubble" : ""}`}
-lang={
-  q.rubric
-    ? "sr"
-    : q.id.startsWith("a22-")
-    ? /^(?:Ich |Wir |Sie |Der |Die |Das |Bitte |Kunde:)/.test(prompt)
-      ? "de"
-      : "sr"
-    : ["translate", "order"].includes(q.kind)
-      ? "sr"
-      : "de"
-}    >
+lang={isSerbianPrompt ? lang : "de"}
+    >
       {["conversation", "dialog"].includes(q.kind) && (
         <MessageCircle size={19} />
       )}{" "}
@@ -247,15 +242,16 @@ lang={
         />
       )}
       {q.kind === "flash" && de && <p>Wähle die serbische Bedeutung.</p>}
+      {q.kind === "flash" && lang === "hr" && <p>{localize("Odaberi hrvatsko značenje.")}</p>}
       {readingText && (q.kind !== "listen" || disabled) && <blockquote lang="de">{readingText}</blockquote>}
       {q.rubric && (
-        <div className="callout" lang="sr">
-          <strong>Procena pisanog odgovora</strong>
+        <div className="callout" lang={lang}>
+          <strong>{localize("Procena pisanog odgovora")}</strong>
           <p>
-            {q.rubric.minWords}–{q.rubric.maxWords} reči; obavezni izrazi:{" "}
+            {q.rubric.minWords}–{q.rubric.maxWords} {localize("reči")}; {localize("obavezni izrazi")}:{" "}
             {q.rubric.requiredTerms.join(", ")}.
           </p>
-          <p>{q.rubric.criteria.join(" ")}</p>
+          <p>{localize(q.rubric.criteria.join(" "))}</p>
         </div>
       )}
 
@@ -406,9 +402,10 @@ lang={
       </fieldset>
       {q.options && !isWrite && !tokens.length && !q.questions && !q.pairs && (
         <div className="choices dm-answer-choices">
-          {q.options.map(v => {
-            const correctOption = grade(q, [v]).ok;
-            const chosenOption = single === v;
+          {q.options.map(sourceValue => {
+            const v = lang === "hr" && q.kind === "flash" ? localize(sourceValue) : sourceValue;
+            const correctOption = grade(q, [sourceValue]).ok;
+            const chosenOption = single === sourceValue;
             const resultClass = disabled
               ? correctOption ? "dm-answer-correct" : chosenOption ? "dm-answer-wrong" : ""
               : chosenOption ? "selected" : "";
@@ -427,7 +424,7 @@ lang={
                 type="button"
                 className={`choice ${resultClass}`}
                 aria-pressed={chosenOption}
-                onClick={() => setSingle(v)}
+                onClick={() => setSingle(sourceValue)}
 ><span className="dm-neon-choice-label">{v}</span></button>            );
           })}
         </div>
@@ -452,8 +449,8 @@ lang={
             </div>
             <div className="dm-neon-result-copy">
               <strong>{cursor.graded?.ok ? t("Tačno!", "Richtig!") : t("Nije tačno", "Nicht richtig")}</strong>
-              <span lang="de">{cursor.graded?.answer}</span>
-              <small>{q.explain[de ? 1 : 0]}</small>
+              <span lang={q.kind === "flash" ? lang : "de"}>{q.kind === "flash" ? localize(cursor.graded?.answer ?? "") : cursor.graded?.answer}</span>
+              <small>{localize(q.explain[de ? 1 : 0])}</small>
             </div>
           </div>
       )}

@@ -178,6 +178,37 @@ test("Mobilni prikaz, teme i nemački interfejs", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
+test("Hrvatsko sučelje primjenjuje se kroz aplikaciju", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("deutschme:v1", JSON.stringify({
+      profile: {
+        name: "Stefan",
+        language: "sr",
+        native: "sr",
+        start: "A1.1",
+        goal: 10,
+        theme: "light",
+      },
+      xp: 0,
+      results: {},
+      awards: {},
+      days: {},
+      activity: "",
+      cards: {},
+      cursor: null,
+    }));
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Otvori profil" }).click();
+  await page.getByRole("tab", { name: "Lični podaci" }).click();
+  await page.getByLabel("Jezik interfejsa").selectOption("hr");
+  await page.getByRole("button", { name: "Spremi postavke" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "hr");
+  const vocabularyButton = page.getByRole("button", { name: "Riječi", exact: true });
+  await expect(vocabularyButton).toBeVisible();
+  await vocabularyButton.click();
+  await expect(page.getByRole("heading", { name: "Rječnik" })).toBeVisible();
+});
 test("Audio reprodukcija, kartice i lokalno snimanje", async ({
   page,
   context,

@@ -1,4 +1,4 @@
-export type Lang = "sr" | "de";
+export type Lang = "sr" | "hr" | "de";
 export type LevelId =
   | "A1.1"
   | "A1.2"
