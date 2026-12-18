@@ -1,5 +1,35 @@
 import { expect, test } from "@playwright/test";
 
+test("samostalna aplikacija čuva sadržaj unutar sigurnih zona", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem("deutschme:v1", JSON.stringify({
+    profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
+    xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
+  })));
+  await page.goto("/");
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /viewport-fit=cover/);
+  await expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).toHaveAttribute("content", "black-translucent");
+  await page.evaluate(() => {
+    document.documentElement.style.setProperty("--dm-safe-top", "59px");
+    document.documentElement.style.setProperty("--dm-safe-left", "20px");
+    document.documentElement.style.setProperty("--dm-safe-right", "10px");
+  });
+  const top = await page.locator(".top").boundingBox();
+  const nav = await page.locator(".dm-bottom-nav").boundingBox();
+  expect(top!.y).toBeGreaterThanOrEqual(59);
+  expect(nav!.x).toBeGreaterThanOrEqual(20);
+  expect(nav!.x + nav!.width).toBeLessThanOrEqual(380);
+  await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();
+  const avatar = await page.locator(".dm-profile-avatar-button").boundingBox();
+  expect(avatar!.y).toBeGreaterThanOrEqual(59);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.locator(".dm-bottom-nav").getByRole("button").first().click();
+  await page.locator(".dm-vocab-heading-start").click();
+  const vocab = page.locator(".dm-vocab-fullscreen");
+  await expect(vocab).toBeVisible();
+  expect(parseFloat(await vocab.evaluate(element => getComputedStyle(element).paddingTop))).toBeGreaterThanOrEqual(59);
+});
+
 for (const width of [320, 390, 1024]) {
   test(`napredak prikazuje stvarne podatke bez prelivanja na ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });

@@ -31,6 +31,14 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: radial-gradient(circle at 80% 0%, #064653 0%, transparent 37%), var(--bg); color: var(--ink); font-size: 15px; line-height: 1.55; }
+:root {
+  --dm-safe-top: env(safe-area-inset-top, 0px);
+  --dm-safe-left: env(safe-area-inset-left, 0px);
+  --dm-safe-right: env(safe-area-inset-right, 0px);
+}
+#root {
+  padding: var(--dm-safe-top) var(--dm-safe-right) 0 var(--dm-safe-left);
+}
 button, select, summary { cursor: pointer; }
 button, input, select, summary { font: inherit; touch-action: manipulation; outline-offset: 3px; }
 button { -webkit-tap-highlight-color: transparent; }
@@ -13527,4 +13535,32 @@ body > .dm-basics-root.dm-basics-fullscreen > .dm-fixed-action-exercise > .exerc
   .dm-auth .dm-auth-rabbit { width: 38%; height: 175px; }
   .dm-auth .dm-auth-hero-copy { width: 60%; }
   .dm-auth .dm-auth-hero-copy h1 { font-size: 1.95rem; }
+}
+
+.shell:not(.dm-session-fullscreen) > .main-shell > .top {
+  top: var(--dm-safe-top);
+}
+body > .dm-vocab.dm-vocab-fullscreen {
+  padding-top: calc(14px + var(--dm-safe-top)) !important;
+  padding-left: max(14px, var(--dm-safe-left), (100vw - 620px) / 2) !important;
+  padding-right: max(14px, var(--dm-safe-right), (100vw - 620px) / 2) !important;
+}
+.dm-basics-root.dm-basics-fullscreen {
+  padding-top: calc(22px + var(--dm-safe-top)) !important;
+  padding-left: max(18px, var(--dm-safe-left), (100vw - 620px) / 2) !important;
+  padding-right: max(18px, var(--dm-safe-right), (100vw - 620px) / 2) !important;
+}
+@media (max-width: 600px) {
+  .dm-basics-root.dm-basics-fullscreen {
+    padding-top: calc(14px + var(--dm-safe-top)) !important;
+    padding-left: max(14px, var(--dm-safe-left)) !important;
+    padding-right: max(14px, var(--dm-safe-right)) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .dm-bottom-nav {
+    max-width: calc(100% - var(--dm-safe-left) - var(--dm-safe-right) - 16px) !important;
+    left: calc(50% + (var(--dm-safe-left) - var(--dm-safe-right)) / 2) !important;
+  }
 }

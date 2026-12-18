@@ -51,6 +51,8 @@ npm run test:e2e
 
 Testovi u Chromium-u pokrivaju tok vežbi, audio, snimanje uz simulirani mikrofon, napredak, sertifikat, nastavljanje posle osvežavanja, nemački interfejs i uski prikaz od 320 px. Na Linuxu, ako je potrebno instalirati sistemske zavisnosti, koristi `npx playwright install --with-deps chromium`. Već instalirani Chromium može se zadati promenljivom `CHROMIUM_PATH`.
 
+Na iPhone-u web aplikacija dodata na početni ekran koristi prostor oko statusne trake i sigurne zone uređaja. Prikaz oko Dynamic Islanda i navigacione linije treba proveriti na stvarnom uređaju; u običnom Safari tabu trake pregledača ostaju pod kontrolom sistema.
+
 ## Git i GitHub
 
 Kreiraj prazan repozitorijum `deutschme` na GitHub-u (bez automatskog README-a), a u folderu projekta pokreni:
