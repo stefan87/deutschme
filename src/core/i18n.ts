@@ -99,6 +99,7 @@ const croatian: Record<string, string> = {
   "Sekcije profila": "Odjeljci profila",
   "Slušanje": "Slušanje",
   "Srpski": "Srpski",
+  "Vežbaj slušanje nemačkog": "Vježbaj slušanje njemačkog",
   "Snađi se": "Snađi se",
   "Statistika": "Statistika",
   "Stubići prikazuju stvarno zabeležene minute učenja po danu. Dani bez zapisa ostaju prazni.": "Stupci prikazuju stvarno zabilježene minute učenja po danu. Dani bez zapisa ostaju prazni.",

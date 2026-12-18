@@ -118,9 +118,11 @@ export default function QuickExampleSound({ lang }: { lang: Lang }) {
 
   return (
     <div className="dm-quick-audio">
-      <Sound key={index} text={examples[index]} lang={lang} />
-      <p className="dm-quick-audio-transcript" lang="de">{examples[index]}</p>
-      <button type="button" className="secondary" onClick={nextExample}>
+      <div className="dm-quick-audio-main">
+        <Sound key={index} className="dm-listening-quick-player" text={examples[index]} lang={lang} />
+        <p className="dm-quick-audio-transcript" lang="de">{examples[index]}</p>
+      </div>
+      <button type="button" className="secondary dm-quick-audio-next" onClick={nextExample}>
         {t("Sledeći primer", "Nächstes Beispiel")} <ArrowRight size={16} aria-hidden="true" />
       </button>
     </div>

@@ -7,11 +7,11 @@ const pages = [
   { name: "German in Germany", root: ".dm-germany", hero: ".dm-germany-banner", image: ".dm-germany-banner-image", title: ".dm-germany-banner-copy h2", progress: ".dm-germany-progress-card", heading: ".dm-germany-section-title", grid: ".dm-germany-topics", card: ".dm-germany-topic", arrow: ".dm-germany-topic-arrow", more: ".dm-category-more-row" },
 ] as const;
 
-async function prepare(page: Page) {
-  await page.addInitScript(() => localStorage.setItem("deutschme:v1", JSON.stringify({
-    profile: { name: "Test", language: "sr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
+async function prepare(page: Page, language: "sr" | "hr" = "sr") {
+  await page.addInitScript(uiLanguage => localStorage.setItem("deutschme:v1", JSON.stringify({
+    profile: { name: "Test", language: uiLanguage, native: "sr", start: "A1.1", goal: 10, theme: "dark" },
     xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
-  })));
+  })), language);
   await page.goto("/");
 }
 
@@ -140,6 +140,23 @@ test("listening example and category expansion remain usable", async ({ page }) 
   expect(await grid.locator("button").count()).toBeGreaterThan(6);
   await page.getByRole("button", { name: "Manje" }).click();
   await expect(grid.locator("button")).toHaveCount(6);
+});
+
+test("Croatian listening title and compact quick-example player are localized", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await prepare(page, "hr");
+  await navigate(page, "Slušanje");
+  await expect(page.locator(".dm-listening-banner-copy h2")).toHaveText("Vježbaj slušanje njemačkog");
+  await page.getByRole("button", { name: "Brzi primjer" }).click();
+
+  const example = page.locator(".dm-listening-example");
+  await expect(example.getByText("Poslušaj primjer", { exact: true })).toBeVisible();
+  await expect(example.getByText("Poslušaj njemački", { exact: true })).toBeHidden();
+  const playerButton = example.locator(".dm-listening-quick-player .dm-neon-play");
+  await expect(playerButton).toBeVisible();
+  const playerBounds = await playerButton.boundingBox();
+  expect(playerBounds!.height).toBeLessThanOrEqual(46);
+  await expect(example.getByRole("button", { name: "Sljedeći primjer" })).toHaveCSS("height", "38px");
 });
 
 test("category buttons open their original exercises", async ({ page }) => {

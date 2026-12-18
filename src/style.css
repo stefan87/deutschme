@@ -9239,76 +9239,98 @@ max-height: var(--dm-category-icon-size) !important;
 > .dm-vocab-category-heading {
   margin-top: 25px !important;
 }
-/* KORAK 64 - LISTENING QUICK EXAMPLE PANEL: PREMIUM BLUE */
+/* Listening quick example: compact layout using the shared Sound player. */
 .dm-listening .dm-listening-example {
   box-sizing: border-box !important;
-  border: 1px solid rgba(64, 203, 255, .75) !important;
+  display: grid !important;
+  gap: 10px !important;
+  padding: 13px 15px !important;
+  border: 1px solid rgba(164, 196, 233, .28) !important;
   border-radius: 18px !important;
-  background:
-    radial-gradient(ellipse at 0% 0%, rgba(40, 157, 255, .30), transparent 72%),
-    linear-gradient(145deg, #153d72 0%, #08244d 55%, #051633 100%) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(174, 236, 255, .32),
-    inset 0 0 14px rgba(27, 136, 255, .15),
-    0 0 10px rgba(0, 183, 255, .30),
-    0 8px 20px rgba(0, 8, 28, .30) !important;
+  background: linear-gradient(145deg, #263b59, #132d50) !important;
+  box-shadow: 0 9px 20px #0005, inset 0 2px 2px #ffffff12 !important;
   color: #f5f9ff !important;
-  padding: 16px !important;
 }
 .dm-listening .dm-listening-example > strong {
   color: #f5f9ff !important;
   font-weight: 800 !important;
 }
-.dm-listening .dm-listening-example button {
-  border-color: rgba(85, 219, 255, .75) !important;
+.dm-listening .dm-listening-example .dm-quick-audio {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
 }
-/* KORAK 64C - PRECISE SOUND LABEL ALIGNMENT IN QUICK EXAMPLE */
-/* Scope ONLY to Listening quick-example, not other audio players. */
-.dm-listening .dm-listening-example .sound.dm-neon-sound {
+.dm-listening .dm-listening-example .dm-quick-audio-main {
   display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: wrap !important;
   align-items: center !important;
-  justify-content: flex-start !important;
-  column-gap: 16px !important;
-  row-gap: 8px !important;
+  gap: 12px !important;
   width: 100% !important;
 }
-.dm-listening .dm-listening-example .sound.dm-neon-sound > .dm-neon-audio-player {
+.dm-listening .dm-listening-example .dm-listening-quick-player {
   display: flex !important;
   flex: 0 0 auto !important;
+  flex-direction: row !important;
   align-items: center !important;
-  justify-content: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  width: auto !important;
   margin: 0 !important;
-}
-.dm-listening .dm-listening-example .sound.dm-neon-sound > .dm-neon-sound-label {
-  display: block !important;
-  flex: 1 1 130px !important;
-  align-self: center !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  font-weight: 800 !important;
-  line-height: 1.25 !important;
-  color: #f5f9ff !important;
   text-align: left !important;
 }
-.dm-listening .dm-listening-example .sound.dm-neon-sound > small[role="alert"] {
-  flex-basis: 100% !important;
+.dm-listening .dm-listening-example .dm-listening-quick-player .dm-neon-audio-player {
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  width: auto !important;
 }
-/* KORAK 65 - QUICK EXAMPLE AUDIO ONLY */
-.dm-listening .dm-listening-example .dm-quick-audio { width: 100%; min-width: 0; }
-.dm-listening .dm-listening-example .dm-quick-audio-row {
-  display: flex; align-items: center; justify-content: flex-start; gap: 16px;
+.dm-listening .dm-listening-example .dm-listening-quick-player .dm-neon-play {
+  width: 46px !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(164, 196, 233, .4) !important;
+  background: linear-gradient(145deg, #1688dc, #1260ae) !important;
+  box-shadow: 0 4px 10px #0004 !important;
 }
-.dm-listening .dm-listening-example .dm-quick-audio-play {
-  display: inline-flex; align-items: center; justify-content: center;
-  flex: 0 0 auto; margin: 0;
+.dm-listening .dm-listening-example .dm-listening-quick-player .dm-neon-wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 28px;
 }
-.dm-listening .dm-listening-example .dm-quick-audio-label {
-  font-size: 15px; line-height: 1.25; font-weight: 800; color: #f5f9ff;
+.dm-listening .dm-listening-example .dm-listening-quick-player .dm-neon-wave span {
+  width: 2px;
+  height: 12px;
+  border-radius: 2px;
+  background: #9dc9e9;
+  box-shadow: none;
+}
+.dm-listening .dm-listening-example .dm-listening-quick-player .dm-neon-sound-label {
+  display: none !important;
 }
 .dm-listening .dm-listening-example .dm-quick-audio-transcript {
-  margin: 12px 0 0; color: #bceeff; font-size: 13px; line-height: 1.5;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #c8d9ea;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.dm-listening .dm-listening-example .dm-quick-audio-next {
+  justify-self: start;
+  min-height: 38px !important;
+  height: 38px;
+  padding: 7px 12px !important;
+  border: 1px solid rgba(164, 196, 233, .3) !important;
+  border-radius: 12px !important;
+  background: #1a3555 !important;
+  color: #e7f2ff !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+}
+.dm-listening .dm-listening-example .dm-listening-quick-player > small[role="alert"] {
+  flex-basis: 100%;
 }
 /* KORAK 67 - MAPA UCENJA: stabilan header, bez blura i zelene trake */
 .shell:not(.dm-session-fullscreen):has(.lm-page) > .main-shell,

@@ -61,6 +61,7 @@ const inSession = (s: Study = fresh()): Study => ({
 });
 test("Hrvatsko sučelje prevodi srpske UI tekstove, a srpski i njemački ostaju nepromijenjeni", () => {
   assert.equal(choose("hr", "Nastavi učenje", "Weiterlernen"), "Nastavi učiti");
+  assert.equal(choose("hr", "Vežbaj slušanje nemačkog", "Deutsch üben: Hören"), "Vježbaj slušanje njemačkog");
   assert.equal(choose("hr", "Reči", "Wörter"), "Riječi");
   assert.equal(choose("sr", "Nastavi učenje", "Weiterlernen"), "Nastavi učenje");
   assert.equal(choose("de", "Nastavi učenje", "Weiterlernen"), "Weiterlernen");

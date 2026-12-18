@@ -38,9 +38,7 @@ src={`${import.meta.env.BASE_URL}deutschly-listening-rabbit-trimmed.webp`}
         <div className="dm-listening-banner-fade" aria-hidden="true" />
         <div className="dm-listening-banner-copy">
 <h2>
-  {t("Vežbaj nemačko", "Deutsch üben")}
-  <br />
-  <span>{t("slušanje", "Hören")}</span>
+  {t("Vežbaj slušanje nemačkog", "Deutsch üben: Hören")}
 </h2>         
         </div>
       </div>
