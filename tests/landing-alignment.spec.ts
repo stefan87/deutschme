@@ -142,7 +142,7 @@ test("listening example and category expansion remain usable", async ({ page }) 
   await expect(grid.locator("button")).toHaveCount(6);
 });
 
-test("Croatian listening title and compact quick-example player are localized", async ({ page }) => {
+test("Croatian listening title and centered listening-style quick-example player", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await prepare(page, "hr");
   await navigate(page, "Slušanje");
@@ -155,7 +155,15 @@ test("Croatian listening title and compact quick-example player are localized", 
   const playerButton = example.locator(".dm-listening-quick-player .dm-neon-play");
   await expect(playerButton).toBeVisible();
   const playerBounds = await playerButton.boundingBox();
-  expect(playerBounds!.height).toBeLessThanOrEqual(46);
+  const exampleBounds = await example.boundingBox();
+  expect(playerBounds!.height).toBe(76);
+  expect(Math.abs(playerBounds!.x + playerBounds!.width / 2 - (exampleBounds!.x + exampleBounds!.width / 2))).toBeLessThan(1);
+  await expect(playerButton).toHaveCSS("border-top-width", "5px");
+  await expect(playerButton).toHaveCSS("background-image", /radial-gradient/);
+  const transcript = example.locator(".dm-quick-audio-transcript");
+  const transcriptBounds = await transcript.boundingBox();
+  expect(transcriptBounds!.y).toBeGreaterThanOrEqual(playerBounds!.y + playerBounds!.height);
+  await expect(transcript).toHaveCSS("text-align", "center");
   await expect(example.getByRole("button", { name: "Sljedeći primjer" })).toHaveCSS("height", "38px");
 });
 
