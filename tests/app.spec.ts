@@ -258,7 +258,7 @@ test("Hrvatsko sučelje primjenjuje se kroz aplikaciju", async ({ page }) => {
   await vocabularyButton.click();
   await expect(page.getByRole("heading", { name: "Rječnik" })).toBeVisible();
 });
-test("Vježba vokabulara koristi zajednički okvir zadatka bez dodatnog okvira", async ({ page }) => {
+test("Vježba vokabulara nema vanjski okvir oko zadatka", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("deutschme:v1", JSON.stringify({
       profile: {
@@ -289,7 +289,10 @@ test("Vježba vokabulara koristi zajednički okvir zadatka bez dodatnog okvira",
     const style = getComputedStyle(element);
     return [style.borderTopWidth, style.backgroundColor, style.backgroundImage, style.boxShadow];
   })).toEqual(["0px", "rgba(0, 0, 0, 0)", "none", "none"]);
-  await expect.poll(() => exercise.evaluate(element => getComputedStyle(element).borderTopWidth)).toBe("1px");
+  await expect.poll(() => exercise.evaluate(element => {
+    const style = getComputedStyle(element);
+    return [style.borderTopWidth, style.backgroundImage, style.boxShadow, getComputedStyle(element, "::before").display];
+  })).toEqual(["0px", "none", "none", "none"]);
 });
 test("Audio reprodukcija, kartice i lokalno snimanje", async ({
   page,

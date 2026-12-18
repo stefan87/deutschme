@@ -14,6 +14,9 @@ test("dugme u vežbi vokabulara ostaje na dnu i ne prekriva rezultat", async ({ 
   const action = form.locator(".exercise-action");
   await expect(action).toHaveCSS("position", "fixed");
   const before = await action.boundingBox();
+  expect(before).toBeTruthy();
+  expect(before!.y + before!.height).toBeLessThanOrEqual(568);
+  expect(before!.y).toBeGreaterThan(468);
   await form.locator(".choices .choice").first().click();
   await action.click();
   await expect(form.locator(".dm-neon-result")).toBeVisible();
