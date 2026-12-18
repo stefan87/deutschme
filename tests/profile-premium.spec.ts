@@ -120,6 +120,20 @@ test("napredak zadržava stil, a profil ima diskretnije ivice", async ({ page })
     background: getComputedStyle(element).backgroundColor,
   })));
   expect(goalStyles.find(goal => goal.selected)?.background).not.toBe(goalStyles.find(goal => !goal.selected)?.background);
+  await page.getByRole("tab", { name: "Dostignuća" }).click();
+  const achievementCardStyle = await page.locator(".dm-profile-new-summary > div").first().evaluate(element => {
+    const style = getComputedStyle(element);
+    return { border: style.borderColor, background: style.backgroundImage, shadow: style.boxShadow };
+  });
+  expect(achievementCardStyle.border).toBe("rgba(164, 196, 233, 0.28)");
+  expect(achievementCardStyle.background).toContain("linear-gradient");
+  expect(achievementCardStyle.shadow).not.toContain("rgb(0, 217, 255)");
+  const chartStyle = await page.locator(".dm-profile-new-chart").evaluate(element => {
+    const style = getComputedStyle(element);
+    return { border: style.borderColor, background: style.backgroundImage };
+  });
+  expect(chartStyle.border).toBe("rgba(164, 196, 233, 0.28)");
+  expect(chartStyle.background).toContain("linear-gradient");
 });
 
 for (const width of [320, 390, 1024]) {

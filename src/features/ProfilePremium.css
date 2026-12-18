@@ -1,11 +1,11 @@
 .dm-profile-new {
-  --border: #18dfff;
-  --primary: #13dfff;
-  --primaryText: #8cf6ff;
-  --panel: #071b48;
-  --pale: #0a3b7c;
-  --soft: #092557;
-  --muted: #c6e1ff;
+  --border: rgba(164, 196, 233, .28);
+  --primary: #36a8ff;
+  --primaryText: #d3e6fb;
+  --panel: #172b45;
+  --pale: #203d60;
+  --soft: #132d50;
+  --muted: #b7cbe0;
   --ink: #f5faff;
   position: relative;
   max-width: 720px;
@@ -19,12 +19,12 @@
   padding: 7px 10px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #071b48;
+  background: #172b45;
   color: var(--ink);
   font-size: 12px;
   font-weight: 800;
   white-space: nowrap;
-  box-shadow: 0 0 4px #00cfff33;
+  box-shadow: 0 5px 15px #0004;
   cursor: pointer;
 }
 .dm-profile-new .dm-profile-signout:disabled { opacity: .6; cursor: wait; }
@@ -41,12 +41,12 @@
 .dm-profile-new .dm-profile-avatar-button .dm-profile-new-avatar {
   border-color: var(--border);
   background: var(--panel);
-  box-shadow: 0 0 5px #00d9ff55;
+  box-shadow: 0 5px 15px #0004;
 }
 .dm-profile-new .dm-profile-avatar-camera {
   border-color: var(--border);
   background: var(--panel);
-  box-shadow: 0 0 4px #00cfff33;
+  box-shadow: 0 5px 15px #0004;
 }
 .dm-profile-name {
   margin: 12px 0 4px;
@@ -63,7 +63,7 @@
   color: var(--primaryText);
   font-size: 12px;
   font-weight: 800;
-  box-shadow: 0 0 4px #00cfff33;
+  box-shadow: none;
 }
 .dm-profile-new .dm-profile-new-tabs { gap: 9px; margin-bottom: 16px; }
 .dm-profile-new .dm-profile-new-tabs button {
@@ -74,11 +74,11 @@
   justify-content: center;
   gap: 7px;
   min-height: 94px;
-  border: 1px solid #347ba4;
+  border: 1px solid rgba(164, 196, 233, .28);
   border-radius: 18px;
-  background: #071b38;
-  color: #c6dded;
-  box-shadow: 0 0 4px #00cfff22;
+  background: linear-gradient(145deg, #263b59, #132d50);
+  color: #cbd9e8;
+  box-shadow: 0 5px 15px #0004, inset 0 1px 1px #ffffff12;
   line-height: 1.15;
   text-align: center;
   cursor: pointer;
@@ -96,17 +96,17 @@
 }
 .dm-profile-new .dm-profile-new-tabs button svg { width: 19px; height: 19px; }
 .dm-profile-new .dm-profile-new-tabs button.active {
-  border: 2px solid #85f5ff;
-  background: linear-gradient(145deg, #1163a2, #0b3970);
+  border: 2px solid #55b4ff;
+  background: linear-gradient(145deg, #1478cf, #1459a1);
   color: #fff;
-  box-shadow: 0 0 5px #00cfff55, inset 0 0 0 1px #ffffff33;
+  box-shadow: inset 0 1px 1px #ffffff33;
 }
 .dm-profile-new button:focus-visible { outline: 2px solid var(--primaryText); outline-offset: 3px; }
 .dm-profile-new .dm-profile-new-panel {
-  border: 1px solid #2c91bd;
+  border: 1px solid rgba(164, 196, 233, .28);
   border-radius: 23px;
-  background: radial-gradient(ellipse at 0% 0%, #116fff4d, transparent 68%), linear-gradient(145deg, #0b3475, #071b48 70%, #061638);
-  box-shadow: 0 0 5px #00bfff33;
+  background: linear-gradient(145deg, #223c60, #102748 70%, #091c3a);
+  box-shadow: 0 12px 28px #0007, inset 0 1px 0 #ffffff1a;
 }
 .dm-profile-new-panel > h2 { color: var(--ink); font-weight: 900; }
 .dm-profile-new-panel > h3 { color: var(--primaryText); }
@@ -128,47 +128,47 @@
 .dm-profile-new-panel .profile-form input:not([type="radio"]):not([type="checkbox"]),
 .dm-profile-new-panel .profile-form select {
   min-height: 46px;
-  background: #061b3e !important;
-  border-color: var(--border) !important;
+  background: #142943 !important;
+  border-color: rgba(164, 196, 233, .38) !important;
   box-shadow: none !important;
 }
 .dm-profile-new .profile-form .dm-goal-blue {
   margin: 4px 0 !important;
   border-color: var(--border) !important;
-  background: linear-gradient(110deg, #0a3475, #071c47) !important;
-  box-shadow: 0 0 4px #00bfff33 !important;
+  background: linear-gradient(145deg, #203b5e, #132b49) !important;
+  box-shadow: none !important;
 }
 .dm-profile-new .profile-form .dm-goal-blue .dm-goal-option {
-  background: #061b3e !important;
-  border-color: #28aada !important;
+  background: #152943 !important;
+  border-color: rgba(164, 196, 233, .28) !important;
   box-shadow: none !important;
 }
 .dm-profile-new .profile-form .dm-goal-blue .dm-goal-option.selected {
-  background: #0b4a91 !important;
-  border-color: #65f3ff !important;
-  box-shadow: inset 0 0 0 1px #13dfff !important;
+  background: #145a9a !important;
+  border-color: #55b4ff !important;
+  box-shadow: inset 0 0 0 1px #ffffff24 !important;
 }
 .dm-profile-new .profile-form .dm-goal-blue .dm-goal-option input[type="radio"] {
   border-color: #99c9e8 !important;
   background: #061b3e !important;
 }
 .dm-profile-new .profile-form .dm-goal-blue .dm-goal-option input[type="radio"]:checked {
-  border-color: #13dfff !important;
+  border-color: #36a8ff !important;
   background: white !important;
 }
 .dm-profile-new-panel .primary,
 .dm-profile-new-panel .secondary { min-height: 44px; font-weight: 800; }
 .dm-profile-new-panel .dm-profile-new-placement {
-  background: linear-gradient(110deg, #0a3475, #071c47);
+  background: linear-gradient(145deg, #203b5e, #132b49);
   border-color: var(--border);
-  box-shadow: 0 0 4px #00bfff33;
+  box-shadow: none;
 }
 .dm-profile-new .dm-profile-new-summary > div,
 .dm-profile-new .dm-profile-new-metrics > div,
 .dm-profile-new .dm-profile-new-badges > div {
   border-color: var(--border);
-  background: linear-gradient(110deg, #0a3475, #071c47);
-  box-shadow: 0 0 4px #00bfff33;
+  background: linear-gradient(145deg, #263b59, #132d50);
+  box-shadow: 0 5px 15px #0004, inset 0 1px 1px #ffffff12;
 }
 .dm-profile-new .dm-profile-new-summary .dm-profile-stat-icon {
   display: grid;
@@ -181,17 +181,17 @@
   line-height: 1;
   filter: none;
 }
-.dm-profile-new .dm-profile-new-metrics strong { color: var(--primaryText); }
+.dm-profile-new .dm-profile-new-metrics strong { color: var(--ink); }
 .dm-profile-new .dm-profile-new-metrics small,
 .dm-profile-new .dm-profile-new-day small,
 .dm-profile-new .dm-profile-new-hint { color: var(--muted); }
 .dm-profile-new .dm-profile-new-chart {
   padding: 12px 10px 0;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(164, 196, 233, .28);
   border-radius: 15px;
-  background: #061b3e;
+  background: linear-gradient(145deg, #142943, #0c1f37);
 }
-.dm-profile-new .dm-profile-new-bar { background: linear-gradient(#20e9ff, #118eff); box-shadow: 0 0 4px #00cfff33; }
+.dm-profile-new .dm-profile-new-bar { background: linear-gradient(#38baff, #1682dc); box-shadow: none; }
 .dm-profile-new .dm-profile-new-badges > div > span {
   display: grid;
   place-items: center;
@@ -206,14 +206,14 @@
 }
 .dm-profile-new .dm-profile-new-badges > div > span svg { width: 17px; height: 17px; }
 .dm-profile-new .dm-profile-new-periods button[aria-pressed=true] {
-  background: #0b4a91;
+  background: #1478cf;
   border-color: var(--primary);
   color: var(--primaryText);
-  box-shadow: 0 0 4px #00d9ff33;
+  box-shadow: none;
 }
 .dm-profile-new .dm-profile-new-periods button:not([aria-pressed=true]) {
-  background: #061b3e;
-  border-color: #28aada;
+  background: #142943;
+  border-color: rgba(164, 196, 233, .28);
 }
 .dm-account-actions { display: grid; gap: 9px; margin-top: 20px; }
 .dm-account-actions > p {
@@ -234,12 +234,12 @@
   padding: 12px 16px;
   border: 1px solid var(--border);
   border-radius: 15px;
-  background: linear-gradient(110deg, #0a3475, #071c47);
+  background: linear-gradient(145deg, #203b5e, #132b49);
   color: var(--ink);
   font: inherit;
   font-weight: 900;
   text-align: left;
-  box-shadow: 0 0 6px #00bfff85, inset 0 0 9px #0a7fff3d;
+  box-shadow: 0 5px 15px #0004;
   cursor: pointer;
 }
 .dm-account-password-toggle span { color: var(--primaryText); font-size: 24px; line-height: 1; }
@@ -248,7 +248,7 @@
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: 15px;
-  background: #092557;
+  background: #152943;
 }
 .dm-account-password-form label:has(input[type="checkbox"]) { display: flex; align-items: center; gap: 8px; }
 .dm-account-password-form input[type="checkbox"] { width: auto; margin: 0; }
@@ -259,8 +259,8 @@
   padding: clamp(18px, 4vw, 28px);
   border: 1px solid var(--border);
   border-radius: 20px;
-  background: linear-gradient(110deg, #0a3475, #071c47);
-  box-shadow: 0 0 6px #00bfff85, inset 0 0 9px #0a7fff3d;
+  background: linear-gradient(145deg, #263b59, #132d50);
+  box-shadow: 0 8px 18px #0005, inset 0 1px 1px #ffffff12;
 }
 .dm-profile-plan-icon {
   display: grid;
@@ -270,7 +270,7 @@
   border: 0;
   background: transparent;
   font-size: 38px;
-  filter: drop-shadow(0 0 5px #09beff);
+  filter: none;
 }
 .dm-profile-plan-eyebrow { color: var(--primaryText); font-size: 11px; font-weight: 900; letter-spacing: .12em; }
 .dm-profile-plan h3 { margin: 0; color: var(--ink); font-size: clamp(19px, 4vw, 24px); }

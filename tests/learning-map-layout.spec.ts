@@ -233,8 +233,23 @@ test("redizajnirani nastavnik zadržava popularna pitanja i pretragu", async ({ 
   expect(heroTop).toBeLessThan(56);
   expect((await page.locator(".dm-mnt-hero-bulb").boundingBox())!.y).toBeGreaterThanOrEqual(0);
   await expect(page.locator(".dm-mnt-grid")).toHaveCSS("grid-template-columns",/^\d+px \d+px$/);
+  const questionCardStyle = await page.locator(".dm-mnt-card").first().evaluate(element => {
+    const style = getComputedStyle(element);
+    return { border: style.borderColor, background: style.backgroundImage, shadow: style.boxShadow };
+  });
+  expect(questionCardStyle.border).toBe("rgba(164, 196, 233, 0.28)");
+  expect(questionCardStyle.background).toContain("linear-gradient");
+  expect(questionCardStyle.shadow).not.toContain("rgb(0, 207, 255)");
   await page.getByRole("button",{name:/Koja je razlika između sein i haben/}).click();
-  await expect(page.getByRole("dialog").getByRole("heading",{name:"Koja je razlika između sein i haben?"})).toBeVisible();
+  const answer = page.getByRole("dialog");
+  await expect(answer.getByRole("heading",{name:"Koja je razlika između sein i haben?"})).toBeVisible();
+  const answerCardStyle = await answer.locator(".dm-mnt-speech").evaluate(element => {
+    const style = getComputedStyle(element);
+    return { border: style.borderColor, background: style.backgroundImage, shadow: style.boxShadow };
+  });
+  expect(answerCardStyle.border).toBe("rgba(164, 196, 233, 0.28)");
+  expect(answerCardStyle.background).toContain("linear-gradient");
+  expect(answerCardStyle.shadow).not.toContain("rgb(0, 207, 255)");
   await page.getByRole("button",{name:"Zatvori"}).click();
 
   await page.getByRole("textbox",{name:"Pitanje za nastavnika"}).fill("Akkusativ");
