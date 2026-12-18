@@ -72,10 +72,19 @@ jobs:
             adb install android/app/build/outputs/apk/debug/app-debug.apk
             adb shell am start -n com.deutschlyS.app/.MainActivity
             sleep 20
+            adb shell screencap -p /sdcard/deutschly-screen.png
+            adb pull /sdcard/deutschly-screen.png deutschly-screen.png
             adb shell pidof com.deutschlyS.app
+
             adb shell dumpsys activity activities | grep -i deutschly
             adb logcat -d -t 1000 > android-logcat.txt
-
+              - name: Upload Android screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deutschly-android-screenshot
+          path: deutschly-screen.png
+          if-no-files-found: warn
       - name: Upload Android logs
         if: always()
         uses: actions/upload-artifact@v4
