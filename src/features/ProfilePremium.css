@@ -33,33 +33,12 @@
 }
 .dm-profile-new .dm-profile-actions .dm-profile-signout { width: 100%; }
 .dm-profile-new .dm-profile-signout:disabled { opacity: .6; cursor: wait; }
-.shell:not(.dm-session-fullscreen):has(.dm-profile-new) .top-right .dm-top-signout {
-  display: inline-flex !important;
-  flex: 0 0 auto !important;
-  width: auto !important;
-  min-width: 86px !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: #172b45;
-  color: var(--ink);
-  box-shadow: 0 5px 15px #0004;
-  white-space: nowrap;
-}
-.shell:not(.dm-session-fullscreen):has(.dm-profile-new) .top-right .dm-top-premium {
-  display: none !important;
-}
-.shell:not(.dm-session-fullscreen):has(.dm-profile-new) .top-left {
-  display: none !important;
-}
-.shell:not(.dm-session-fullscreen):has(.dm-profile-new) .top-right {
-  width: 100%;
-  justify-content: flex-end;
-  margin-left: auto;
+.dm-profile-new .dm-profile-top-signout {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  z-index: 1;
+  min-height: 44px;
 }
 .dm-profile-new .dm-profile-signout-error {
   margin: 0 0 12px;

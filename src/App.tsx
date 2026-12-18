@@ -882,7 +882,7 @@ const levelCards = (
         </div>
       </aside>
       <div className="main-shell">
-        <header className="top" ref={topHeader}>
+        <header className={`top ${page === "profile" ? "dm-profile-hide-top" : ""}`} ref={topHeader}>
           <div className="top-left" ref={topLeft}>
             <button
               className="icon-btn menu"
@@ -942,16 +942,6 @@ const levelCards = (
      style={{ width: 25, height: 25, objectFit: "contain", display: "block" }}
    />
 </button>
-              {page === "profile" && account && cloud && (
-                <button
-                  type="button"
-                  className="secondary dm-top-signout"
-                  onClick={() => void signOut("header")}
-                  disabled={signOutBusy}
-                >
-                  {t("Odjavi se", "Abmelden")}
-                </button>
-              )}
           </div>
         </header>
         <main
@@ -2006,6 +1996,16 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
 
             ) : (
               <section className="dm-profile-new" aria-label={t("Profil i podešavanja", "Profil und Einstellungen")}>
+                {account && cloud && (
+                  <button
+                    type="button"
+                    className="dm-profile-signout dm-profile-top-signout"
+                    onClick={() => void signOut("header")}
+                    disabled={signOutBusy}
+                  >
+                    {t("Odjavi se", "Abmelden")}
+                  </button>
+                )}
                 <style>{`
 .dm-profile-avatar-edit{display:flex;flex-direction:column;align-items:center;margin:10px auto 20px}
 .dm-profile-avatar-button{position:relative;width:112px;height:112px;padding:0;border:0;background:transparent;border-radius:50%;cursor:pointer}

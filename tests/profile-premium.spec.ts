@@ -201,8 +201,18 @@ test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page })
   });
   await page.goto("/");
   await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();
-  const topSignOut = page.locator(".top-right .dm-top-signout");
+  const topSignOut = page.locator(".dm-profile-new").getByRole("button", { name: "Odjavi se" });
   await expect(topSignOut).toBeVisible();
+  await expect(page.locator(".top")).toBeHidden();
+  for (const width of [320, 390, 1024]) {
+    await page.setViewportSize({ width, height: 844 });
+    const signOutBounds = await topSignOut.boundingBox();
+    const avatarBounds = await page.locator(".dm-profile-avatar-button").boundingBox();
+    expect(signOutBounds!.x).toBeGreaterThanOrEqual(avatarBounds!.x + avatarBounds!.width);
+    expect(signOutBounds!.x + signOutBounds!.width).toBeLessThanOrEqual(width);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+  await page.setViewportSize({ width: 320, height: 844 });
   await expect(page.locator(".dm-profile-actions").getByRole("button", { name: "Odjavi se" })).toHaveCount(0);
   const devices = page.locator(".dm-profile-actions").getByRole("button", { name: "Uređaji" });
   const subscription = page.locator(".dm-profile-actions").getByRole("button", { name: "Pretplata" });
