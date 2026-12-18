@@ -13278,22 +13278,16 @@ body > .dm-basics-root.dm-basics-fullscreen > .dm-fixed-action-exercise > .exerc
   padding: clamp(18px, 4vh, 38px) 20px calc(24px + env(safe-area-inset-bottom, 0px));
   overflow: hidden;
   color: #f7fbff;
-  background-color: #031329;
-  background-image:
-    radial-gradient(ellipse at 82% 4%, rgba(0, 222, 225, .22), transparent 34rem),
-    linear-gradient(30deg, transparent 48%, rgba(15, 137, 183, .13) 49%, rgba(15, 137, 183, .13) 51%, transparent 52%),
-    linear-gradient(150deg, transparent 48%, rgba(15, 137, 183, .13) 49%, rgba(15, 137, 183, .13) 51%, transparent 52%),
-    linear-gradient(180deg, #04152d, #031329);
-  background-size: auto, 38px 66px, 38px 66px, auto;
+  background: transparent;
 }
 .dm-auth .dm-auth-hero {
   position: relative;
   box-sizing: border-box;
-  min-height: 310px;
-  padding: 8px 0 24px;
+  min-height: 0;
+  padding: 0 0 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 20px;
   isolation: isolate;
 }
 .dm-auth-brand {
@@ -13308,8 +13302,7 @@ body > .dm-basics-root.dm-basics-fullscreen > .dm-fixed-action-exercise > .exerc
 .dm-auth .dm-auth-hero-copy {
   position: relative;
   z-index: 1;
-  width: min(72%, 440px);
-  margin-top: 30px;
+  width: min(60%, 440px);
 }
 .dm-auth .dm-auth-hero-copy .eyebrow {
   color: #00e9ed;
@@ -13335,10 +13328,10 @@ body > .dm-basics-root.dm-basics-fullscreen > .dm-fixed-action-exercise > .exerc
 .dm-auth .dm-auth-rabbit {
   position: absolute;
   z-index: 0;
-  right: -14px;
+  right: 0;
   bottom: -3px;
-  width: min(43%, 250px);
-  height: 300px;
+  width: min(38%, 250px);
+  height: 220px;
   object-fit: contain;
   object-position: bottom right;
   pointer-events: none;
@@ -13427,7 +13420,6 @@ body > .dm-basics-root.dm-basics-fullscreen > .dm-fixed-action-exercise > .exerc
 }
 :root[data-theme="light"] .dm-auth.welcome {
   color: #f7fbff;
-  background-color: #031329;
 }
 :root[data-theme="light"] .dm-auth .dm-auth-panel {
   background: rgba(2, 18, 39, .96);
@@ -13438,15 +13430,15 @@ body > .dm-basics-root.dm-basics-fullscreen > .dm-fixed-action-exercise > .exerc
     padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
   }
   .dm-auth .dm-auth-hero {
-    min-height: 310px;
+    min-height: 0;
     padding-top: 5px;
   }
-  .dm-auth .dm-auth-hero-copy { width: 70%; }
+  .dm-auth .dm-auth-hero-copy { width: 60%; }
   .dm-auth .dm-auth-hero-copy h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
   .dm-auth .dm-auth-rabbit {
-    right: -10px;
-    width: 43%;
-    height: 265px;
+    right: 0;
+    width: 38%;
+    height: 205px;
   }
   .dm-auth .dm-auth-panel { border-radius: 21px; }
   .dm-auth .dm-auth-panel > p { margin-bottom: 20px; }
@@ -13454,8 +13446,8 @@ body > .dm-basics-root.dm-basics-fullscreen > .dm-fixed-action-exercise > .exerc
 }
 @media (max-width: 370px) {
   .dm-auth.welcome { padding-inline: 14px; }
-  .dm-auth .dm-auth-hero { min-height: 285px; }
-  .dm-auth .dm-auth-rabbit { width: 41%; height: 235px; }
-  .dm-auth .dm-auth-hero-copy { width: 73%; }
+  .dm-auth .dm-auth-hero { gap: 12px; }
+  .dm-auth .dm-auth-rabbit { width: 38%; height: 175px; }
+  .dm-auth .dm-auth-hero-copy { width: 60%; }
   .dm-auth .dm-auth-hero-copy h1 { font-size: 1.95rem; }
 }

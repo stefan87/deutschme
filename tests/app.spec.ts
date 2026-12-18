@@ -151,19 +151,55 @@ test("Kurikulum, ispit i interni sertifikat", async ({ page }) => {
   await expect(page.locator(".certificate")).toContainText("A1.1 · 100%");
   expect((await stored(page)).awards["exam:A1.1-exam"]).toBe(250);
 });
-test("Stranica za prijavu prikazuje novi dizajn i zadržava registraciju", async ({ page }) => {
-  test.skip(!process.env.VITE_SUPABASE_URL, "Supabase login is shown only when cloud auth is configured.");
-  await page.setViewportSize({ width: 390, height: 844 });
+for (const width of [320, 390]) {
+test(`Stranica za prijavu koristi pozadinu aplikacije i zadržava registraciju (${width}px)`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 844 });
+  await page.route("**/src/services/cloud.ts**", async route => {
+    await route.fulfill({
+      contentType: "application/javascript",
+      body: `
+        export const cloud = { auth: {
+          onAuthStateChange(callback) {
+            queueMicrotask(() => callback("SIGNED_OUT", null));
+            return { data: { subscription: { unsubscribe() {} } } };
+          }
+        } };
+        export async function loadCloud() {}
+        export async function saveCloud() {}
+      `,
+    });
+  });
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Dobro došao nazad!" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Prijavi se" })).toBeVisible();
   await expect(page.getByLabel("Email")).toBeVisible();
   await expect(page.getByLabel("Lozinka")).toBeVisible();
   await expect.poll(() => page.locator(".dm-auth-rabbit").evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  const layout = await page.locator(".dm-auth").evaluate(element => {
+    const heroCopy = element.querySelector(".dm-auth-hero-copy")!.getBoundingClientRect();
+    const brand = element.querySelector(".dm-auth-brand")!.getBoundingClientRect();
+    const panel = element.querySelector(".dm-auth-panel")!.getBoundingClientRect();
+    const rabbit = element.querySelector(".dm-auth-rabbit")!.getBoundingClientRect();
+    return {
+      background: getComputedStyle(element).backgroundImage,
+      appBackground: getComputedStyle(document.body).backgroundImage,
+      brandGap: heroCopy.top - brand.bottom,
+      panelTop: panel.top,
+      overlap: heroCopy.right > rabbit.left && heroCopy.left < rabbit.right,
+      pageWidth: document.documentElement.scrollWidth,
+    };
+  });
+  expect(layout.background).toBe("none");
+  expect(layout.appBackground).toContain("data:image/svg+xml");
+  expect(layout.brandGap).toBeLessThanOrEqual(24);
+  expect(layout.panelTop).toBeLessThan(320);
+  expect(layout.overlap).toBe(false);
+  expect(layout.pageWidth).toBe(width);
   await page.getByRole("button", { name: "Nemaš nalog? Registruj se" }).click();
   await expect(page.getByRole("heading", { name: "Napravi račun" })).toBeVisible();
   await expect(page.getByLabel("Lozinka")).toHaveAttribute("autocomplete", "new-password");
 });
+}
 test("Mobilni prikaz, teme i nemački interfejs", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await signup(page);

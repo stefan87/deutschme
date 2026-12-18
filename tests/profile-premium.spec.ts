@@ -34,7 +34,7 @@ for (const width of [320, 390, 1024]) {
   });
 }
 
-test("napredak i podešavanja koriste isti neonsko-plavi stil", async ({ page }) => {
+test("napredak zadržava stil, a profil ima diskretnije ivice", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), study);
   await page.goto("/");
@@ -92,9 +92,28 @@ test("napredak i podešavanja koriste isti neonsko-plavi stil", async ({ page })
     const style = getComputedStyle(element);
     return { border: style.borderColor, glow: style.boxShadow, surface: style.backgroundImage };
   });
-  expect(profileStyle).toEqual({ border: progressStyle.border, glow: progressStyle.glow, surface: progressStyle.surface });
+  expect(profileStyle.glow).not.toEqual(progressStyle.glow);
   await expect(page.locator(".dm-profile-tab-icon")).toHaveText(["👤", "🏆", "👑"]);
-  await page.getByRole("tab", { name: "Lični podaci" }).click();
+  for (const name of ["Lični podaci", "Premium plan", "Dostignuća", "Lični podaci"]) {
+    const tab = page.getByRole("tab", { name });
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    const styles = await page.getByRole("tab").evaluateAll(elements => elements.map(element => ({
+      selected: element.getAttribute("aria-selected") === "true",
+      background: getComputedStyle(element).backgroundImage,
+      border: getComputedStyle(element).borderColor,
+    })));
+    const active = styles.find(style => style.selected)!;
+    expect(styles.filter(style => !style.selected).every(style => style.background !== active.background && style.border !== active.border)).toBe(true);
+  }
+  const labelStyles = await page.locator(".dm-profile-new-panel .profile-form:not(.dm-account-password-form) > label, .dm-profile-new-panel .formgrid > label").evaluateAll(elements => elements.map(element => ({
+    border: getComputedStyle(element).borderTopWidth,
+    background: getComputedStyle(element).backgroundColor,
+    shadow: getComputedStyle(element).boxShadow,
+    inputBorder: getComputedStyle(element.querySelector("input, select")!).borderTopWidth,
+  })));
+  expect(labelStyles.length).toBeGreaterThan(0);
+  for (const style of labelStyles) expect(style).toEqual({ border: "0px", background: "rgba(0, 0, 0, 0)", shadow: "none", inputBorder: "1px" });
   await expect(page.getByRole("radio", { name: "10 min" })).toBeChecked();
   const goalStyles = await page.locator(".dm-goal-option").evaluateAll(elements => elements.map(element => ({
     selected: element.classList.contains("selected"),
