@@ -217,8 +217,6 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const [page, setPage] = useState<Page>("learn");
   const [premiumOpen, setPremiumOpen] = useState(false);
   const closePremium = useCallback(() => setPremiumOpen(false), []);
-  const [profileTab, setProfileTab] = useState<"personal" | "achievements" | "premium">("achievements");
-  const [activityPeriod, setActivityPeriod] = useState<7 | 15 | 30>(7);
   const [retakePlacement, setRetakePlacement] = useState(false);
   const [level, setLevel] = useState<LevelId>(
     () => repository.load().profile?.start || "A1.1",
@@ -1998,27 +1996,6 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
 
             ) : (
               <section className="dm-profile-new" aria-label={t("Profil i podešavanja", "Profil und Einstellungen")}>
-                {account && cloud && (
-                  <button
-                    type="button"
-                    className="dm-profile-signout"
-                    style={{ width: "104px", height: "44px", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}
-                    onClick={() => void signOut("header")}
-                    disabled={signOutBusy}
-                  >
-                    {t("Odjavi se", "Abmelden")}
-                  </button>
-                )}
-                {account && cloud && (
-                  <button
-                    type="button"
-                    className="dm-profile-signout"
-                    style={{ top: "64px", width: "104px", height: "44px", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}
-                    onClick={() => setShowDevicesFromSettings(true)}
-                  >
-                    {t("Uređaji", "Geräte")}
-                  </button>
-                )}
                 <style>{`
 .dm-profile-avatar-edit{display:flex;flex-direction:column;align-items:center;margin:10px auto 20px}
 .dm-profile-avatar-button{position:relative;width:112px;height:112px;padding:0;border:0;background:transparent;border-radius:50%;cursor:pointer}
@@ -2042,56 +2019,45 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   <h1 className="dm-profile-name">{s.profile.name}</h1>
                   <span className="dm-profile-level">{t("Tvoj nivo", "Dein Niveau")} · {s.profile.start}</span>
                 </div>
-                {signOutError && signOutSource === "header" && <p className="dm-profile-signout-error" role="alert">{signOutError}</p>}
-                <div className="dm-profile-new-tabs" role="tablist" aria-label={t("Sekcije profila", "Profilbereiche")}>
-                  {([ ["personal",t("Lični podaci","Persönliche Daten"),"👤"], ["achievements",t("Dostignuća","Erfolge"),"🏆"], ["premium",t("Premium plan","Premium-Plan"),"👑"] ] as const).map(([id,label,icon]) => <button key={id} type="button" role="tab" aria-selected={profileTab===id} className={profileTab===id?"active":""} onClick={()=>setProfileTab(id)}><span className="dm-profile-tab-icon" aria-hidden="true">{icon}</span>{label}</button>)}
+                <div className="dm-profile-actions">
+                  {account && cloud && (
+                    <button
+                      type="button"
+                      className="dm-profile-signout"
+                      onClick={() => void signOut("header")}
+                      disabled={signOutBusy}
+                    >
+                      {t("Odjavi se", "Abmelden")}
+                    </button>
+                  )}
+                  {account && cloud && (
+                    <button
+                      type="button"
+                      className="dm-profile-signout"
+                      onClick={() => setShowDevicesFromSettings(true)}
+                    >
+                      {t("Uređaji", "Geräte")}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="dm-profile-signout dm-profile-subscription"
+                    onClick={() => setPremiumOpen(true)}
+                  >
+                    {t("Pretplata", "Abonnement")}
+                  </button>
                 </div>
-                <div className="dm-profile-new-panel" role="tabpanel">
-                  {profileTab === "personal" ? <>
-                    <h2>{t("Lični podaci i učenje","Persönliche Daten und Lernen")}</h2>
-                    <ProfileForm profile={s.profile} onSave={storeProfile} />
-                    <div className="dm-profile-new-placement">
-                      <h3>{t("Procena znanja nemačkog","Deutsch-Einstufungstest")}</h3>
-                      <p>{t("Proveri svoj nivo kroz 24 pitanja. Rezultat ne briše napredak.","Prüfe dein Niveau mit 24 Fragen. Dein Fortschritt bleibt erhalten.")}</p>
-                      {s.placement && <p>{t("Poslednja preporuka","Letzte Empfehlung")}: <strong>{s.placement.recommended}</strong></p>}
-                      <button type="button" className="primary" onClick={()=>setRetakePlacement(true)}>{t("Započni test procene znanja","Einstufungstest starten")}</button>
-                    </div>
-                    <AccountSettings account={account} lang={lang} onSignOut={() => void signOut("settings")} signOutBusy={signOutBusy} signOutError={signOutSource === "settings" ? signOutError : ""} />
-                  </> : profileTab === "premium" ? <>
-                    <h2>{t("Premium plan","Premium-Plan")}</h2>
-                    <div className="dm-profile-plan">
-                      <span className="dm-profile-plan-icon" aria-hidden="true">👑</span>
-                      <span className="dm-profile-plan-eyebrow">{t("TVOJ PLAN", "DEIN PLAN")}</span>
-                      <h3>{t("Podaci o planu nisu dostupni", "Plandaten sind nicht verfügbar")}</h3>
-                      <p>{t("Aktivacija i upravljanje pretplatom nisu dostupni.", "Aktivierung und Aboverwaltung sind nicht verfügbar.")}</p>
-                      <button type="button" className="dm-profile-plan-action" onClick={() => setPremiumOpen(true)}>{t("Pogledaj Premium ponudu", "Premium-Angebot ansehen")} <ArrowRight size={17} aria-hidden="true" /></button>
-                    </div>
-                  </> : <>
-                    <h2>{t("Dostignuća i statistika","Erfolge und Statistik")}</h2>
-                    <div className="dm-profile-new-summary" style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:8,marginBottom:18}}>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Broj šargarepica", "Anzahl Karotten")}><span className="dm-profile-stat-icon" aria-hidden="true">🥕</span><strong style={{fontSize:20}}>{s.xp}</strong></div>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Osvojeni trofeji", "Erreichte Trophäen")}><span className="dm-profile-stat-icon" aria-hidden="true">🏆</span><strong style={{fontSize:20}}>{medalCount}/{medals.length}</strong></div>
-                      <div style={{minWidth:0,minHeight:70,padding:"9px 5px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3}} aria-label={t("Dani u nizu", "Tage in Folge")}><span className="dm-profile-stat-icon" aria-hidden="true">🔥</span><strong style={{fontSize:20}}>{run}</strong></div>
-                    </div>
-                    <h3>{t("Aktivnost učenja","Lernaktivität")}</h3>
-                    <div className="dm-profile-new-periods" role="group" aria-label={t("Period statistike","Statistikzeitraum")}>
-                      {([7,15,30] as const).map(n=><button type="button" key={n} aria-pressed={activityPeriod===n} onClick={()=>setActivityPeriod(n)}>{t(`${n} dana`,`Letzte ${n} Tage`)}</button>)}
-                    </div>
-                    {(() => {
-                      const days = Array.from({length:activityPeriod},(_,i)=>{const date=new Date();date.setHours(12,0,0,0);date.setDate(date.getDate()-(activityPeriod-1-i));const key=`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;return {key, label:date.toLocaleDateString(de?"de-DE":"sr-Latn-RS",{day:"2-digit",month:"2-digit"}),minutes:Math.floor((s.days[key]||0)/60)};});
-                      const max=Math.max(1,...days.map(d=>d.minutes));const total=days.reduce((sum,d)=>sum+d.minutes,0);
-                      const completed=Object.values(s.results).filter(r=>{const day=r.date?.slice(0,10);return day && day>=days[0].key && day<=days[days.length-1].key;}).length;
-                      return <>
-                        <div className="dm-profile-new-metrics"><div><small>{t("Minuta učenja","Lernminuten")}</small><strong>{total}</strong></div><div><small>{t("Završenih sesija","Abgeschlossene Einheiten")}</small><strong>{completed}</strong></div><div><small>{t("Aktivnih dana","Aktive Tage")}</small><strong>{days.filter(d=>d.minutes>0).length}</strong></div></div>
-                        <div className="dm-profile-new-chart" role="img" aria-label={t("Dnevni minuti učenja u izabranom periodu","Tägliche Lernminuten im gewählten Zeitraum")}>
-                          {days.map((d,i)=><div className="dm-profile-new-day" key={d.key} title={`${d.label}: ${d.minutes} min`}><span className="dm-profile-new-bar" style={{height:`${d.minutes ? Math.max(5,d.minutes/max*100) : 0}%`}} /><small>{activityPeriod===7 || i%(activityPeriod===15?3:5)===0 ? d.label.slice(0,5) : ""}</small></div>)}
-                        </div>
-                        <p className="dm-profile-new-hint">{t("Stubići prikazuju stvarno zabeležene minute učenja po danu. Dani bez zapisa ostaju prazni.","Die Balken zeigen tatsächlich erfasste Lernminuten pro Tag. Tage ohne Eintrag bleiben leer.")}</p>
-                      </>;
-                    })()}
-                    <h3>{t("Tvoje značke","Deine Abzeichen")}</h3>
-                    <div className="dm-profile-new-badges">{medals.map(([title,desc,won,Icon])=><div key={title} className={won?"won":"locked"}><span aria-hidden="true">{won?<Icon />:<FaLock />}</span><strong>{title}</strong><small>{desc}</small></div>)}</div>
-                  </>}
+                {signOutError && signOutSource === "header" && <p className="dm-profile-signout-error" role="alert">{signOutError}</p>}
+                <div className="dm-profile-new-panel">
+                  <h2>{t("Lični podaci i učenje", "Persönliche Daten und Lernen")}</h2>
+                  <ProfileForm profile={s.profile} onSave={storeProfile} />
+                  <div className="dm-profile-new-placement">
+                    <h3>{t("Procena znanja nemačkog", "Deutsch-Einstufungstest")}</h3>
+                    <p>{t("Proveri svoj nivo kroz 24 pitanja. Rezultat ne briše napredak.", "Prüfe dein Niveau mit 24 Fragen. Dein Fortschritt bleibt erhalten.")}</p>
+                    {s.placement && <p>{t("Poslednja preporuka", "Letzte Empfehlung")}: <strong>{s.placement.recommended}</strong></p>}
+                    <button type="button" className="primary" onClick={() => setRetakePlacement(true)}>{t("Započni test procene znanja", "Einstufungstest starten")}</button>
+                  </div>
+                  <AccountSettings account={account} lang={lang} onSignOut={() => void signOut("settings")} signOutBusy={signOutBusy} signOutError={signOutSource === "settings" ? signOutError : ""} />
                 </div>
               </section>
             )}

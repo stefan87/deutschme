@@ -446,3 +446,92 @@
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skill-label,
   .shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skill strong { font-size: 12px !important; }
 }
+
+/* Match account settings: slate-blue surfaces without neon borders or glow. */
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-top-profile,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-top-premium,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-top-settings-circle {
+  border-color: rgba(164,196,233,.28) !important;
+  background: linear-gradient(145deg,#263b59,#132d50) !important;
+  box-shadow: 0 5px 15px #0004, inset 0 1px 1px #ffffff12 !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skills {
+  border: 1px solid rgba(164,196,233,.28) !important;
+  border-radius: 23px !important;
+  background: linear-gradient(145deg,#223c60,#102748 70%,#091c3a) !important;
+  box-shadow: 0 12px 28px #0007, inset 0 1px 0 #ffffff1a !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-tile,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skill,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-congrats,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .home-grid > .card {
+  border: 1px solid rgba(164,196,233,.28) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg,#263b59,#132d50) !important;
+  box-shadow: 0 5px 15px #0004, inset 0 1px 1px #ffffff12 !important;
+  color: #f5faff !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-eyebrow,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skill strong {
+  color: #d3e6fb !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head h1,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-tile > strong,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skills h2,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .home-grid h2,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-congrats-copy h2 {
+  color: #f5faff !important;
+  text-shadow: none !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head p,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-tile > small,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skill-label,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skills > small,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .home-grid .muted,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-congrats p {
+  color: #b7cbe0 !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-art svg,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-art svg *,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-metric-icon,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skill-icon {
+  filter: none !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-art svg g {
+  fill: #36a8ff !important;
+  stroke: #9bb8d7 !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-head-art svg path {
+  fill: #5c91c8 !important;
+  stroke: #9bb8d7 !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-ring {
+  background: conic-gradient(#36a8ff var(--value,0%),#203d60 0) !important;
+  box-shadow: none !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-ring::before {
+  background: #172b45 !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skill progress,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .home-grid progress {
+  accent-color: #36a8ff !important;
+  background: #142943 !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skill progress::-webkit-progress-bar,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .home-grid progress::-webkit-progress-bar {
+  background: #142943 !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skill progress::-webkit-progress-value,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .home-grid progress::-webkit-progress-value,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-skill progress::-moz-progress-bar,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .home-grid progress::-moz-progress-bar {
+  background: #1682dc !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-card-icon,
+.shell:not(.dm-session-fullscreen):has(.dm-progress-summary) .dm-progress-trophy {
+  border-color: rgba(164,196,233,.28) !important;
+  background: #203d60 !important;
+  color: #d3e6fb !important;
+  box-shadow: none !important;
+}

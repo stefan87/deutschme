@@ -34,7 +34,7 @@ for (const width of [320, 390, 1024]) {
   });
 }
 
-test("napredak zadržava stil, a profil ima diskretnije ivice", async ({ page }) => {
+test("napredak koristi kartice podešavanja, a podešavanja su jedna stranica", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), study);
   await page.goto("/");
@@ -53,8 +53,9 @@ test("napredak zadržava stil, a profil ima diskretnije ivice", async ({ page })
       aspectRatio: bounds.width / bounds.height,
     };
   });
-  expect(progressStyle.border).toBe("rgb(24, 223, 255)");
-  expect(progressStyle.glow).toContain("rgb(0, 217, 255)");
+  expect(progressStyle.border).toBe("rgba(164, 196, 233, 0.28)");
+  expect(progressStyle.glow).not.toContain("rgb(0, 217, 255)");
+  expect(progressStyle.surface).toContain("rgb(38, 59, 89)");
   expect(progressStyle.iconSurface).toBe("rgba(0, 0, 0, 0)");
   expect(progressStyle.icon).toBe("🔥");
   expect(progressStyle.aspectRatio).toBeCloseTo(1, 1);
@@ -85,27 +86,31 @@ test("napredak zadržava stil, a profil ima diskretnije ivice", async ({ page })
   await expect(page.locator(".dm-progress-head-art svg rect")).toHaveCount(3);
   await expect(page.locator(".dm-progress-head-art svg path")).toHaveCount(1);
   await expect(page.locator(".top").getByRole("button", { name: "Podešavanja" })).toBeVisible();
+  const progressHeadStyle = await page.locator(".dm-progress-head").evaluate(element => {
+    const style = getComputedStyle(element);
+    return { border: style.borderColor, shadow: style.boxShadow, surface: style.backgroundImage };
+  });
 
   await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();
   await expect(page.getByRole("heading", { name: "Test" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Lični podaci i učenje" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Tvoje ime" })).toHaveValue("Test");
+  await expect(page.getByRole("tab")).toHaveCount(0);
+  await expect(page.getByText("Dostignuća i statistika")).toHaveCount(0);
+  await expect(page.getByText("Podaci o planu nisu dostupni")).toHaveCount(0);
   const profileStyle = await page.locator(".dm-profile-new-panel").evaluate(element => {
     const style = getComputedStyle(element);
-    return { border: style.borderColor, glow: style.boxShadow, surface: style.backgroundImage };
+    return { border: style.borderColor, shadow: style.boxShadow, surface: style.backgroundImage };
   });
-  expect(profileStyle.glow).not.toEqual(progressStyle.glow);
-  await expect(page.locator(".dm-profile-tab-icon")).toHaveText(["👤", "🏆", "👑"]);
-  for (const name of ["Lični podaci", "Premium plan", "Dostignuća", "Lični podaci"]) {
-    const tab = page.getByRole("tab", { name });
-    await tab.click();
-    await expect(tab).toHaveAttribute("aria-selected", "true");
-    const styles = await page.getByRole("tab").evaluateAll(elements => elements.map(element => ({
-      selected: element.getAttribute("aria-selected") === "true",
-      background: getComputedStyle(element).backgroundImage,
-      border: getComputedStyle(element).borderColor,
-    })));
-    const active = styles.find(style => style.selected)!;
-    expect(styles.filter(style => !style.selected).every(style => style.background !== active.background && style.border !== active.border)).toBe(true);
-  }
+  expect(profileStyle).toEqual(progressHeadStyle);
+  const subscription = page.getByRole("button", { name: "Pretplata" });
+  await expect(subscription).toBeVisible();
+  const profileActions = page.locator(".dm-profile-actions .dm-profile-signout");
+  await expect(profileActions.last()).toHaveText("Pretplata");
+  await subscription.click();
+  await expect(page.getByRole("dialog", { name: "Postani Premium član!" })).toBeVisible();
+  await page.getByRole("button", { name: "Nazad", exact: true }).click();
+  await expect(subscription).toBeVisible();
   const labelStyles = await page.locator(".dm-profile-new-panel .profile-form:not(.dm-account-password-form) > label, .dm-profile-new-panel .formgrid > label").evaluateAll(elements => elements.map(element => ({
     border: getComputedStyle(element).borderTopWidth,
     background: getComputedStyle(element).backgroundColor,
@@ -120,28 +125,14 @@ test("napredak zadržava stil, a profil ima diskretnije ivice", async ({ page })
     background: getComputedStyle(element).backgroundColor,
   })));
   expect(goalStyles.find(goal => goal.selected)?.background).not.toBe(goalStyles.find(goal => !goal.selected)?.background);
-  await page.getByRole("tab", { name: "Dostignuća" }).click();
-  const achievementCardStyle = await page.locator(".dm-profile-new-summary > div").first().evaluate(element => {
-    const style = getComputedStyle(element);
-    return { border: style.borderColor, background: style.backgroundImage, shadow: style.boxShadow };
-  });
-  expect(achievementCardStyle.border).toBe("rgba(164, 196, 233, 0.28)");
-  expect(achievementCardStyle.background).toContain("linear-gradient");
-  expect(achievementCardStyle.shadow).not.toContain("rgb(0, 217, 255)");
-  const chartStyle = await page.locator(".dm-profile-new-chart").evaluate(element => {
-    const style = getComputedStyle(element);
-    return { border: style.borderColor, background: style.backgroundImage };
-  });
-  expect(chartStyle.border).toBe("rgba(164, 196, 233, 0.28)");
-  expect(chartStyle.background).toContain("linear-gradient");
 });
 
 for (const width of [320, 390, 1024]) {
-  test(`profil i informativni Premium plan na širini ${width}px`, async ({ page }) => {
+  test(`podešavanja i pretplata rade na širini ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await localProfile(page);
     await expect(page.getByRole("heading", { name: "Test" })).toBeVisible();
-    await page.getByRole("tab", { name: "Lični podaci" }).click();
+    await expect(page.getByRole("tab")).toHaveCount(0);
     await expect(page.getByRole("textbox", { name: "Tvoje ime" })).toHaveValue("Test");
     await expect(page.getByRole("button", { name: "Započni test procene znanja" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Promena lozinke" })).toBeDisabled();
@@ -160,21 +151,16 @@ for (const width of [320, 390, 1024]) {
       expect(await page.evaluate(() => JSON.parse(localStorage.getItem("deutschme:v1")!).profile.name)).toBe("Tester");
       expect(await page.evaluate(() => JSON.parse(localStorage.getItem("deutschme:v1")!).profile.goal)).toBe(15);
     }
-    await page.getByRole("tab", { name: "Premium plan" }).click();
-    await expect(page.getByText("Podaci o planu nisu dostupni")).toBeVisible();
-    await expect(page.getByText("Aktivacija i upravljanje pretplatom nisu dostupni.")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Promena lozinke" })).toHaveCount(0);
-    await page.getByRole("button", { name: "Pogledaj Premium ponudu" }).click();
+    const subscription = page.getByRole("button", { name: "Pretplata" });
+    await expect(subscription).toBeVisible();
+    await expect(page.locator(".dm-profile-actions .dm-profile-signout").last()).toHaveText("Pretplata");
+    await subscription.click();
     await expect(page.getByRole("dialog", { name: "Postani Premium član!" })).toBeVisible();
     await expect(page.getByRole("button", { name: /Aktiviraj Premium/ })).toBeDisabled();
     await page.getByRole("button", { name: "Nazad", exact: true }).click();
-    await expect(page.getByRole("tab", { name: "Premium plan" })).toHaveAttribute("aria-selected", "true");
-    await page.getByRole("tab", { name: "Dostignuća" }).click();
-    await expect(page.getByRole("tabpanel")).toContainText("777");
-    await page.getByRole("button", { name: "30 dana" }).click();
-    await expect(page.getByRole("button", { name: "30 dana" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("heading", { name: "Lični podaci i učenje" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    const overflow = await page.locator(".dm-profile-new-tabs button, .dm-profile-new-panel").evaluateAll(elements =>
+    const overflow = await page.locator(".dm-profile-actions button, .dm-profile-new-panel").evaluateAll(elements =>
       elements.filter(element => element.scrollWidth > element.clientWidth).map(element => element.className)
     );
     expect(overflow).toEqual([]);
@@ -189,7 +175,10 @@ test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page })
       body: `
         const account = { id: "test-user", email: "test@example.invalid", email_confirmed_at: "2026-01-01" };
         let authCallback;
-        export const cloud = { auth: {
+        export const cloud = { rpc: async (name) => ({
+          data: name === "register_user_device" ? "DEVICE_REGISTERED" : true,
+          error: null
+        }), auth: {
           onAuthStateChange(callback) {
             authCallback = callback;
             queueMicrotask(() => callback("SIGNED_IN", { user: account }));
@@ -214,13 +203,12 @@ test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page })
   });
   await page.goto("/");
   await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();
-  const topSignOut = page.locator(".dm-profile-signout");
+  const topSignOut = page.locator(".dm-profile-actions .dm-profile-signout").first();
   await expect(topSignOut).toBeVisible();
+  await expect(page.locator(".dm-profile-actions .dm-profile-signout")).toHaveText(["Odjavi se", "Uređaji", "Pretplata"]);
   const signOutBounds = await topSignOut.boundingBox();
   const avatarBounds = await page.locator(".dm-profile-avatar-button").boundingBox();
-  expect(signOutBounds!.x).toBeGreaterThanOrEqual(avatarBounds!.x + avatarBounds!.width);
-  expect(signOutBounds!.x + signOutBounds!.width).toBeLessThanOrEqual(320);
-  await page.getByRole("tab", { name: "Lični podaci" }).click();
+  expect(signOutBounds!.y).toBeGreaterThanOrEqual(avatarBounds!.y + avatarBounds!.height);
   await expect(page.getByLabel("Nova lozinka")).toHaveCount(0);
   const toggle = page.getByRole("button", { name: "Promena lozinke" });
   await expect(toggle).toBeEnabled();
@@ -251,16 +239,15 @@ test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page })
   await expect(page.getByRole("heading", { name: "Prijavi se" })).toBeVisible();
 });
 
-test("Premium plan i lični podaci dostupni su i na nemačkom", async ({ page }) => {
+test("podešavanja i pretplata dostupni su i na nemačkom", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), {
     ...study, profile: { ...profile, language: "de" },
   });
   await page.goto("/");
   await page.locator(".top").getByRole("button", { name: "Einstellungen" }).click();
-  await page.getByRole("tab", { name: "Premium-Plan" }).click();
-  await expect(page.getByText("Plandaten sind nicht verfügbar")).toBeVisible();
-  await expect(page.getByText("Aktivierung und Aboverwaltung sind nicht verfügbar.")).toBeVisible();
-  await page.getByRole("tab", { name: "Persönliche Daten" }).click();
+  await expect(page.getByRole("heading", { name: "Persönliche Daten und Lernen" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Passwort ändern" })).toBeDisabled();
+  await page.getByRole("button", { name: "Abonnement" }).click();
+  await expect(page.getByRole("dialog", { name: "Werde Premium Mitglied!" })).toBeVisible();
 });

@@ -10,11 +10,14 @@
   position: relative;
   max-width: 720px;
 }
+.dm-profile-new .dm-profile-actions {
+  display: grid;
+  gap: 8px;
+  width: min(220px, 100%);
+  margin: 0 auto 20px;
+}
 .dm-profile-new .dm-profile-signout {
-  position: absolute;
-  top: 16px;
-  right: 0;
-  z-index: 1;
+  position: static;
   min-height: 40px;
   padding: 7px 10px;
   border: 1px solid var(--border);
@@ -27,6 +30,7 @@
   box-shadow: 0 5px 15px #0004;
   cursor: pointer;
 }
+.dm-profile-new .dm-profile-actions .dm-profile-signout { width: 100%; }
 .dm-profile-new .dm-profile-signout:disabled { opacity: .6; cursor: wait; }
 .dm-profile-new .dm-profile-signout-error {
   margin: 0 0 12px;
