@@ -112,6 +112,7 @@ for (const width of [320, 390, 1024]) {
     await expect(page.getByRole("textbox", { name: "Tvoje ime" })).toHaveValue("Test");
     await expect(page.getByRole("button", { name: "Započni test procene znanja" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Promena lozinke" })).toBeDisabled();
+    await expect(page.getByRole("button", { name: "Odjavi se" })).toHaveCount(0);
     await expect(page.getByLabel("Nova lozinka")).toHaveCount(0);
     const formOverflow = await page.locator(".dm-profile-new-panel .profile-form > label, .dm-profile-new-panel .formgrid > label, .dm-profile-new-panel .dm-goal-option").evaluateAll(elements =>
       elements.filter(element => element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight).map(element => element.textContent)
@@ -148,14 +149,16 @@ for (const width of [320, 390, 1024]) {
 }
 
 test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 320, height: 844 });
   await page.route("**/src/services/cloud.ts**", async route => {
     await route.fulfill({
       contentType: "application/javascript",
       body: `
         const account = { id: "test-user", email: "test@example.invalid", email_confirmed_at: "2026-01-01" };
+        let authCallback;
         export const cloud = { auth: {
           onAuthStateChange(callback) {
+            authCallback = callback;
             queueMicrotask(() => callback("SIGNED_IN", { user: account }));
             return { data: { subscription: { unsubscribe() {} } } };
           },
@@ -164,7 +167,12 @@ test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page })
             if (window.testPasswordError) return { error: new Error("Greška pri promeni") };
             return { error: null };
           },
-          async signOut() { window.testSignOut = true; return { error: null }; }
+          async signOut() {
+            window.testSignOut = true;
+            if (window.testSignOutError) return { error: new Error("Greška pri odjavi") };
+            authCallback("SIGNED_OUT", null);
+            return { error: null };
+          }
         } };
         export async function loadCloud() { return ${JSON.stringify(study)}; }
         export async function saveCloud() {}
@@ -173,6 +181,12 @@ test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page })
   });
   await page.goto("/");
   await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();
+  const topSignOut = page.locator(".dm-profile-signout");
+  await expect(topSignOut).toBeVisible();
+  const signOutBounds = await topSignOut.boundingBox();
+  const avatarBounds = await page.locator(".dm-profile-avatar-button").boundingBox();
+  expect(signOutBounds!.x).toBeGreaterThanOrEqual(avatarBounds!.x + avatarBounds!.width);
+  expect(signOutBounds!.x + signOutBounds!.width).toBeLessThanOrEqual(320);
   await page.getByRole("tab", { name: "Lični podaci" }).click();
   await expect(page.getByLabel("Nova lozinka")).toHaveCount(0);
   const toggle = page.getByRole("button", { name: "Promena lozinke" });
@@ -195,8 +209,13 @@ test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page })
   await expect(page.getByLabel("Nova lozinka")).toHaveValue("");
   await page.getByRole("button", { name: "Zatvori promenu lozinke" }).click();
   await expect(page.getByLabel("Nova lozinka")).toHaveCount(0);
-  await page.getByRole("button", { name: "Odjavi se" }).click();
+  await page.evaluate(() => Reflect.set(window, "testSignOutError", true));
+  await topSignOut.click();
+  await expect(page.locator(".dm-profile-signout-error")).toHaveText("Greška pri odjavi");
+  await page.evaluate(() => Reflect.set(window, "testSignOutError", false));
+  await topSignOut.click();
   expect(await page.evaluate(() => Reflect.get(window, "testSignOut"))).toBe(true);
+  await expect(page.getByRole("heading", { name: "Prijavi se" })).toBeVisible();
 });
 
 test("Premium plan i lični podaci dostupni su i na nemačkom", async ({ page }) => {

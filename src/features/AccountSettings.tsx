@@ -4,7 +4,13 @@ import type { Account } from "../services/cloud";
 import type { Lang } from "../core/types";
 import { choose } from "../core/i18n";
 
-export default function AccountSettings({ account, lang }: { account: Account | null; lang: Lang }) {
+export default function AccountSettings({ account, lang, onSignOut, signOutBusy, signOutError }: {
+  account: Account | null;
+  lang: Lang;
+  onSignOut: () => void;
+  signOutBusy: boolean;
+  signOutError: string;
+}) {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [show, setShow] = useState(false);
@@ -12,22 +18,6 @@ export default function AccountSettings({ account, lang }: { account: Account | 
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
-  const [signOutError, setSignOutError] = useState("");
-
-  async function signOut() {
-    if (!cloud) {
-      setSignOutError(choose(lang, "Nalog nije dostupan. Pokušaj ponovo.", "Das Konto ist nicht verfügbar. Bitte versuche es erneut."));
-      return;
-    }
-    setSignOutError("");
-    try {
-      const { error } = await cloud.auth.signOut();
-      if (error) setSignOutError(error.message);
-    } catch (error) {
-      setSignOutError(error instanceof Error ? error.message : choose(lang, "Odjava nije uspela.", "Abmeldung fehlgeschlagen."));
-    }
-  }
-
   async function changePassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage("");
@@ -66,7 +56,7 @@ export default function AccountSettings({ account, lang }: { account: Account | 
       {account && available && <>
         <p>{t("Prijavljen/a kao", "Angemeldet als")}: <strong>{account.email || t("Nepoznat email", "Unbekannte E-Mail")}</strong></p>
         <p>{t("Email potvrđen", "E-Mail bestätigt")}: {account.email_confirmed_at ? t("Da", "Ja") : t("Ne", "Nein")}</p>
-        <button className="secondary dm-account-signout" type="button" onClick={() => void signOut()}>{t("Odjavi se", "Abmelden")}</button>
+        <button className="secondary dm-account-signout" type="button" onClick={onSignOut} disabled={signOutBusy}>{t("Odjavi se", "Abmelden")}</button>
         {signOutError && <p role="alert" className="callout">{signOutError}</p>}
       </>}
       <button className="dm-account-password-toggle" type="button" disabled={!available || busy} aria-expanded={passwordOpen} aria-controls={passwordOpen ? "dm-account-password-form" : undefined} onClick={() => {

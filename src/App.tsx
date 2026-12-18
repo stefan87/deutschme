@@ -202,6 +202,9 @@ const [showAllGermany, setShowAllGermany] = useState(false);
   const [account,setAccount]=useState<Account|null>(null);
   const [authReady,setAuthReady]=useState(!cloud);
   const [cloudError,setCloudError]=useState("");
+  const [signOutError, setSignOutError] = useState("");
+  const [signOutBusy, setSignOutBusy] = useState(false);
+  const [signOutSource, setSignOutSource] = useState<"header" | "settings">("header");
   const cloudLoaded=useRef(false);
   const activeUserId=useRef<string|null>(null);
   const pendingSave=useRef<ReturnType<typeof setTimeout>|null>(null);
@@ -532,6 +535,23 @@ useEffect(() => {
       <p>{sub}</p>
     </div>
   );
+  async function signOut(source: "header" | "settings") {
+    setSignOutSource(source);
+    setSignOutError("");
+    if (!cloud) {
+      setSignOutError(t("Nalog nije dostupan. Pokušaj ponovo.", "Das Konto ist nicht verfügbar. Bitte versuche es erneut."));
+      return;
+    }
+    setSignOutBusy(true);
+    try {
+      const { error } = await cloud.auth.signOut();
+      if (error) throw error;
+    } catch (error) {
+      setSignOutError(error instanceof Error ? error.message : t("Odjava nije uspela.", "Abmeldung fehlgeschlagen."));
+    } finally {
+      setSignOutBusy(false);
+    }
+  }
   const rank =
     s.xp >= 4000
       ? t("Napredni učenik", "Fortgeschrittener Lerner")
@@ -1896,6 +1916,16 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
 
             ) : (
               <section className="dm-profile-new" aria-label={t("Profil i podešavanja", "Profil und Einstellungen")}>
+                {account && cloud && (
+                  <button
+                    type="button"
+                    className="dm-profile-signout"
+                    onClick={() => void signOut("header")}
+                    disabled={signOutBusy}
+                  >
+                    {t("Odjavi se", "Abmelden")}
+                  </button>
+                )}
                 <style>{`
 .dm-profile-avatar-edit{display:flex;flex-direction:column;align-items:center;margin:10px auto 20px}
 .dm-profile-avatar-button{position:relative;width:112px;height:112px;padding:0;border:0;background:transparent;border-radius:50%;cursor:pointer}
@@ -1919,6 +1949,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   <h1 className="dm-profile-name">{s.profile.name}</h1>
                   <span className="dm-profile-level">{t("Tvoj nivo", "Dein Niveau")} · {s.profile.start}</span>
                 </div>
+                {signOutError && signOutSource === "header" && <p className="dm-profile-signout-error" role="alert">{signOutError}</p>}
                 <div className="dm-profile-new-tabs" role="tablist" aria-label={t("Sekcije profila", "Profilbereiche")}>
                   {([ ["personal",t("Lični podaci","Persönliche Daten"),"👤"], ["achievements",t("Dostignuća","Erfolge"),"🏆"], ["premium",t("Premium plan","Premium-Plan"),"👑"] ] as const).map(([id,label,icon]) => <button key={id} type="button" role="tab" aria-selected={profileTab===id} className={profileTab===id?"active":""} onClick={()=>setProfileTab(id)}><span className="dm-profile-tab-icon" aria-hidden="true">{icon}</span>{label}</button>)}
                 </div>
@@ -1932,7 +1963,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                       {s.placement && <p>{t("Poslednja preporuka","Letzte Empfehlung")}: <strong>{s.placement.recommended}</strong></p>}
                       <button type="button" className="primary" onClick={()=>setRetakePlacement(true)}>{t("Započni test procene znanja","Einstufungstest starten")}</button>
                     </div>
-                    <AccountSettings account={account} lang={lang} />
+                    <AccountSettings account={account} lang={lang} onSignOut={() => void signOut("settings")} signOutBusy={signOutBusy} signOutError={signOutSource === "settings" ? signOutError : ""} />
                   </> : profileTab === "premium" ? <>
                     <h2>{t("Premium plan","Premium-Plan")}</h2>
                     <div className="dm-profile-plan">

@@ -7,7 +7,32 @@
   --soft: #092557;
   --muted: #c6e1ff;
   --ink: #f5faff;
+  position: relative;
   max-width: 720px;
+}
+.dm-profile-new .dm-profile-signout {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  z-index: 1;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #071b48;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 0 8px #00cfff80;
+  cursor: pointer;
+}
+.dm-profile-new .dm-profile-signout:disabled { opacity: .6; cursor: wait; }
+.dm-profile-new .dm-profile-signout-error {
+  margin: 0 0 12px;
+  color: #ffd1d1;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 .shell:not(.dm-session-fullscreen):has(.dm-profile-new) > .main-shell > .main {
   background: transparent !important;
