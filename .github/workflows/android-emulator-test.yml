@@ -68,12 +68,13 @@ jobs:
           arch: x86_64
           profile: pixel_6
           emulator-boot-timeout: 600
+          disable-animations: true
           script: |
             adb install android/app/build/outputs/apk/debug/app-debug.apk
 
             adb shell am start -n com.deutschlyS.app/.MainActivity
 
-            sleep 20
+            sleep 45
 
             adb shell screencap -p /sdcard/deutschly-screen.png
 
@@ -91,3 +92,14 @@ jobs:
         with:
           name: deutschly-android-screenshot
           path: deutschly-screen.png
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Upload Android logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deutschly-emulator-logs
+          path: android-logcat.txt
+          if-no-files-found: warn
+          retention-days: 7
