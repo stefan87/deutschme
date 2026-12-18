@@ -71,6 +71,41 @@ test("Hrvatsko sučelje prevodi srpske UI tekstove, a srpski i njemački ostaju 
     toCroatian("Snimak možeš pustiti više puta. Provera odgovora ostaje ista kao ranije."),
     "Snimku možeš reproducirati više puta. Provjera odgovora ostaje ista kao i prije.",
   );
+  assert.equal(toCroatian("Izaberi srpski prevod izraza."), "Odaberi hrvatski prijevod izraza.");
+  assert.equal(
+    toCroatian("Primeni izraz u svakodnevnoj situaciji. Koju nemačku rečenicu bira?"),
+    "Primijeni izraz u svakodnevnoj situaciji. Koju njemačku rečenicu bira?",
+  );
+  assert.equal(toCroatian("U proleće cveta mnogo cveća."), "U proljeće cvjeta mnogo cvijeća.");
+  assert.equal(
+    toCroatian("U nedelju idemo na izlet, a kurs počinje sledeće nedelje."),
+    "U nedjelju idemo na izlet, a kurs počinje sljedećeg tjedna.",
+  );
+  assert.equal(
+    toCroatian("Naša vođa tima svakog ponedeljka razmatra nedeljne ciljeve."),
+    "Naša vođa tima svakog ponedjeljka razmatra tjedne ciljeve.",
+  );
+  assert.equal(
+    toCroatian("Rezultati ispita biće objavljeni u petak, bićemo tačni."),
+    "Rezultati ispita bit će objavljeni u petak, bit ćemo točni.",
+  );
+  assert.equal(toCroatian("Sinhronizacija nije uspela."), "Sinkronizacija nije uspjela.");
+  assert.equal(toCroatian("Gde ste jučer večerali?"), "Gdje ste jučer večerali?");
+  assert.equal(toCroatian("Ovde je uvek nešto drugačije."), "Ovdje je uvijek nešto drukčije.");
+  assert.equal(toCroatian("Pitanja o vremenu i tačnom satu."), "Pitanja o vremenu i točnom satu.");
+  assert.equal(toCroatian("U glavnoj rečenici je glagol na drugom mestu."), "U glavnoj rečenici je glagol na drugom mjestu.");
+  assert.equal(toCroatian("Kurs računara počinje sledeće nedelje."), "Kurs računala počinje sljedećeg tjedna.");
+  assert.equal(toCroatian("Uslovna rečenica podrazumeva određeni uslov."), "Uvjetna rečenica podrazumijeva određeni uvjet.");
+  assert.equal(toCroatian("Primena izraza i poređenje prideva."), "Primjena izraza i usporedba pridjeva.");
+  assert.equal(toCroatian("Čitaš kratko obaveštenje o procentima."), "Čitaš kratku obavijest o postotcima.");
+  assert.equal(toCroatian("Možemo li da pomerimo termin?"), "Možemo li pomaknuti termin?");
+  assert.equal(toCroatian("Posle sastanka, sagovornik mi je poslao imejl."), "Poslije sastanka, sugovornik mi je poslao e-poštu.");
+  assert.equal(toCroatian("Pišem imejl."), "Pišem e-poštu.");
+  assert.equal(toCroatian("Želim da promjenim raspored."), "Želim promijeniti raspored.");
+  assert.equal(toCroatian("Dešavanje počinje pre nego što se promeni plan."), "Događanje počinje prije nego što se promijeni plan.");
+  assert.equal(toCroatian("Zadržavanje subjekta pri promeni reda reči."), "Zadržavanje subjekta pri promjeni reda riječi.");
+  assert.equal(toCroatian("Da promeni lozinku."), "Da promijeni lozinku.");
+  assert.equal(toCroatian("Ova aplikacija posećuje sinhronizaciju."), "Ova aplikacija posjećuje sinkronizaciju.");
 });
 test("Ponuđeni odgovori u lekcijama imaju najmanje jedan tačan izbor", () => {
   const sessions = [
