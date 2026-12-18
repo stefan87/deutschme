@@ -1,128 +1,86 @@
-import { useEffect, useState } from "react";
-import {
-  registerCurrentDevice,
-  listRegisteredDevices,
-  removeRegisteredDevice,
-  type RegisteredDevice
-} from "../services/devices";
+import { cloud } from "./cloud";
 
-type Props = {
-  onContinue: () => void;
+const DEVICE_STORAGE_KEY = "deutschly_device_id";
+
+export type DeviceRegistrationResult =
+  | "DEVICE_ALLOWED"
+  | "DEVICE_REGISTERED"
+  | "DEVICE_LIMIT_REACHED";
+
+export type RegisteredDevice = {
+  device_id: string;
+  device_name: string;
+  created_at: string;
+  last_active_at: string;
 };
 
-export default function DeviceGate({ onContinue }: Props) {
-  const [devices, setDevices] = useState<RegisteredDevice[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [removing, setRemoving] = useState<string | null>(null);
-  const [allowed, setAllowed] = useState(false);
-  const [message, setMessage] = useState("");
+export function getDeviceId(): string {
+  let deviceId = localStorage.getItem(DEVICE_STORAGE_KEY);
+  if (!deviceId) {
+    deviceId = crypto.randomUUID();
+    localStorage.setItem(DEVICE_STORAGE_KEY, deviceId);
+  }
+  return deviceId;
+}
 
-  async function checkDevice() {
-    setLoading(true);
-    setAllowed(false);
-    setMessage("");
+export function getDeviceName(): string {
+  const ua = navigator.userAgent;
+  if (/iPhone/i.test(ua)) return "iPhone";
+  if (/iPad/i.test(ua)) return "iPad";
+  if (/Android/i.test(ua)) return "Android";
+  if (/Windows/i.test(ua)) return "Windows računar";
+  if (/Macintosh|Mac OS X/i.test(ua)) return "Mac računar";
+  if (/Linux/i.test(ua)) return "Linux računar";
+  return "Nepoznat uređaj";
+}
 
-    try {
-      const result = await registerCurrentDevice();
-      if (result === "DEVICE_ALLOWED" || result === "DEVICE_REGISTERED") {
-        setAllowed(true);
-        setDevices([]);
-      } else {
-        const registered = await listRegisteredDevices();
-        setDevices(registered);
-      }
-    } catch {
-      setMessage("Provera uređaja nije uspela. Pokušaj ponovo.");
-    } finally {
-      setLoading(false);
-    }
+export async function registerCurrentDevice(): Promise<DeviceRegistrationResult> {
+  if (!cloud) throw new Error("Supabase nije konfigurisan.");
+  const deviceId = getDeviceId();
+  const { data, error } = await cloud.rpc("register_user_device", {
+    p_device_id: deviceId,
+    p_device_name: getDeviceName()
+  });
+  if (error) throw error;
+  if (data === "DEVICE_LIMIT_REACHED") return data;
+  if (data !== "DEVICE_ALLOWED" && data !== "DEVICE_REGISTERED") {
+    throw new Error("Nepoznat odgovor servera pri registraciji uređaja.");
   }
 
-  useEffect(() => {
-    void checkDevice();
-  }, []);
-
-  async function removeDevice(deviceId: string) {
-    if (removing || loading) return;
-    if (!window.confirm("Da li želiš da ukloniš ovaj uređaj?")) return;
-
-    setRemoving(deviceId);
-    setMessage("");
-    try {
-      const removed = await removeRegisteredDevice(deviceId);
-      if (!removed) throw new Error("Uređaj nije uklonjen.");
-      await checkDevice();
-    } catch {
-      setMessage("Uklanjanje nije uspelo. Pokušaj ponovo.");
-    } finally {
-      setRemoving(null);
-    }
-  }
-
-  if (loading) {
-    return (
-      <main className="welcome dm-auth">
-        <section className="dm-auth-panel">
-          <h2>🔐 Provera uređaja</h2>
-          <p>Proveravamo tvoj Deutschly nalog...</p>
-        </section>
-      </main>
-    );
-  }
-
-  return (
-    <main className="welcome dm-auth">
-      <section className="welcome-main dm-auth-main">
-        <div className="dm-auth-panel">
-          <h1>🔐 Moji uređaji</h1>
-          {allowed ? (
-            <>
-              <p>✅ Tvoj uređaj je uspešno registrovan.</p>
-              <button type="button" className="primary" onClick={onContinue}>
-                Nastavi u aplikaciju →
-              </button>
-            </>
-          ) : (
-            <>
-              <h2>Dostignut limit uređaja</h2>
-              <p>Deutschly možeš koristiti na najviše 2 registrovana uređaja.</p>
-              <p>Ukloni jedan uređaj da bi nastavio.</p>
-              <h3>Registrovani uređaji ({devices.length}/2)</h3>
-              {devices.map(device => (
-                <div key={device.device_id} className="callout" style={{ marginBottom: 12 }}>
-                  <strong>{device.device_name}</strong>
-                  <p>
-                    Poslednja aktivnost:{" "}
-                    {new Date(device.last_active_at).toLocaleDateString("sr-RS")}
-                  </p>
-                  <button
-                    type="button"
-                    className="quiet"
-                    disabled={removing !== null}
-                    onClick={() => void removeDevice(device.device_id)}
-                  >
-                    {removing === device.device_id ? "Uklanjanje..." : "Ukloni uređaj"}
-                  </button>
-                </div>
-              ))}
-              <button type="button" className="primary" disabled>
-                🔒 Nastavi u aplikaciju
-              </button>
-            </>
-          )}
-          {message && <p role="alert" className="callout">{message}</p>}
-          {!allowed && (
-            <button
-              type="button"
-              className="quiet"
-              disabled={loading || removing !== null}
-              onClick={() => void checkDevice()}
-            >
-              Pokušaj ponovo
-            </button>
-          )}
-        </div>
-      </section>
-    </main>
+  const { data: bound, error: bindError } = await cloud.rpc(
+    "bind_current_device_session", { p_device_id: deviceId }
   );
+  if (bindError) throw bindError;
+  if (bound !== true) {
+    throw new Error("Sesija nije povezana sa registrovanim uređajem.");
+  }
+  const { data: permitted, error: checkError } = await cloud.rpc(
+    "current_device_session_allowed"
+  );
+  if (checkError) throw checkError;
+  if (permitted !== true) {
+    throw new Error("Server nije potvrdio pristup sa ovog uređaja.");
+  }
+  return data;
+}
+
+export async function listRegisteredDevices(): Promise<RegisteredDevice[]> {
+  if (!cloud) throw new Error("Supabase nije konfigurisan.");
+  const { data, error } = await cloud.rpc("list_user_devices");
+  if (error) throw error;
+  return (data ?? []) as RegisteredDevice[];
+}
+
+export async function removeRegisteredDevice(deviceId: string): Promise<boolean> {
+  if (!cloud) throw new Error("Supabase nije konfigurisan.");
+  const { data, error } = await cloud.rpc("remove_user_device", {
+    p_device_id: deviceId
+  });
+  if (error) throw error;
+  return data === true;
+}
+
+export async function canAccessDeutschly(): Promise<boolean> {
+  const result = await registerCurrentDevice();
+  return result === "DEVICE_ALLOWED" || result === "DEVICE_REGISTERED";
 }
