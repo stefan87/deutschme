@@ -4,6 +4,7 @@ import App from "./App";
 import "./style.css";
 import "./features/Progress.css";
 import "./features/ProfilePremium.css";
+import "./components/PremiumBadge.css";
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />

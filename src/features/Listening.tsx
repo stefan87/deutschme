@@ -4,6 +4,7 @@ import { ArrowRight } from "./icons";
 import { choose, toCroatian } from "../core/i18n";
 import type { Lang, Session } from "../core/types";
 import { practiceIcon } from "../data/practice-icons";
+import PremiumBadge from "../components/PremiumBadge";
 
 export default function Listening({
   lang,
@@ -81,10 +82,11 @@ src={`${import.meta.env.BASE_URL}deutschly-listening-rabbit-trimmed.webp`}
       )}
 
       <div className="dm-listening-topics">
-{(showAllListening ? sessions : sessions.slice(0, 6)).map(session => (
+{(showAllListening ? sessions : sessions.slice(0, 6)).map((session, index) => (
           <button
             type="button"
-            className="dm-listening-topic"
+            className={`dm-listening-topic${index >= 6 ? " dm-premium-preview" : ""}`}
+            aria-description={index >= 6 ? "Premium" : undefined}
             data-cefr-level={session.level.slice(0, 2).toLowerCase()}
             key={session.id}
             onClick={() => onOpen(session)}
@@ -98,6 +100,7 @@ src={`${import.meta.env.BASE_URL}deutschly-listening-rabbit-trimmed.webp`}
             </span>
             <strong>{localize(session.title[lang === "de" ? 1 : 0].replace(/ · (Slušanje|Hören)$/u, ""))}</strong>
             <small className="dm-practice-count">{session.items.length} {t("zadataka", "Aufgaben")}</small>
+            {index >= 6 && <PremiumBadge />}
             <span className="dm-listening-topic-arrow" aria-hidden="true"><ArrowRight size={17} /></span>
           </button>
         ))}

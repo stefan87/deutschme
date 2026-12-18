@@ -43,7 +43,7 @@ test("Listening, German in Germany i Speaking imaju 20+ kategorija bez oznaka ni
     const labels = await topics.allTextContents();
     expect(labels.every(label => !/\b[AB][12]\.[12]\b/u.test(label))).toBe(true);
     if (section.menu !== "Slušanje") await expect(topics.locator(".dm-practice-count")).toHaveCount(0);
-    const categoryStyles = await topics.evaluateAll(cards => cards.map(card => {
+    const categoryStyles = await topics.evaluateAll(cards => cards.slice(0, 6).map(card => {
       const style = getComputedStyle(card);
       return {
         borderColor: style.borderTopColor,
@@ -73,6 +73,76 @@ test("Listening, German in Germany i Speaking imaju 20+ kategorija bez oznaka ni
     }
   }
 });
+
+for (const width of [320, 390, 1024]) {
+  test(`premium oznake ne zaključavaju kategorije i nivoe na ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.addInitScript(state => localStorage.setItem("deutschme:v1", JSON.stringify(state)), study);
+    await page.goto("/");
+
+    const levels = page.locator(".lm-levels > button");
+    await expect(levels).toHaveCount(4);
+    await expect(levels.first().locator(".dm-premium-badge")).toHaveCount(0);
+    for (const index of [1, 2, 3]) {
+      await expect(levels.nth(index).locator(".dm-premium-badge")).toBeVisible();
+      await expect(levels.nth(index)).toHaveAttribute("aria-description", "Premium");
+      await expect(levels.nth(index).locator(".lm-level-icon")).toHaveCSS("filter", /grayscale\(1\)/);
+      await levels.nth(index).click();
+      await expect(page.locator(".lm-two-modules > button")).toHaveCount(2);
+      await page.getByRole("button", { name: "Nazad na nivoe" }).click();
+    }
+
+    for (const section of [
+      { menu: "Reči", root: ".dm-vocab", cards: ".dm-vocab-category", opened: ".dm-vocab-study" },
+      { menu: "Slušanje", root: ".dm-listening", cards: ".dm-listening-topic", opened: ".dm-exercise-content" },
+      { menu: "Govor", root: ".dm-speak", cards: ".dm-speak-topic", opened: ".dm-speaking-fullscreen" },
+      { menu: "German in Germany", root: ".dm-germany", cards: ".dm-germany-topic", opened: ".dm-exercise-content" },
+    ]) {
+      await page.goto("/");
+      if (section.menu === "Reči") {
+        await page.locator(".dm-bottom-nav").getByRole("button", { name: "Reči" }).click();
+      } else {
+        await openPracticeSection(page, section.menu, section.root);
+      }
+      await page.locator(section.root).getByRole("button", { name: "Sve kategorije" }).click();
+      const cards = page.locator(section.cards);
+      const count = await cards.count();
+      expect(count).toBeGreaterThan(6);
+      await expect(cards.locator(".dm-premium-badge")).toHaveCount(count - 6);
+      await expect(cards.nth(5).locator(".dm-premium-badge")).toHaveCount(0);
+      const overlaps = await cards.evaluateAll(elements => elements.slice(6).flatMap(element => {
+        const badge = element.querySelector(".dm-premium-badge")!.getBoundingClientRect();
+        const title = element.querySelector("strong")!.getBoundingClientRect();
+        return badge.bottom > title.top && badge.top < title.bottom ? [element.textContent] : [];
+      }));
+      expect(overlaps, section.menu).toEqual([]);
+      for (const index of [6, count - 1]) {
+        const card = cards.nth(index);
+        const badge = card.locator(".dm-premium-badge");
+        await expect(badge).toBeVisible();
+        await expect(card).toHaveAttribute("aria-description", "Premium");
+        const bounds = await card.evaluate(element => {
+          const card = element.getBoundingClientRect();
+          const badge = element.querySelector(".dm-premium-badge")!.getBoundingClientRect();
+          const title = element.querySelector("strong")!.getBoundingClientRect();
+          return {
+            fits: badge.left >= card.left && badge.right <= card.right && badge.top >= card.top && badge.bottom <= card.bottom,
+            overlapsTitle: badge.bottom > title.top && badge.top < title.bottom,
+            positions: `${element.textContent}: badge ${badge.top - card.top}..${badge.bottom - card.top}, title ${title.top - card.top}, children ${Array.from(element.querySelector(".dm-premium-badge")!.children).map(child => `${getComputedStyle(child).fontSize}/${getComputedStyle(child).lineHeight}`).join(",")}`,
+            background: getComputedStyle(element).backgroundImage,
+            iconFilter: getComputedStyle(element.querySelector("img")!.parentElement?.matches(".dm-vocab-category") ? element.querySelector("img")! : element.querySelector("img")!.parentElement!).filter,
+          };
+        });
+        expect(bounds.fits).toBe(true);
+        expect(bounds.overlapsTitle, `${section.menu}: ${bounds.positions}`).toBe(false);
+        expect(bounds.background).toContain("rgb(57, 72, 91)");
+        expect(bounds.iconFilter).toContain("grayscale(1)");
+      }
+      await cards.nth(6).click();
+      await expect(page.locator(section.opened).first()).toBeVisible();
+    }
+  });
+}
 
 test("vocabulary category cards use the A2 module palette", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -123,13 +193,15 @@ for (const width of [320, 390, 600]) {
           const text = title.getBoundingClientRect();
           const image = icon.getBoundingClientRect();
           const details = count?.getBoundingClientRect();
+          const badge = card.querySelector(".dm-premium-badge")?.getBoundingClientRect();
           const countVisible = count && getComputedStyle(count).display !== "none";
           const outside = text.left < box.left - 0.5 || text.right > box.right + 0.5 ||
             text.top < box.top - 0.5 || text.bottom > box.bottom + 0.5 ||
             image.left < box.left - 0.5 || image.right > box.right + 0.5 ||
             image.top < box.top - 0.5 || image.bottom > box.bottom + 0.5 ||
             image.bottom > text.top + 0.5 || title.scrollHeight > title.clientHeight + 1 ||
-            Boolean(countVisible && details && (details.bottom > box.bottom + 0.5 || text.bottom > details.top + 0.5));
+            Boolean(countVisible && details && (details.bottom > box.bottom + 0.5 || text.bottom > details.top + 0.5)) ||
+            Boolean(badge && badge.bottom > text.top + 0.5 && badge.top < text.bottom - 0.5);
           return outside ? [`${title.textContent}: card=${box.top.toFixed(1)}..${box.bottom.toFixed(1)}, image=${image.top.toFixed(1)}..${image.bottom.toFixed(1)}, title=${text.top.toFixed(1)}..${text.bottom.toFixed(1)}, scroll=${title.scrollHeight}/${title.clientHeight}`] : [];
         }));
         expect(problems, `${section.menu}: ${problems.join("; ")}`).toEqual([]);
@@ -145,11 +217,13 @@ for (const width of [320, 390, 600]) {
         const box = card.getBoundingClientRect();
         const text = title.getBoundingClientRect();
         const image = icon.getBoundingClientRect();
+        const badge = card.querySelector(".dm-premium-badge")?.getBoundingClientRect();
         return text.left < box.left - 0.5 || text.right > box.right + 0.5 ||
           text.top < box.top - 0.5 || text.bottom > box.bottom + 0.5 ||
           image.left < box.left - 0.5 || image.right > box.right + 0.5 ||
           image.top < box.top - 0.5 || image.bottom > box.bottom + 0.5 ||
-          image.bottom > text.top + 0.5 || title.scrollHeight > title.clientHeight + 1
+          image.bottom > text.top + 0.5 || title.scrollHeight > title.clientHeight + 1 ||
+          Boolean(badge && badge.bottom > text.top + 0.5 && badge.top < text.bottom - 0.5)
           ? [title.textContent || ""] : [];
       }));
       expect(vocabularyProblems).toEqual([]);

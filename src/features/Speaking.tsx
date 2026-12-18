@@ -6,6 +6,7 @@ import type { Lang } from "../core/types";
 import Sound from "./Sound";
 import { practiceScenes } from "../data/content";
 import { practiceIcon } from "../data/practice-icons";
+import PremiumBadge from "../components/PremiumBadge";
 type SpeakingTopic = {
   id: string;
   sr: string;
@@ -227,7 +228,7 @@ src={`${import.meta.env.BASE_URL}deutschly-speaking-aligned.webp`}
       <div className="dm-speak-section-head"><h2>{t("Izaberi situaciju", "Situation auswählen")}</h2></div>
       <div className="dm-speak-topics">
         {(showAllSpeaking ? topics : topics.slice(0, 6)).map((item, index) =>
- <button type="button" key={item.id} className="dm-speak-topic" data-cefr-level={practiceScenes[index].level.slice(0, 2).toLowerCase()} onClick={() => openTopic(index)}>
+ <button type="button" key={item.id} className={`dm-speak-topic${index >= 6 ? " dm-premium-preview" : ""}`} aria-description={index >= 6 ? "Premium" : undefined} data-cefr-level={practiceScenes[index].level.slice(0, 2).toLowerCase()} onClick={() => openTopic(index)}>
 <span className="dm-speak-topic-icon" aria-hidden="true">
     <img
       src={practiceIcon(item.id)}
@@ -238,6 +239,7 @@ src={`${import.meta.env.BASE_URL}deutschly-speaking-aligned.webp`}
     />
 </span>
           <strong>{t(item.sr, item.de)}</strong>
+          {index >= 6 && <PremiumBadge />}
           <span className="dm-speak-topic-arrow" aria-hidden="true">
   <ArrowRight size={17} />
 </span>  

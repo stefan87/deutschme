@@ -9,6 +9,7 @@ import type { Lang, LevelId } from "../core/types";
 import { PASSING_SCORE } from "../core/engine";
 import { a1FinalAssessmentId, unitAssessmentId } from "../core/unitAssessment";
 import { choose, toCroatian } from "../core/i18n";
+import PremiumBadge from "../components/PremiumBadge";
 import "./LearningMapLevels.css";
 
 type Level = "A1" | "A2" | "B1" | "B2";
@@ -242,14 +243,15 @@ export default function LearningMapLevels({lang,completed = {},onOpenModule,subl
         const active=i===0;
         const known=completed.A1 !== undefined;
         const percent=active ? Math.round(a11Percent * 0.5) : known ? Math.round(Math.max(0,Math.min(6,completed.A1!))/6*100) : null;
-        return <button type="button" className={`lm-level ${i===0?"lm-level-active":"lm-level-ready"}`} key={l}
+        return <button type="button" className={`lm-level ${i===0?"lm-level-active":"lm-level-ready dm-premium-preview"}`} key={l}
           onClick={()=>{setLevel(l);setOpenedModule(null);setExpandedUnit(-1);setNotice("");setBlocked(null)}}
+          aria-description={active ? undefined : "Premium"}
           aria-label={`${l}${active?localize(", u toku"):localize(", dostupno")}`}>
           <span className={`lm-level-corner ${active ? "lm-level-corner-active" : "lm-level-corner-ready"}`} aria-hidden="true">{active ? <><i />{localize("Aktivan")}</> : localize("Dostupno")}</span>
           <span className="lm-level-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg></span>
           <span className={`lm-level-icon-ring ${active ? "lm-level-icon-progress" : ""}`} style={active ? { "--lm-level-percent": `${percent ?? 0}%` } as CSSProperties : undefined}><img className="lm-level-icon lm-level-icon-img" src={`${import.meta.env.BASE_URL}icons/${levelIcons[l]}`} alt="" aria-hidden="true" /></span>
           {i===0?<span className="lm-level-status">{percent===null?"U toku":`${percent}% završeno`}</span>
-            :<><small>Spremno za pregled</small></>}
+            :<PremiumBadge />}
         </button>
       })}
     </div> : <>

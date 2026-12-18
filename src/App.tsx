@@ -62,6 +62,7 @@ import {
 } from "react-icons/fa6";
 import Auth from "./features/Auth";
 import DeviceGate from "./components/DeviceGate";
+import PremiumBadge from "./components/PremiumBadge";
 import { registerCurrentDevice } from "./services/devices";
 import Placement from "./features/placement/Placement";
 import {
@@ -1751,7 +1752,8 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
 {practiceScenes.slice(0, showAllGermany ? practiceScenes.length : 6).map((session, i) => (
                     <button
                       type="button"
-                      className="dm-germany-topic"
+                      className={`dm-germany-topic${i >= 6 ? " dm-premium-preview" : ""}`}
+                      aria-description={i >= 6 ? "Premium" : undefined}
                       data-cefr-level={session.level.slice(0, 2).toLowerCase()}
                       key={session.id}
                       onClick={() => open(session)}
@@ -1767,6 +1769,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
 </span>
 
                       <strong>{localize(session.title[k])}</strong>
+                      {i >= 6 && <PremiumBadge />}
                       <span className="dm-germany-topic-arrow" aria-hidden="true">
   <ArrowRight size={17} />
 </span>

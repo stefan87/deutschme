@@ -1,0 +1,53 @@
+.shell:not(.dm-session-fullscreen) :is(.dm-vocab.dm-vocab, .dm-listening.dm-listening, .dm-speak.dm-speak, .dm-germany.dm-germany) :is(.dm-vocab-category.dm-premium-preview, .dm-listening-topic.dm-premium-preview, .dm-speak-topic.dm-premium-preview, .dm-germany-topic.dm-premium-preview),
+.lm-page .lm-levels .lm-level.dm-premium-preview {
+  background: linear-gradient(145deg, #39485b, #26364c) !important;
+  border-color: #69798a !important;
+  box-shadow: inset 0 1px 3px #ffffff30, 0 8px 18px #0005 !important;
+}
+
+.shell:not(.dm-session-fullscreen) :is(.dm-vocab, .dm-listening, .dm-speak, .dm-germany) .dm-premium-preview :is(.dm-vocab-category-icon, .dm-listening-topic-icon, .dm-speak-topic-icon, .dm-germany-topic-icon),
+.lm-page .lm-levels .dm-premium-preview .lm-level-icon {
+  filter: grayscale(1) !important;
+  opacity: .6 !important;
+}
+
+.shell:not(.dm-session-fullscreen) :is(.dm-vocab, .dm-listening, .dm-speak, .dm-germany) .dm-premium-preview :is(.dm-vocab-category-arrow, .dm-listening-topic-arrow, .dm-speak-topic-arrow, .dm-germany-topic-arrow),
+.lm-page .lm-levels .dm-premium-preview .lm-level-arrow {
+  filter: grayscale(1) !important;
+  opacity: .6 !important;
+}
+
+.shell:not(.dm-session-fullscreen) :is(.dm-vocab, .dm-listening, .dm-speak, .dm-germany) .dm-premium-preview > .dm-premium-badge {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.shell .dm-premium-preview > .dm-premium-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow: 0 2px 4px #000;
+  pointer-events: none;
+}
+
+.shell .dm-premium-preview > .dm-premium-badge > span:first-child {
+  font-size: 24px;
+}
+
+@media (max-width: 600px) {
+  .shell:not(.dm-session-fullscreen) :is(.dm-vocab, .dm-listening, .dm-speak, .dm-germany) .dm-premium-preview > .dm-premium-badge {
+    top: 27%;
+    font-size: 11px;
+  }
+  .shell .dm-premium-preview > .dm-premium-badge > span:first-child {
+    font-size: 20px;
+  }
+}

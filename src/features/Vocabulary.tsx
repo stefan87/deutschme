@@ -15,6 +15,7 @@ import type { CatalogWord } from "../data/vocabulary-catalog";
 import Exercise, { Visual } from "./Exercise";
 import Sound from "./Sound";
 import PronounceText from "./PronounceText";
+import PremiumBadge from "../components/PremiumBadge";
 
 type CategorizedWord = CatalogWord;
 function normalizeSearch(value: string): string {
@@ -280,8 +281,8 @@ useEffect(() => {
     <ArrowRight size={16} aria-hidden="true" />
   </button>
 </div>      <div className="dm-vocab-categories">
-        {(showAllCategories ? categoryItems : categoryItems.slice(0, 6)).map(c => {
-          return <button type="button" key={c.id} className="dm-vocab-category" onClick={(event) => start("cards", c.id, event.currentTarget)}>
+        {(showAllCategories ? categoryItems : categoryItems.slice(0, 6)).map((c, index) => {
+          return <button type="button" key={c.id} className={`dm-vocab-category${index >= 6 ? " dm-premium-preview" : ""}`} aria-description={index >= 6 ? "Premium" : undefined} onClick={(event) => start("cards", c.id, event.currentTarget)}>
 <img
   className="dm-vocab-category-icon"
 src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp${["money", "sport", "culture"].includes(categoryIconFile(c.label)) ? "?v=3" : categoryIconFile(c.label) === "vocabulary" ? "?v=2" : ""}`}
@@ -290,6 +291,7 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
   aria-hidden="true"
 />
 <strong>{c.label}</strong>
+{index >= 6 && <PremiumBadge />}
 <span className="dm-vocab-category-arrow" aria-hidden="true">
   <ArrowRight size={17} />
 </span></button>;       

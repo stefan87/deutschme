@@ -10329,7 +10329,7 @@ overflow:hidden!important;background:transparent!important;box-shadow:none!impor
  color:#f5fbff!important;transform:none!important;
 }
 .shell:not(.dm-session-fullscreen)
-.dm-speak .dm-speak-topic > span:not(.dm-speak-topic-arrow) {
+.dm-speak .dm-speak-topic > span.dm-speak-topic-icon {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -10350,7 +10350,7 @@ overflow:hidden!important;background:transparent!important;box-shadow:none!impor
 }
 
 .shell:not(.dm-session-fullscreen)
-.dm-speak .dm-speak-topic > span:not(.dm-speak-topic-arrow) > img {
+.dm-speak .dm-speak-topic > span.dm-speak-topic-icon > img {
   display: block !important;
 
   width: 100% !important;
