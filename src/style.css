@@ -12690,9 +12690,6 @@ body:has(.dm-germany > .dm-germany-hero.dm-germany-banner) {
 .dm-profile-new-panel .dm-profile-new-placement{padding:16px;margin-top:20px;}
 .dm-profile-new-panel .dm-profile-new-placement h3{color:#7fe4ff;}
 
-/* Profile only: no breadcrumb/settings/logout bar above centered avatar. */
-.main-shell > .top.dm-profile-hide-top{display:none!important}
-
 /* Landing pages share the Vocabulary layout without affecting their exercises. */
 .shell:not(.dm-session-fullscreen) :is(.dm-speak.dm-speak, .dm-listening.dm-listening, .dm-germany.dm-germany):has(> :is(.dm-speak-banner, .dm-listening-banner, .dm-germany-banner)) {
   display: grid !important;

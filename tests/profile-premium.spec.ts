@@ -202,7 +202,7 @@ test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page })
   await page.goto("/");
   await page.locator(".top").getByRole("button", { name: "Podešavanja" }).click();
   const topSignOut = page.locator(".top-right .dm-top-signout");
-  await expect(topSignOut).toBeAttached();
+  await expect(topSignOut).toBeVisible();
   await expect(page.locator(".dm-profile-actions").getByRole("button", { name: "Odjavi se" })).toHaveCount(0);
   const devices = page.locator(".dm-profile-actions").getByRole("button", { name: "Uređaji" });
   const subscription = page.locator(".dm-profile-actions").getByRole("button", { name: "Pretplata" });
@@ -234,10 +234,10 @@ test("prijavljeni korisnik menja lozinku i može da se odjavi", async ({ page })
   await page.getByRole("button", { name: "Zatvori promenu lozinke" }).click();
   await expect(page.getByLabel("Nova lozinka")).toHaveCount(0);
   await page.evaluate(() => Reflect.set(window, "testSignOutError", true));
-  await topSignOut.evaluate((element: HTMLButtonElement) => element.click());
+  await topSignOut.click();
   await expect(page.locator(".dm-profile-signout-error")).toHaveText("Greška pri odjavi");
   await page.evaluate(() => Reflect.set(window, "testSignOutError", false));
-  await topSignOut.evaluate((element: HTMLButtonElement) => element.click());
+  await topSignOut.click();
   expect(await page.evaluate(() => Reflect.get(window, "testSignOut"))).toBe(true);
   await expect(page.getByRole("heading", { name: "Prijavi se" })).toBeVisible();
 });

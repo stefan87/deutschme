@@ -882,7 +882,7 @@ const levelCards = (
         </div>
       </aside>
       <div className="main-shell">
-        <header className={`top ${page === "profile" ? "dm-profile-hide-top" : ""}`} ref={topHeader}>
+        <header className="top" ref={topHeader}>
           <div className="top-left" ref={topLeft}>
             <button
               className="icon-btn menu"
