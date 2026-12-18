@@ -1,6 +1,7 @@
 import { grade } from "../core/engine";
 import CarrotConfetti from "./CarrotConfetti";
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { ArrowRight, AudioLines, MessageCircle } from "./icons";
 import { shuffle } from "../data/content";
 import { choose, taskNames, toCroatian } from "../core/i18n";
@@ -15,7 +16,7 @@ export function Visual({ value }: { value: string }) {
 }
 
 export default function Exercise({
-  q: sourceQuestion, lang, cursor, onAnswer, onNext, showPoints = true, playPrompt = false, defaultDialogueOptions = false, isVocabularyQuiz = false,
+  q: sourceQuestion, lang, cursor, onAnswer, onNext, showPoints = true, playPrompt = false, defaultDialogueOptions = false, isVocabularyQuiz = false, children,
 }: {
   q: Question;
   lang: Lang;
@@ -26,6 +27,7 @@ export default function Exercise({
   playPrompt?: boolean;
   defaultDialogueOptions?: boolean;
   isVocabularyQuiz?: boolean;
+  children?: ReactNode;
 }) {
   const de = lang === "de";
   const t = (sr: string, german: string) => choose(lang, sr, german);
@@ -431,6 +433,7 @@ lang={isSerbianPrompt ? lang : "de"}
           })}
         </div>
       )}
+      {children}
       <CarrotConfetti active={!!cursor.graded?.ok} />
       {disabled && (
           <div ref={feedbackRef} className={`dm-neon-result ${cursor.graded?.ok ? "ok" : "miss"}`} role="status">

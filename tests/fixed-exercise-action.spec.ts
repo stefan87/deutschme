@@ -32,10 +32,17 @@ test("dugme u vežbi vokabulara ostaje na dnu i ne prekriva rezultat", async ({ 
   expect(result!.y + result!.height).toBeLessThanOrEqual(after!.y);
   await action.click();
   await expect(action).toHaveText(/Proveri odgovor/);
+  const note = form.getByText("Vežba ne menja status naučenih reči. Za označavanje koristi kartice.");
+  await note.scrollIntoViewIfNeeded();
+  const noteBounds = await note.boundingBox();
+  const contentAfterScroll = await content.boundingBox();
+  expect(noteBounds && contentAfterScroll).toBeTruthy();
+  expect(noteBounds!.y + noteBounds!.height).toBeLessThanOrEqual(contentAfterScroll!.y + contentAfterScroll!.height);
+  expect(noteBounds!.y + noteBounds!.height).toBeLessThanOrEqual(before!.y);
 });
 
 test("hrvatska vežba reči ne prikazuje dodatne naslove i uputstva", async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize({ width: 390, height: 760 });
   await page.addInitScript(() => localStorage.setItem("deutschme:v1", JSON.stringify({
     profile: { name: "Test", language: "hr", native: "sr", start: "A1.1", goal: 10, theme: "dark" },
     xp: 0, results: {}, awards: {}, days: {}, activity: "", cards: {}, cursor: null,
@@ -48,5 +55,12 @@ test("hrvatska vežba reči ne prikazuje dodatne naslove i uputstva", async ({ p
   await expect(form.locator(".eyebrow")).toHaveCount(0);
   await expect(form.locator("h2")).toHaveCount(0);
   await expect(form.getByText("Odaberi hrvatsko značenje.", { exact: true })).toHaveCount(0);
-  await expect(form.getByRole("button", { name: "Provjeri odgovor" })).toBeVisible();
+  const action = form.getByRole("button", { name: "Provjeri odgovor" });
+  await expect(action).toBeVisible();
+  const note = form.getByText("Vježba ne mijenja status naučenih riječi. Za označavanje koristi kartice.");
+  await note.scrollIntoViewIfNeeded();
+  const noteBounds = await note.boundingBox();
+  const actionBounds = await action.boundingBox();
+  expect(noteBounds && actionBounds).toBeTruthy();
+  expect(noteBounds!.y + noteBounds!.height).toBeLessThanOrEqual(actionBounds!.y);
 });

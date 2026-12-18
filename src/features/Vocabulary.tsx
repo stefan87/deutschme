@@ -392,8 +392,9 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
           setQuizIndex(quizPos + 1);
           setQuizGraded(undefined);
         }}
-      />
-      <small className="muted">{t("Vežba ne menja status naučenih reči. Za označavanje koristi kartice.", "Diese Übung ändert den Lernstatus nicht. Verwende dazu die Karten.")}</small>
+      >
+        <small className="muted">{t("Vežba ne menja status naučenih reči. Za označavanje koristi kartice.", "Diese Übung ändert den Lernstatus nicht. Verwende dazu die Karten.")}</small>
+      </Exercise>
     </div> : <p className="card">{t("Nema reči za vežbu.", "Keine Wörter zum Üben.")}</p>)}
 
    
