@@ -12,8 +12,9 @@
 }
 .dm-profile-new .dm-profile-actions {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  width: min(220px, 100%);
+  width: min(360px, 100%);
   margin: 0 auto 20px;
 }
 .dm-profile-new .dm-profile-signout {
@@ -32,6 +33,34 @@
 }
 .dm-profile-new .dm-profile-actions .dm-profile-signout { width: 100%; }
 .dm-profile-new .dm-profile-signout:disabled { opacity: .6; cursor: wait; }
+.shell:not(.dm-session-fullscreen):has(.dm-profile-new) .top-right .dm-top-signout {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 86px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #172b45;
+  color: var(--ink);
+  box-shadow: 0 5px 15px #0004;
+  white-space: nowrap;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-profile-new) .top-right .dm-top-premium {
+  display: none !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-profile-new) .top-left {
+  display: none !important;
+}
+.shell:not(.dm-session-fullscreen):has(.dm-profile-new) .top-right {
+  width: 100%;
+  justify-content: flex-end;
+  margin-left: auto;
+}
 .dm-profile-new .dm-profile-signout-error {
   margin: 0 0 12px;
   color: #ffd1d1;
@@ -227,7 +256,6 @@
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.dm-account-actions .dm-account-signout { justify-self: start; margin: 3px 0 8px; }
 .dm-account-password-toggle {
   display: flex;
   align-items: center;

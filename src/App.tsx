@@ -942,6 +942,16 @@ const levelCards = (
      style={{ width: 25, height: 25, objectFit: "contain", display: "block" }}
    />
 </button>
+              {page === "profile" && account && cloud && (
+                <button
+                  type="button"
+                  className="secondary dm-top-signout"
+                  onClick={() => void signOut("header")}
+                  disabled={signOutBusy}
+                >
+                  {t("Odjavi se", "Abmelden")}
+                </button>
+              )}
           </div>
         </header>
         <main
@@ -2020,16 +2030,6 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   <span className="dm-profile-level">{t("Tvoj nivo", "Dein Niveau")} · {s.profile.start}</span>
                 </div>
                 <div className="dm-profile-actions">
-                  {account && cloud && (
-                    <button
-                      type="button"
-                      className="dm-profile-signout"
-                      onClick={() => void signOut("header")}
-                      disabled={signOutBusy}
-                    >
-                      {t("Odjavi se", "Abmelden")}
-                    </button>
-                  )}
                   {account && cloud && (
                     <button
                       type="button"

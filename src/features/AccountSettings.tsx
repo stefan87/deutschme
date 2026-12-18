@@ -56,7 +56,6 @@ export default function AccountSettings({ account, lang, onSignOut, signOutBusy,
       {account && available && <>
         <p>{t("Prijavljen/a kao", "Angemeldet als")}: <strong>{account.email || t("Nepoznat email", "Unbekannte E-Mail")}</strong></p>
         <p>{t("Email potvrđen", "E-Mail bestätigt")}: {account.email_confirmed_at ? t("Da", "Ja") : t("Ne", "Nein")}</p>
-        <button className="secondary dm-account-signout" type="button" onClick={onSignOut} disabled={signOutBusy}>{t("Odjavi se", "Abmelden")}</button>
         {signOutError && <p role="alert" className="callout">{signOutError}</p>}
       </>}
       <button className="dm-account-password-toggle" type="button" disabled={!available || busy} aria-expanded={passwordOpen} aria-controls={passwordOpen ? "dm-account-password-form" : undefined} onClick={() => {
