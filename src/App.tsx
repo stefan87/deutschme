@@ -61,6 +61,7 @@ import {
   FaSeedling, FaTrophy, FaUser,
 } from "react-icons/fa6";
 import Auth from "./features/Auth";
+import DeviceGate from "./components/DeviceGate";
 import Placement from "./features/placement/Placement";
 import {
   allSessions,
@@ -201,6 +202,8 @@ const [showAllGermany, setShowAllGermany] = useState(false);
 
   const [account,setAccount]=useState<Account|null>(null);
   const [authReady,setAuthReady]=useState(!cloud);
+  const [deviceGatePassed,setDeviceGatePassed]=useState(false);
+  const [deviceLoading,setDeviceLoading]=useState(false);
   const [cloudError,setCloudError]=useState("");
   const [signOutError, setSignOutError] = useState("");
   const [signOutBusy, setSignOutBusy] = useState(false);
@@ -273,13 +276,47 @@ const [showAllGermany, setShowAllGermany] = useState(false);
       if(!alive)return;
       const user=session?.user||null;
       setAccount(user);
-      if(!user){if(pendingSave.current)clearTimeout(pendingSave.current);activeUserId.current=null;cloudLoaded.current=false;live.current=fresh();setState(fresh());setAuthReady(true);return;}
-      if(activeUserId.current===user.id&&cloudLoaded.current)return;
-      activeUserId.current=user.id;cloudLoaded.current=false;setAuthReady(false);
-      void loadCloud(user.id).then(data=>{if(!alive||activeUserId.current!==user.id)return;live.current=data;setState(data);cloudLoaded.current=true;setAuthReady(true);setCloudError('');}).catch(e=>{if(!alive||activeUserId.current!==user.id)return;setCloudError('Nije moguće učitati napredak. Proveri bazu i vezu. '+String(e));setAuthReady(true)});
+      if(!user){
+        if(pendingSave.current)clearTimeout(pendingSave.current);
+        activeUserId.current=null;
+        cloudLoaded.current=false;
+        setDeviceGatePassed(false);
+        setDeviceLoading(false);
+        live.current=fresh();setState(fresh());setAuthReady(true);
+        return;
+      }
+      if(activeUserId.current===user.id)return;
+      if(pendingSave.current)clearTimeout(pendingSave.current);
+      activeUserId.current=user.id;
+      cloudLoaded.current=false;
+      setDeviceGatePassed(false);
+      setDeviceLoading(false);
+      live.current=fresh();setState(fresh());
+      setCloudError('');
+      setAuthReady(true);
     });
     return ()=>{alive=false;subscription.unsubscribe()};
   },[]);
+  async function continueAfterDeviceCheck(){
+    if(!account || deviceLoading || deviceGatePassed)return;
+    const userId=account.id;
+    setDeviceLoading(true);
+    setCloudError('');
+    try {
+      const data=await loadCloud(userId);
+      if(activeUserId.current!==userId)return;
+      live.current=data;
+      setState(data);
+      cloudLoaded.current=true;
+      setDeviceGatePassed(true);
+    }catch(e){
+      if(activeUserId.current===userId){
+        setCloudError('Nije moguće učitati napredak. Proveri bazu i vezu. '+String(e));
+      }
+    }finally{
+      if(activeUserId.current===userId)setDeviceLoading(false);
+    }
+  }
   useEffect(()=>()=>{if(pendingSave.current)clearTimeout(pendingSave.current)},[]);
   function change(update: (state: Study) => Study) {
     const n = update(live.current);
@@ -560,6 +597,11 @@ useEffect(() => {
         : t("Početnik", "Einsteiger");
   if(cloud&&!authReady)return <div className="welcome-main"><h2>{localize("Učitavanje naloga i napretka...")}</h2></div>;
   if(cloud&&!account)return <Auth lang={lang}/>;
+  if(cloud&&account&&!deviceGatePassed)return <>
+    <DeviceGate key={account.id} onContinue={()=>void continueAfterDeviceCheck()}/>
+    {deviceLoading && <p role="status">Učitavanje napretka...</p>}
+    {cloudError && <p role="alert" className="callout">{cloudError}</p>}
+  </>;
   if(cloud&&cloudError&&!cloudLoaded.current)return <div className="welcome-main"><h2>{localize("Greška pri učitavanju")}</h2><p role="alert">{cloudError}</p><button className="secondary" onClick={()=>void cloud?.auth.signOut()}>{t("Odjavi se", "Abmelden")}</button></div>;
   if (assessment) return <Suspense fallback={<div role="status">{t("Učitavanje testa…", "Test wird geladen…")}</div>}>
     <UnitAssessment session={assessment} lang={lang} onExit={() => { setAssessment(null); setAssessmentInProgress(false); }}
