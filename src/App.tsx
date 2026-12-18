@@ -1967,6 +1967,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   <button
                     type="button"
                     className="dm-profile-signout"
+                    style={{ width: "104px", height: "44px", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}
                     onClick={() => void signOut("header")}
                     disabled={signOutBusy}
                   >
@@ -1977,7 +1978,7 @@ src={`${import.meta.env.BASE_URL}deutschme-germany-rabbit-portrait-v2.webp`}
                   <button
                     type="button"
                     className="dm-profile-signout"
-                    style={{ top: "64px" }}
+                    style={{ top: "64px", width: "104px", height: "44px", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}
                     onClick={() => setShowDevicesFromSettings(true)}
                   >
                     {t("Uređaji", "Geräte")}
