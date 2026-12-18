@@ -9299,6 +9299,7 @@ max-height: var(--dm-category-icon-size) !important;
   display: none !important;
 }
 .dm-listening .dm-listening-example .dm-listening-quick-player:not(.is-playing) .dm-neon-play::after {
+  display: block !important;
   content: "" !important;
   width: 0 !important;
   height: 0 !important;

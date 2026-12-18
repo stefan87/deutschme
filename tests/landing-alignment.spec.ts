@@ -160,6 +160,11 @@ test("Croatian listening title and centered listening-style quick-example player
   expect(Math.abs(playerBounds!.x + playerBounds!.width / 2 - (exampleBounds!.x + exampleBounds!.width / 2))).toBeLessThan(1);
   await expect(playerButton).toHaveCSS("border-top-width", "5px");
   await expect(playerButton).toHaveCSS("background-image", /radial-gradient/);
+  const playIcon = await playerButton.evaluate(element => {
+    const style = getComputedStyle(element, "::after");
+    return { display: style.display, content: style.content, border: style.borderLeftWidth };
+  });
+  expect(playIcon).toEqual({ display: "block", content: '""', border: "18px" });
   const transcript = example.locator(".dm-quick-audio-transcript");
   const transcriptBounds = await transcript.boundingBox();
   expect(transcriptBounds!.y).toBeGreaterThanOrEqual(playerBounds!.y + playerBounds!.height);
