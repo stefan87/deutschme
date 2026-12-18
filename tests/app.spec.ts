@@ -151,6 +151,19 @@ test("Kurikulum, ispit i interni sertifikat", async ({ page }) => {
   await expect(page.locator(".certificate")).toContainText("A1.1 · 100%");
   expect((await stored(page)).awards["exam:A1.1-exam"]).toBe(250);
 });
+test("Stranica za prijavu prikazuje novi dizajn i zadržava registraciju", async ({ page }) => {
+  test.skip(!process.env.VITE_SUPABASE_URL, "Supabase login is shown only when cloud auth is configured.");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Dobro došao nazad!" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Prijavi se" })).toBeVisible();
+  await expect(page.getByLabel("Email")).toBeVisible();
+  await expect(page.getByLabel("Lozinka")).toBeVisible();
+  await expect.poll(() => page.locator(".dm-auth-rabbit").evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await page.getByRole("button", { name: "Nemaš nalog? Registruj se" }).click();
+  await expect(page.getByRole("heading", { name: "Napravi račun" })).toBeVisible();
+  await expect(page.getByLabel("Lozinka")).toHaveAttribute("autocomplete", "new-password");
+});
 test("Mobilni prikaz, teme i nemački interfejs", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 780 });
   await signup(page);
