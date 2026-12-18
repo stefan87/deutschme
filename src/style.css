@@ -684,7 +684,8 @@ h1, h2, h3, .brand {
 .dm-vocab-favorites{width:100%}
 .dm-vocab-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px;background:var(--soft);border:1px solid var(--border);border-radius:15px}
 .dm-vocab-filters label{display:grid;gap:5px;font-weight:750}
-.dm-vocab-study,.dm-vocab-quiz{display:grid;gap:13px;padding:20px;border:1px solid #178994;border-radius:19px;background:linear-gradient(145deg,#083845,#041e2b);min-width:0}
+.dm-vocab-study{display:grid;gap:13px;padding:20px;border:1px solid #178994;border-radius:19px;background:linear-gradient(145deg,#083845,#041e2b);min-width:0}
+.dm-vocab-quiz{display:grid;gap:13px;min-width:0}
 .dm-vocab-study{justify-items:center;text-align:center}
 .dm-vocab-study .picture{width:100%;min-height:170px}
 .dm-vocab-study .pager{justify-content:center}
@@ -697,9 +698,9 @@ h1, h2, h3, .brand {
 .dm-vocab-quiz-option.right{border-color:#49ffcc;background:#105347}
 .dm-vocab-quiz-option.wrong{border-color:#ff8da3;background:#502d3a}
 .dm-vocab-next{width:100%;margin-top:4px}
-@media(max-width:740px){.dm-vocab{gap:12px}.dm-vocab-head h2{font-size:1.22rem}.dm-vocab-hero{padding:14px}.dm-vocab-hero-main{grid-template-columns:100px minmax(0,1fr)}.dm-vocab-category{min-height:110px}.dm-vocab-progress-content{gap:20px}.dm-vocab-study,.dm-vocab-quiz{padding:15px}}
+@media(max-width:740px){.dm-vocab{gap:12px}.dm-vocab-head h2{font-size:1.22rem}.dm-vocab-hero{padding:14px}.dm-vocab-hero-main{grid-template-columns:100px minmax(0,1fr)}.dm-vocab-category{min-height:110px}.dm-vocab-progress-content{gap:20px}.dm-vocab-study{padding:15px}}
 @media(max-width:390px){.dm-vocab-categories{gap:7px}.dm-vocab-category{min-height:106px;padding:9px 4px}.dm-vocab-category strong{font-size:.76rem}.dm-vocab-category small{font-size:.67rem}.dm-vocab-hero-main{grid-template-columns:80px minmax(0,1fr)}.dm-vocab-illustration{font-size:2.8rem}.dm-vocab-filters{grid-template-columns:1fr}}
-:root[data-theme="light"] .dm-vocab-category,:root[data-theme="light"] .dm-vocab-study,:root[data-theme="light"] .dm-vocab-quiz,:root[data-theme="light"] .dm-vocab-hero,:root[data-theme="light"] .dm-vocab-progress{background:#f4fcfd;color:#10303b;border-color:#9bcdd1}
+:root[data-theme="light"] .dm-vocab-category,:root[data-theme="light"] .dm-vocab-study,:root[data-theme="light"] .dm-vocab-hero,:root[data-theme="light"] .dm-vocab-progress{background:#f4fcfd;color:#10303b;border-color:#9bcdd1}
 :root[data-theme="light"] .dm-vocab-category small,:root[data-theme="light"] .dm-vocab-hero-main p{color:#526a73}
 :root[data-theme="light"] .dm-vocab-quiz-option{background:#fff;color:#10303b;border-color:#9bcdd1}
 :root[data-theme="light"] .dm-vocab-ring:before{background:#f4fcfd}

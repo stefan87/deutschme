@@ -363,7 +363,7 @@ src={`${import.meta.env.BASE_URL}icons/dm-icon-${categoryIconFile(c.label)}.webp
   )
 )}
 
-{mode === "quiz" && (quizQuestion ? <div className="dm-vocab-quiz dm-unified-exercise-surface">
+{mode === "quiz" && (quizQuestion ? <div className="dm-vocab-quiz">
       <div className="line">
         <strong>{t("Pitanje", "Frage")} {quizPos + 1}/{quizWords.length}</strong>
         <button type="button" className="quiet" onClick={() => { setMode("home"); reset(); scrollFocus.restore(); }}>
