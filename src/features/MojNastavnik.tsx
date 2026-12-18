@@ -4,6 +4,7 @@ import { teacherEntries } from "../data/moj-nastavnik-questions";
 import { teacherExcelEntries } from "../data/moj-nastavnik-excel";
 import type { Lang } from "../core/types";
 import { toCroatian } from "../core/i18n";
+import { ArrowRight } from "./icons";
 const allTeacherEntries = [...teacherEntries, ...teacherExcelEntries];
 const popularEntries = [
   {
@@ -157,7 +158,8 @@ return <section className="dm-mnt">
 .dm-mnt-card-main{min-width:0;display:flex;align-items:center;gap:9px}
 .dm-mnt-card-main>span:last-child{min-width:0}
 .dm-mnt-card-icon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border:1px solid rgba(164,196,233,.2);border-radius:11px;background:#1b3554;font-size:18px}
-.dm-mnt-card b{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border:0;border-radius:50%;background:#1478cf;font-size:22px;line-height:1;color:white}
+.dm-mnt-card-arrow{flex:none}
+.dm-mnt-card-arrow svg{stroke-width:2.5}
 .dm-mnt-empty{color:#b6d8e8;padding:12px}
 @media(max-width:700px){.dm-mnt{padding:0 8px 115px}.dm-mnt-card{min-height:72px;padding:9px;font-size:13px}.dm-mnt-search{gap:7px}.dm-mnt-field{padding:0 10px}.dm-mnt-ask{min-width:76px;padding:0 13px}}
 @media(max-width:360px){.dm-mnt-head{padding-left:5px;padding-right:5px}.dm-mnt-head ul{gap:5px}.dm-mnt-head li{padding:6px 4px;font-size:9px}.dm-mnt-grid{grid-template-columns:1fr}.dm-mnt-field>span{display:none}.dm-mnt-card{font-size:14px}}
@@ -200,7 +202,7 @@ return <section className="dm-mnt">
 <form className="dm-mnt-search" onSubmit={e=>{e.preventDefault();ask();}}><label className="dm-mnt-field"><span aria-hidden="true">💬</span><input aria-label={localize("Pitanje za nastavnika")} value={query} onChange={e=>{setQuery(e.target.value);setShowAll(false);}} placeholder={localize("Napiši svoje pitanje...")} /></label><button type="submit" className="dm-mnt-ask">➤ {localize("Pitaj")}</button></form>
   <h2><span className="dm-mnt-popular-icon" aria-hidden="true">💡</span><span>{normalizedQuery ? `${localize("Pronađena pitanja")} (${matches.length})` : localize("Popularna pitanja")}</span></h2>
   {normalizedQuery && <p className="dm-mnt-empty" role="status">{localize("Predlozi se ažuriraju dok kucaš. Klikni na pitanje da otvoriš objašnjenje.")}</p>}
-  <div className="dm-mnt-grid">{normalizedQuery ? (showAll ? matches : matches.slice(0,12)).map(({entry,index})=><button type="button" key={`result-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span className="dm-mnt-card-main"><span className="dm-mnt-card-icon" aria-hidden="true">{questionIcon(entry.question)}</span><span>{localize(entry.question)}</span></span><b aria-hidden="true">›</b></button>) : popularEntries.map((entry,index)=><button type="button" key={`popular-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span className="dm-mnt-card-main"><span className="dm-mnt-card-icon" aria-hidden="true">{questionIcon(entry.question)}</span><span>{localize(entry.question)}</span></span><b aria-hidden="true">›</b></button>)}</div>
+  <div className="dm-mnt-grid">{normalizedQuery ? (showAll ? matches : matches.slice(0,12)).map(({entry,index})=><button type="button" key={`result-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span className="dm-mnt-card-main"><span className="dm-mnt-card-icon" aria-hidden="true">{questionIcon(entry.question)}</span><span>{localize(entry.question)}</span></span><span className="dm-mnt-card-arrow" aria-hidden="true"><ArrowRight size={17} /></span></button>) : popularEntries.map((entry,index)=><button type="button" key={`popular-${index}`} className="dm-mnt-card" onClick={()=>openEntry(entry)}><span className="dm-mnt-card-main"><span className="dm-mnt-card-icon" aria-hidden="true">{questionIcon(entry.question)}</span><span>{localize(entry.question)}</span></span><span className="dm-mnt-card-arrow" aria-hidden="true"><ArrowRight size={17} /></span></button>)}</div>
   {normalizedQuery && !showAll && matches.length>12 && <button type="button" className="dm-mnt-more" onClick={()=>setShowAll(true)}>{localize("Prikaži sva pitanja")} ({matches.length})</button>}
   {normalizedQuery && matches.length===0 && <p role="status" className="dm-mnt-empty">{localize("Nema pitanja koja sadrže uneti izraz. Probaj kraću reč.")}</p>}
     {openQuestion && createPortal(<section className="dm-teacher-v2-fullscreen" role="dialog" aria-modal="true" aria-labelledby="dm-teacher-answer-title">

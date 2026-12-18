@@ -256,6 +256,31 @@ test("redizajnirani nastavnik zadržava popularna pitanja i pretragu", async ({ 
   await expect(page.locator(".dm-mnt-grid .dm-mnt-card").first()).toContainText("Akkusativ");
 });
 
+for (const width of [320, 390, 1024]) {
+  test(`strelice pitanja odgovaraju kategorijama vokabulara na ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await setup(page);
+    await page.locator(".dm-bottom-nav").getByRole("button", { name: "Reči" }).click();
+    const arrowStyle = (selector: string) => page.locator(selector).first().evaluate(element => {
+      const style = getComputedStyle(element);
+      const icon = getComputedStyle(element.querySelector("svg")!);
+      return {
+        width: style.width, height: style.height, border: style.border,
+        radius: style.borderRadius, background: style.backgroundImage, shadow: style.boxShadow,
+        iconWidth: icon.width, iconHeight: icon.height, stroke: icon.stroke, strokeWidth: icon.strokeWidth,
+      };
+    });
+    const vocabularyArrow = await arrowStyle(".dm-vocab-category-arrow");
+
+    await page.locator(".dm-bottom-nav").getByRole("button", { name: "Moj nastavnik" }).click();
+    expect(await arrowStyle(".dm-mnt-card-arrow")).toEqual(vocabularyArrow);
+    await page.getByRole("textbox", { name: "Pitanje za nastavnika" }).fill("Akkusativ");
+    expect(await arrowStyle(".dm-mnt-card-arrow")).toEqual(vocabularyArrow);
+    await page.locator(".dm-mnt-card").first().click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+  });
+}
+
 for (const width of [320, 390]) {
   test(`pregled nivoa i lekcija na širini ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
