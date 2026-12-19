@@ -1,20 +1,28 @@
 .shell:not(.dm-session-fullscreen) :is(.dm-vocab.dm-vocab, .dm-listening.dm-listening, .dm-speak.dm-speak, .dm-germany.dm-germany) :is(.dm-vocab-category.dm-premium-preview, .dm-listening-topic.dm-premium-preview, .dm-speak-topic.dm-premium-preview, .dm-germany-topic.dm-premium-preview),
 .lm-page .lm-levels .lm-level.dm-premium-preview {
-  background: linear-gradient(145deg, #39485b, #26364c) !important;
-  border-color: #69798a !important;
-  box-shadow: inset 0 1px 3px #ffffff30, 0 8px 18px #0005 !important;
+  background: linear-gradient(145deg, #39485b, #202a35) !important;
+  border-color: #7a8794 !important;
+  box-shadow: inset 0 1px 3px #ffffff30, 0 8px 18px #0007 !important;
 }
 
 .shell:not(.dm-session-fullscreen) :is(.dm-vocab, .dm-listening, .dm-speak, .dm-germany) .dm-premium-preview :is(.dm-vocab-category-icon, .dm-listening-topic-icon, .dm-speak-topic-icon, .dm-germany-topic-icon),
 .lm-page .lm-levels .dm-premium-preview .lm-level-icon {
   filter: grayscale(1) !important;
-  opacity: .6 !important;
+  opacity: .48 !important;
 }
 
 .shell:not(.dm-session-fullscreen) :is(.dm-vocab, .dm-listening, .dm-speak, .dm-germany) .dm-premium-preview :is(.dm-vocab-category-arrow, .dm-listening-topic-arrow, .dm-speak-topic-arrow, .dm-germany-topic-arrow),
 .lm-page .lm-levels .dm-premium-preview .lm-level-arrow {
   filter: grayscale(1) !important;
-  opacity: .6 !important;
+  opacity: .48 !important;
+  color: #aab3bc !important;
+  border-color: #697681 !important;
+  background: #343d46 !important;
+}
+
+.shell .dm-premium-preview :is(strong, small, .lm-level-corner) {
+  color: #abb4bd !important;
+  text-shadow: 0 1px 2px #0008 !important;
 }
 
 .shell:not(.dm-session-fullscreen) :is(.dm-vocab, .dm-listening, .dm-speak, .dm-germany) .dm-premium-preview > .dm-premium-badge {
@@ -28,18 +36,29 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 1px;
-  color: #fff;
+  color: #bac2ca;
   font-size: 13px;
   font-weight: 900;
   line-height: 1.1;
   white-space: nowrap;
+  text-align: center;
   text-shadow: 0 2px 4px #000;
   pointer-events: none;
 }
 
 .shell .dm-premium-preview > .dm-premium-badge > span:first-child {
   font-size: 24px;
+  filter: saturate(1.15) drop-shadow(0 3px 4px rgba(0, 0, 0, .8));
+  text-shadow: 0 0 8px rgba(255, 193, 55, .65), 0 2px 3px #000;
+}
+
+.lm-page .lm-levels .lm-level.dm-premium-preview > .dm-premium-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 @media (max-width: 600px) {
