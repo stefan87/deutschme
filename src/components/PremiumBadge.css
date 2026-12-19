@@ -49,9 +49,17 @@
 }
 
 .shell .dm-premium-preview > .dm-premium-badge > span:first-child {
-  font-size: 24px;
-  filter: saturate(1.15) drop-shadow(0 3px 4px rgba(0, 0, 0, .8));
-  text-shadow: 0 0 8px rgba(255, 193, 55, .65), 0 2px 3px #000;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .85)) drop-shadow(0 0 7px rgba(255, 198, 67, .55));
+}
+
+.shell .dm-premium-preview > .dm-premium-badge > span:first-child svg {
+  width: 30px;
+  height: 30px;
+  fill: #ffc928;
 }
 
 .lm-page .lm-levels .lm-level.dm-premium-preview > .dm-premium-badge {
@@ -63,10 +71,15 @@
 
 @media (max-width: 600px) {
   .shell:not(.dm-session-fullscreen) :is(.dm-vocab, .dm-listening, .dm-speak, .dm-germany) .dm-premium-preview > .dm-premium-badge {
-    top: 27%;
+    top: 21%;
     font-size: 11px;
   }
   .shell .dm-premium-preview > .dm-premium-badge > span:first-child {
-    font-size: 20px;
+    width: 24px;
+    height: 24px;
+  }
+  .shell .dm-premium-preview > .dm-premium-badge > span:first-child svg {
+    width: 24px;
+    height: 24px;
   }
 }
