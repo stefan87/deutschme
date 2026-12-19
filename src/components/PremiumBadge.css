@@ -27,7 +27,7 @@
 
 .shell:not(.dm-session-fullscreen) :is(.dm-vocab, .dm-listening, .dm-speak, .dm-germany) .dm-premium-preview > .dm-premium-badge {
   position: absolute;
-  top: 42%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
@@ -48,17 +48,21 @@
   pointer-events: none;
 }
 
+.shell .dm-premium-preview > .dm-premium-badge > span:last-child {
+  display: none;
+}
+
 .shell .dm-premium-preview > .dm-premium-badge > span:first-child {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .85)) drop-shadow(0 0 7px rgba(255, 198, 67, .55));
 }
 
 .shell .dm-premium-preview > .dm-premium-badge > span:first-child svg {
-  width: 30px;
-  height: 30px;
+  width: 39px;
+  height: 39px;
   fill: #ffc928;
 }
 
@@ -69,17 +73,34 @@
   transform: translate(-50%, -50%);
 }
 
+.shell:not(.dm-session-fullscreen) :is(.dm-vocab, .dm-listening, .dm-speak, .dm-germany) .dm-premium-preview > strong {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  margin: 0;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  height: 28px !important;
+  max-height: 28px !important;
+}
+
+.shell:not(.dm-session-fullscreen) .dm-listening-topic.dm-premium-preview > small {
+  display: none;
+}
+
 @media (max-width: 600px) {
   .shell:not(.dm-session-fullscreen) :is(.dm-vocab, .dm-listening, .dm-speak, .dm-germany) .dm-premium-preview > .dm-premium-badge {
-    top: 21%;
     font-size: 11px;
   }
   .shell .dm-premium-preview > .dm-premium-badge > span:first-child {
-    width: 24px;
-    height: 24px;
+    width: 32px;
+    height: 32px;
   }
   .shell .dm-premium-preview > .dm-premium-badge > span:first-child svg {
-    width: 24px;
-    height: 24px;
+    width: 31px;
+    height: 31px;
   }
 }
