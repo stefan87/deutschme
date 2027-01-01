@@ -52,6 +52,32 @@ test("tačan odgovor nije uvek prikazan na istoj poziciji", async ({ page }) => 
   expect(positions.size).toBeGreaterThan(1);
 });
 
+test("kutija tačnog odgovora zadržava dimenzije kada se oboji", async ({ page }) => {
+  const question: Question = {
+    id: "answer-size",
+    kind: "choice",
+    prompt: "Was passt?",
+    options: ["der Tisch", "die Lampe"],
+    accept: ["die Lampe"],
+    explain: ["", ""],
+  };
+  await page.setViewportSize({ width: 390, height: 844 });
+  const exercise = await mountExercise(page, question);
+  const initialBox = await exercise.locator(".choice").filter({ hasText: "die Lampe" }).boundingBox();
+  expect(initialBox).not.toBeNull();
+
+  await page.goto("/tests/fixtures/exercise-mount.html");
+  await page.waitForFunction(() => typeof window.mountGradedExercise === "function");
+  await page.evaluate(q => window.mountGradedExercise(q, { ok: true }), question);
+  const correctChoice = page.locator("#exercise-consistency-test .choice.dm-answer-correct");
+  await page.waitForTimeout(150);
+  const coloredBox = await correctChoice.boundingBox();
+  expect(coloredBox).not.toBeNull();
+  expect(coloredBox!.width).toBeCloseTo(initialBox!.width, 1);
+  expect(coloredBox!.height).toBeCloseTo(initialBox!.height, 1);
+  expect(await correctChoice.evaluate(element => getComputedStyle(element).transform)).toBe("none");
+});
+
 test("tačan odgovor prikazuje šargarepicu umesto pehara, bez dupliranja", async ({ page }) => {
   const question: Question = {
     id: "feedback-icon", kind: "choice", prompt: "Welcher Begriff passt?",
