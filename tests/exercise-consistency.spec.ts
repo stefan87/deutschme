@@ -52,6 +52,29 @@ test("tačan odgovor nije uvek prikazan na istoj poziciji", async ({ page }) => 
   expect(positions.size).toBeGreaterThan(1);
 });
 
+test("slušanje pita za reč ili rečenicu prema dužini audio teksta", async ({ page }) => {
+  const question: Question = {
+    id: "listening-prompt",
+    kind: "listen",
+    prompt: "Zastarelo pitanje",
+    text: "Hund",
+    options: ["Hund", "Maus"],
+    accept: ["Hund"],
+    explain: ["", ""],
+  };
+  let exercise = await mountExercise(page, question);
+  await expect(exercise.locator(".dm-rabbit-question-bubble")).toHaveText("Koju reč čuješ?");
+
+  question.text = "Guten Morgen!";
+  exercise = await mountExercise(page, question);
+  await expect(exercise.locator(".dm-rabbit-question-bubble")).toHaveText("Koju rečenicu čuješ?");
+
+  await page.goto("/tests/fixtures/exercise-mount.html");
+  await page.waitForFunction(() => typeof window.mountGradedExercise === "function");
+  await page.evaluate(q => window.mountGradedExercise(q, { ok: false, lang: "de" }), question);
+  await expect(page.locator(".dm-rabbit-question-bubble")).toHaveText("Welchen Satz hörst du?");
+});
+
 test("kutija tačnog odgovora zadržava dimenzije kada se oboji", async ({ page }) => {
   const question: Question = {
     id: "answer-size",

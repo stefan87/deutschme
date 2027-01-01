@@ -118,9 +118,16 @@ q.kind === "write" ||
     </span>
   );
 
-  const isSerbianPrompt = !!q.rubric || q.id.startsWith("basics-") || ["translate", "order", "flash"].includes(q.kind) ||
+  const isSerbianPrompt = !!q.rubric || q.id.startsWith("basics-") || ["translate", "order", "flash", "listen"].includes(q.kind) ||
     (q.id.startsWith("a22-") && !/^(?:Ich |Wir |Sie |Der |Die |Das |Bitte |Kunde:)/.test(q.prompt));
-  const rawPrompt = de && ["translate", "order"].includes(q.kind) ? "" : isSerbianPrompt ? localize(q.prompt) : q.prompt;
+  const listeningText = q.text || expected || q.prompt;
+  const listeningWordCount = listeningText.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)?.length ?? 0;
+  const rawPrompt = q.kind === "listen"
+    ? t(
+        listeningWordCount > 1 ? "Koju rečenicu čuješ?" : "Koju reč čuješ?",
+        listeningWordCount > 1 ? "Welchen Satz hörst du?" : "Welches Wort hörst du?",
+      )
+    : de && ["translate", "order"].includes(q.kind) ? "" : isSerbianPrompt ? localize(q.prompt) : q.prompt;
   const readingParts = q.kind === "read" && !q.text ? rawPrompt.split(/\r?\n/u, 2) : [];
   const readingText = q.text || (readingParts.length > 1 ? readingParts[0] : "");
   const promptSource = readingParts.length > 1 ? readingParts[1] : rawPrompt;
