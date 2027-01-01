@@ -22,6 +22,36 @@ async function mountExercise(page: Page, question: Question) {
   return page.locator("#exercise-consistency-test");
 }
 
+test("tačan odgovor nije uvek prikazan na istoj poziciji", async ({ page }) => {
+  const positions = new Set<number>();
+
+  for (const randomValue of [0.1, 0.9, 0.25, 0.75]) {
+    const question: Question = {
+      id: "mixed-options-deterministic",
+      kind: "choice",
+      prompt: "Was passt?",
+      options: ["der Tisch", "die Lampe", "das Fenster", "der Stuhl"],
+      accept: ["die Lampe"],
+      explain: ["", ""],
+    };
+    await page.goto("/tests/fixtures/exercise-mount.html");
+    await page.waitForFunction(() => typeof window.mountExercise === "function");
+    await page.evaluate(value => {
+      Math.random = () => value;
+    }, randomValue);
+    await page.evaluate(q => window.mountExercise(q), question);
+    const choices = page.locator("#exercise-consistency-test .choice");
+    for (let position = 0; position < 4; position++) {
+      if ((await choices.nth(position).textContent())?.trim() === "die Lampe") {
+        positions.add(position);
+        break;
+      }
+    }
+  }
+
+  expect(positions.size).toBeGreaterThan(1);
+});
+
 test("tačan odgovor prikazuje šargarepicu umesto pehara, bez dupliranja", async ({ page }) => {
   const question: Question = {
     id: "feedback-icon", kind: "choice", prompt: "Welcher Begriff passt?",

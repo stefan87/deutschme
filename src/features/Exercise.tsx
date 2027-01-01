@@ -40,6 +40,7 @@ export default function Exercise({
   const [typeMode, setTypeMode] = useState(defaultDialogueOptions && ["conversation", "dialog"].includes(q.kind));
   const [drag, setDrag] = useState<number | null>(null);
   const [hintShown, setHintShown] = useState(false);
+  const [optionSalt] = useState(() => `${q.id}:${Math.random().toString(36).slice(2)}`);
   const disabled = !!cursor.graded;
   const feedbackRef = useRef<HTMLDivElement>(null);
   const actionRef = useRef<HTMLButtonElement>(null);
@@ -267,7 +268,7 @@ lang={isSerbianPrompt ? lang : "de"}
               <div key={`${sub.prompt}-${i}`} className="dm-reading-question">
                 <span lang="de">{sub.prompt}</span>
                 <div className="choices dm-answer-choices">
-                  {shuffle(sub.options, `${q.id}:${i}`).map(value => {
+                  {shuffle(sub.options, `${optionSalt}:${i}`).map(value => {
                     const correctOption = sameAnswer(value, sub.answer);
                     const selectedOption = chosen === value;
                     const resultClass = disabled
@@ -313,7 +314,7 @@ lang={isSerbianPrompt ? lang : "de"}
               onChange={e => update(i, e.target.value)}
             >
               <option value="">{t("Poveži sa slikom", "Bild zuordnen")}</option>
-              {shuffle(q.pairs!.map(y => y.de), q.id).map(v => <option key={v} lang="de">{v}</option>)}
+              {shuffle(q.pairs!.map(y => y.de), `${optionSalt}:pairs`).map(v => <option key={v} lang="de">{v}</option>)}
             </select>
             <PronounceText text={w.de} lang={lang} />
           </div>
@@ -406,7 +407,7 @@ lang={isSerbianPrompt ? lang : "de"}
       </fieldset>
       {q.options && !isWrite && !tokens.length && !q.questions && !q.pairs && (
         <div className="choices dm-answer-choices">
-          {q.options.map(sourceValue => {
+          {shuffle(q.options, `${optionSalt}:choices`).map(sourceValue => {
             const v = lang === "hr" && q.kind === "flash" ? localize(sourceValue) : sourceValue;
             const correctOption = grade(q, [sourceValue]).ok;
             const chosenOption = single === sourceValue;
